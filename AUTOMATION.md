@@ -41,8 +41,9 @@ Copy the structure of `topics/wc_top_scorers.json`.
 Also set:
 - `outro.say`: "Follow for more football lists."
 - `target_seconds`: 61.5.
-- `voice`: en-US-GuyNeural.
-- `rate`: +8%.
+- `voice`: en-US-ChristopherNeural.
+- `rate`: +10%.
+- `pitch`: -2Hz.
 - `hashtags`: 6–8 tags.
 
 ## 5. Build and check

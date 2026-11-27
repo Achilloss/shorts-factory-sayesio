@@ -33,7 +33,7 @@ def build_timeline(topic):
     # pass 1: voice + natural durations
     raw = []
     for idx, (kind, d, rank) in enumerate(parts):
-        audio, words = tts.speak(d["say"], topic["voice"], topic["rate"])
+        audio, words = tts.speak(d["say"], topic["voice"], topic["rate"], topic.get("pitch", "+0Hz"))
         lead = {"hook": 0.12, "rank": 0.25, "outro": 0.25}[kind]
         dur = max(lead + len(audio) / SR + (0.9 if kind == "outro" else 0.14),
                   {"hook": 4.2, "rank": 3.8, "outro": 2.6}[kind])

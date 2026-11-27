@@ -3,8 +3,8 @@
   "title": "Top 10 World Cup Goal Scorers of All Time",
   "short_title": "TOP 10 WORLD CUP SCORERS",
   "data_as_of": "After the 2026 World Cup (sources: Reuters factbox 2026-07, The Analyst, Wikipedia). Verify Kane=14 and C.Ronaldo=11 before posting.",
-  "voice": "en-US-GuyNeural",
-  "rate": "+8%",
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
   "hashtags": [
     "#football",
     "#worldcup",
@@ -227,5 +227,6 @@
       "cup"
     ]
   },
-  "hook_title": "World Cup Goal Scorers"
+  "hook_title": "World Cup Goal Scorers",
+  "pitch": "-2Hz"
 }
