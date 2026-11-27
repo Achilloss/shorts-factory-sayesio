@@ -1,27 +1,29 @@
-"""Frame renderer: 1080x1920 vertical video.
+"""Frame renderer — "sports broadcast" style, 1080x1920 vertical.
 
-Design rules: the photo is the hero. Text lives only in a top band (rank / name / stat)
-and a bottom band (captions). Every text element slides + fades in, holds, then fades
-away, so the face in the middle of the frame stays clean. Scenes cross-dissolve.
+Rules: the photo is the hero, no text on faces.
+  * top-left: rank in a yellow block (stays for the whole scene)
+  * bottom:   TV lower-third (yellow accent bar, navy name band, white country strip,
+              yellow stat block) + word-box captions (active word turns yellow)
+Graphics wipe in left->right, hold, then wipe/fade out. Scenes cross-dissolve.
 """
 import math, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-YELLOW = (255, 210, 40)
-WHITE = (255, 255, 255)
-FONT = os.path.join(os.path.dirname(__file__), "..", "assets", "Inter-ExtraBold.otf")
-XFADE = 0.45            # cross-dissolve between scenes (s)
-CAP_BASE = 1530         # caption baseline (above TikTok/Reels bottom UI)
+YEL, NAVY, INK, WHITE = (255, 204, 0), (14, 22, 46), (12, 12, 16), (255, 255, 255)
+ASSETS = os.path.join(os.path.dirname(__file__), "..", "assets")
+XFADE = 0.45
+LT_X, LT_Y, CAP_Y = 48, 1440, 1628
 _fonts = {}
 
 
-def font(sz):
-    sz = int(sz)
-    if sz not in _fonts:
-        _fonts[sz] = ImageFont.truetype(FONT, sz)
-    return _fonts[sz]
+def font(kind, sz):
+    key = (kind, int(sz))
+    if key not in _fonts:
+        name = "Anton-Regular.ttf" if kind == "a" else "Oswald-Bold.ttf"
+        _fonts[key] = ImageFont.truetype(os.path.join(ASSETS, name), int(sz))
+    return _fonts[key]
 
 
 def ease_out(x):
@@ -34,55 +36,85 @@ def ease_in_out(x):
     return x * x * (3 - 2 * x)
 
 
-def envelope(lt, t_in, t_out, fin=0.4, fout=0.55):
-    """(alpha, dy) for an element that enters at t_in and leaves at t_out."""
-    a_in = ease_out((lt - t_in) / fin)
-    a_out = 1 - ease_in_out((lt - t_out) / fout)
-    a = max(0.0, min(a_in, a_out))
-    dy = (1 - a_in) * 28 - (1 - a_out) * 14           # rise in, drift up on exit
-    return a, dy
-
-
 def fallback_bg(seed):
     rng = np.random.default_rng(seed)
     y = np.linspace(0, 1, 2400)[:, None, None]
-    a, b = np.array([10, 24, 48]), np.array([8, 80, 52])
-    img = (a * (1 - y) + b * y) * np.ones((1, 1400, 1))
-    img += rng.normal(0, 3, img.shape)
+    a, b = np.array([10, 20, 44]), np.array([8, 60, 40])
+    img = (a * (1 - y) + b * y) * np.ones((1, 1400, 1)) + rng.normal(0, 3, (2400, 1400, 3))
     return Image.fromarray(np.clip(img, 0, 255).astype("uint8"))
 
 
-def _band(levels, y0, y1, peak, top):
-    """Pre-computed soft gradient masks at `levels` opacities."""
-    ramp = np.linspace(1, 0, y1 - y0) if top else np.linspace(0, 1, y1 - y0)
-    ramp = ramp ** 1.6
-    out = []
-    for k in range(levels + 1):
-        m = np.zeros(H)
-        m[y0:y1] = ramp * peak * k / levels
-        if not top:
-            m[y1:] = peak * k / levels
-        out.append(Image.fromarray(np.repeat(m.astype("uint8")[:, None], W, 1)))
+def wipe(layer, frac_in, frac_out, alpha):
+    """Reveal a layer from the left (frac_in 0..1); on exit hide from the right."""
+    w = layer.width
+    x1 = int(w * frac_in)
+    x1 = min(x1, int(w * (1 - frac_out)))
+    if x1 <= 0 or alpha <= 0.01:
+        return None
+    out = layer.crop((0, 0, x1, layer.height))
+    if alpha < 0.999:
+        a = out.getchannel("A").point(lambda v: int(v * alpha))
+        out.putalpha(a)
     return out
 
 
 class Renderer:
-    LEVELS = 16
-
     def __init__(self, segs, total, chunks, title):
         self.segs, self.total, self.chunks, self.title = segs, total, chunks, title
         for i, c in enumerate(chunks):
             c["tight"] = i + 1 < len(chunks) and chunks[i + 1]["start"] - c["end"] < 0.3
-        self.top_masks = _band(self.LEVELS, 0, 620, 175, top=True)
-        self.bot_masks = _band(self.LEVELS, 1180, 1920, 165, top=False)
-        self.black = Image.new("RGB", (W, H), (0, 0, 0))
+        m = np.zeros((H, 1), "float32")
+        m[1300:] = (np.linspace(0, 1, H - 1300) ** 1.4 * 120)[:, None]
+        self.shade = Image.fromarray(np.repeat(m, W, 1).astype("uint8"))
         for s in segs:
             if not s["imgs"]:
                 s["imgs"] = [dict(im=fallback_bg(s["idx"]), credit="")]
-            # header leaves ~1.2 s after the stat lands, photo then breathes alone
-            s["hdr_out"] = min(max(s["stat_t"] + 1.6, 2.8), s["dur"] - 0.7)
+            s["hdr_out"] = min(max(s["stat_t"] + 1.7, 2.9), s["dur"] - 0.6)
             if s["kind"] == "outro":
                 s["hdr_out"] = 1e9
+            s["L_rank"] = self._layer_rank(s) if s["kind"] == "rank" else None
+            s["L_band"], s["L_stat"] = self._layer_band(s)
+
+    # ---------------------------------------------------- static layers
+    @staticmethod
+    def _layer_rank(s):
+        f = font("a", 92)
+        txt = f"#{s['rank']}"
+        w = int(f.getlength(txt) + 44)
+        L = Image.new("RGBA", (w + 8, 146), (0, 0, 0, 0))
+        d = ImageDraw.Draw(L)
+        d.rectangle([8, 10, w + 7, 145], fill=(0, 0, 0, 90))          # drop shadow
+        d.rectangle([0, 0, w, 128], fill=YEL + (255,))
+        d.rectangle([0, 128, w, 136], fill=NAVY + (255,))
+        d.text((22, 10), txt, font=f, fill=INK + (255,))
+        return L
+
+    def _layer_band(self, s):
+        if s["kind"] == "rank":
+            main, sub, stat = s["name"].upper(), s["country"], s["stat"]
+        elif s["kind"] == "hook":
+            main, sub, stat = self.title.upper(), "COUNTDOWN  •  10 TO 1", "TOP 10"
+        else:
+            main, sub, stat = "FOLLOW FOR MORE", "FOOTBALL TOP 10s EVERY DAY", None
+        fn, fc, fs = font("a", 66), font("o", 28), font("a", 40)
+        sw = int(fs.getlength(stat) + 40) if stat else 0
+        while fn.getlength(main) > 960 - sw - 90 and fn.size > 36:
+            fn = font("a", fn.size - 2)
+        pw = int(max(fn.getlength(main), 380) + 64)
+        bw = 12 + pw
+        L = Image.new("RGBA", (bw + 10, 162), (0, 0, 0, 0))
+        d = ImageDraw.Draw(L)
+        d.rectangle([10, 10, bw + 9, 161], fill=(0, 0, 0, 80))
+        d.rectangle([0, 0, 11, 150], fill=YEL + (255,))
+        d.rectangle([12, 0, bw, 104], fill=NAVY + (238,))
+        d.text((40, 52), main, font=fn, fill=WHITE + (255,), anchor="lm")
+        d.rectangle([12, 104, bw, 150], fill=(255, 255, 255, 242))
+        d.text((40, 127), sub, font=fc, fill=NAVY + (255,), anchor="lm")
+        S = None
+        if stat:
+            S = Image.new("RGBA", (sw, 104), YEL + (255,))
+            ImageDraw.Draw(S).text((sw / 2, 52), stat, font=fs, fill=INK + (255,), anchor="mm")
+        return L, S
 
     # ---------------------------------------------------------- background
     def _bg(self, s, lt):
@@ -92,76 +124,49 @@ class Renderer:
         im = rec["im"]
         iw, ih = im.size
         prog = lt / s["dur"]
-        zin = (s["idx"] % 2 == 0)
-        z = (1.04 + 0.10 * prog) if zin else (1.14 - 0.10 * prog)
-        z *= 1 + 0.025 * math.exp(-max(lt, 0) / 0.25)       # gentle beat push
+        z = (1.04 + 0.10 * prog) if s["idx"] % 2 == 0 else (1.14 - 0.10 * prog)
+        z *= 1 + 0.025 * math.exp(-max(lt, 0) / 0.25)
         s0 = max(W / iw, H / ih)
         ww, wh = W / (s0 * z), H / (s0 * z)
-        drift = (prog - 0.5) * 0.04 * iw * (1 if s["idx"] % 3 else -1)
-        cx, cy = 0.5 * iw + drift, 0.42 * ih
+        cx = 0.5 * iw + (prog - 0.5) * 0.04 * iw * (1 if s["idx"] % 3 else -1)
         x0 = min(max(cx - ww / 2, 0), iw - ww)
-        y0 = min(max(cy - wh / 2, 0), ih - wh)
+        y0 = min(max(0.42 * ih - wh / 2, 0), ih - wh)
         return im.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + ww, y0 + wh)), rec
 
-    # ------------------------------------------------------------- helpers
-    @staticmethod
-    def _text(d, xy, txt, sz, color, a, anchor="la", stroke=5):
-        if a <= 0.01:
-            return
-        al = int(255 * a)
-        d.text((xy[0], xy[1] + 4), txt, font=font(sz), fill=(0, 0, 0, int(110 * a)), anchor=anchor,
-               stroke_width=stroke + 2, stroke_fill=(0, 0, 0, int(70 * a)))
-        d.text(xy, txt, font=font(sz), fill=color + (al,), anchor=anchor, stroke_width=stroke,
-               stroke_fill=(0, 0, 0, int(200 * a)))
+    # ------------------------------------------------------------ elements
+    def _rank(self, s, lt):
+        L = s["L_rank"]
+        fin = ease_out(lt / 0.35)
+        fout = ease_in_out((lt - (s["dur"] - 0.3)) / 0.3)
+        piece = wipe(L, fin, fout, 1.0)
+        if piece:
+            self.ov.alpha_composite(piece, (48, 92))
 
-    @staticmethod
-    def _fit(txt, sz, maxw):
-        while font(sz).getlength(txt) > maxw and sz > 30:
-            sz -= 2
-        return sz
-
-    # ------------------------------------------------------------ header
-    def _header(self, d, s, lt):
-        """Returns header visibility (drives the top gradient)."""
+    def _band(self, s, lt):
         out = s["hdr_out"]
-        if s["kind"] == "rank":
-            a1, y1 = envelope(lt, 0.05, out)
-            a2, y2 = envelope(lt, 0.18, out + 0.06)
-            col = YELLOW
-            self._text(d, (64, 96 + y1), f"#{s['rank']}", 124, col, a1, stroke=6)
-            nm = s["name"].upper()
-            self._text(d, (66, 248 + y2), nm, self._fit(nm, 70, 950), WHITE, a2, stroke=5)
-            self._text(d, (68, 338 + y2), s["country"], 30, (230, 230, 230), a2 * 0.9, stroke=3)
-            a3, y3 = envelope(lt, s["stat_t"], out + 0.12, fin=0.35)
-            if a3 > 0.01:
-                txt, fz = s["stat"], 38
-                tw = font(fz).getlength(txt)
-                x0, y0 = 64, 392 + y3
-                d.rounded_rectangle([x0, y0, x0 + tw + 40, y0 + fz + 26], 16,
-                                    fill=YELLOW + (int(235 * a3),))
-                d.text((x0 + 20, y0 + 11), txt, font=font(fz), fill=(15, 15, 15, int(255 * a3)))
-            return max(a1, a2)
-        if s["kind"] == "hook":
-            a1, y1 = envelope(lt, 0.10, out)
-            a2, y2 = envelope(lt, 0.30, out + 0.08)
-            self._text(d, (W / 2, 100 + y1), "TOP 10", 150, YELLOW, a1, "ma", 6)
-            l2 = self.title.upper()
-            self._text(d, (W / 2, 275 + y2), l2, self._fit(l2, 64, 980), WHITE, a2, "ma", 5)
-            self._text(d, (W / 2, 365 + y2), "COUNTDOWN  10 → 1", 34, (235, 235, 235), a2 * 0.9, "ma", 3)
-            return max(a1, a2)
-        a1, y1 = envelope(lt, 0.15, 1e9)
-        self._text(d, (W / 2, 120 + y1), "FOLLOW FOR MORE", 84, YELLOW, a1, "ma", 5)
-        self._text(d, (W / 2, 232 + y1), "FOOTBALL TOP 10s", 56, WHITE, a1, "ma", 4)
-        return a1
+        fin = ease_out((lt - 0.10) / 0.45)
+        fout = ease_in_out((lt - out) / 0.4)
+        piece = wipe(s["L_band"], fin, fout, 1.0)
+        if piece:
+            self.ov.alpha_composite(piece, (LT_X, LT_Y))
+        S = s["L_stat"]
+        if S is not None:
+            t0 = s["stat_t"] if s["kind"] == "rank" else 0.35
+            # glide: rises 46 px while fading in, drifts down and fades on exit
+            gin = ease_out((lt - t0) / 0.55)
+            gout = ease_in_out((lt - out + 0.1) / 0.4)
+            a = min(gin, 1 - gout)
+            if a > 0.01 and fin >= 1:
+                p = S.copy()
+                p.putalpha(S.getchannel("A").point(lambda v: int(v * a)))
+                dy = int((1 - gin) * 46 + gout * 24)
+                self.ov.alpha_composite(p, (LT_X + s["L_band"].width - 10, LT_Y + dy))
 
-    # ------------------------------------------------------------ captions
-    def _captions(self, d, t):
-        """Returns caption visibility (drives the bottom gradient)."""
-        vis = 0.0
+    def _captions(self, t):
         for c in self.chunks:
-            if not (c["start"] - 0.15 <= t < c["end"] + 0.25):
+            if not (c["start"] - 0.15 <= t < c["end"] + 0.3):
                 continue
-            if c.get("tight"):           # next chunk follows: clean hand-off, no overlap
+            if c.get("tight"):
                 a_in = ease_out((t - c["start"] + 0.02) / 0.14)
                 a_out = 1 - ease_in_out((t - c["end"] + 0.12) / 0.12)
             else:
@@ -170,53 +175,54 @@ class Renderer:
             a = max(0.0, min(a_in, a_out))
             if a <= 0.01:
                 continue
-            vis = max(vis, a)
             words = c["words"]
-            sz = 66
-            while sum(font(sz).getlength(w["txt"]) for w in words) + font(sz).getlength(" ") * (len(words) - 1) > 940:
-                sz -= 2
-            space = font(sz).getlength(" ")
-            widths = [font(sz).getlength(w["txt"]) for w in words]
-            x = (W - (sum(widths) + space * (len(words) - 1))) / 2
-            dy = (1 - a_in) * 18 - (1 - a_out) * 10
-            for i, (w, wd) in enumerate(zip(words, widths)):
+            f, pad, gap = font("o", 46), 17, 10
+            ws = [f.getlength(w["txt"]) for w in words]
+            while sum(ws) + (2 * pad + gap) * len(ws) > 980 and f.size > 30:
+                f = font("o", f.size - 2)
+                ws = [f.getlength(w["txt"]) for w in words]
+            total = sum(ws) + 2 * pad * len(ws) + gap * (len(ws) - 1)
+            # draw the chunk opaque on its own layer, then fade it as one piece
+            layer = Image.new("RGBA", (int(total) + 12, 86), (0, 0, 0, 0))
+            d = ImageDraw.Draw(layer)
+            x, y = 0, 0
+            for i, (w, wd) in enumerate(zip(words, ws)):
                 nxt = words[i + 1]["start"] if i + 1 < len(words) else 1e9
                 on = w["start"] - 0.03 <= t < max(w["end"] + 0.05, min(nxt, w["end"] + 0.3)) \
                     or (i == len(words) - 1 and t >= w["start"])
                 hl = ease_out((t - w["start"] + 0.03) / 0.10) if on else 0
-                col = tuple(int(WHITE[j] + (YELLOW[j] - WHITE[j]) * hl) for j in range(3))
-                self._text(d, (x + wd / 2, CAP_BASE + dy), w["txt"], sz, col, a, "ms", 5)
-                x += wd + space
-        return vis
+                box = tuple(int(WHITE[j] + (YEL[j] - WHITE[j]) * hl) for j in range(3))
+                d.rectangle([x + 5, y + 7, x + wd + 2 * pad + 5, y + 79], fill=(0, 0, 0, 70))
+                d.rectangle([x, y, x + wd + 2 * pad, y + 72], fill=box + (255,))
+                d.text((x + pad, y + 36), w["txt"], font=f, fill=INK + (255,), anchor="lm")
+                x += wd + 2 * pad + gap
+            if a < 0.999:
+                layer.putalpha(layer.getchannel("A").point(lambda v: int(v * a)))
+            self.ov.alpha_composite(layer, (int((W - total) / 2),
+                                            int(CAP_Y + (1 - a_in) * 14 - (1 - a_out) * 8)))
 
     # --------------------------------------------------------------- frame
-    def _seg_at(self, t):
-        return next(x for x in reversed(self.segs) if x["start"] <= t + 1e-6)
-
     def frame(self, t):
-        s = self._seg_at(t)
+        s = next(x for x in reversed(self.segs) if x["start"] <= t + 1e-6)
         lt = t - s["start"]
         img, rec = self._bg(s, lt)
-        if s["idx"] > 0 and lt < XFADE:                     # cross-dissolve from previous scene
+        if s["idx"] > 0 and lt < XFADE:
             p = self.segs[s["idx"] - 1]
             prev, _ = self._bg(p, p["dur"] + lt)
             img = Image.blend(prev, img, ease_in_out(lt / XFADE))
+        img.paste((0, 0, 0), mask=self.shade)
 
-        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        d = ImageDraw.Draw(ov)
-        hv = self._header(d, s, lt)
-        cv = self._captions(d, t)
-
-        # credit: tiny, under the captions
+        self.ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        self.d = ImageDraw.Draw(self.ov)
+        if s["kind"] == "rank":
+            self._rank(s, lt)
+        self._band(s, lt)
+        self._captions(t)
         if rec.get("credit"):
-            d.text((W / 2, CAP_BASE + 52), "Photo: " + rec["credit"][:90], font=font(20),
-                   fill=(255, 255, 255, 135), anchor="ma")
-        # thin progress line
-        d.rectangle([0, 0, int(W * t / self.total), 5], fill=YELLOW + (210,))
+            self.d.text((W / 2, 1748), "Photo: " + rec["credit"][:90], font=font("o", 20),
+                        fill=(255, 255, 255, 140), anchor="ma")
+        self.d.rectangle([0, 0, int(W * t / self.total), 5], fill=YEL + (220,))
 
-        L = self.LEVELS
-        img.paste(self.black, mask=self.top_masks[int(round(hv * L))])
-        img.paste(self.black, mask=self.bot_masks[int(round(max(cv, 0.45) * L))])
         img = img.convert("RGBA")
-        img.alpha_composite(ov)
+        img.alpha_composite(self.ov)
         return img.convert("RGB")
