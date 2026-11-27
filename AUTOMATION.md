@@ -59,6 +59,12 @@ Then do the quality checks:
 - The duration must be 60–63 s (use ffprobe). If the narration is too long, shorten `say`.
 
 ## 6. Deliver
+
+Pushing a new `topics/<slug>.json` to `main` triggers the GitHub Action
+`.github/workflows/publish.yml`. It re-renders the video and **posts it** to every platform whose
+credentials are stored as repository secrets, then records the post in `published/<slug>.json`.
+So push only after every quality check above has passed.
+
 - Commit `topics/<slug>.json` (and `IDEAS.md` if it changed) and push to `main`.
   Never commit `out/` or `cache/`.
 - Send `out/<slug>/video.mp4` to the owner as a file with SendUserFile (status `proactive`).
