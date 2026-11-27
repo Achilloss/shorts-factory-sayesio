@@ -48,8 +48,12 @@ Also set:
 
 ## 5. Build and check
 ```
-python make_video.py topics/<slug>.json
+python make_video.py topics/<slug>.json --pin-photos
 ```
+
+`--pin-photos` writes the chosen Commons file titles into the topic JSON (`photos` per item),
+so the GitHub Action later downloads exactly the photos you checked. If you replace a wrong
+photo, delete that item's `photos` list, fix `must`/`exclude`, and rebuild with `--pin-photos`.
 
 Then do the quality checks:
 - Read `out/<slug>/credits.json` and confirm every photo shows the right subject, not a

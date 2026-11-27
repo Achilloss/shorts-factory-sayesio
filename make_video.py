@@ -103,6 +103,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("topic")
     ap.add_argument("--no-photos", action="store_true", help="use gradient backgrounds (offline test)")
+    ap.add_argument("--pin-photos", action="store_true",
+                    help="write the chosen Commons file titles into the topic JSON")
     ap.add_argument("--max-seconds", type=float, default=0, help="render only first N seconds (preview)")
     a = ap.parse_args()
 
@@ -116,17 +118,31 @@ def main():
     print(f"    total length {total:.1f}s")
 
     print("2/5 photos (Wikimedia Commons, free licences)…")
-    credits = []
+    credits, missing = [], []
     for s in segs:
         if a.no_photos:
             continue
-        got = images.fetch(s["d"]["image_queries"], s["d"].get("must", []), want=2,
-                           exclude=s["d"].get("exclude", []))
+        if s["d"].get("photos"):                      # pinned, already checked by a human/Claude
+            got = images.fetch_titles(s["d"]["photos"])
+        else:
+            got = images.fetch(s["d"]["image_queries"], s["d"].get("must", []), want=2,
+                               exclude=s["d"].get("exclude", []))
+        if a.pin_photos and got:
+            s["d"]["photos"] = [g["title"] for g in got]
+        if not got:
+            missing.append(s["name"] or s["kind"])
         for g in got:
             s["imgs"].append(dict(im=Image.open(g["path"]).convert("RGB"), credit=g["credit"]))
             credits.append(dict(segment=s["name"] or s["kind"], file=g["title"], author=g["artist"],
                                 license=g["license"], source=g["page"]))
         print(f"    {s['name'] or s['kind']:<20} {len(got)} photo(s)")
+
+    json.dump(dict(missing_photos=missing), open(os.path.join(out_dir, "report.json"), "w"))
+    if missing:
+        print(f"    ! NO PHOTO for: {', '.join(missing)} (video will be blocked from publishing)")
+    if a.pin_photos:
+        json.dump(topic, open(a.topic, "w"), indent=2, ensure_ascii=False)
+        print(f"    pinned photo titles into {a.topic}")
 
     print("3/5 sound design (synthesized)…")
     stereo = sfx.build(segs, voice, total)

@@ -28,6 +28,10 @@
       "maillot",
       "jersey",
       "shirt"
+    ],
+    "photos": [
+      "File:Kylian Mbappe celebrating - March 2018.jpg",
+      "File:Kylian Mbappé (2).jpg"
     ]
   },
   "items": [
@@ -44,6 +48,10 @@
       ],
       "must": [
         "klinsmann"
+      ],
+      "photos": [
+        "File:Jürgen Klinsmann (Confed-Cup 2005).JPG",
+        "File:Trainer Klinsmann.JPG"
       ]
     },
     {
@@ -66,6 +74,10 @@
         "hotel",
         "museu",
         "wax"
+      ],
+      "photos": [
+        "File:Cristiano Ronaldo Croatia v Portugal 2 July 2026-075.jpg",
+        "File:Cristiano Ronaldo Croatia v Portugal 2 July 2026-087.jpg"
       ]
     },
     {
@@ -81,6 +93,10 @@
       ],
       "must": [
         "pel"
+      ],
+      "photos": [
+        "File:Pelé madurga.JPG",
+        "File:Pelé 1960.jpg"
       ]
     },
     {
@@ -96,6 +112,10 @@
       ],
       "must": [
         "fontaine"
+      ],
+      "photos": [
+        "File:20.01.67 Jean-Baptiste Doumeng et Just Fontaine. (1967) - 53Fi635.jpg",
+        "File:17.1.60. Foot. Simon (TFC) et Just Fontaine (Reims) (1960) - 53Fi6501 (Fontaine).jpg"
       ]
     },
     {
@@ -111,6 +131,10 @@
       ],
       "must": [
         "kane"
+      ],
+      "photos": [
+        "File:Harry Kane 9 England v Ghana at 2026 Fifa World Cup by YantsImages 04.jpg",
+        "File:Harry Kane England v Panama 27 June 26-141.jpg"
       ]
     },
     {
@@ -138,6 +162,10 @@
         "politik",
         "entwicklung",
         "bmz"
+      ],
+      "photos": [
+        "File:Bayer-Munchen traint in Olympisch Stadion, G Muller en trainer Udo Katlek, Bestanddeelnr 926-2637.jpg",
+        "File:Gerd Müller & Udo Lattek (1973).jpg"
       ]
     },
     {
@@ -167,6 +195,10 @@
         "statue",
         "hotel",
         "museu"
+      ],
+      "photos": [
+        "File:Ronaldo Luís Nazário de Lima 2019 (3x4 cropped).jpg",
+        "File:Ronaldo Presidente 2.jpg"
       ]
     },
     {
@@ -182,6 +214,10 @@
       ],
       "must": [
         "klose"
+      ],
+      "photos": [
+        "File:Miroslav Klose, Porträt.jpg",
+        "File:Gdansk MOSiR GER trening 19.jpg"
       ]
     },
     {
@@ -197,6 +233,10 @@
       ],
       "must": [
         "messi"
+      ],
+      "photos": [
+        "File:Lionel Messi Argentina v Egypt 7 July 2026-207.jpg",
+        "File:Lionel Messi Argentina v Egypt 7 July 2026-316.jpg"
       ]
     },
     {
@@ -212,6 +252,10 @@
       ],
       "must": [
         "mbapp"
+      ],
+      "photos": [
+        "File:Kylian Mbappe France v Sweden 6.30.26-222.jpg",
+        "File:Kylian Mbappe France v Spain 7.24.26-052.jpg"
       ]
     }
   ],
@@ -225,6 +269,10 @@
     "must": [
       "trophy",
       "cup"
+    ],
+    "photos": [
+      "File:FIFA World Cup Trophy (Jules Rimet Trophy) at National Football Museum, Manchester 01.jpg",
+      "File:FIFA World Cup Trophy (Ank Kumar, Infosys Limited) 04.jpg"
     ]
   },
   "hook_title": "World Cup Goal Scorers",

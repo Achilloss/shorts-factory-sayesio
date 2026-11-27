@@ -30,6 +30,11 @@ def main():
     rec = json.load(open(rec_path)) if os.path.exists(rec_path) else {}
     text = caption.build(topic)
     failed = False
+    rep = os.path.join(ROOT, "out", a.slug, "report.json")
+    missing = json.load(open(rep)).get("missing_photos") if os.path.exists(rep) else ["(no report)"]
+    if missing:
+        print(f"BLOCKED: photos missing for {missing}; not publishing an incomplete video.")
+        sys.exit(1)
 
     for p in [x.strip() for x in a.platforms.split(",") if x.strip()]:
         if p in rec:

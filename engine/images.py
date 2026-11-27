@@ -12,6 +12,7 @@ os.makedirs(CACHE, exist_ok=True)
 
 
 _last = [0.0]
+MAX_WAIT = int(os.environ.get("WIKI_MAX_WAIT", "90"))   # CI sets this high: waiting is cheap there
 
 
 def _get(url, **kw):
@@ -24,8 +25,12 @@ def _get(url, **kw):
         r = requests.get(url, headers=UA, timeout=kw.pop("timeout", 90), **kw)
         if r.status_code in (429, 500, 502, 503, 504):
             ra = r.headers.get("Retry-After")
-            if ra and ra.isdigit() and int(ra) > 90:
+            if ra and ra.isdigit() and int(ra) > MAX_WAIT:
                 raise RuntimeError(f"rate-limited for {ra}s by Wikimedia")
+            if ra and ra.isdigit() and int(ra) > 60:
+                print(f"  … Wikimedia asked us to wait {ra}s, waiting")
+                time.sleep(int(ra))
+                continue
             time.sleep(min(float(ra) if ra and ra.isdigit() else 4 * 2 ** attempt, 60))
             continue
         r.raise_for_status()
@@ -91,6 +96,33 @@ def fetch(queries, must, want=2, exclude=()):
                 found.append(c)
             if len(found) >= want:
                 return found
+    return found
+
+
+def fetch_titles(titles):
+    """Download exact, pre-approved Commons files (pinned in the topic JSON)."""
+    found = []
+    if not titles:
+        return found
+    p = dict(action="query", format="json", titles="|".join(titles), prop="imageinfo",
+             iiprop="url|size|mime|extmetadata")
+    try:
+        pages = (_get(API, params=p, timeout=30).json().get("query") or {}).get("pages") or {}
+    except Exception as e:
+        print(f"  ! pinned lookup failed: {e}")
+        return found
+    by_title = {pg.get("title"): pg for pg in pages.values()}
+    for t in titles:
+        pg = by_title.get(t)
+        c = _candidate(pg, ()) if pg else None
+        if not c:
+            print(f"  ! pinned photo unavailable or licence changed: {t}")
+            continue
+        path = _download(c)
+        if path:
+            c["path"] = path
+            c["credit"] = f"{c['artist']} / {c['license']}"
+            found.append(c)
     return found
 
 

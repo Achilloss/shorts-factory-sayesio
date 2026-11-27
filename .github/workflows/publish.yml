@@ -61,7 +61,10 @@ jobs:
 
       - name: Render
         if: steps.pick.outputs.slugs != ''
+        env:
+          WIKI_MAX_WAIT: "900"
         run: |
+          set -o pipefail
           for s in ${{ steps.pick.outputs.slugs }}; do
             python -u make_video.py "topics/$s.json" | grep -v '^    frame'
           done
