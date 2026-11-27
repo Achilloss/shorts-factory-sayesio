@@ -1,0 +1,130 @@
+"""Fetch freely-licensed photos from Wikimedia Commons, with attribution."""
+import hashlib, html, json, os, re, time
+import requests
+from PIL import Image
+
+API = "https://commons.wikimedia.org/w/api.php"
+UA = {"User-Agent": "ShortsFactory/1.0 (football list video generator; open-source hobby project)"}
+OK_LICENSE = re.compile(r"^(cc[ -]?by(?!.*nc)(?!.*nd)|cc0|public domain|pd|attribution)", re.I)
+BAD_TITLE = re.compile(r"logo|flag|signature|map|stamp|banner|crest|badge|coat of arms|\.svg|\.gif|\.tif|\.webp", re.I)
+CACHE = os.path.join(os.path.dirname(__file__), "..", "cache", "img")
+os.makedirs(CACHE, exist_ok=True)
+
+
+_last = [0.0]
+
+
+def _get(url, **kw):
+    """Polite GET: spaced requests, backoff on 429/5xx honouring Retry-After."""
+    for attempt in range(6):
+        wait = 1.3 - (time.time() - _last[0])
+        if wait > 0:
+            time.sleep(wait)
+        _last[0] = time.time()
+        r = requests.get(url, headers=UA, timeout=kw.pop("timeout", 90), **kw)
+        if r.status_code in (429, 500, 502, 503, 504):
+            ra = r.headers.get("Retry-After")
+            if ra and ra.isdigit() and int(ra) > 90:
+                raise RuntimeError(f"rate-limited for {ra}s by Wikimedia")
+            time.sleep(min(float(ra) if ra and ra.isdigit() else 4 * 2 ** attempt, 60))
+            continue
+        r.raise_for_status()
+        return r
+    raise RuntimeError(f"gave up on {url[:90]}")
+
+
+def _strip(s):
+    return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+def _search(query, limit=25):
+    p = dict(action="query", format="json", generator="search", gsrnamespace=6,
+             gsrsearch=f"{query} filetype:bitmap", gsrlimit=limit, prop="imageinfo",
+             iiprop="url|size|mime|extmetadata")
+    r = _get(API, params=p, timeout=30)
+    pages = (r.json().get("query") or {}).get("pages") or {}
+    return sorted(pages.values(), key=lambda x: x.get("index", 99))
+
+
+def _candidate(page, must, exclude=()):
+    info = (page.get("imageinfo") or [{}])[0]
+    meta = info.get("extmetadata") or {}
+    title = page.get("title", "")
+    lic = _strip((meta.get("LicenseShortName") or {}).get("value"))
+    if not lic or not OK_LICENSE.search(lic) or BAD_TITLE.search(title):
+        return None
+    if info.get("mime") not in ("image/jpeg", "image/png"):
+        return None
+    w, h, size = info.get("width", 0), info.get("height", 0), info.get("size", 0)
+    if w < 900 or h < 700 or size > 30_000_000:
+        return None
+    blob = (title + " " + _strip((meta.get("ImageDescription") or {}).get("value"))).lower()
+    if must and not any(m.lower() in blob for m in must):
+        return None
+    if any(x.lower() in blob for x in exclude):
+        return None
+    score = (3 if h >= w else 0) + min(w, 3000) / 1000 - (2 if w / h > 2 else 0)
+    return dict(score=score, url=info["url"], title=title, license=lic,
+                artist=_strip((meta.get("Artist") or {}).get("value"))[:80] or "Unknown",
+                page=info.get("descriptionurl", ""), w=w, h=h)
+
+
+def fetch(queries, must, want=2, exclude=()):
+    """Return up to `want` dicts: {path, credit, ...}. Never raises on empty results."""
+    found, seen = [], set()
+    for q in queries:
+        try:
+            pages = _search(q)
+        except Exception as e:  # network hiccup: keep going with what we have
+            print(f"  ! search failed for {q!r}: {e}")
+            continue
+        cands = [c for c in (_candidate(p, must, exclude) for p in pages) if c]
+        cands.sort(key=lambda c: -c["score"])
+        for c in cands[:4]:                 # at most 4 download attempts per query
+            if c["url"] in seen:
+                continue
+            seen.add(c["url"])
+            path = _download(c)
+            if path:
+                c["path"] = path
+                c["credit"] = f"{c['artist']} / {c['license']}"
+                found.append(c)
+            if len(found) >= want:
+                return found
+    return found
+
+
+STEPS = (1280, 1920, 3840)       # Wikimedia standard thumbnail widths (w.wiki/GHai)
+
+
+def _thumb_url(c):
+    """Smallest standard thumbnail tall enough for a 1920 px vertical crop."""
+    fits = [s for s in STEPS if s <= c["w"]]
+    if not fits:
+        return c["url"]
+    width = next((s for s in fits if s * c["h"] / c["w"] >= 1900), fits[-1])
+    p = dict(action="query", format="json", titles=c["title"], prop="imageinfo",
+             iiprop="url", iiurlwidth=width)
+    pages = _get(API, params=p, timeout=30).json()["query"]["pages"]
+    return next(iter(pages.values()))["imageinfo"][0].get("thumburl") or c["url"]
+
+
+def _download(c):
+    url = c["url"]
+    ext = ".png" if url.lower().endswith(".png") else ".jpg"
+    path = os.path.join(CACHE, hashlib.md5(url.encode()).hexdigest() + ext)
+    if os.path.exists(path):
+        return path
+    try:
+        r = _get(_thumb_url(c))
+        tmp = path + ".tmp"
+        with open(tmp, "wb") as f:
+            f.write(r.content)
+        im = Image.open(tmp).convert("RGB")
+        im.thumbnail((2600, 2600))          # keep memory & render time sane
+        im.save(path, quality=92)
+        os.remove(tmp)
+        return path
+    except Exception as e:
+        print(f"  ! download failed {url}: {e}")
+        return None

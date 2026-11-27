@@ -1,0 +1,231 @@
+{
+  "slug": "wc_top_scorers",
+  "title": "Top 10 World Cup Goal Scorers of All Time",
+  "short_title": "TOP 10 WORLD CUP SCORERS",
+  "data_as_of": "After the 2026 World Cup (sources: Reuters factbox 2026-07, The Analyst, Wikipedia). Verify Kane=14 and C.Ronaldo=11 before posting.",
+  "voice": "en-US-GuyNeural",
+  "rate": "+8%",
+  "hashtags": [
+    "#football",
+    "#worldcup",
+    "#soccer",
+    "#mbappe",
+    "#messi",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "Who scored the most World Cup goals ever? It just changed.",
+    "show": "Who scored the MOST World Cup goals ever? It just changed.",
+    "image_queries": [
+      "Kylian Mbappé World Cup 2022",
+      "Mbappé France 2018"
+    ],
+    "must": [
+      "mbapp"
+    ],
+    "exclude": [
+      "maillot",
+      "jersey",
+      "shirt"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Jürgen Klinsmann",
+      "country": "GERMANY",
+      "stat": "11 GOALS",
+      "say": "Number ten, Jurgen Klinsmann, eleven goals, in three World Cups.",
+      "show": "Number ten. Jürgen Klinsmann. Eleven goals, in three World Cups.",
+      "image_queries": [
+        "Jürgen Klinsmann",
+        "Jurgen Klinsmann Germany"
+      ],
+      "must": [
+        "klinsmann"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Cristiano Ronaldo",
+      "country": "PORTUGAL",
+      "stat": "11 GOALS",
+      "say": "Nine, Cristiano Ronaldo, eleven goals too, across five World Cups.",
+      "show": "Nine. Cristiano Ronaldo. Eleven goals too, across five World Cups.",
+      "image_queries": [
+        "Cristiano Ronaldo Portugal World Cup",
+        "Cristiano Ronaldo 2018 World Cup"
+      ],
+      "must": [
+        "cristiano",
+        "ronaldo"
+      ],
+      "exclude": [
+        "statue",
+        "hotel",
+        "museu",
+        "wax"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Pelé",
+      "country": "BRAZIL",
+      "stat": "12 GOALS",
+      "say": "Eight, Pele, Twelve goals, three titles.",
+      "show": "Eight. Pelé. Twelve goals, three titles.",
+      "image_queries": [
+        "Pelé Brazil",
+        "Pele 1970"
+      ],
+      "must": [
+        "pel"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Just Fontaine",
+      "country": "FRANCE",
+      "stat": "13 GOALS",
+      "say": "Seven, Just Fontaine, Thirteen goals, in one tournament.",
+      "show": "Seven. Just Fontaine. Thirteen goals, in one tournament.",
+      "image_queries": [
+        "Just Fontaine",
+        "Fontaine France 1958"
+      ],
+      "must": [
+        "fontaine"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Harry Kane",
+      "country": "ENGLAND",
+      "stat": "14 GOALS",
+      "say": "Six, Harry Kane, fourteen goals, and the twenty eighteen Golden Boot.",
+      "show": "Six. Harry Kane. Fourteen goals, and the 2018 Golden Boot.",
+      "image_queries": [
+        "Harry Kane England World Cup",
+        "Harry Kane 2018"
+      ],
+      "must": [
+        "kane"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Gerd Müller",
+      "country": "WEST GERMANY",
+      "stat": "14 GOALS",
+      "say": "Five, Gerd Muller, Fourteen goals, in two tournaments.",
+      "show": "Five. Gerd Müller. Fourteen goals, in two tournaments.",
+      "image_queries": [
+        "Gerd Müller FC Bayern",
+        "Gerd Müller footballer",
+        "Gerd Müller 1974"
+      ],
+      "must": [
+        "müller",
+        "muller",
+        "m%C3%BCller"
+      ],
+      "exclude": [
+        "csu",
+        "parteitag",
+        "minister",
+        "bundestag",
+        "politik",
+        "entwicklung",
+        "bmz"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Ronaldo Nazário",
+      "country": "BRAZIL",
+      "stat": "15 GOALS",
+      "say": "Four, the original Ronaldo, fifteen goals, eight of them in two thousand two.",
+      "show": "Four. The original Ronaldo. Fifteen goals, eight of them in 2002.",
+      "image_queries": [
+        "Ronaldo Nazário",
+        "Ronaldo Brazil 2002 World Cup",
+        "Ronaldo Fenômeno"
+      ],
+      "must": [
+        "nazário",
+        "nazario",
+        "fenômeno",
+        "fenomeno",
+        "ronaldo lu"
+      ],
+      "exclude": [
+        "cristiano",
+        "cr7",
+        "boot",
+        "botas",
+        "statue",
+        "hotel",
+        "museu"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Miroslav Klose",
+      "country": "GERMANY",
+      "stat": "16 GOALS",
+      "say": "Three, Miroslav Klose, sixteen goals, a record for twelve years.",
+      "show": "Three. Miroslav Klose. Sixteen goals, a record for twelve years.",
+      "image_queries": [
+        "Miroslav Klose",
+        "Miroslav Klose Germany 2014"
+      ],
+      "must": [
+        "klose"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Lionel Messi",
+      "country": "ARGENTINA",
+      "stat": "21 GOALS",
+      "say": "Two, Lionel Messi, twenty one goals, and a World Cup winner.",
+      "show": "Two. Lionel Messi. Twenty one goals, and a World Cup winner.",
+      "image_queries": [
+        "Lionel Messi Argentina World Cup",
+        "Lionel Messi 2022"
+      ],
+      "must": [
+        "messi"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Kylian Mbappé",
+      "country": "FRANCE",
+      "stat": "22 GOALS",
+      "say": "Number one, Kylian Mbappe, Twenty two goals. The new king.",
+      "show": "Number one. Kylian Mbappé. Twenty two goals. The new king.",
+      "image_queries": [
+        "Kylian Mbappé France",
+        "Mbappé 2022 World Cup final"
+      ],
+      "must": [
+        "mbapp"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [
+      "FIFA World Cup Trophy",
+      "World Cup trophy"
+    ],
+    "must": [
+      "trophy",
+      "cup"
+    ]
+  },
+  "hook_title": "World Cup Goal Scorers"
+}

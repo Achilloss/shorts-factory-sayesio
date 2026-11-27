@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Build one vertical Top-10 countdown video from a topic JSON.
+
+    python make_video.py topics/wc_top_scorers.json [--no-photos] [--seconds-limit N]
+"""
+import argparse, json, os, subprocess, sys, time
+import numpy as np
+from PIL import Image
+from scipy.io import wavfile
+
+sys.path.insert(0, os.path.dirname(__file__))
+from engine import tts, images, sfx, render  # noqa: E402
+
+SR = tts.SR
+NUMWORDS = {"eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
+            "eighteen", "nineteen", "twenty", "thirty"}
+
+
+def map_display(show, spoken):
+    """Align display tokens to spoken-word timings (handles 2026 -> 'twenty twenty-six')."""
+    toks, S = show.split(), len(spoken)
+    out = []
+    for j, tk in enumerate(toks):
+        a = int(j * S / len(toks))
+        b = max(a, int(np.ceil((j + 1) * S / len(toks))) - 1)
+        out.append(dict(txt=tk.upper(), start=spoken[a]["start"], end=spoken[min(b, S - 1)]["end"]))
+    return out
+
+
+def build_timeline(topic):
+    parts = [("hook", topic["hook"], None)] + \
+            [("rank", it, it["rank"]) for it in topic["items"]] + [("outro", topic["outro"], None)]
+    # pass 1: voice + natural durations
+    raw = []
+    for idx, (kind, d, rank) in enumerate(parts):
+        audio, words = tts.speak(d["say"], topic["voice"], topic["rate"])
+        lead = {"hook": 0.12, "rank": 0.25, "outro": 0.25}[kind]
+        dur = max(lead + len(audio) / SR + (0.9 if kind == "outro" else 0.14),
+                  {"hook": 4.2, "rank": 3.8, "outro": 2.6}[kind])
+        raw.append([idx, kind, d, rank, audio, words, lead, dur])
+
+    # pass 2: stretch to target length (default 61.5 s = "just over a minute");
+    # extra time goes to the reveals, double weight for the #1 finale.
+    target = float(topic.get("target_seconds", 61.5))
+    natural = sum(r[7] for r in raw)
+    if natural < target:
+        wts = [2.0 if r[3] == 1 else 1.0 if r[1] == "rank" else 0.5 for r in raw]
+        extra = target - natural
+        for r, w in zip(raw, wts):
+            r[7] += extra * w / sum(wts)
+    elif natural > target + 3:
+        print(f"    ! narration is {natural:.1f}s, above target {target}s — shorten the script")
+
+    segs, t = [], 0.0
+    voice_parts = []
+    for idx, kind, d, rank, audio, words, lead, dur in raw:
+        stat_t = lead + 1.5
+        for w in words[2:]:
+            if w["text"].lower().strip(".,!?") in NUMWORDS:
+                stat_t = lead + w["start"] - 0.05
+                break
+        toks = [dict(tk, start=tk["start"] + t + lead, end=tk["end"] + t + lead)
+                for tk in map_display(d["show"], words)]
+        segs.append(dict(idx=idx, kind=kind, rank=rank, start=t, dur=dur, stat_t=stat_t,
+                         name=d.get("name", ""), country=d.get("country", ""),
+                         stat=d.get("stat", ""), toks=toks, d=d, imgs=[]))
+        voice_parts.append((t + lead, audio))
+        t += dur
+    total = t
+    voice = np.zeros(int(total * SR) + SR, dtype=np.float32)
+    for st, a in voice_parts:
+        i = int(st * SR)
+        voice[i:i + len(a)] += a
+    return segs, voice, total
+
+
+def make_chunks(segs):
+    chunks = []
+    for s in segs:
+        cur = []
+        for tk in s["toks"]:
+            cur.append(tk)
+            if len(cur) == 3 or tk["txt"][-1] in ".?!":
+                chunks.append(dict(words=cur, start=cur[0]["start"], seg=s["idx"]))
+                cur = []
+        if cur:
+            chunks.append(dict(words=cur, start=cur[0]["start"], seg=s["idx"]))
+    for i, c in enumerate(chunks):
+        nxt = chunks[i + 1] if i + 1 < len(chunks) and chunks[i + 1]["seg"] == c["seg"] else None
+        c["end"] = nxt["start"] if nxt else c["words"][-1]["end"] + 0.35
+    return chunks
+
+
+def srt(chunks, path):
+    def ts(x):
+        return f"{int(x // 3600):02}:{int(x % 3600 // 60):02}:{int(x % 60):02},{int(x % 1 * 1000):03}"
+    with open(path, "w") as f:
+        for i, c in enumerate(chunks, 1):
+            f.write(f"{i}\n{ts(c['start'])} --> {ts(c['end'])}\n{' '.join(w['txt'] for w in c['words'])}\n\n")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("topic")
+    ap.add_argument("--no-photos", action="store_true", help="use gradient backgrounds (offline test)")
+    ap.add_argument("--max-seconds", type=float, default=0, help="render only first N seconds (preview)")
+    a = ap.parse_args()
+
+    topic = json.load(open(a.topic))
+    out_dir = os.path.join(os.path.dirname(__file__), "out", topic["slug"])
+    os.makedirs(out_dir, exist_ok=True)
+    t0 = time.time()
+
+    print("1/5 voice (Edge neural TTS)…")
+    segs, voice, total = build_timeline(topic)
+    print(f"    total length {total:.1f}s")
+
+    print("2/5 photos (Wikimedia Commons, free licences)…")
+    credits = []
+    for s in segs:
+        if a.no_photos:
+            continue
+        got = images.fetch(s["d"]["image_queries"], s["d"].get("must", []), want=2,
+                           exclude=s["d"].get("exclude", []))
+        for g in got:
+            s["imgs"].append(dict(im=Image.open(g["path"]).convert("RGB"), credit=g["credit"]))
+            credits.append(dict(segment=s["name"] or s["kind"], file=g["title"], author=g["artist"],
+                                license=g["license"], source=g["page"]))
+        print(f"    {s['name'] or s['kind']:<20} {len(got)} photo(s)")
+
+    print("3/5 sound design (synthesized)…")
+    stereo = sfx.build(segs, voice, total)
+    wav = os.path.join(out_dir, "audio.wav")
+    wavfile.write(wav, SR, stereo)
+
+    print("4/5 rendering frames…")
+    chunks = make_chunks(segs)
+    srt(chunks, os.path.join(out_dir, "captions.srt"))
+    r = render.Renderer(segs, total, chunks, topic.get("hook_title", topic["short_title"].replace("TOP 10", "").strip()))
+    n = int(total * render.FPS) if not a.max_seconds else int(a.max_seconds * render.FPS)
+    video = os.path.join(out_dir, "video.mp4")
+    ff = subprocess.Popen(
+        ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{render.W}x{render.H}",
+         "-r", str(render.FPS), "-i", "-", "-i", wav,
+         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{n / render.FPS:.3f}", video],
+        stdin=subprocess.PIPE)
+    for i in range(n):
+        ff.stdin.write(r.frame(i / render.FPS).tobytes())
+        if i % 150 == 0:
+            print(f"    frame {i}/{n}")
+    ff.stdin.close()
+    ff.wait()
+
+    print("5/5 metadata…")
+    names = ", ".join(i["name"] for i in topic["items"][::-1][:3])
+    desc = (f"{topic['title']}\n\nWho made the list? {names}… and more. Comment your #1!\n\n"
+            + " ".join(topic["hashtags"]) + "\n\nPhoto credits (Wikimedia Commons):\n"
+            + "\n".join(f"- {c['segment']}: {c['author']} ({c['license']}) {c['source']}" for c in credits)
+            + f"\n\nData: {topic['data_as_of']}\n")
+    open(os.path.join(out_dir, "description.txt"), "w").write(desc)
+    json.dump(credits, open(os.path.join(out_dir, "credits.json"), "w"), indent=2)
+    print(f"done in {time.time() - t0:.0f}s -> {video}")
+
+
+if __name__ == "__main__":
+    main()
