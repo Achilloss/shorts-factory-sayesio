@@ -20,7 +20,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: publish
+  # one queue per topic: different topics render in parallel on different runners
+  group: publish-${{ inputs.slug || github.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -77,6 +78,8 @@ jobs:
             out/*/video.mp4
             out/*/description.txt
             out/*/captions.srt
+            out/*/credits.json
+            out/*/report.json
           retention-days: 30
 
       - name: Publish
