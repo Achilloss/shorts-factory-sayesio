@@ -69,6 +69,9 @@ Pushing a new `topics/<slug>.json` to `main` triggers the GitHub Action
 credentials are stored as repository secrets, then records the post in `published/<slug>.json`.
 So push only after every quality check above has passed.
 
+**For now social posting is manual** (Instagram credentials are not working yet): end every commit
+message with `[skip ci]` so the Action does not run. Remove this rule once posting is set up.
+
 - Commit `topics/<slug>.json` (and `IDEAS.md` if it changed) and push to `main`.
   Never commit `out/` or `cache/`.
 - Send `out/<slug>/video.mp4` to the owner as a file with SendUserFile (status `proactive`).
