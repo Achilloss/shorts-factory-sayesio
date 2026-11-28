@@ -1,0 +1,219 @@
+{
+  "slug": "ucl_all_time_scorers",
+  "title": "Top 10 Champions League Top Scorers of All Time",
+  "short_title": "TOP 10 UCL ALL-TIME SCORERS",
+  "hook_title": "UCL All-Time Top Scorers",
+  "data_as_of": "Wikipedia 'List of European Cup and UEFA Champions League top scorers' as of 2026-11-28; active players' totals keep changing.",
+  "hashtags": [
+    "#football",
+    "#championsleague",
+    "#ucl",
+    "#ronaldo",
+    "#messi",
+    "#mbappe",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "Who has scored the most goals in Champions League history? One name is far ahead.",
+    "show": "Who has scored the most goals in Champions League history? One name is far ahead.",
+    "image_queries": [
+      "Cristiano Ronaldo Real Madrid",
+      "Cristiano Ronaldo"
+    ],
+    "must": [
+      "cristiano"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Ruud van Nistelrooy",
+      "country": "NETHERLANDS",
+      "stat": "56 GOALS",
+      "say": "Number ten, Ruud van Nistelrooy, fifty six goals, in just seventy three games.",
+      "show": "Number ten. Ruud van Nistelrooy. 56 goals, in just 73 games.",
+      "image_queries": [
+        "Ruud van Nistelrooy"
+      ],
+      "must": [
+        "nistelrooy"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Thomas Müller",
+      "country": "GERMANY",
+      "stat": "57 GOALS",
+      "say": "Nine, Thomas Muller, fifty seven goals, all for Bayern Munich.",
+      "show": "Nine. Thomas Müller. 57 goals, all for Bayern Munich.",
+      "image_queries": [
+        "Thomas Müller Bayern",
+        "Thomas Müller"
+      ],
+      "must": [
+        "müller",
+        "muller"
+      ],
+      "exclude": [
+        "gerd"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Harry Kane",
+      "country": "ENGLAND",
+      "stat": "58 GOALS",
+      "say": "Eight, Harry Kane, fifty eight goals, and still counting.",
+      "show": "Eight. Harry Kane. 58 goals, and still counting.",
+      "image_queries": [
+        "Harry Kane Bayern",
+        "Harry Kane"
+      ],
+      "must": [
+        "kane"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Erling Haaland",
+      "country": "NORWAY",
+      "stat": "62 GOALS",
+      "say": "Seven, Erling Haaland, sixty two goals, in only sixty two games.",
+      "show": "Seven. Erling Haaland. 62 goals, in only 62 games.",
+      "image_queries": [
+        "Erling Haaland"
+      ],
+      "must": [
+        "haaland"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Raúl",
+      "country": "SPAIN",
+      "stat": "71 GOALS",
+      "say": "Six, Raul, seventy one goals, the original Real Madrid legend.",
+      "show": "Six. Raúl. 71 goals, the original Real Madrid legend.",
+      "image_queries": [
+        "Raúl González Real Madrid",
+        "Raúl González Blanco"
+      ],
+      "must": [
+        "raúl",
+        "raul"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Kylian Mbappé",
+      "country": "FRANCE",
+      "stat": "76 GOALS",
+      "say": "Five, Kylian Mbappe, seventy six goals, and climbing fast.",
+      "show": "Five. Kylian Mbappé. 76 goals, and climbing fast.",
+      "image_queries": [
+        "Kylian Mbappé Real Madrid",
+        "Kylian Mbappé"
+      ],
+      "must": [
+        "mbapp"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Karim Benzema",
+      "country": "FRANCE",
+      "stat": "90 GOALS",
+      "say": "Four, Karim Benzema, ninety goals, five times a champion.",
+      "show": "Four. Karim Benzema. 90 goals, five times a champion.",
+      "image_queries": [
+        "Karim Benzema"
+      ],
+      "must": [
+        "benzema"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Robert Lewandowski",
+      "country": "POLAND",
+      "stat": "109 GOALS",
+      "say": "Three, Robert Lewandowski, one hundred nine goals, for three different clubs.",
+      "show": "Three. Robert Lewandowski. 109 goals, for three different clubs.",
+      "image_queries": [
+        "Robert Lewandowski"
+      ],
+      "must": [
+        "lewandowski"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Lionel Messi",
+      "country": "ARGENTINA",
+      "stat": "129 GOALS",
+      "say": "Two, Lionel Messi, one hundred twenty nine goals, one hundred twenty for Barcelona.",
+      "show": "Two. Lionel Messi. 129 goals, 120 for Barcelona.",
+      "image_queries": [
+        "Lionel Messi Barcelona",
+        "Lionel Messi"
+      ],
+      "must": [
+        "messi"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Cristiano Ronaldo",
+      "country": "PORTUGAL",
+      "stat": "140 GOALS",
+      "say": "Number one, Cristiano Ronaldo, one hundred forty goals. The king of the Champions League.",
+      "show": "Number one. Cristiano Ronaldo. 140 goals. The king of the Champions League.",
+      "image_queries": [
+        "Cristiano Ronaldo Real Madrid",
+        "Cristiano Ronaldo"
+      ],
+      "must": [
+        "cristiano"
+      ],
+      "exclude": [
+        "statue",
+        "museu",
+        "hotel",
+        "wax"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [
+      "football stadium floodlights night",
+      "football stadium crowd"
+    ],
+    "must": [
+      "stadium",
+      "stadion",
+      "estadio"
+    ],
+    "exclude": [
+      "portrait"
+    ]
+  },
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "fallback_queries": [
+    "football stadium floodlights night",
+    "football stadium crowd"
+  ],
+  "fallback_must": [
+    "stadium",
+    "stadion",
+    "estadio"
+  ],
+  "fallback_exclude": [
+    "portrait"
+  ]
+}

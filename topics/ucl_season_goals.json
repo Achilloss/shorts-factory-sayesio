@@ -1,0 +1,229 @@
+{
+  "slug": "ucl_season_goals",
+  "title": "Top 10 Most Goals in a Single Champions League Season",
+  "short_title": "TOP 10 UCL SINGLE-SEASON SCORERS",
+  "hook_title": "Most Goals in One UCL Season",
+  "data_as_of": "Wikipedia 'UEFA Champions League records and statistics' (most goals in a season) as of 2026-11-28. Three players share 13 goals; Raphinha shown.",
+  "hashtags": [
+    "#football",
+    "#championsleague",
+    "#ucl",
+    "#ronaldo",
+    "#mbappe",
+    "#kane",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "How many goals can one player score in a single Champions League season? Number one is still untouched.",
+    "show": "How many goals can one player score in a single Champions League season? Number one is still untouched.",
+    "image_queries": [
+      "Cristiano Ronaldo Real Madrid",
+      "Cristiano Ronaldo"
+    ],
+    "must": [
+      "cristiano"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Raphinha",
+      "country": "2024–25 · BARCELONA",
+      "stat": "13 GOALS",
+      "say": "Number ten, Raphinha, thirteen goals, in twenty twenty four twenty five.",
+      "show": "Number ten. Raphinha. 13 goals, in 2024-25.",
+      "image_queries": [
+        "Raphinha Barcelona",
+        "Raphinha"
+      ],
+      "must": [
+        "raphinha"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Harry Kane",
+      "country": "2025–26 · BAYERN",
+      "stat": "14 GOALS",
+      "say": "Nine, Harry Kane, fourteen goals, last season with Bayern.",
+      "show": "Nine. Harry Kane. 14 goals, last season with Bayern.",
+      "image_queries": [
+        "Harry Kane Bayern",
+        "Harry Kane"
+      ],
+      "must": [
+        "kane"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Lionel Messi",
+      "country": "2011–12 · BARCELONA",
+      "stat": "14 GOALS",
+      "say": "Eight, Lionel Messi, fourteen goals, including five in one game.",
+      "show": "Eight. Lionel Messi. 14 goals, including five in one game.",
+      "image_queries": [
+        "Lionel Messi Barcelona",
+        "Lionel Messi"
+      ],
+      "must": [
+        "messi"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "José Altafini",
+      "country": "1962–63 · MILAN",
+      "stat": "14 GOALS",
+      "say": "Seven, Jose Altafini, fourteen goals, a record for half a century.",
+      "show": "Seven. José Altafini. 14 goals, a record for half a century.",
+      "image_queries": [
+        "José Altafini",
+        "Altafini Milan"
+      ],
+      "must": [
+        "altafini"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Kylian Mbappé",
+      "country": "2025–26 · REAL MADRID",
+      "stat": "15 GOALS",
+      "say": "Six, Kylian Mbappe, fifteen goals, last season with Real Madrid.",
+      "show": "Six. Kylian Mbappé. 15 goals, last season with Real Madrid.",
+      "image_queries": [
+        "Kylian Mbappé Real Madrid",
+        "Kylian Mbappé"
+      ],
+      "must": [
+        "mbapp"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Karim Benzema",
+      "country": "2021–22 · REAL MADRID",
+      "stat": "15 GOALS",
+      "say": "Five, Karim Benzema, fifteen goals, and the trophy.",
+      "show": "Five. Karim Benzema. 15 goals, and the trophy.",
+      "image_queries": [
+        "Karim Benzema"
+      ],
+      "must": [
+        "benzema"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Robert Lewandowski",
+      "country": "2019–20 · BAYERN",
+      "stat": "15 GOALS",
+      "say": "Four, Robert Lewandowski, fifteen goals, in a treble season.",
+      "show": "Four. Robert Lewandowski. 15 goals, in a treble season.",
+      "image_queries": [
+        "Robert Lewandowski Bayern",
+        "Robert Lewandowski"
+      ],
+      "must": [
+        "lewandowski"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Cristiano Ronaldo",
+      "country": "2017–18 · REAL MADRID",
+      "stat": "15 GOALS",
+      "say": "Three, Cristiano Ronaldo, fifteen goals, his first of three entries.",
+      "show": "Three. Cristiano Ronaldo. 15 goals, his first of three entries.",
+      "image_queries": [
+        "Cristiano Ronaldo Real Madrid",
+        "Cristiano Ronaldo"
+      ],
+      "must": [
+        "cristiano"
+      ],
+      "exclude": [
+        "statue",
+        "museu",
+        "hotel",
+        "wax"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Cristiano Ronaldo",
+      "country": "2015–16 · REAL MADRID",
+      "stat": "16 GOALS",
+      "say": "Two, Ronaldo again, sixteen goals, in twenty fifteen sixteen.",
+      "show": "Two. Ronaldo again. 16 goals, in 2015-16.",
+      "image_queries": [
+        "Cristiano Ronaldo Real Madrid 2016",
+        "Cristiano Ronaldo"
+      ],
+      "must": [
+        "cristiano"
+      ],
+      "exclude": [
+        "statue",
+        "museu",
+        "hotel",
+        "wax"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Cristiano Ronaldo",
+      "country": "2013–14 · REAL MADRID",
+      "stat": "17 GOALS",
+      "say": "Number one, Ronaldo, seventeen goals in one season. Nobody has matched it.",
+      "show": "Number one. Ronaldo. 17 goals in one season. Nobody has matched it.",
+      "image_queries": [
+        "Cristiano Ronaldo Real Madrid 2014",
+        "Cristiano Ronaldo"
+      ],
+      "must": [
+        "cristiano"
+      ],
+      "exclude": [
+        "statue",
+        "museu",
+        "hotel",
+        "wax"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [
+      "football stadium floodlights night",
+      "football stadium crowd"
+    ],
+    "must": [
+      "stadium",
+      "stadion",
+      "estadio"
+    ],
+    "exclude": [
+      "portrait"
+    ]
+  },
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "fallback_queries": [
+    "football stadium floodlights night",
+    "football stadium crowd"
+  ],
+  "fallback_must": [
+    "stadium",
+    "stadion",
+    "estadio"
+  ],
+  "fallback_exclude": [
+    "portrait"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "slug": "smallest_wc_nations",
+  "title": "Top 10 Smallest Countries Ever to Play at a World Cup",
+  "short_title": "TOP 10 SMALLEST WORLD CUP NATIONS",
+  "hook_title": "Smallest World Cup Nations",
+  "data_as_of": "Population at the time of each tournament, per Fox News list (Nov 2025) and Guinness (Curaçao 156,115). Figures are approximate.",
+  "hashtags": [
+    "#football",
+    "#worldcup",
+    "#soccer",
+    "#curacao",
+    "#iceland",
+    "#capeverde",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "Which tiny nation made World Cup history? Number one has fewer people than many cities.",
+    "show": "Which tiny nation made World Cup history? Number one has fewer people than many cities.",
+    "image_queries": [
+      "Curaçao national football team",
+      "Willemstad Curaçao"
+    ],
+    "must": [
+      "curaçao",
+      "curacao",
+      "willemstad"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Uruguay",
+      "country": "WORLD CUP 1950",
+      "stat": "2.2M PEOPLE",
+      "say": "Number ten, Uruguay, two point two million people, and they won it.",
+      "show": "Number ten. Uruguay. 2.2 million people, and they won it.",
+      "image_queries": [
+        "Uruguay 1950 World Cup",
+        "Montevideo"
+      ],
+      "must": [
+        "uruguay",
+        "montevideo",
+        "uruguai"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Slovenia",
+      "country": "WORLD CUP 2002",
+      "stat": "2M PEOPLE",
+      "say": "Nine, Slovenia, about two million people, in twenty oh two.",
+      "show": "Nine. Slovenia. About 2 million people, in 2002.",
+      "image_queries": [
+        "Slovenia national football team",
+        "Ljubljana"
+      ],
+      "must": [
+        "slovenia",
+        "ljubljana",
+        "slovenija"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "United Arab Emirates",
+      "country": "WORLD CUP 1990",
+      "stat": "1.9M PEOPLE",
+      "say": "Eight, United Arab Emirates, one point nine million, in Italy nineteen ninety.",
+      "show": "Eight. United Arab Emirates. 1.9 million, in Italy 1990.",
+      "image_queries": [
+        "United Arab Emirates national football team",
+        "Dubai skyline"
+      ],
+      "must": [
+        "emirates",
+        "uae",
+        "dubai"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Kuwait",
+      "country": "WORLD CUP 1982",
+      "stat": "1.7M PEOPLE",
+      "say": "Seven, Kuwait, one point seven million, in Spain nineteen eighty two.",
+      "show": "Seven. Kuwait. 1.7 million, in Spain 1982.",
+      "image_queries": [
+        "Kuwait national football team",
+        "Kuwait City"
+      ],
+      "must": [
+        "kuwait"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Paraguay",
+      "country": "WORLD CUP 1950",
+      "stat": "1.5M PEOPLE",
+      "say": "Six, Paraguay, one point five million, back in nineteen fifty.",
+      "show": "Six. Paraguay. 1.5 million, back in 1950.",
+      "image_queries": [
+        "Paraguay national football team",
+        "Asunción"
+      ],
+      "must": [
+        "paraguay",
+        "asunción",
+        "asuncion"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Northern Ireland",
+      "country": "WORLD CUP 1958",
+      "stat": "1.4M PEOPLE",
+      "say": "Five, Northern Ireland, one point four million, and they reached the quarter finals.",
+      "show": "Five. Northern Ireland. 1.4 million, and they reached the quarter-finals.",
+      "image_queries": [
+        "Northern Ireland national football team",
+        "Windsor Park Belfast"
+      ],
+      "must": [
+        "northern ireland",
+        "belfast",
+        "windsor park"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Trinidad and Tobago",
+      "country": "WORLD CUP 2006",
+      "stat": "1.3M PEOPLE",
+      "say": "Four, Trinidad and Tobago, one point three million, in Germany twenty oh six.",
+      "show": "Four. Trinidad and Tobago. 1.3 million, in Germany 2006.",
+      "image_queries": [
+        "Trinidad and Tobago national football team",
+        "Port of Spain"
+      ],
+      "must": [
+        "trinidad",
+        "port of spain"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Cape Verde",
+      "country": "WORLD CUP 2026",
+      "stat": "525K PEOPLE",
+      "say": "Three, Cape Verde, about five hundred thousand people, at the twenty twenty six World Cup.",
+      "show": "Three. Cape Verde. About 500,000 people, at the 2026 World Cup.",
+      "image_queries": [
+        "Cape Verde national football team",
+        "Praia Cape Verde"
+      ],
+      "must": [
+        "cape verde",
+        "cabo verde",
+        "praia"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Iceland",
+      "country": "WORLD CUP 2018",
+      "stat": "352K PEOPLE",
+      "say": "Two, Iceland, three hundred fifty thousand, and they drew with Messi's Argentina.",
+      "show": "Two. Iceland. 350,000, and they drew with Messi's Argentina.",
+      "image_queries": [
+        "Iceland national football team 2018",
+        "Reykjavík"
+      ],
+      "must": [
+        "iceland",
+        "ísland",
+        "reykjav"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Curaçao",
+      "country": "WORLD CUP 2026",
+      "stat": "156K PEOPLE",
+      "say": "Number one, Curacao, about one hundred fifty six thousand people. The smallest nation ever at a World Cup.",
+      "show": "Number one. Curaçao. About 156,000 people. The smallest nation ever at a World Cup.",
+      "image_queries": [
+        "Curaçao national football team",
+        "Willemstad Curaçao"
+      ],
+      "must": [
+        "curaçao",
+        "curacao",
+        "willemstad"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [
+      "football stadium floodlights night",
+      "football stadium crowd"
+    ],
+    "must": [
+      "stadium",
+      "stadion",
+      "estadio"
+    ],
+    "exclude": [
+      "portrait"
+    ]
+  },
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "fallback_queries": [
+    "football stadium floodlights night",
+    "football stadium crowd"
+  ],
+  "fallback_must": [
+    "stadium",
+    "stadion",
+    "estadio"
+  ],
+  "fallback_exclude": [
+    "portrait"
+  ]
+}

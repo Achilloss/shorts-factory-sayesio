@@ -1,0 +1,220 @@
+{
+  "slug": "wc_wildest_scorelines",
+  "title": "Top 10 Wildest Scorelines in World Cup History",
+  "short_title": "TOP 10 WILDEST WORLD CUP SCORES",
+  "hook_title": "Wildest World Cup Scorelines",
+  "data_as_of": "Wikipedia 'FIFA World Cup records and statistics' (highest-scoring matches, biggest wins) as of 2026-11-28, plus Germany 7-1 Brazil (2014). Curated: ranked by total goals.",
+  "hashtags": [
+    "#football",
+    "#worldcup",
+    "#soccer",
+    "#history",
+    "#hungary",
+    "#germany",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "Twelve goals in one World Cup match? These are the wildest scorelines in World Cup history.",
+    "show": "Twelve goals in one World Cup match? These are the wildest scorelines in World Cup history.",
+    "image_queries": [
+      "Stade Olympique de la Pontaise",
+      "Pontaise Lausanne"
+    ],
+    "must": [
+      "pontaise"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Germany 8–0 Saudi Arabia",
+      "country": "WORLD CUP 2002",
+      "stat": "8–0",
+      "say": "Number ten, Germany eight, Saudi Arabia nil, with a Klose hat trick of headers.",
+      "show": "Number ten. Germany 8, Saudi Arabia 0, with a Klose hat-trick of headers.",
+      "image_queries": [
+        "Miroslav Klose",
+        "Sapporo Dome"
+      ],
+      "must": [
+        "klose",
+        "sapporo dome"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Brazil 1–7 Germany",
+      "country": "WORLD CUP 2014",
+      "stat": "1–7",
+      "say": "Nine, Germany seven, Brazil one, five nil up after twenty nine minutes.",
+      "show": "Nine. Germany 7, Brazil 1, five-nil up after 29 minutes.",
+      "image_queries": [
+        "Estádio Mineirão",
+        "Mineirão Belo Horizonte"
+      ],
+      "must": [
+        "mineirão",
+        "mineirao"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Yugoslavia 9–0 Zaire",
+      "country": "WORLD CUP 1974",
+      "stat": "9–0",
+      "say": "Eight, Yugoslavia nine, Zaire nil, in nineteen seventy four.",
+      "show": "Eight. Yugoslavia 9, Zaire 0, in 1974.",
+      "image_queries": [
+        "Parkstadion Gelsenkirchen"
+      ],
+      "must": [
+        "parkstadion"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Hungary 9–0 South Korea",
+      "country": "WORLD CUP 1954",
+      "stat": "9–0",
+      "say": "Seven, Hungary nine, South Korea nil, the Golden Team at full speed.",
+      "show": "Seven. Hungary 9, South Korea 0, the Golden Team at full speed.",
+      "image_queries": [
+        "Ferenc Puskás",
+        "Hungary national football team 1954"
+      ],
+      "must": [
+        "puskás",
+        "puskas",
+        "hungary"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "England 6–4 France",
+      "country": "WORLD CUP 2026",
+      "stat": "6–4",
+      "say": "Six, England six, France four, the twenty twenty six third place play off.",
+      "show": "Six. England 6, France 4, the 2026 third-place play-off.",
+      "image_queries": [
+        "Hard Rock Stadium Miami Gardens",
+        "Hard Rock Stadium"
+      ],
+      "must": [
+        "hard rock stadium"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "France 7–3 Paraguay",
+      "country": "WORLD CUP 1958",
+      "stat": "7–3",
+      "say": "Five, France seven, Paraguay three, with a Just Fontaine hat trick.",
+      "show": "Five. France 7, Paraguay 3, with a Just Fontaine hat-trick.",
+      "image_queries": [
+        "Just Fontaine"
+      ],
+      "must": [
+        "fontaine"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Brazil 6–5 Poland",
+      "country": "WORLD CUP 1938",
+      "stat": "6–5",
+      "say": "Four, Brazil six, Poland five, Wilimowski scored four, and still lost.",
+      "show": "Four. Brazil 6, Poland 5. Wilimowski scored four, and still lost.",
+      "image_queries": [
+        "Ernst Wilimowski",
+        "Leônidas da Silva"
+      ],
+      "must": [
+        "wilimowski",
+        "leônidas",
+        "leonidas"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Hungary 8–3 West Germany",
+      "country": "WORLD CUP 1954",
+      "stat": "8–3",
+      "say": "Three, Hungary eight, West Germany three, but Germany won the final.",
+      "show": "Three. Hungary 8, West Germany 3, but Germany won the final.",
+      "image_queries": [
+        "Ferenc Puskás",
+        "St. Jakob Stadium Basel"
+      ],
+      "must": [
+        "puskás",
+        "puskas",
+        "st. jakob"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Hungary 10–1 El Salvador",
+      "country": "WORLD CUP 1982",
+      "stat": "10–1",
+      "say": "Two, Hungary ten, El Salvador one, the biggest win in World Cup history.",
+      "show": "Two. Hungary 10, El Salvador 1, the biggest win in World Cup history.",
+      "image_queries": [
+        "Estadio Manuel Martínez Valero",
+        "Nuevo Estadio Elche"
+      ],
+      "must": [
+        "martínez valero",
+        "martinez valero",
+        "elche"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Austria 7–5 Switzerland",
+      "country": "WORLD CUP 1954",
+      "stat": "7–5",
+      "say": "Number one, Austria seven, Switzerland five. Twelve goals, the most ever in a World Cup match.",
+      "show": "Number one. Austria 7, Switzerland 5. Twelve goals, the most ever in a World Cup match.",
+      "image_queries": [
+        "Stade Olympique de la Pontaise",
+        "Pontaise Lausanne"
+      ],
+      "must": [
+        "pontaise"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [
+      "football stadium floodlights night",
+      "football stadium crowd"
+    ],
+    "must": [
+      "stadium",
+      "stadion",
+      "estadio"
+    ],
+    "exclude": [
+      "portrait"
+    ]
+  },
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "fallback_queries": [
+    "football stadium floodlights night",
+    "football stadium crowd"
+  ],
+  "fallback_must": [
+    "stadium",
+    "stadion",
+    "estadio"
+  ],
+  "fallback_exclude": [
+    "portrait"
+  ]
+}

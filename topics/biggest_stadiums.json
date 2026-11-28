@@ -1,0 +1,209 @@
+{
+  "slug": "biggest_stadiums",
+  "title": "Top 10 Biggest Football Stadiums on Earth",
+  "short_title": "TOP 10 BIGGEST STADIUMS",
+  "hook_title": "Biggest Stadiums on Earth",
+  "data_as_of": "Seating capacity per Wikipedia 'List of association football stadiums by capacity' as of 2026-11-28.",
+  "hashtags": [
+    "#football",
+    "#stadium",
+    "#soccer",
+    "#campnou",
+    "#wembley",
+    "#azteca",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "Some football stadiums hold more people than whole towns. Here are the ten biggest on Earth.",
+    "show": "Some football stadiums hold more people than whole towns. Here are the ten biggest on Earth.",
+    "image_queries": [
+      "Camp Nou stadium",
+      "Camp Nou"
+    ],
+    "must": [
+      "camp nou"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Borg El Arab Stadium",
+      "country": "ALEXANDRIA · EGYPT",
+      "stat": "86,000 SEATS",
+      "say": "Number ten, Borg El Arab Stadium, in Egypt, eighty six thousand seats.",
+      "show": "Number ten. Borg El Arab Stadium, in Egypt. 86,000 seats.",
+      "image_queries": [
+        "Borg El Arab Stadium"
+      ],
+      "must": [
+        "borg el arab",
+        "borg el-arab"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Bukit Jalil National Stadium",
+      "country": "KUALA LUMPUR · MALAYSIA",
+      "stat": "87,411 SEATS",
+      "say": "Nine, Bukit Jalil, in Malaysia, eighty seven thousand seats.",
+      "show": "Nine. Bukit Jalil, in Malaysia. 87,000 seats.",
+      "image_queries": [
+        "Bukit Jalil National Stadium"
+      ],
+      "must": [
+        "bukit jalil"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Estadio Azteca",
+      "country": "MEXICO CITY · MEXICO",
+      "stat": "87,523 SEATS",
+      "say": "Eight, Estadio Azteca, eighty seven thousand, and two World Cup finals.",
+      "show": "Eight. Estadio Azteca. 87,000, and two World Cup finals.",
+      "image_queries": [
+        "Estadio Azteca"
+      ],
+      "must": [
+        "azteca"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Lusail Stadium",
+      "country": "LUSAIL · QATAR",
+      "stat": "88,966 SEATS",
+      "say": "Seven, Lusail Stadium, eighty nine thousand, home of the twenty twenty two final.",
+      "show": "Seven. Lusail Stadium. 89,000, home of the 2022 final.",
+      "image_queries": [
+        "Lusail Stadium"
+      ],
+      "must": [
+        "lusail"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Wembley Stadium",
+      "country": "LONDON · ENGLAND",
+      "stat": "90,000 SEATS",
+      "say": "Six, Wembley, ninety thousand seats, the home of English football.",
+      "show": "Six. Wembley. 90,000 seats, the home of English football.",
+      "image_queries": [
+        "Wembley Stadium"
+      ],
+      "must": [
+        "wembley"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Cotton Bowl",
+      "country": "DALLAS · USA",
+      "stat": "92,100 SEATS",
+      "say": "Five, the Cotton Bowl in Dallas, ninety two thousand seats, opened in nineteen thirty.",
+      "show": "Five. The Cotton Bowl in Dallas. 92,000 seats, opened in 1930.",
+      "image_queries": [
+        "Cotton Bowl stadium Dallas",
+        "Cotton Bowl Fair Park"
+      ],
+      "must": [
+        "cotton bowl"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "New Administrative Capital Stadium",
+      "country": "EGYPT",
+      "stat": "93,940 SEATS",
+      "say": "Four, Egypt's New Administrative Capital Stadium, nearly ninety four thousand.",
+      "show": "Four. Egypt's New Administrative Capital Stadium. Nearly 94,000.",
+      "image_queries": [
+        "New Administrative Capital Stadium",
+        "Egypt International Olympic City"
+      ],
+      "must": [
+        "administrative capital",
+        "olympic city"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "FNB Stadium",
+      "country": "JOHANNESBURG · SOUTH AFRICA",
+      "stat": "94,736 SEATS",
+      "say": "Three, FNB Stadium, ninety four thousand, the twenty ten World Cup final venue.",
+      "show": "Three. FNB Stadium. 94,000, the 2010 World Cup final venue.",
+      "image_queries": [
+        "FNB Stadium Soccer City",
+        "Soccer City Johannesburg"
+      ],
+      "must": [
+        "fnb",
+        "soccer city"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Camp Nou",
+      "country": "BARCELONA · SPAIN",
+      "stat": "99,354 SEATS",
+      "say": "Two, Camp Nou, ninety nine thousand, the biggest in Europe.",
+      "show": "Two. Camp Nou. 99,000, the biggest in Europe.",
+      "image_queries": [
+        "Camp Nou stadium",
+        "Camp Nou"
+      ],
+      "must": [
+        "camp nou"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Rungrado 1st of May Stadium",
+      "country": "PYONGYANG · NORTH KOREA",
+      "stat": "113,281 SEATS",
+      "say": "Number one, Rungrado First of May Stadium, in North Korea, over one hundred thirteen thousand seats.",
+      "show": "Number one. Rungrado 1st of May Stadium, in North Korea. Over 113,000 seats.",
+      "image_queries": [
+        "Rungrado 1st of May Stadium",
+        "May Day Stadium Pyongyang"
+      ],
+      "must": [
+        "rungrado",
+        "may day stadium"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [
+      "football stadium floodlights night",
+      "football stadium crowd"
+    ],
+    "must": [
+      "stadium",
+      "stadion",
+      "estadio"
+    ],
+    "exclude": [
+      "portrait"
+    ]
+  },
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "fallback_queries": [
+    "football stadium aerial view",
+    "football stadium floodlights night"
+  ],
+  "fallback_must": [
+    "stadium"
+  ],
+  "fallback_exclude": [
+    "portrait"
+  ]
+}

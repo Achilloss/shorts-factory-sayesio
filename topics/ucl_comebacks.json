@@ -1,0 +1,219 @@
+{
+  "slug": "ucl_comebacks",
+  "title": "Top 10 Greatest Comebacks in Champions League History",
+  "short_title": "TOP 10 GREATEST UCL COMEBACKS",
+  "hook_title": "Greatest UCL Comebacks",
+  "data_as_of": "Curated ranking (subjective order); every scoreline and detail checked against UEFA/SI/The Analyst coverage.",
+  "hashtags": [
+    "#football",
+    "#championsleague",
+    "#ucl",
+    "#barcelona",
+    "#liverpool",
+    "#realmadrid",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "They were down and out, then they came back. These are the greatest Champions League comebacks.",
+    "show": "They were down and out, then they came back. These are the greatest Champions League comebacks.",
+    "image_queries": [
+      "Sergi Roberto Barcelona",
+      "Camp Nou"
+    ],
+    "must": [
+      "sergi roberto",
+      "camp nou"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Manchester United",
+      "country": "1999 FINAL · VS BAYERN",
+      "stat": "0–1 → 2–1",
+      "say": "Number ten, Manchester United, two goals in stoppage time to win the nineteen ninety nine final.",
+      "show": "Number ten. Manchester United. Two goals in stoppage time to win the 1999 final.",
+      "image_queries": [
+        "Ole Gunnar Solskjær",
+        "Solskjær Manchester United"
+      ],
+      "must": [
+        "solskj"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Real Madrid",
+      "country": "2022 SEMI-FINAL · VS MAN CITY",
+      "stat": "2 GOALS IN 2 MIN",
+      "say": "Nine, Real Madrid against City, two goals in two minutes, in twenty twenty two.",
+      "show": "Nine. Real Madrid against City. Two goals in two minutes, in 2022.",
+      "image_queries": [
+        "Rodrygo Real Madrid",
+        "Rodrygo Goes"
+      ],
+      "must": [
+        "rodrygo"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Manchester United",
+      "country": "2019 LAST 16 · VS PSG",
+      "stat": "0–2 → 3–1",
+      "say": "Eight, Manchester United, lost two nil at home, then won three one in Paris.",
+      "show": "Eight. Manchester United. Lost 2-0 at home, then won 3-1 in Paris.",
+      "image_queries": [
+        "Marcus Rashford Manchester United",
+        "Marcus Rashford"
+      ],
+      "must": [
+        "rashford"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Tottenham",
+      "country": "2019 SEMI-FINAL · VS AJAX",
+      "stat": "0–3 → 3–3",
+      "say": "Seven, Tottenham, three down at half time, then a Lucas Moura hat trick.",
+      "show": "Seven. Tottenham. Three down at half-time, then a Lucas Moura hat-trick.",
+      "image_queries": [
+        "Lucas Moura Tottenham",
+        "Lucas Moura"
+      ],
+      "must": [
+        "lucas moura"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Deportivo La Coruña",
+      "country": "2004 QUARTER-FINAL · VS MILAN",
+      "stat": "1–4 → 4–0",
+      "say": "Six, Deportivo, lost four one to Milan, then won four nil.",
+      "show": "Six. Deportivo. Lost 4-1 to Milan, then won 4-0.",
+      "image_queries": [
+        "Estadio Riazor",
+        "Deportivo La Coruña"
+      ],
+      "must": [
+        "riazor",
+        "deportivo"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Roma",
+      "country": "2018 QUARTER-FINAL · VS BARCELONA",
+      "stat": "1–4 → 3–0",
+      "say": "Five, Roma, lost four one in Barcelona, then won three nil at home.",
+      "show": "Five. Roma. Lost 4-1 in Barcelona, then won 3-0 at home.",
+      "image_queries": [
+        "Kostas Manolas Roma",
+        "Stadio Olimpico Roma"
+      ],
+      "must": [
+        "manolas",
+        "olimpico"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Real Madrid",
+      "country": "2022 LAST 16 · VS PSG",
+      "stat": "0–2 → 3–1",
+      "say": "Four, Real Madrid against PSG, Benzema hat trick in seventeen minutes.",
+      "show": "Four. Real Madrid against PSG. Benzema hat-trick in seventeen minutes.",
+      "image_queries": [
+        "Karim Benzema Real Madrid",
+        "Karim Benzema"
+      ],
+      "must": [
+        "benzema"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Liverpool",
+      "country": "2005 FINAL · VS MILAN",
+      "stat": "0–3 → 3–3",
+      "say": "Three, Liverpool in Istanbul, three nil down at half time, champions on penalties.",
+      "show": "Three. Liverpool in Istanbul. 3-0 down at half-time, champions on penalties.",
+      "image_queries": [
+        "Steven Gerrard Liverpool",
+        "Atatürk Olympic Stadium"
+      ],
+      "must": [
+        "gerrard",
+        "atatürk",
+        "ataturk"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Liverpool",
+      "country": "2019 SEMI-FINAL · VS BARCELONA",
+      "stat": "0–3 → 4–0",
+      "say": "Two, Liverpool, lost three nil, then beat Barcelona four nil, without Salah.",
+      "show": "Two. Liverpool. Lost 3-0, then beat Barcelona 4-0, without Salah.",
+      "image_queries": [
+        "Divock Origi Liverpool",
+        "Anfield"
+      ],
+      "must": [
+        "origi",
+        "anfield"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Barcelona",
+      "country": "2017 LAST 16 · VS PSG",
+      "stat": "0–4 → 6–1",
+      "say": "Number one, Barcelona, four nil down, then six one. The only team to overturn a four goal deficit.",
+      "show": "Number one. Barcelona. 4-0 down, then 6-1. The only team to overturn a four-goal deficit.",
+      "image_queries": [
+        "Sergi Roberto Barcelona",
+        "Camp Nou"
+      ],
+      "must": [
+        "sergi roberto",
+        "camp nou"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [
+      "football stadium floodlights night",
+      "football stadium crowd"
+    ],
+    "must": [
+      "stadium",
+      "stadion",
+      "estadio"
+    ],
+    "exclude": [
+      "portrait"
+    ]
+  },
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "fallback_queries": [
+    "football stadium floodlights night",
+    "football stadium crowd"
+  ],
+  "fallback_must": [
+    "stadium",
+    "stadion",
+    "estadio"
+  ],
+  "fallback_exclude": [
+    "portrait"
+  ]
+}

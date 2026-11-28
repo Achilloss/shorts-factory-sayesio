@@ -13,7 +13,8 @@ from engine import tts, images, sfx, render  # noqa: E402
 
 SR = tts.SR
 NUMWORDS = {"eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
-            "eighteen", "nineteen", "twenty", "thirty"}
+            "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
+            "eighty", "ninety", "hundred", "thousand", "million", "point", "nil"}
 
 
 def map_display(show, spoken):
@@ -125,8 +126,14 @@ def main():
         if s["d"].get("photos"):                      # pinned, already checked by a human/Claude
             got = images.fetch_titles(s["d"]["photos"])
         else:
-            got = images.fetch(s["d"]["image_queries"], s["d"].get("must", []), want=2,
+            got = images.fetch(s["d"]["image_queries"], s["d"].get("must", []),
+                               want=int(os.environ.get("PHOTOS_PER_SCENE", "1")),
                                exclude=s["d"].get("exclude", []))
+        if not got and topic.get("fallback_queries"):     # never show a wrong person: generic scene
+            got = images.fetch(topic["fallback_queries"], topic.get("fallback_must", []), want=1,
+                               exclude=topic.get("fallback_exclude", []))
+            if got:
+                print(f"    (no photo of {s['name'] or s['kind']}: using a generic football image)")
         if a.pin_photos and got:
             s["d"]["photos"] = [g["title"] for g in got]
         if not got:

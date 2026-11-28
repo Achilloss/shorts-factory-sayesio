@@ -1,0 +1,218 @@
+{
+  "slug": "keeper_goals",
+  "title": "Top 10 Goalkeepers Who Scored the Most Goals",
+  "short_title": "TOP 10 GOALSCORING GOALKEEPERS",
+  "hook_title": "Goalscoring Goalkeepers",
+  "data_as_of": "Career goals per Wikipedia 'List of goalscoring goalkeepers' (checked 2026-11-28). Rampi (#7) is listed as still active.",
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "hashtags": [
+    "#football",
+    "#goalkeeper",
+    "#soccer",
+    "#ceni",
+    "#chilavert",
+    "#higuita",
+    "#shorts",
+    "#top10"
+  ],
+  "fallback_queries": [
+    "goalkeeper gloves football",
+    "football goal net"
+  ],
+  "fallback_must": [
+    "glove",
+    "goal",
+    "net",
+    "keeper"
+  ],
+  "fallback_exclude": [
+    "portrait",
+    "player"
+  ],
+  "hook": {
+    "say": "Can a goalkeeper score more goals than most strikers? Number one did it over a hundred times.",
+    "show": "Can a goalkeeper score more goals than most strikers? Number one did it over a hundred times.",
+    "image_queries": [
+      "Rogério Ceni São Paulo",
+      "Rogério Ceni"
+    ],
+    "must": [
+      "ceni"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Hans-Jörg Butt",
+      "country": "GERMANY",
+      "stat": "33 GOALS",
+      "say": "Number ten, Hans Jorg Butt, thirty three goals, mostly from the penalty spot.",
+      "show": "Number ten. Hans-Jörg Butt. Thirty three goals, mostly from the penalty spot.",
+      "image_queries": [
+        "Hans-Jörg Butt"
+      ],
+      "must": [
+        "butt"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Fernando Patterson",
+      "country": "COSTA RICA",
+      "stat": "35 GOALS",
+      "say": "Nine, Fernando Patterson, thirty five goals, in Costa Rica and Guatemala.",
+      "show": "Nine. Fernando Patterson. Thirty five goals, in Costa Rica and Guatemala.",
+      "image_queries": [
+        "Fernando Patterson"
+      ],
+      "must": [
+        "patterson"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Márcio",
+      "country": "BRAZIL",
+      "stat": "40 GOALS",
+      "say": "Eight, Marcio, forty goals, thirty seven for Atletico Goianiense.",
+      "show": "Eight. Márcio. Forty goals, thirty seven for Atlético Goianiense.",
+      "image_queries": [
+        "Márcio goleiro Atlético Goianiense",
+        "Márcio goleiro"
+      ],
+      "must": [
+        "goleiro",
+        "goalkeeper"
+      ],
+      "exclude": [
+        "futsal"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Fábio Rampi",
+      "country": "BRAZIL",
+      "stat": "41 GOALS",
+      "say": "Seven, Fabio Rampi, forty one goals, and he is still adding more.",
+      "show": "Seven. Fábio Rampi. Forty one goals, and he is still adding more.",
+      "image_queries": [
+        "Fábio Rampi"
+      ],
+      "must": [
+        "rampi"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Dimitar Ivankov",
+      "country": "BULGARIA",
+      "stat": "42 GOALS",
+      "say": "Six, Dimitar Ivankov, forty two goals, Europe's highest scoring keeper.",
+      "show": "Six. Dimitar Ivankov. Forty two goals, Europe's highest scoring keeper.",
+      "image_queries": [
+        "Dimitar Ivankov"
+      ],
+      "must": [
+        "ivankov"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "René Higuita",
+      "country": "COLOMBIA",
+      "stat": "43 GOALS",
+      "say": "Five, Rene Higuita, forty three goals, the man behind the scorpion kick.",
+      "show": "Five. René Higuita. Forty three goals, the man behind the scorpion kick.",
+      "image_queries": [
+        "René Higuita"
+      ],
+      "must": [
+        "higuita"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Johnny Vegas Fernández",
+      "country": "PERU",
+      "stat": "45 GOALS",
+      "say": "Four, Johnny Vegas Fernandez, forty five goals, forty in Peru's top flight.",
+      "show": "Four. Johnny Vegas Fernández. Forty five goals, forty in Peru's top flight.",
+      "image_queries": [
+        "Johnny Vegas Fernández"
+      ],
+      "must": [
+        "fernández",
+        "fernandez"
+      ],
+      "exclude": [
+        "las vegas",
+        "nevada",
+        "casino"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Jorge Campos",
+      "country": "MEXICO",
+      "stat": "46 GOALS",
+      "say": "Three, Jorge Campos, forty six goals, many of them playing as a striker.",
+      "show": "Three. Jorge Campos. Forty six goals, many of them playing as a striker.",
+      "image_queries": [
+        "Jorge Campos goalkeeper",
+        "Jorge Campos Mexico"
+      ],
+      "must": [
+        "campos"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "José Luis Chilavert",
+      "country": "PARAGUAY",
+      "stat": "67 GOALS",
+      "say": "Two, Jose Luis Chilavert, sixty seven goals, including a hat trick.",
+      "show": "Two. José Luis Chilavert. Sixty seven goals, including a hat trick.",
+      "image_queries": [
+        "José Luis Chilavert",
+        "Chilavert"
+      ],
+      "must": [
+        "chilavert"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Rogério Ceni",
+      "country": "BRAZIL",
+      "stat": "131 GOALS",
+      "say": "Number one, Rogerio Ceni, one hundred thirty one goals. A goalkeeper, with more goals than most strikers.",
+      "show": "Number one. Rogério Ceni. 131 goals. A goalkeeper, with more goals than most strikers.",
+      "image_queries": [
+        "Rogério Ceni",
+        "Rogério Ceni São Paulo"
+      ],
+      "must": [
+        "ceni"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [
+      "goalkeeper gloves football",
+      "football goal net"
+    ],
+    "must": [
+      "glove",
+      "goal",
+      "net"
+    ],
+    "exclude": [
+      "portrait"
+    ]
+  }
+}

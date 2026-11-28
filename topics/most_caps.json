@@ -1,0 +1,215 @@
+{
+  "slug": "most_caps",
+  "title": "Top 10 Players With the Most International Caps Ever",
+  "short_title": "TOP 10 MOST CAPPED PLAYERS",
+  "hook_title": "Most International Caps",
+  "data_as_of": "Wikipedia 'List of men's footballers with 100 or more international caps' as of 2026-11-28 (Ronaldo, Messi, Modrić, Al-Haydos still active).",
+  "hashtags": [
+    "#football",
+    "#ronaldo",
+    "#messi",
+    "#modric",
+    "#soccer",
+    "#internationalfootball",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "Who has played the most matches for his country? Number one is still going.",
+    "show": "Who has played the most matches for his country? Number one is still going.",
+    "image_queries": [
+      "Cristiano Ronaldo Portugal",
+      "Cristiano Ronaldo"
+    ],
+    "must": [
+      "cristiano"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Maynor Figueroa",
+      "country": "HONDURAS",
+      "stat": "181 CAPS",
+      "say": "Number ten, Maynor Figueroa, Honduras, one hundred eighty one caps.",
+      "show": "Number ten. Maynor Figueroa, Honduras. 181 caps.",
+      "image_queries": [
+        "Maynor Figueroa"
+      ],
+      "must": [
+        "figueroa"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Andrés Guardado",
+      "country": "MEXICO",
+      "stat": "182 CAPS",
+      "say": "Nine, Andres Guardado, Mexico, one hundred eighty two caps.",
+      "show": "Nine. Andrés Guardado, Mexico. 182 caps.",
+      "image_queries": [
+        "Andrés Guardado"
+      ],
+      "must": [
+        "guardado"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Ahmed Hassan",
+      "country": "EGYPT",
+      "stat": "184 CAPS",
+      "say": "Eight, Ahmed Hassan, Egypt, one hundred eighty four caps, and four African titles.",
+      "show": "Eight. Ahmed Hassan, Egypt. 184 caps, and four African titles.",
+      "image_queries": [
+        "Ahmed Hassan footballer Egypt",
+        "Ahmed Hassan Egypt"
+      ],
+      "must": [
+        "ahmed hassan"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Ahmed Kano",
+      "country": "OMAN",
+      "stat": "193 CAPS",
+      "say": "Seven, Ahmed Kano, Oman, one hundred ninety three caps.",
+      "show": "Seven. Ahmed Kano, Oman. 193 caps.",
+      "image_queries": [
+        "Ahmed Kano Oman",
+        "Ahmed Mubarak Al-Mahaijri"
+      ],
+      "must": [
+        "kano",
+        "mahaijri"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Hassan Al-Haydos",
+      "country": "QATAR",
+      "stat": "194 CAPS",
+      "say": "Six, Hassan Al Haydos, Qatar, one hundred ninety four, and still playing.",
+      "show": "Six. Hassan Al-Haydos, Qatar. 194, and still playing.",
+      "image_queries": [
+        "Hassan Al-Haydos"
+      ],
+      "must": [
+        "haydos",
+        "heidos"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Soh Chin Ann",
+      "country": "MALAYSIA",
+      "stat": "195 CAPS",
+      "say": "Five, Soh Chin Ann, Malaysia, one hundred ninety five caps, back in the seventies and eighties.",
+      "show": "Five. Soh Chin Ann, Malaysia. 195 caps, back in the seventies and eighties.",
+      "image_queries": [
+        "Soh Chin Ann"
+      ],
+      "must": [
+        "soh chin ann"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Bader Al-Mutawa",
+      "country": "KUWAIT",
+      "stat": "202 CAPS",
+      "say": "Four, Bader Al Mutawa, Kuwait, two hundred two caps.",
+      "show": "Four. Bader Al-Mutawa, Kuwait. 202 caps.",
+      "image_queries": [
+        "Bader Al-Mutawa"
+      ],
+      "must": [
+        "mutawa"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Luka Modrić",
+      "country": "CROATIA",
+      "stat": "208 CAPS",
+      "say": "Three, Luka Modric, Croatia, two hundred eight caps.",
+      "show": "Three. Luka Modrić, Croatia. 208 caps.",
+      "image_queries": [
+        "Luka Modrić Croatia",
+        "Luka Modrić"
+      ],
+      "must": [
+        "modri"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Lionel Messi",
+      "country": "ARGENTINA",
+      "stat": "208 CAPS",
+      "say": "Two, Lionel Messi, also two hundred eight, and a World Cup winner.",
+      "show": "Two. Lionel Messi. Also 208, and a World Cup winner.",
+      "image_queries": [
+        "Lionel Messi Argentina",
+        "Lionel Messi"
+      ],
+      "must": [
+        "messi"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Cristiano Ronaldo",
+      "country": "PORTUGAL",
+      "stat": "234 CAPS",
+      "say": "Number one, Cristiano Ronaldo, two hundred thirty four caps, and still counting.",
+      "show": "Number one. Cristiano Ronaldo. 234 caps, and still counting.",
+      "image_queries": [
+        "Cristiano Ronaldo Portugal",
+        "Cristiano Ronaldo"
+      ],
+      "must": [
+        "cristiano"
+      ],
+      "exclude": [
+        "statue",
+        "museu",
+        "hotel",
+        "wax"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [
+      "football stadium floodlights night",
+      "football stadium crowd"
+    ],
+    "must": [
+      "stadium",
+      "stadion",
+      "estadio"
+    ],
+    "exclude": [
+      "portrait"
+    ]
+  },
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "fallback_queries": [
+    "football stadium floodlights night",
+    "football stadium crowd"
+  ],
+  "fallback_must": [
+    "stadium",
+    "stadion",
+    "estadio"
+  ],
+  "fallback_exclude": [
+    "portrait"
+  ]
+}

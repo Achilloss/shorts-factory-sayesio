@@ -1,0 +1,216 @@
+{
+  "slug": "longest_managers",
+  "title": "Top 10 Managers Who Stayed Longest at One Club",
+  "short_title": "TOP 10 LONGEST-SERVING MANAGERS",
+  "hook_title": "Longest-Serving Managers",
+  "data_as_of": "Wikipedia 'List of longest managerial reigns in association football' as of 2026-11-28 (Kyrgias, Sono, White still in charge).",
+  "hashtags": [
+    "#football",
+    "#manager",
+    "#soccer",
+    "#fergie",
+    "#guyroux",
+    "#loyalty",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "In modern football, managers get sacked within months. These men stayed for decades.",
+    "show": "In modern football, managers get sacked within months. These men stayed for decades.",
+    "image_queries": [
+      "Alex Ferguson Manchester United",
+      "Alex Ferguson"
+    ],
+    "must": [
+      "ferguson"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Neil Cugley",
+      "country": "FOLKESTONE INVICTA",
+      "stat": "25 YEARS",
+      "say": "Number ten, Neil Cugley, Folkestone Invicta, twenty five years.",
+      "show": "Number ten. Neil Cugley, Folkestone Invicta. 25 years.",
+      "image_queries": [
+        "Neil Cugley"
+      ],
+      "must": [
+        "cugley"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Alex Ferguson",
+      "country": "MANCHESTER UNITED",
+      "stat": "26 YEARS",
+      "say": "Nine, Sir Alex Ferguson, Manchester United, twenty six years, thirteen league titles.",
+      "show": "Nine. Sir Alex Ferguson, Manchester United. 26 years, thirteen league titles.",
+      "image_queries": [
+        "Alex Ferguson Manchester United",
+        "Alex Ferguson"
+      ],
+      "must": [
+        "ferguson"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Marc White",
+      "country": "DORKING WANDERERS",
+      "stat": "27 YEARS",
+      "say": "Eight, Marc White, Dorking Wanderers, twenty seven years, and counting.",
+      "show": "Eight. Marc White, Dorking Wanderers. 27 years, and counting.",
+      "image_queries": [
+        "Marc White Dorking Wanderers",
+        "Dorking Wanderers"
+      ],
+      "must": [
+        "dorking"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Ronnie McFall",
+      "country": "PORTADOWN",
+      "stat": "29 YEARS",
+      "say": "Seven, Ronnie McFall, Portadown, twenty nine years.",
+      "show": "Seven. Ronnie McFall, Portadown. 29 years.",
+      "image_queries": [
+        "Ronnie McFall",
+        "Portadown F.C. Shamrock Park"
+      ],
+      "must": [
+        "mcfall",
+        "portadown",
+        "shamrock park"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Philippe Clément",
+      "country": "DIVES-CABOURG",
+      "stat": "31 YEARS",
+      "say": "Six, Philippe Clement, Dives Cabourg, thirty one years.",
+      "show": "Six. Philippe Clément, Dives-Cabourg. 31 years.",
+      "image_queries": [
+        "Dives-sur-Mer",
+        "Cabourg"
+      ],
+      "must": [
+        "dives",
+        "cabourg"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Jomo Sono",
+      "country": "JOMO COSMOS",
+      "stat": "32 YEARS",
+      "say": "Five, Jomo Sono, Jomo Cosmos, thirty two years, at the club that carries his name.",
+      "show": "Five. Jomo Sono, Jomo Cosmos. 32 years, at the club that carries his name.",
+      "image_queries": [
+        "Jomo Sono"
+      ],
+      "must": [
+        "jomo sono"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Roly Howard",
+      "country": "MARINE",
+      "stat": "32 YEARS",
+      "say": "Four, Roly Howard, Marine, thirty two years in English non league football.",
+      "show": "Four. Roly Howard, Marine. 32 years in English non-league football.",
+      "image_queries": [
+        "Roly Howard Marine",
+        "Marine A.F.C. Rossett Park"
+      ],
+      "must": [
+        "roly howard",
+        "rossett park",
+        "marine a.f.c"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Guy Roux",
+      "country": "AUXERRE",
+      "stat": "36 YEARS",
+      "say": "Three, Guy Roux, Auxerre, thirty six years, from the amateurs to French champions.",
+      "show": "Three. Guy Roux, Auxerre. 36 years, from the amateurs to French champions.",
+      "image_queries": [
+        "Guy Roux"
+      ],
+      "must": [
+        "guy roux"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Giorgos Kyrgias",
+      "country": "DIOGENIS LARISSA",
+      "stat": "39 YEARS",
+      "say": "Two, Giorgos Kyrgias, Diogenis Larissa, thirty nine years, and still in charge.",
+      "show": "Two. Giorgos Kyrgias, Diogenis Larissa. 39 years, and still in charge.",
+      "image_queries": [
+        "Larissa Greece",
+        "Larissa"
+      ],
+      "must": [
+        "larissa"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Luigi Fresco",
+      "country": "VIRTUS VERONA",
+      "stat": "43 YEARS",
+      "say": "Number one, Luigi Fresco, Virtus Verona, forty three years at one club.",
+      "show": "Number one. Luigi Fresco, Virtus Verona. 43 years at one club.",
+      "image_queries": [
+        "Luigi Fresco Virtus Verona",
+        "Virtus Verona"
+      ],
+      "must": [
+        "fresco",
+        "virtus verona"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [
+      "football stadium floodlights night",
+      "football stadium crowd"
+    ],
+    "must": [
+      "stadium",
+      "stadion",
+      "estadio"
+    ],
+    "exclude": [
+      "portrait"
+    ]
+  },
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "fallback_queries": [
+    "football dugout bench",
+    "football coach touchline"
+  ],
+  "fallback_must": [
+    "dugout",
+    "bench",
+    "coach",
+    "touchline"
+  ],
+  "fallback_exclude": [
+    "portrait"
+  ]
+}

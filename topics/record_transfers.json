@@ -1,0 +1,209 @@
+{
+  "slug": "record_transfers",
+  "title": "Top 10 Most Expensive Football Transfers of All Time",
+  "short_title": "TOP 10 MOST EXPENSIVE TRANSFERS",
+  "hook_title": "Most Expensive Transfers",
+  "data_as_of": "Wikipedia 'List of most expensive association football transfers' (EUR fees incl. reported add-ons) as of 2026-11-28.",
+  "hashtags": [
+    "#football",
+    "#transfers",
+    "#soccer",
+    "#neymar",
+    "#mbappe",
+    "#transfernews",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "Football's transfer record keeps getting broken. Here are the ten biggest fees ever.",
+    "show": "Football's transfer record keeps getting broken. Here are the ten biggest fees ever.",
+    "image_queries": [
+      "Neymar Paris Saint-Germain",
+      "Neymar"
+    ],
+    "must": [
+      "neymar"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Enzo Fernández",
+      "country": "BENFICA → CHELSEA · 2023",
+      "stat": "€121M",
+      "say": "Number ten, Enzo Fernandez, one hundred twenty one million euros, Benfica to Chelsea.",
+      "show": "Number ten. Enzo Fernández. 121 million euros, Benfica to Chelsea.",
+      "image_queries": [
+        "Enzo Fernández Chelsea",
+        "Enzo Fernández"
+      ],
+      "must": [
+        "enzo"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Yan Diomande",
+      "country": "RB LEIPZIG → REAL MADRID · 2026",
+      "stat": "€125M",
+      "say": "Nine, Yan Diomande, one hundred twenty five million, Leipzig to Real Madrid.",
+      "show": "Nine. Yan Diomande. 125 million, Leipzig to Real Madrid.",
+      "image_queries": [
+        "Yan Diomande"
+      ],
+      "must": [
+        "diomande"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Bradley Barcola",
+      "country": "PSG → LIVERPOOL · 2026",
+      "stat": "€125M",
+      "say": "Eight, Bradley Barcola, also one hundred twenty five million, PSG to Liverpool.",
+      "show": "Eight. Bradley Barcola. Also 125 million, PSG to Liverpool.",
+      "image_queries": [
+        "Bradley Barcola"
+      ],
+      "must": [
+        "barcola"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "João Félix",
+      "country": "BENFICA → ATLÉTICO · 2019",
+      "stat": "€126M",
+      "say": "Seven, Joao Felix, one hundred twenty six million, Benfica to Atletico Madrid.",
+      "show": "Seven. João Félix. 126 million, Benfica to Atlético Madrid.",
+      "image_queries": [
+        "João Félix"
+      ],
+      "must": [
+        "félix",
+        "felix"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Elliot Anderson",
+      "country": "NOTTM FOREST → MAN CITY · 2026",
+      "stat": "€135.5M",
+      "say": "Six, Elliot Anderson, one hundred thirty five million, Forest to Manchester City.",
+      "show": "Six. Elliot Anderson. 135 million, Forest to Manchester City.",
+      "image_queries": [
+        "Elliot Anderson footballer",
+        "Elliot Anderson Nottingham Forest"
+      ],
+      "must": [
+        "anderson"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Morgan Rogers",
+      "country": "ASTON VILLA → CHELSEA · 2026",
+      "stat": "€137.3M",
+      "say": "Five, Morgan Rogers, one hundred thirty seven million, Aston Villa to Chelsea.",
+      "show": "Five. Morgan Rogers. 137 million, Aston Villa to Chelsea.",
+      "image_queries": [
+        "Morgan Rogers Aston Villa",
+        "Morgan Rogers"
+      ],
+      "must": [
+        "rogers"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Alexander Isak",
+      "country": "NEWCASTLE → LIVERPOOL · 2025",
+      "stat": "€144.5M",
+      "say": "Four, Alexander Isak, one hundred forty four million, Newcastle to Liverpool.",
+      "show": "Four. Alexander Isak. 144 million, Newcastle to Liverpool.",
+      "image_queries": [
+        "Alexander Isak"
+      ],
+      "must": [
+        "isak"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Enzo Fernández",
+      "country": "CHELSEA → MAN CITY · 2026",
+      "stat": "€145.8M",
+      "say": "Three, Enzo Fernandez again, one hundred forty five million, Chelsea to Manchester City.",
+      "show": "Three. Enzo Fernández again. 145 million, Chelsea to Manchester City.",
+      "image_queries": [
+        "Enzo Fernández Chelsea",
+        "Enzo Fernández"
+      ],
+      "must": [
+        "enzo"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Kylian Mbappé",
+      "country": "MONACO → PSG · 2017",
+      "stat": "€180M",
+      "say": "Two, Kylian Mbappe, one hundred eighty million, Monaco to PSG.",
+      "show": "Two. Kylian Mbappé. 180 million, Monaco to PSG.",
+      "image_queries": [
+        "Kylian Mbappé Paris Saint-Germain",
+        "Kylian Mbappé"
+      ],
+      "must": [
+        "mbapp"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Neymar",
+      "country": "BARCELONA → PSG · 2017",
+      "stat": "€222M",
+      "say": "Number one, Neymar, two hundred twenty two million euros. Still the world record.",
+      "show": "Number one. Neymar. 222 million euros. Still the world record.",
+      "image_queries": [
+        "Neymar Paris Saint-Germain",
+        "Neymar"
+      ],
+      "must": [
+        "neymar"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [
+      "football stadium floodlights night",
+      "football stadium crowd"
+    ],
+    "must": [
+      "stadium",
+      "stadion",
+      "estadio"
+    ],
+    "exclude": [
+      "portrait"
+    ]
+  },
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "fallback_queries": [
+    "football stadium floodlights night",
+    "football stadium crowd"
+  ],
+  "fallback_must": [
+    "stadium",
+    "stadion",
+    "estadio"
+  ],
+  "fallback_exclude": [
+    "portrait"
+  ]
+}
