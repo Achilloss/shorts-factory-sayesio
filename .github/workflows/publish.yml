@@ -82,6 +82,20 @@ jobs:
             out/*/report.json
           retention-days: 30
 
+      - name: Push renders to render/<slug> branches (so the video can be fetched with git)
+        if: steps.pick.outputs.slugs != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for s in ${{ steps.pick.outputs.slugs }}; do
+            tmp=$(mktemp -d)
+            cp out/$s/video.mp4 out/$s/description.txt out/$s/captions.srt out/$s/credits.json out/$s/report.json "$tmp"/ 2>/dev/null || true
+            (cd "$tmp" && git init -q -b "render/$s" && git add -A && git commit -qm "render $s" \
+              && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "render/$s")
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Publish
         if: steps.pick.outputs.slugs != '' && (github.event_name == 'push' || inputs.publish)
         env:
