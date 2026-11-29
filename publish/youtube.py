@@ -3,7 +3,7 @@
 Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 (refresh token must carry the scope https://www.googleapis.com/auth/youtube.upload)
 """
-import os, requests
+import os, datetime, requests
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
@@ -40,4 +40,5 @@ def publish_short(video_path, title, description, tags=None, privacy="public"):
     if up.status_code not in (200, 201):
         raise RuntimeError(f"upload failed: {up.status_code} {up.text}")
     vid = up.json()["id"]
-    return dict(id=vid, url=f"https://youtube.com/shorts/{vid}", privacy=privacy)
+    return dict(id=vid, url=f"https://youtube.com/shorts/{vid}", privacy=privacy,
+                at=datetime.datetime.now(datetime.timezone.utc).isoformat())
