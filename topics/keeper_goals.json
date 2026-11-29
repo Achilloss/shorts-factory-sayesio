@@ -14,9 +14,9 @@
     "#shorts",
     "#soccer",
     "#top10",
-    "#ceni",
-    "#chilavert",
-    "#higuita"
+    "#footballfacts",
+    "#goalkeepers",
+    "#footballrecords"
   ],
   "fallback_queries": [
     "goalkeeper gloves football",
@@ -396,5 +396,6 @@
     "File:Football-gloves Oliver Kahn.jpg"
   ],
   "yt_title": "A Goalkeeper Scored 131 Goals! 🤯 Top 10 Scoring Keepers",
-  "cta": "Rogério Ceni scored 131. Who is the best goalscoring keeper you have ever seen? 👇"
+  "cta": "Who is the best goalscoring keeper you have ever seen? 👇",
+  "yt_desc": "He is a goalkeeper. He scored more than most strikers ever will. 🧤\nStay until #1... you will not believe the number."
 }

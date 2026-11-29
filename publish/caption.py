@@ -4,18 +4,12 @@ CREDIT = ("Photos: Wikimedia Commons (CC BY / CC BY-SA / public domain); "
           "author and licence shown on screen for each photo.")
 
 
-def _list(topic):
-    rows = sorted(topic["items"], key=lambda i: i["rank"])
-    return "\n".join(f"{i['rank']}. {i['name']} - {i['stat'].title() if i['stat'].isupper() and ' ' in i['stat'] else i['stat']}"
-                     for i in rows)
-
-
 def build(topic, limit=4900, max_tags=8):
+    """Spoiler-free: no names, numbers or list from the video, only a curiosity hook."""
     tags = " ".join(topic.get("hashtags", [])[:max_tags])
-    hook = topic["hook"].get("show") or topic["hook"]["say"]
+    hook = topic.get("yt_desc") or (topic["hook"].get("show") or topic["hook"]["say"])
     cta = topic.get("cta", "Who is your #1? Tell us in the comments 👇")
-    text = (f"{hook} ⚽\n\n"
-            f"🏆 {topic['title']}\n{_list(topic)}\n\n"
+    text = (f"{hook}\n\n"
             f"{cta}\n"
             f"🔔 New football Top 10 every day, follow so you never miss one!\n\n"
             f"{tags}\n\n{CREDIT}")

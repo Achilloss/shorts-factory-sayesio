@@ -11,8 +11,8 @@
     "#soccer",
     "#top10",
     "#history",
-    "#hungary",
-    "#germany"
+    "#footballfacts",
+    "#footballrecords"
   ],
   "hook": {
     "say": "Twelve goals in one World Cup match? These are the wildest scorelines in World Cup history.",
@@ -400,5 +400,6 @@
     "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
   ],
   "yt_title": "Wildest World Cup Scorelines EVER 🤯 12 Goals in ONE Match",
-  "cta": "What is the craziest World Cup match you have ever watched? 👇"
+  "cta": "What is the craziest World Cup match you have ever watched? 👇",
+  "yt_desc": "Scorelines so wild they look like typos. 🤯\nGuess the wildest one before #1!"
 }
