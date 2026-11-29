@@ -51,7 +51,7 @@ def _search(query, limit=25):
     return sorted(pages.values(), key=lambda x: x.get("index", 99))
 
 
-def _candidate(page, must, exclude=(), prefer=(), exclude_title=()):
+def _candidate(page, must, exclude=(), prefer=(), exclude_title=(), min_w=900, min_h=700):
     info = (page.get("imageinfo") or [{}])[0]
     meta = info.get("extmetadata") or {}
     title = page.get("title", "")
@@ -61,7 +61,7 @@ def _candidate(page, must, exclude=(), prefer=(), exclude_title=()):
     if info.get("mime") not in ("image/jpeg", "image/png"):
         return None
     w, h, size = info.get("width", 0), info.get("height", 0), info.get("size", 0)
-    if w < 900 or h < 700 or size > 30_000_000:
+    if w < min_w or h < min_h or size > 30_000_000:
         return None
     blob = (title + " " + _strip((meta.get("ImageDescription") or {}).get("value"))).lower()
     if must and not any(m.lower() in blob for m in must):
@@ -136,7 +136,7 @@ def _fetch_titles_once(titles):
     by_title = {pg.get("title"): pg for pg in pages.values()}
     for t in titles:
         pg = by_title.get(t)
-        c = _candidate(pg, ()) if pg else None
+        c = _candidate(pg, (), min_w=600, min_h=600) if pg else None   # pinned = checked by eye
         if not c:
             print(f"  ! pinned photo unavailable or licence changed: {t}")
             continue
