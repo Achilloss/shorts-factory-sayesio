@@ -1,0 +1,42 @@
+name: Photo search (contact sheet)
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Sheet name"
+        required: true
+      queries:
+        description: "Queries separated by |"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Search
+        env:
+          WIKI_MAX_WAIT: "600"
+          Q: ${{ inputs.queries }}
+          N: ${{ inputs.name }}
+        run: |
+          mkdir -p sheet
+          IFS='|' read -ra QS <<< "$Q"
+          python -m publish.photo_search "sheet/$N.jpg" "${QS[@]}"
+      - name: Push sheet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ inputs.name }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cd sheet && git init -q -b "search/$N" && git add -A && git commit -qm sheet \
+            && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "search/$N"
