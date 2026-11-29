@@ -22,10 +22,18 @@ def _get(url, **kw):
     raise RuntimeError(f"gave up on {url[:90]}")
 
 
-def search(q, n=40):
-    r = _get(API, params=dict(q=q, license="cc0,pdm,by,by-sa", page_size=n, mature="false"))
+def search(q, pages=2):
+    res = []
+    for page in range(1, pages + 1):          # anonymous clients: page_size <= 20
+        try:
+            r = _get(API, params=dict(q=q, license="cc0,pdm,by,by-sa", page_size=20, page=page))
+        except Exception as e:
+            print("  openverse", q, page, e)
+            break
+        res += r.json().get("results", [])
+        time.sleep(1)
     out = []
-    for x in r.json().get("results", []):
+    for x in res:
         if (x.get("license") or "").lower() not in OK:
             continue
         out.append(x)
