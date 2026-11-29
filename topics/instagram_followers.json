@@ -277,6 +277,9 @@
         "fußball",
         "stadium",
         "warm"
+      ],
+      "photos": [
+        "ov:6f4d01fc-84d1-4004-a937-0a21defd5f61"
       ]
     },
     {
@@ -365,6 +368,9 @@
         "fußball",
         "stadium",
         "warm"
+      ],
+      "photos": [
+        "File:Karim Benzema during an interview in 2021.jpg"
       ]
     },
     {
@@ -634,6 +640,9 @@
         "fußball",
         "stadium",
         "warm"
+      ],
+      "photos": [
+        "File:David Beckham UNICEF (cropped).jpg"
       ]
     },
     {
@@ -722,6 +731,9 @@
         "fußball",
         "stadium",
         "warm"
+      ],
+      "photos": [
+        "File:Kylian Mbappé and Luka Modrić receive the award for the best young player and best player in the 2018 World Cup respectively (cropped).jpg#crop=0.0,0.0,0.55,1.0"
       ]
     },
     {
@@ -794,7 +806,7 @@
         "interview"
       ],
       "photos": [
-        "File:Eusébio and Neymar Interview.jpg"
+        "File:2019 Partida de futebol Brasil x Argentina (cropped).jpg"
       ],
       "exclude_title": [
         " v ",
@@ -902,6 +914,9 @@
         "fußball",
         "stadium",
         "warm"
+      ],
+      "photos": [
+        "File:Cristina Fernández y la Selección Argentina de fútbol 2014 ,2.jpg#crop=0.0,0.15,0.36,1.0"
       ]
     },
     {
@@ -1024,7 +1039,6 @@
   ],
   "hold": true,
   "queue": 6,
-  "cover_photo": "File:Neymar Presentation.jpg",
   "yt_title": "The Most-Followed Footballers on Instagram 📱 #1 Is Unreal",
   "yt_desc": "One footballer has more followers than any other person on the planet. 📱\nCan you guess who before the end?",
   "cta": "Who do YOU follow? Tell us below 👇",

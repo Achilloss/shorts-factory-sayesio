@@ -187,6 +187,9 @@
         "fußball",
         "stadium",
         "warm"
+      ],
+      "photos": [
+        "ov:bccd3ea4-2a88-496d-b830-95e11ba9d7f7"
       ]
     },
     {
@@ -545,6 +548,9 @@
         "fußball",
         "stadium",
         "warm"
+      ],
+      "photos": [
+        "ov:c81af177-cb50-4960-ae20-7cbf89e55ecc"
       ]
     },
     {
@@ -633,6 +639,9 @@
         "fußball",
         "stadium",
         "warm"
+      ],
+      "photos": [
+        "File:Harry Kane 2023 (cropped).jpg"
       ]
     },
     {
@@ -793,7 +802,7 @@
         "interview"
       ],
       "photos": [
-        "File:Aviv & Neymar 1.png"
+        "File:Neymar suit.jpg"
       ],
       "exclude_title": [
         " v ",
@@ -1023,7 +1032,6 @@
   ],
   "hold": true,
   "queue": 9,
-  "cover_photo": "File:Lionel Messi Argentina v Egypt 7 July 2026-207.jpg",
   "yt_title": "The Richest Footballers Alive 💎 Two Are Billionaires",
   "yt_desc": "Two footballers have crossed the billion-dollar line. 💎\nWho do you think is the richest player in the game right now?",
   "cta": "Guess the #1 before the end 👇",
