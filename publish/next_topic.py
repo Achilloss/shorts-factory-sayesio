@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pick the next topic to post to YouTube, following a randomised daily schedule.
 
-Every day (Istanbul calendar day) gets 6 posting slots: one random minute inside each window
+Every YouTube quota day (midnight Pacific = 11:00 Istanbul) gets 6 posting slots: one random minute inside each window
 below, re-shuffled every day from the date. The windows target the English-speaking audience
 abroad (US prime time, European lunch / after-work / prime time). The workflow runs every
 15 minutes; a topic is picked only when a slot has passed that has not been used yet, and at
@@ -19,23 +19,26 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_PER_DAY = int(os.environ.get("MAX_PER_DAY", "6"))   # API quota: 10,000 units / 1,600 per upload
 MIN_GAP_MIN = int(os.environ.get("MIN_GAP_MIN", "60"))
 
-# (start, end) in Istanbul time, minutes after midnight
+# Slots belong to the YouTube quota day (midnight Pacific = 11:00 Istanbul). Each entry:
+# (days after the quota day's Istanbul date, start, end) in Istanbul time, minutes after midnight.
 WINDOWS = [
-    (0 * 60, 2 * 60),             # 00:00-02:00  US East after work (17-19), Europe late night
-    (3 * 60 + 30, 5 * 60 + 30),   # 03:30-05:30  US prime time (East 19:30-21:30, West 16:30-18:30)
-    (13 * 60, 14 * 60 + 30),      # 13:00-14:30  Europe lunch
-    (16 * 60, 17 * 60 + 30),      # 16:00-17:30  Europe afternoon, US morning
-    (19 * 60, 20 * 60 + 30),      # 19:00-20:30  Europe after work, US East noon
-    (21 * 60 + 30, 23 * 60),      # 21:30-23:00  Europe prime time, US East afternoon
+    (0, 13 * 60, 14 * 60 + 30),       # 13:00-14:30  Europe lunch
+    (0, 16 * 60, 17 * 60 + 30),       # 16:00-17:30  Europe afternoon, US morning
+    (0, 19 * 60, 20 * 60 + 30),       # 19:00-20:30  Europe after work, US East noon
+    (0, 21 * 60 + 30, 23 * 60),       # 21:30-23:00  Europe prime time, US East afternoon
+    (1, 0 * 60, 2 * 60),              # 00:00-02:00  US East after work (17-19)
+    (1, 3 * 60 + 30, 5 * 60 + 30),    # 03:30-05:30  US prime time (East 19:30-21:30, West 16:30-18:30)
 ]
 
 
-def slots_for(day):
-    rnd = random.Random(hashlib.sha256(f"shorts-schedule-{day.isoformat()}".encode()).hexdigest())
+def slots_for(qday):
+    """Random slot times for one YouTube quota day (re-shuffled every day from the date)."""
+    rnd = random.Random(hashlib.sha256(f"shorts-schedule-{qday.isoformat()}".encode()).hexdigest())
     out = []
-    for a, b in WINDOWS:
+    for off, a, b in WINDOWS:
         m = rnd.randint(a, b - 1)
-        out.append(dt.datetime.combine(day, dt.time(m // 60, m % 60), tzinfo=LOCAL))
+        d = qday + dt.timedelta(days=off)
+        out.append(dt.datetime.combine(d, dt.time(m // 60, m % 60), tzinfo=LOCAL))
     return sorted(out)
 
 
@@ -50,21 +53,16 @@ def uploads():
 
 def main():
     now = dt.datetime.now(dt.timezone.utc).astimezone(LOCAL)
-    today = now.date()
-    slots = slots_for(today)
-    print("Today's slots (Istanbul):", ", ".join(s.strftime("%H:%M") for s in slots))
+    qday = now.astimezone(QUOTA_TZ).date()          # YouTube quota day
+    slots = slots_for(qday)
+    print(f"Slots for quota day {qday} (Istanbul):", ", ".join(s.strftime("%d.%m %H:%M") for s in slots))
     ups = uploads()
-    posted_today = sum(1 for u in ups if u.astimezone(LOCAL).date() == today)
+    posted_today = sum(1 for u in ups if u.astimezone(QUOTA_TZ).date() == qday)
     due = sum(1 for s in slots if s <= now)
     last = max(ups) if ups else None
     slug = ""
-    qday = now.astimezone(QUOTA_TZ).date()
-    quota_used = sum(1 for u in ups if u.astimezone(QUOTA_TZ).date() == qday)
     if posted_today >= MAX_PER_DAY:
-        print(f"Daily cap reached ({posted_today}/{MAX_PER_DAY}); nothing to do.")
-    elif quota_used >= MAX_PER_DAY:
-        print(f"YouTube quota day (Pacific) already has {quota_used} uploads; waiting for the reset "
-              f"at 11:00 Istanbul (midnight Pacific).")
+        print(f"Daily cap reached ({posted_today}/{MAX_PER_DAY} this quota day); nothing to do.")
     elif posted_today >= due:
         nxt = next((s for s in slots if s > now), None)
         print(f"No slot due ({posted_today} posted, {due} slots passed). Next slot: "
