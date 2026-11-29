@@ -1,0 +1,31 @@
+0	ov:83cf2221-dc58-4c86-99f4-ab2b599e4baa	819x1024	CC BY 2.0	Cristiano Ronaldo | flickr | Paolo Camera
+1	ov:35626577-a91d-434e-b689-c1798ae327ae	1024x683	CC BY 2.0	G8 / G20 Toronto 2010 Cristiano Ronaldo window smashed at The Bay | flickr | chris.huggins
+2	ov:68b8060a-7672-4e57-9074-c2825e4d9e76	1000x669	CC BY-SA 2.0	Real Madrid Cristiano Ronaldo | flickr | theglobalpanorama
+3	ov:9d0b044d-6f14-4582-abed-d7e378b4c921	1024x680	CC BY 2.0	Cristiano Ronaldo Scores | flickr | Paolo Camera
+4	ov:25dea82e-a13e-4560-a790-2a4bc17b223e	1024x768	CC BY 2.0	Cristiano Ronaldo prepares for a Manchester United Free kick against M | flickr | dullhunk
+6	ov:332b24ea-279b-41ce-8a3d-8a2d8c67d85f	805x1053	CC BY 4.0	Cristiano Ronaldo playing for Al Nassr FC against Persepolis, Septembe | wikimedia | Mehrdad Esfahani/SNN
+7	ov:5a12b8ba-03f4-4fec-a7a3-341605643b05	2812x4215	CC BY-SA 4.0	Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped) | wikimedia | Bryan Berlin
+8	ov:0dd7f1b0-d351-4ad6-a074-07e6fe09478c	1024x685	CC BY-SA 2.0	Cristiano Ronaldo | flickr | Jan S0L0
+9	ov:af34e2c1-48b1-4fb5-b20f-ba388d52ffba	613x920	CC BY-SA 3.0	Cristiano Ronaldo 2018 | wikimedia | Анна Нэсси
+10	ov:48bd989f-a620-474e-91b3-6cf29b5b4e09	1024x768	CC BY-SA 2.0	Cristiano Ronaldo tras el gol | flickr | Jan S0L0
+14	ov:062c9bf2-2d81-4ed6-a8d8-61d57e32986e	819x1024	CC BY 2.0	Cristiano Ronaldo ~ Manchester United | flickr | Paolo Camera
+15	ov:80ba8879-2335-4980-962f-99af416ed131	1000x664	CC BY-SA 2.0	Cristiano Ronaldo | flickr | Jan S0L0
+16	ov:83839bf5-a360-472c-94c4-c97f4f25d733	1000x642	CC BY-SA 2.0	Ocasión de Cristiano Ronaldo | flickr | Jan S0L0
+17	ov:00b6def4-b6a4-4816-bb00-e33ccb045184	1000x666	CC BY-SA 2.0	Cristiano Ronaldo | flickr | Jan S0L0
+18	ov:5b6951e0-df9c-44d6-af88-87d12b06e257	1024x688	CC BY-SA 2.0	Cristiano Ronaldo | flickr | Jan S0L0
+19	ov:0d2a7d6a-8c64-4564-b605-5d0904d2d64d	1000x664	CC BY-SA 2.0	Cristiano Ronaldo | flickr | Jan S0L0
+20	ov:d0ba3859-c938-419c-88c3-6a1bd539ca0e	768x1024	CC BY-SA 2.0	Cristiano Ronaldo | flickr | Jan S0L0
+21	ov:dd2df0c6-a4c2-4b71-a898-da2a56be1923	1000x673	CC BY-SA 2.0	Cristiano Ronaldo | flickr | Jan S0L0
+22	ov:0766ac68-0bd9-4717-9944-bd5784ca172e	1000x666	CC BY-SA 2.0	Carrera de Cristiano Ronaldo | flickr | Jan S0L0
+23	ov:c1e3466b-6428-4c94-bce0-717ec47eac1d	1000x665	CC BY-SA 2.0	Cristiano Ronaldo | flickr | Jan S0L0
+24	ov:ac27a4ab-4b43-45ee-8422-8c6064acfd62	1024x683	CC BY-SA 2.0	Cristiano Ronaldo en tensión | flickr | Jan S0L0
+25	ov:5763cfec-0263-465f-bd29-5846b00634d1	1000x669	CC BY-SA 2.0	Gol de Cristiano Ronaldo | flickr | Jan S0L0
+26	ov:6a5c4ae9-8abb-41ef-a2e5-65176876fcbf	1000x663	CC BY-SA 2.0	Cristiano Ronaldo y Linier | flickr | Jan S0L0
+27	ov:7b5ddd40-c994-4344-891e-f6bcf028ee0a	1000x669	CC BY-SA 2.0	Benzema y Cristiano Ronaldo | flickr | Jan S0L0
+28	ov:d9bb5d38-00fa-488e-b63b-1328bacd9aa7	1000x666	CC BY-SA 2.0	Cristiano Ronaldo y Pavón | flickr | Jan S0L0
+29	ov:d01812b6-db1a-4668-82cd-bdbf63b777b3	1024x815	CC BY 2.0	Cristiano Ronaldo et Javier Zanetti | flickr | Ludovic_P
+32	ov:20dc508d-c55f-4f6a-8aed-c3103fffcfd7	1024x553	CC BY 2.0	Nike-Cristiano-Ronaldo-Gala-1 | flickr | Papatopo2
+33	ov:adb026d0-0603-40ac-9f32-9c95eb3746b4	678x1024	CC BY 2.0	Cristiano Ronaldo's 2008 European Player Of The Year award - the Ballo | flickr | Ben Sutherland
+34	ov:b348f03e-844b-4b79-9953-be2abb7dbdaa	765x1024	CC BY 2.0	Premiership Trophy 2007/08 | flickr | Simon Harriyott
+35	ov:8cb77650-9596-4b8f-8687-5d759bfb3344	1024x682	CC BY-SA 2.0	Budweiser Man of the Match | flickr | warrenski
+36	ov:90deb022-7d03-43ce-b682-8a85a368b8c3	1024x683	CC BY-SA 2.0	A Mecca Of Sorts | flickr | A Guy Named Nyal
