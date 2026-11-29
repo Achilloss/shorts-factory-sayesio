@@ -1,0 +1,15 @@
+3	ov:e8b4deae-1a1f-41e2-a5a0-f029167c0903	1027x1495	CC0	Vinicius Junior (2025) | wikimedia | Tahas8677
+8	ov:932d4813-355d-459a-96b9-64db8467fa82	1024x683	CC BY 2.0	La fleur de la plage | flickr | ☠ #VinauM# ☠
+10	ov:bda7265b-9217-4d09-bb11-c2978e3c9e2a	1024x683	CC BY 2.0	La fleur de la plage | flickr | ☠ #VinauM# ☠
+12	ov:8fb82286-a054-4a21-9fd0-e3f17a328355	683x1024	CC BY 2.0	Junior Yuppie | flickr | viniciussilveiraphotos
+13	ov:daa1077d-8ba8-4ae8-9699-bb50d8270af6	683x1024	CC BY 2.0	Junior Yuppie in Colinas Hill | flickr | viniciussilveiraphotos
+23	ov:6fcd0c5e-b225-486c-b28e-af84bdcd2e94	768x1024	Public domain	Invasão - foto Vinicius Leme - 03-12-19 | flickr | Assembleia Legislativa do Para
+24	ov:68e937eb-d338-41e8-b0ae-91c2cb03628b	1024x768	Public domain	Invasão - foto Vinicius Leme - 03-12-19 | flickr | Assembleia Legislativa do Para
+25	ov:a6782b4b-429b-4ecd-9820-6b6db5e62b7b	1024x768	Public domain	Invasão - foto Vinicius Leme - 03-12-19 | flickr | Assembleia Legislativa do Para
+26	ov:807e616d-a34f-4064-9b51-2d7a909901da	768x1024	Public domain	Invasão - foto Vinicius Leme - 03-12-19 | flickr | Assembleia Legislativa do Para
+27	ov:55fcc998-6c55-4191-949b-d323e3cc2429	768x1024	Public domain	Invasão - foto Vinicius Leme - 03-12-19 | flickr | Assembleia Legislativa do Para
+28	ov:68b559ce-29c2-4c4d-b49a-6b769f995fcf	1024x484	Public domain	Invasão - foto Vinicius Leme - 03-12-19 | flickr | Assembleia Legislativa do Para
+29	ov:b78100be-3189-4769-83e3-019a084b7b2f	1024x683	CC BY 2.0	CDH - Comissão de Direitos Humanos e Legislação Participativa | flickr | Senado Federal
+30	ov:4cff838b-8f2a-4a96-9ba0-9461d945cf8c	1024x683	CC BY 2.0	CDH - Comissão de Direitos Humanos e Legislação Participativa | flickr | Senado Federal
+31	ov:3bbd6e5e-37ae-424d-8b31-51962cc6fa69	1024x683	CC BY 2.0	CDH - Comissão de Direitos Humanos e Legislação Participativa | flickr | Senado Federal
+37	ov:1802e051-7a83-44e7-8775-31135b2c5ec6	2053x3078	CC BY-SA 4.0	Vinícius Júnior Brazil V Morocco 13 June 2026-207 (cropped) | wikimedia | Bryan Berlin
