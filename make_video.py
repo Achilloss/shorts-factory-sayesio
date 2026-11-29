@@ -149,6 +149,15 @@ def main():
         print(f"    {s['name'] or s['kind']:<20} {len(got)} photo(s)")
 
     json.dump(dict(missing_photos=missing), open(os.path.join(out_dir, "report.json"), "w"))
+    try:                                              # cover image: the #1 photo (hook photo as fallback)
+        from engine import cover
+        pick = [x for x in segs if x["kind"] == "rank" and x["rank"] == 1 and x["imgs"]] or \
+               [x for x in segs if x["kind"] == "hook" and x["imgs"]]
+        if pick:
+            cover.make(pick[0]["imgs"][0]["im"], topic, out_dir)
+            print("    cover.jpg + cover_16x9.jpg written")
+    except Exception as e:                            # a cover problem must never block the video
+        print(f"    (cover skipped: {e})")
     if missing:
         print(f"    ! NO PHOTO for: {', '.join(missing)} (video will be blocked from publishing)")
     if a.pin_photos:
