@@ -50,6 +50,18 @@ def reverb(x, wet=0.35, decay=1.1):
     return x * (1 - wet) + _norm(tail, np.max(np.abs(x))) * wet
 
 
+def droplet(f0=520, d=0.6, deep=False):
+    """Soft, round water-drop "bloop": fast upward pitch glide + warm low body + light reverb."""
+    t = _t(d)
+    glide = f0 * (1 + 1.6 * (1 - np.exp(-t / 0.035)))          # the drop's rising pitch
+    tone = np.sin(2 * np.pi * np.cumsum(glide) / SR) * np.exp(-t / (0.11 if deep else 0.085))
+    tone += 0.25 * np.sin(2 * np.pi * np.cumsum(glide * 2.01) / SR) * np.exp(-t / 0.05)
+    body_f = 110 if deep else 150
+    body = 0.55 * np.sin(2 * np.pi * body_f * t) * np.exp(-t / (0.16 if deep else 0.12))
+    x = (tone + body) * np.minimum(1, t / 0.003)
+    return reverb(_norm(x, 0.8), wet=0.22, decay=0.9)
+
+
 # ---------------------------------------------------------------- one-shots
 def whoosh(d=0.9, up=True):
     t = _t(d)
@@ -156,12 +168,8 @@ def build(segments, voice, total):
         t0, kind = s["start"], s["kind"]
         if kind == "rank":
             last = s["rank"] == 1
-            if last:
-                _place(sfx, riser(2.6), t0 - 2.0, 0.55)
-                _place(sfx, roar(4.0), t0 - 0.3, 0.8)
-            _place(sfx, whoosh(0.8, up=True), t0 - 0.35, 0.55)
-            _place(sfx, boom(), t0, 1.0 if last else 0.75)
-            _place(sfx, bell(880 if not last else 1320), s.get("stat_t", 1.55) + t0, 0.35 if not last else 0.5)
+            _place(sfx, droplet(430 + 18 * (10 - s["rank"]), deep=last), t0 - 0.02, 0.6 if last else 0.5)   # water-drop transition
+            _place(sfx, bell(880 if not last else 1320), s.get("stat_t", 1.55) + t0, 0.18 if not last else 0.28)
             # pulse that restarts on every reveal (tight to the impact)
             beat = 60 / 118
             k = 0
@@ -171,10 +179,9 @@ def build(segments, voice, total):
                 _place(sfx, hat(), t0 + k * beat + beat / 2, 0.10 + 0.1 * (10 - s["rank"]) / 10)
                 k += 1
         elif kind == "hook":
-            _place(sfx, whoosh(0.7, up=True), max(0, t0 - 0.05), 0.45)
-            _place(sfx, boom(), t0 + 0.0, 0.5)
+            _place(sfx, droplet(400), max(0, t0), 0.45)
         elif kind == "outro":
-            _place(sfx, whoosh(0.8, up=False), t0 - 0.2, 0.5)
+            _place(sfx, droplet(380, deep=True), t0, 0.45)
             _place(sfx, bell(660), t0 + 0.1, 0.4)
 
     # ---- sidechain ducking: beds/sfx dip under the voice
