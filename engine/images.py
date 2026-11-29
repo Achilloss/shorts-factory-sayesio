@@ -140,7 +140,7 @@ def _fetch_titles_once(titles):
     return found
 
 
-STEPS = (1280, 1920, 3840)       # Wikimedia standard thumbnail widths (w.wiki/GHai)
+STEPS = (500, 960, 1280, 1920, 3840)   # Wikimedia standard thumbnail widths (w.wiki/GHai); originals are throttled for bots
 
 
 def _thumb_url(c):
