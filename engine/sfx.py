@@ -52,13 +52,13 @@ def reverb(x, wet=0.35, decay=1.1):
 
 def woodtok(f0=560, deep=False):
     """Full, clearly audible wooden "tok" (woodblock-like): audible on phone speakers, warm body."""
-    t = _t(0.3)
-    x = np.sin(2 * np.pi * f0 * t) * np.exp(-t / (0.06 if deep else 0.045))
+    t = _t(0.7)
+    x = np.sin(2 * np.pi * f0 * t) * np.exp(-t / (0.16 if deep else 0.12))
     x += 0.45 * np.sin(2 * np.pi * f0 * 2.72 * t) * np.exp(-t / 0.018)      # wood overtone
-    x += 0.7 * np.sin(2 * np.pi * (f0 / 3.5) * t) * np.exp(-t / 0.08)       # body / fullness
+    x += 0.7 * np.sin(2 * np.pi * (f0 / 3.5) * t) * np.exp(-t / 0.2)        # body / fullness
     x += _bp(rng.standard_normal(len(t)), 1500, 4000) * np.exp(-t / 0.004) * 0.15   # tiny attack
     x *= np.minimum(1, t / 0.0015)
-    return reverb(_norm(_lp(x, 5000), 0.9), wet=0.12, decay=0.35)
+    return reverb(_norm(_lp(x, 5000), 0.9), wet=0.18, decay=0.6)
 
 
 def tock(f0=170, deep=False):
