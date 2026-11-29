@@ -376,5 +376,6 @@
     "ucl",
     "uefa"
   ],
-  "hold": true
+  "hold": true,
+  "queue": 12
 }

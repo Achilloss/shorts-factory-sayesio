@@ -333,5 +333,6 @@
   "rate": "+10%",
   "pitch": "-2Hz",
   "target_seconds": 61.5,
-  "hold": true
+  "hold": true,
+  "queue": 11
 }

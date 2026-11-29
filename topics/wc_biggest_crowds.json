@@ -401,5 +401,6 @@
     "stadium",
     "full"
   ],
-  "hold": true
+  "hold": true,
+  "queue": 8
 }

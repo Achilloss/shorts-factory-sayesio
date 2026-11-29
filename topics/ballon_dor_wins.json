@@ -420,5 +420,6 @@
     "trophy",
     "gala"
   ],
-  "hold": true
+  "hold": true,
+  "queue": 2
 }
