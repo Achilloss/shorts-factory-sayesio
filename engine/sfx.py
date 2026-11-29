@@ -50,6 +50,17 @@ def reverb(x, wet=0.35, decay=1.1):
     return x * (1 - wet) + _norm(tail, np.max(np.abs(x))) * wet
 
 
+def woodtok(f0=560, deep=False):
+    """Full, clearly audible wooden "tok" (woodblock-like): audible on phone speakers, warm body."""
+    t = _t(0.3)
+    x = np.sin(2 * np.pi * f0 * t) * np.exp(-t / (0.06 if deep else 0.045))
+    x += 0.45 * np.sin(2 * np.pi * f0 * 2.72 * t) * np.exp(-t / 0.018)      # wood overtone
+    x += 0.7 * np.sin(2 * np.pi * (f0 / 3.5) * t) * np.exp(-t / 0.08)       # body / fullness
+    x += _bp(rng.standard_normal(len(t)), 1500, 4000) * np.exp(-t / 0.004) * 0.15   # tiny attack
+    x *= np.minimum(1, t / 0.0015)
+    return reverb(_norm(_lp(x, 5000), 0.9), wet=0.12, decay=0.35)
+
+
 def tock(f0=170, deep=False):
     """Soft, full "tok": warm low wooden thump with a falling pitch, no harsh highs."""
     t = _t(0.35)
@@ -191,11 +202,12 @@ def build(segments, voice, total):
     bed += drone(total)[:, None] * 0.22 * energy[:, None]
 
     sfx = np.zeros((n, 2))
+    trans = np.zeros((n, 2))          # transition sounds: added after ducking so they stay audible
     for s in segments:
         t0, kind = s["start"], s["kind"]
         if kind == "rank":
             last = s["rank"] == 1
-            _place(sfx, tock(150 if last else 170, deep=last), t0, 0.46 if last else 0.38)   # soft "tok" transition
+            _place(trans, woodtok(480 if last else 560, deep=last), t0, 0.62 if last else 0.55)   # "tok" transition (not ducked)
             _place(sfx, bell(880 if not last else 1320), s.get("stat_t", 1.55) + t0, 0.18 if not last else 0.28)
             # pulse that restarts on every reveal (tight to the impact)
             beat = 60 / 118
@@ -206,7 +218,7 @@ def build(segments, voice, total):
                 _place(sfx, hat(), t0 + k * beat + beat / 2, 0.10 + 0.1 * (10 - s["rank"]) / 10)
                 k += 1
         elif kind == "hook":
-            _place(sfx, tock(160), t0 + 0.02, 0.34)
+            _place(trans, woodtok(560), t0 + 0.02, 0.5)
         elif kind == "outro":
             _place(sfx, bell(660), t0 + 0.1, 0.4)
 
@@ -219,6 +231,7 @@ def build(segments, voice, total):
     mix = (bed + sfx * 1.0) * duck[:, None]
     mix[:, 0] += voice
     mix[:, 1] += voice
+    mix += trans
 
     # fade in/out, soft clip
     fi, fo = int(0.05 * SR), int(0.8 * SR)
