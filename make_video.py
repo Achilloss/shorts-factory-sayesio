@@ -12,6 +12,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 from engine import tts, images, sfx, render  # noqa: E402
 
 SR = tts.SR
+GENERIC_PHOTOS = {   # stand-in images: never acceptable for a named person
+    "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg",
+    "File:Football-gloves Oliver Kahn.jpg", "File:Banquillo Rico Pérez 2010.JPG",
+    "File:Soccer City Stadium, Johannesburg.jpg"}
 NUMWORDS = {"eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
             "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
             "eighty", "ninety", "hundred", "thousand", "million", "point", "nil"}
@@ -126,6 +130,8 @@ def main():
             continue
         if s["d"].get("photos"):                      # pinned, already checked by a human/Claude
             got = images.fetch_titles(s["d"]["photos"])
+            if s["kind"] == "rank" and topic.get("people", True) and set(s["d"]["photos"]) & GENERIC_PHOTOS:
+                missing.append(f"{s['name']} (generic image, no real photo)")   # blocks publishing
         else:
             got = images.fetch(s["d"]["image_queries"], s["d"].get("must", []),
                                want=int(os.environ.get("PHOTOS_PER_SCENE", "1")),
