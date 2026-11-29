@@ -47,6 +47,16 @@ jobs:
           set -o pipefail
           python -u make_video.py "topics/${{ steps.pick.outputs.slug }}.json" | grep -v '^    frame'
 
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.slug != ''
+        with:
+          name: video-${{ steps.pick.outputs.slug }}
+          path: |
+            out/*/video.mp4
+            out/*/cover*.jpg
+            out/*/description.txt
+          retention-days: 30
+
       - name: Publish to YouTube
         if: steps.pick.outputs.slug != ''
         env:
