@@ -23,6 +23,10 @@ upload.wikimedia.org and speech.platform.bing.com.
   entry, or phrase it so it stays true, and note it in `data_as_of`.
 - Ties: order sensibly and keep it fair. Never invent a stat.
 
+## 3b. Every person must have a real photo
+Before choosing a list about people, search Wikimedia Commons for each of the 10 names. If anyone has
+no free photo, pick another topic. A person shown with a generic image blocks publishing.
+
 ## 4. Write `topics/<slug>.json`
 Copy the structure of `topics/wc_top_scorers.json`.
 

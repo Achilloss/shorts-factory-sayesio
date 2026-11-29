@@ -136,11 +136,15 @@ def main():
             got = images.fetch_titles([p for p in topic["fallback_photos"] if p not in avoid])
             if got:
                 print(f"    (no photo of {s['name'] or s['kind']}: using the topic's generic image)")
+                if s["kind"] == "rank" and topic.get("people", True):
+                    missing.append(f"{s['name']} (generic image, no real photo)")   # blocks publishing
         if not got and topic.get("fallback_queries"):     # never show a wrong person: generic scene
             got = images.fetch(topic["fallback_queries"], topic.get("fallback_must", []), want=1,
                                exclude=topic.get("fallback_exclude", []), avoid=avoid)
             if got:
                 print(f"    (no photo of {s['name'] or s['kind']}: using a generic football image)")
+                if s["kind"] == "rank" and topic.get("people", True):
+                    missing.append(f"{s['name']} (generic image, no real photo)")   # blocks publishing
         avoid.update(g["title"] for g in got)               # no repeats inside this video either
         if a.pin_photos and got:
             s["d"]["photos"] = [g["title"] for g in got]
