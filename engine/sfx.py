@@ -50,6 +50,23 @@ def reverb(x, wet=0.35, decay=1.1):
     return x * (1 - wet) + _norm(tail, np.max(np.abs(x))) * wet
 
 
+def blink(f0=1320, double=False):
+    """Short, bright "blink": quick upward glint + octave sparkle, tiny room. Easy on the ear."""
+    def one(f):
+        t = _t(0.28)
+        glide = f * (1 + 0.12 * (1 - np.exp(-t / 0.012)))
+        x = np.sin(2 * np.pi * np.cumsum(glide) / SR) * np.exp(-t / 0.055)
+        x += 0.35 * np.sin(2 * np.pi * np.cumsum(glide * 2.0) / SR) * np.exp(-t / 0.03)
+        return x * np.minimum(1, t / 0.002)
+    x = one(f0)
+    if double:                                   # "blink-blink" for the #1 reveal
+        gap = int(0.09 * SR)
+        y = one(f0 * 1.335)                      # a fourth up
+        out = np.zeros(gap + len(y)); out[:len(x)] += x; out[gap:] += y
+        x = out
+    return reverb(_norm(x, 0.7), wet=0.15, decay=0.5)
+
+
 def droplet(f0=520, d=0.6, deep=False):
     """Soft, round water-drop "bloop": fast upward pitch glide + warm low body + light reverb."""
     t = _t(d)
@@ -160,15 +177,14 @@ def build(segments, voice, total):
     energy = np.interp(np.arange(n) / SR, [s["start"] for s in segments] + [total],
                        [0.55 + 0.45 * i / max(1, len(segments) - 1) for i in range(len(segments))]
                        + [0.4])
-    bed = crowd_bed(total) * 0.30 * energy[:, None]
-    bed += drone(total)[:, None] * 0.20 * energy[:, None]
+    bed = crowd_bed(total) * 0.42 * energy[:, None]          # background atmosphere (louder)
+    bed += drone(total)[:, None] * 0.28 * energy[:, None]
 
     sfx = np.zeros((n, 2))
     for s in segments:
         t0, kind = s["start"], s["kind"]
         if kind == "rank":
             last = s["rank"] == 1
-            _place(sfx, droplet(430 + 18 * (10 - s["rank"]), deep=last), t0 - 0.02, 0.6 if last else 0.5)   # water-drop transition
             _place(sfx, bell(880 if not last else 1320), s.get("stat_t", 1.55) + t0, 0.18 if not last else 0.28)
             # pulse that restarts on every reveal (tight to the impact)
             beat = 60 / 118
@@ -179,9 +195,8 @@ def build(segments, voice, total):
                 _place(sfx, hat(), t0 + k * beat + beat / 2, 0.10 + 0.1 * (10 - s["rank"]) / 10)
                 k += 1
         elif kind == "hook":
-            _place(sfx, droplet(400), max(0, t0), 0.45)
+            pass
         elif kind == "outro":
-            _place(sfx, droplet(380, deep=True), t0, 0.45)
             _place(sfx, bell(660), t0 + 0.1, 0.4)
 
     # ---- sidechain ducking: beds/sfx dip under the voice
