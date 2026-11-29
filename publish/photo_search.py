@@ -23,7 +23,7 @@ if os.environ.get("SOURCE") == "openverse":
                 continue
             seen.add(x["id"])
             cands.append(dict(title="ov:" + x["id"], w=x.get("width") or 0, h=x.get("height") or 0,
-                              lic=openverse._lic(x), thumb=x.get("thumbnail") or x["url"],
+                              lic=openverse._lic(x), thumb=x.get("thumbnail") or x["url"], url=x["url"],
                               desc=f"{(x.get('title') or '')[:70]} | {x.get('source')} | {(x.get('creator') or '')[:30]}"))
         time.sleep(1)
 for q in (queries if os.environ.get("SOURCE") != "openverse" else []):
@@ -45,7 +45,10 @@ for i, c in enumerate(cands):
     try:
         import io
         if "thumb" in c:
-            im = Image.open(io.BytesIO(openverse._get(c["thumb"]).content)).convert("RGB")
+            try:
+                im = Image.open(io.BytesIO(openverse._get(c["thumb"]).content)).convert("RGB")
+            except Exception:
+                im = Image.open(io.BytesIO(openverse._get(c["url"]).content)).convert("RGB")
         else:
             u = next(iter(images._get(images.API, params=p, timeout=30).json()["query"]["pages"].values()))["imageinfo"][0]["thumburl"]
             im = Image.open(io.BytesIO(images._get(u).content)).convert("RGB")

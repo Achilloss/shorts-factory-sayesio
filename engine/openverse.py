@@ -12,7 +12,7 @@ os.makedirs(CACHE, exist_ok=True)
 
 
 def _get(url, **kw):
-    for attempt in range(5):
+    for attempt in range(3 if "/thumb/" in url else 5):
         r = requests.get(url, headers=UA, timeout=60, **kw)
         if r.status_code in (429, 500, 502, 503, 504):
             time.sleep(5 * 2 ** attempt)
