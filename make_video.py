@@ -142,7 +142,7 @@ def main():
             continue
         if s["d"].get("photos"):                      # pinned, already checked by a human/Claude
             got = images.fetch_titles(s["d"]["photos"])
-            for t in set(s["d"]["photos"]) & published:
+            for t in {x.split("#crop=")[0] for x in s["d"]["photos"]} & published:
                 missing.append(f"{s['name'] or s['kind']} (photo already used in a posted video: {t})")
             if s["kind"] == "rank" and topic.get("people", True) and set(s["d"]["photos"]) & GENERIC_PHOTOS:
                 missing.append(f"{s['name']} (generic image, no real photo)")   # blocks publishing

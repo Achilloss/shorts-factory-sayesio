@@ -111,9 +111,37 @@ def fetch(queries, must, want=2, exclude=(), prefer=(), avoid=(), exclude_title=
     return found
 
 
+def _split_crop(t):
+    """'File:X.jpg#crop=0.1,0.0,0.5,0.8' -> ('File:X.jpg', (0.1, 0.0, 0.5, 0.8)): show one person
+    out of a group photo. Fractions of width/height: left, top, right, bottom."""
+    if "#crop=" in t:
+        base, c = t.split("#crop=", 1)
+        return base, tuple(float(v) for v in c.split(","))
+    return t, None
+
+
+def _apply_crop(c, box):
+    im = Image.open(c["path"]).convert("RGB")
+    W, H = im.size
+    im = im.crop((int(box[0] * W), int(box[1] * H), int(box[2] * W), int(box[3] * H)))
+    path = c["path"].rsplit(".", 1)[0] + "_c" + hashlib.md5(str(box).encode()).hexdigest()[:8] + ".jpg"
+    im.save(path, quality=93)
+    return dict(c, path=path)
+
+
 def fetch_titles(titles, tries=3):
     """Download exact, pre-approved Commons files (pinned in the topic JSON). Retries, because a
     pinned photo that silently fails would otherwise be replaced by a random search result."""
+    if any("#crop=" in t for t in titles):
+        out = []
+        for t in titles:
+            base, box = _split_crop(t)
+            got = fetch_titles([base], tries)
+            if got:
+                g = _apply_crop(got[0], box) if box else got[0]
+                g["title"] = t
+                out.append(g)
+        return out
     for k in range(tries):
         got = _fetch_titles_once(titles)
         if len(got) == len(titles) or k == tries - 1:
