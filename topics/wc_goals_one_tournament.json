@@ -332,5 +332,6 @@
   "voice": "en-US-ChristopherNeural",
   "rate": "+10%",
   "pitch": "-2Hz",
-  "target_seconds": 61.5
+  "target_seconds": 61.5,
+  "hold": true
 }

@@ -27,6 +27,8 @@ def main():
             rec = os.path.join(ROOT, "published", f"{s}.json")
             if os.path.exists(os.path.join(ROOT, "published", f"{s}.failed")):
                 continue
+            if json.load(open(t)).get("hold"):          # prepared but not released for posting yet
+                continue
             if os.path.exists(rec) and "youtube" in json.load(open(rec)):
                 continue
             slug = s
