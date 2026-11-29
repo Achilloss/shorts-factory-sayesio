@@ -43,6 +43,9 @@
       "award",
       "trophy",
       "gala"
+    ],
+    "photos": [
+      "File:Lionel MESSI Florent TORCHUT.jpg"
     ]
   },
   "items": [
@@ -78,6 +81,9 @@
         "award",
         "trophy",
         "gala"
+      ],
+      "photos": [
+        "File:2015-02-06 Rummenigge 0353.JPG"
       ]
     },
     {
@@ -112,6 +118,9 @@
         "award",
         "trophy",
         "gala"
+      ],
+      "photos": [
+        "File:Sid James and Kevin Keegan.jpg"
       ]
     },
     {
@@ -147,6 +156,9 @@
         "award",
         "trophy",
         "gala"
+      ],
+      "photos": [
+        "File:Alfredo Di Stéfano - El Gráfico 2270.jpg"
       ]
     },
     {
@@ -185,6 +197,9 @@
         "award",
         "trophy",
         "gala"
+      ],
+      "photos": [
+        "File:Ronaldo Luís Nazário de Lima 2019 (3x4 cropped).jpg"
       ]
     },
     {
@@ -219,6 +234,9 @@
         "award",
         "trophy",
         "gala"
+      ],
+      "photos": [
+        "File:Franz Beckenbauer - 2019102190253 2019-04-12 Radio Regenbogen Award 2019 - Sven - 1D X MK II - 0369 - AK8I9538.jpg"
       ]
     },
     {
@@ -239,11 +257,13 @@
         "estatua",
         "estátua",
         "graffiti",
+        "krukken",
         "mural",
         "museu",
         "painting",
         "statue",
-        "wax"
+        "wax",
+        "ziekenhuis"
       ],
       "prefer": [
         "ballon d'or",
@@ -274,10 +294,13 @@
         "estatua",
         "estátua",
         "graffiti",
+        "homenatge",
+        "memorial",
         "mural",
         "museu",
         "painting",
         "statue",
+        "tribute",
         "wax"
       ],
       "prefer": [
@@ -307,10 +330,13 @@
         "drawing",
         "estatua",
         "estátua",
+        "footprint",
         "graffiti",
         "mural",
         "museu",
         "painting",
+        "panoramio",
+        "promenade",
         "statue",
         "wax"
       ],
@@ -357,6 +383,9 @@
         "award",
         "trophy",
         "gala"
+      ],
+      "photos": [
+        "File:Cristiano Ronaldo - Ballon d'Or (cropped).jpg"
       ]
     },
     {
@@ -392,6 +421,9 @@
         "award",
         "trophy",
         "gala"
+      ],
+      "photos": [
+        "File:Lionel MESSI Florent TORCHUT.jpg"
       ]
     }
   ],

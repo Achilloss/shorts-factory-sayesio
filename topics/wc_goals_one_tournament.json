@@ -33,6 +33,9 @@
       "graffiti",
       "painting",
       "drawing"
+    ],
+    "photos": [
+      "File:20.01.67 Jean-Baptiste Doumeng et Just Fontaine. (1967) - 53Fi635.jpg"
     ]
   },
   "items": [
@@ -64,6 +67,9 @@
       "prefer": [
         "world cup",
         "argentina"
+      ],
+      "photos": [
+        "File:Lionel Messi Argentina v Egypt 7 July 2026-207.jpg"
       ]
     },
     {
@@ -90,6 +96,9 @@
         "painting",
         "statue",
         "wax"
+      ],
+      "photos": [
+        "File:José Salomón y Guillermo Stábile D.T. Selección Argentina - El Gráfico 1390.jpg"
       ]
     },
     {
@@ -120,6 +129,9 @@
       "prefer": [
         "world cup",
         "france"
+      ],
+      "photos": [
+        "File:Kylian Mbappe France v Sweden 6.30.26-222.jpg"
       ]
     },
     {
@@ -149,6 +161,9 @@
         "painting",
         "statue",
         "wax"
+      ],
+      "photos": [
+        "File:Ronaldo Luís Nazário de Lima 2019 (3x4 cropped).jpg"
       ]
     },
     {
@@ -166,6 +181,10 @@
         "ademir"
       ],
       "exclude": [
+        "cdh",
+        "comissao",
+        "comissão",
+        "direitos",
         "drawing",
         "estatua",
         "estátua",
@@ -196,9 +215,11 @@
         "estatua",
         "estátua",
         "graffiti",
+        "huellas",
         "mural",
         "museu",
         "painting",
+        "placa",
         "statue",
         "wax"
       ]
@@ -235,6 +256,9 @@
         "politik",
         "statue",
         "wax"
+      ],
+      "photos": [
+        "File:Bayer-Munchen traint in Olympisch Stadion, G Muller en trainer Udo Katlek, Bestanddeelnr 926-2637.jpg"
       ]
     },
     {
@@ -264,6 +288,9 @@
       ],
       "prefer": [
         "2026"
+      ],
+      "photos": [
+        "File:Kylian Mbappe France v Senegal 16 June 2026-269.jpg"
       ]
     },
     {
@@ -289,6 +316,9 @@
         "painting",
         "statue",
         "wax"
+      ],
+      "photos": [
+        "File:Kocsis Sándor Fortepan 261526.jpg"
       ]
     },
     {
@@ -314,6 +344,9 @@
         "painting",
         "statue",
         "wax"
+      ],
+      "photos": [
+        "File:20.01.67 Jean-Baptiste Doumeng et Just Fontaine. (1967) - 53Fi635.jpg"
       ]
     }
   ],

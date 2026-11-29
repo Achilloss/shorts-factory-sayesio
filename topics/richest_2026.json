@@ -50,6 +50,9 @@
       "visit",
       "meets",
       "interview"
+    ],
+    "photos": [
+      "File:Cristiano Ronaldo - Ballon d'Or (cropped).jpg"
     ]
   },
   "items": [
@@ -94,6 +97,9 @@
         "visit",
         "meets",
         "interview"
+      ],
+      "photos": [
+        "File:Son Heung-min NYCFC v LAFC 17 October 2026-139.jpg"
       ]
     },
     {
@@ -136,6 +142,9 @@
         "visit",
         "meets",
         "interview"
+      ],
+      "photos": [
+        "File:Erling Braut Haaland Norway.jpg"
       ]
     },
     {
@@ -152,10 +161,13 @@
         "mahrez"
       ],
       "exclude": [
+        "arménie",
         "drawing",
         "estatua",
         "estátua",
         "graffiti",
+        "halliche",
+        "mesbah",
         "mural",
         "museu",
         "painting",
@@ -219,6 +231,9 @@
         "visit",
         "meets",
         "interview"
+      ],
+      "photos": [
+        "File:Kevin De Bruyne at Samsung.jpg"
       ]
     },
     {
@@ -261,6 +276,9 @@
         "visit",
         "meets",
         "interview"
+      ],
+      "photos": [
+        "File:Mohamed Salah Argentina v Egypt 7 July 2026-159.jpg"
       ]
     },
     {
@@ -303,6 +321,9 @@
         "visit",
         "meets",
         "interview"
+      ],
+      "photos": [
+        "File:Harry Kane England v Panama 27 June 26-062.jpg"
       ]
     },
     {
@@ -346,6 +367,9 @@
         "visit",
         "meets",
         "interview"
+      ],
+      "photos": [
+        "File:Kylian Mbappé receives the best young player award at the 2018 Football World Cup Russia.jpg"
       ]
     },
     {
@@ -367,6 +391,7 @@
         "drawing",
         "estatua",
         "estátua",
+        "fans",
         "graffiti",
         "mural",
         "museu",
@@ -432,6 +457,9 @@
         "visit",
         "meets",
         "interview"
+      ],
+      "photos": [
+        "File:Lionel MESSI Florent TORCHUT.jpg"
       ]
     },
     {
@@ -475,6 +503,9 @@
         "visit",
         "meets",
         "interview"
+      ],
+      "photos": [
+        "File:Cristiano Ronaldo - Ballon d'Or (cropped).jpg"
       ]
     }
   ],

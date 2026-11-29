@@ -40,6 +40,9 @@
       "trophy",
       "world cup",
       "celebrat"
+    ],
+    "photos": [
+      "File:Kylian Mbappe France v Sweden 6.30.26-222.jpg"
     ]
   },
   "items": [
@@ -72,6 +75,9 @@
         "trophy",
         "world cup",
         "celebrat"
+      ],
+      "photos": [
+        "File:Paul Breitner penalty 1974.jpg"
       ]
     },
     {
@@ -103,6 +109,9 @@
         "trophy",
         "world cup",
         "celebrat"
+      ],
+      "photos": [
+        "File:Voetbal Volewijckers tegen Enschede Helmut Rahn (opdracht Tijd), Bestanddeelnr 913-6861.jpg"
       ]
     },
     {
@@ -134,6 +143,9 @@
         "trophy",
         "world cup",
         "celebrat"
+      ],
+      "photos": [
+        "File:Mario Kempes Argentina v Spain 19 July 2026-036.jpg"
       ]
     },
     {
@@ -169,6 +181,9 @@
         "trophy",
         "world cup",
         "celebrat"
+      ],
+      "photos": [
+        "File:Ronaldo Luís Nazário de Lima 2019 (3x4 cropped).jpg"
       ]
     },
     {
@@ -201,6 +216,9 @@
         "trophy",
         "world cup",
         "celebrat"
+      ],
+      "photos": [
+        "File:Lionel Messi Argentina v Spain 19 July 2026-305.jpg"
       ]
     },
     {
@@ -232,6 +250,9 @@
         "trophy",
         "world cup",
         "celebrat"
+      ],
+      "photos": [
+        "File:Zinedine Zidane (41758545214).jpg"
       ]
     },
     {
@@ -263,6 +284,9 @@
         "trophy",
         "world cup",
         "celebrat"
+      ],
+      "photos": [
+        "File:Geoff Hurst (2) (cropped cubic).jpg"
       ]
     },
     {
@@ -295,6 +319,9 @@
         "trophy",
         "world cup",
         "celebrat"
+      ],
+      "photos": [
+        "File:Pele celebrating 1970.jpg"
       ]
     },
     {
@@ -317,9 +344,11 @@
         "estatua",
         "estátua",
         "graffiti",
+        "huellas",
         "mural",
         "museu",
         "painting",
+        "placa",
         "statue",
         "wax"
       ],
@@ -360,6 +389,9 @@
         "trophy",
         "world cup",
         "celebrat"
+      ],
+      "photos": [
+        "File:Kylian Mbappe France v Sweden 6.30.26-222.jpg"
       ]
     }
   ],
