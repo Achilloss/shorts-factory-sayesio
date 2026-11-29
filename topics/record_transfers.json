@@ -45,7 +45,7 @@
     {
       "rank": 10,
       "name": "Enzo Fernández",
-      "country": "BENFICA → CHELSEA · 2023",
+      "country": "BENFICA › CHELSEA · 2023",
       "stat": "€121M",
       "say": "Number ten, Enzo Fernandez, one hundred twenty one million euros, Benfica to Chelsea.",
       "show": "Number ten. Enzo Fernández. 121 million euros, Benfica to Chelsea.",
@@ -76,7 +76,7 @@
     {
       "rank": 9,
       "name": "Yan Diomande",
-      "country": "RB LEIPZIG → REAL MADRID · 2026",
+      "country": "RB LEIPZIG › REAL MADRID · 2026",
       "stat": "€125M",
       "say": "Nine, Yan Diomande, one hundred twenty five million, Leipzig to Real Madrid.",
       "show": "Nine. Yan Diomande. 125 million, Leipzig to Real Madrid.",
@@ -106,7 +106,7 @@
     {
       "rank": 8,
       "name": "Bradley Barcola",
-      "country": "PSG → LIVERPOOL · 2026",
+      "country": "PSG › LIVERPOOL · 2026",
       "stat": "€125M",
       "say": "Eight, Bradley Barcola, also one hundred twenty five million, PSG to Liverpool.",
       "show": "Eight. Bradley Barcola. Also 125 million, PSG to Liverpool.",
@@ -136,7 +136,7 @@
     {
       "rank": 7,
       "name": "João Félix",
-      "country": "BENFICA → ATLÉTICO · 2019",
+      "country": "BENFICA › ATLÉTICO · 2019",
       "stat": "€126M",
       "say": "Seven, Joao Felix, one hundred twenty six million, Benfica to Atletico Madrid.",
       "show": "Seven. João Félix. 126 million, Benfica to Atlético Madrid.",
@@ -167,7 +167,7 @@
     {
       "rank": 6,
       "name": "Elliot Anderson",
-      "country": "NOTTM FOREST → MAN CITY · 2026",
+      "country": "NOTTM FOREST › MAN CITY · 2026",
       "stat": "€135.5M",
       "say": "Six, Elliot Anderson, one hundred thirty five million, Forest to Manchester City.",
       "show": "Six. Elliot Anderson. 135 million, Forest to Manchester City.",
@@ -198,7 +198,7 @@
     {
       "rank": 5,
       "name": "Morgan Rogers",
-      "country": "ASTON VILLA → CHELSEA · 2026",
+      "country": "ASTON VILLA › CHELSEA · 2026",
       "stat": "€137.3M",
       "say": "Five, Morgan Rogers, one hundred thirty seven million, Aston Villa to Chelsea.",
       "show": "Five. Morgan Rogers. 137 million, Aston Villa to Chelsea.",
@@ -229,7 +229,7 @@
     {
       "rank": 4,
       "name": "Alexander Isak",
-      "country": "NEWCASTLE → LIVERPOOL · 2025",
+      "country": "NEWCASTLE › LIVERPOOL · 2025",
       "stat": "€144.5M",
       "say": "Four, Alexander Isak, one hundred forty four million, Newcastle to Liverpool.",
       "show": "Four. Alexander Isak. 144 million, Newcastle to Liverpool.",
@@ -259,7 +259,7 @@
     {
       "rank": 3,
       "name": "Enzo Fernández",
-      "country": "CHELSEA → MAN CITY · 2026",
+      "country": "CHELSEA › MAN CITY · 2026",
       "stat": "€145.8M",
       "say": "Three, Enzo Fernandez again, one hundred forty five million, Chelsea to Manchester City.",
       "show": "Three. Enzo Fernández again. 145 million, Chelsea to Manchester City.",
@@ -290,7 +290,7 @@
     {
       "rank": 2,
       "name": "Kylian Mbappé",
-      "country": "MONACO → PSG · 2017",
+      "country": "MONACO › PSG · 2017",
       "stat": "€180M",
       "say": "Two, Kylian Mbappe, one hundred eighty million, Monaco to PSG.",
       "show": "Two. Kylian Mbappé. 180 million, Monaco to PSG.",
@@ -321,7 +321,7 @@
     {
       "rank": 1,
       "name": "Neymar",
-      "country": "BARCELONA → PSG · 2017",
+      "country": "BARCELONA › PSG · 2017",
       "stat": "€222M",
       "say": "Number one, Neymar, two hundred twenty two million euros. Still the world record.",
       "show": "Number one. Neymar. 222 million euros. Still the world record.",
@@ -366,7 +366,7 @@
       "portrait"
     ],
     "photos": [
-      "File:Soccer City Stadium, Johannesburg.jpg"
+      "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
     ]
   },
   "voice": "en-US-ChristopherNeural",
@@ -386,6 +386,6 @@
     "portrait"
   ],
   "fallback_photos": [
-    "File:Soccer City Stadium, Johannesburg.jpg"
+    "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
   ]
 }

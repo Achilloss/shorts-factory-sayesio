@@ -194,7 +194,7 @@
         "wax"
       ],
       "photos": [
-        "File:All In 2024 at Wembley Stadium.jpg"
+        "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
       ]
     },
     {
@@ -268,28 +268,29 @@
       "say": "Three, FNB Stadium, ninety four thousand, the twenty ten World Cup final venue.",
       "show": "Three. FNB Stadium. 94,000, the 2010 World Cup final venue.",
       "image_queries": [
-        "FNB Stadium Soccer City",
-        "Soccer City Johannesburg"
+        "FNB Stadium Johannesburg",
+        "Soccer City stadium 2010"
       ],
       "must": [
         "fnb",
         "soccer city"
       ],
       "exclude": [
+        "aerial",
         "camisa",
+        "earth observatory",
         "estatua",
         "estátua",
         "jersey",
         "maillot",
         "museu",
         "museum",
+        "nasa",
+        "satellite",
         "shirt",
         "statue",
         "trophy",
         "wax"
-      ],
-      "photos": [
-        "File:Soccer City Stadium, Johannesburg.jpg"
       ]
     },
     {
@@ -372,7 +373,7 @@
       "portrait"
     ],
     "photos": [
-      "File:Soccer City Stadium, Johannesburg.jpg"
+      "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
     ]
   },
   "voice": "en-US-ChristopherNeural",
@@ -390,6 +391,6 @@
     "portrait"
   ],
   "fallback_photos": [
-    "File:Soccer City Stadium, Johannesburg.jpg"
+    "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
   ]
 }

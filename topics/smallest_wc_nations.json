@@ -251,11 +251,10 @@
       "say": "Four, Trinidad and Tobago, one point three million, in Germany twenty oh six.",
       "show": "Four. Trinidad and Tobago. 1.3 million, in Germany 2006.",
       "image_queries": [
-        "Trinidad and Tobago national football team",
-        "Port of Spain"
+        "Port of Spain skyline",
+        "Port of Spain Trinidad"
       ],
       "must": [
-        "trinidad",
         "port of spain"
       ],
       "exclude": [
@@ -269,10 +268,8 @@
         "shirt",
         "statue",
         "trophy",
-        "wax"
-      ],
-      "photos": [
-        "File:2015 Pan American Games, Argentina vs Trinidad and Tobago - Laslovarga (6).jpg"
+        "wax",
+        "women"
       ]
     },
     {
@@ -391,7 +388,7 @@
       "portrait"
     ],
     "photos": [
-      "File:Soccer City Stadium, Johannesburg.jpg"
+      "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
     ]
   },
   "voice": "en-US-ChristopherNeural",
@@ -411,6 +408,6 @@
     "portrait"
   ],
   "fallback_photos": [
-    "File:Soccer City Stadium, Johannesburg.jpg"
+    "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
   ]
 }
