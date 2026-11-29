@@ -11,8 +11,10 @@ Writes `slug=<name>` to $GITHUB_OUTPUT (empty when nothing to do).
 Skips topics that are published, on hold ("hold": true), or failed (published/<slug>.failed).
 """
 import glob, hashlib, json, os, random, datetime as dt
+from zoneinfo import ZoneInfo
 
 LOCAL = dt.timezone(dt.timedelta(hours=3))   # Istanbul
+QUOTA_TZ = ZoneInfo("America/Los_Angeles")    # YouTube API quota resets at midnight Pacific
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_PER_DAY = int(os.environ.get("MAX_PER_DAY", "5"))
 MIN_GAP_MIN = int(os.environ.get("MIN_GAP_MIN", "60"))
@@ -55,8 +57,13 @@ def main():
     due = sum(1 for s in slots if s <= now)
     last = max(ups) if ups else None
     slug = ""
+    qday = now.astimezone(QUOTA_TZ).date()
+    quota_used = sum(1 for u in ups if u.astimezone(QUOTA_TZ).date() == qday)
     if posted_today >= MAX_PER_DAY:
         print(f"Daily cap reached ({posted_today}/{MAX_PER_DAY}); nothing to do.")
+    elif quota_used >= MAX_PER_DAY:
+        print(f"YouTube quota day (Pacific) already has {quota_used} uploads; waiting for the reset "
+              f"at 11:00 Istanbul (midnight Pacific).")
     elif posted_today >= due:
         nxt = next((s for s in slots if s > now), None)
         print(f"No slot due ({posted_today} posted, {due} slots passed). Next slot: "
