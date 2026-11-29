@@ -15,6 +15,12 @@ on:
         description: "Post to social media (untick = render only)"
         type: boolean
         default: true
+      platforms:
+        description: "Platforms to post to (comma separated)"
+        default: "instagram,youtube"
+      privacy:
+        description: "YouTube privacy: public, unlisted or private"
+        default: "public"
 
 permissions:
   contents: write
@@ -101,10 +107,15 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ inputs.privacy || 'public' }}
+          PLATFORMS: ${{ inputs.platforms || 'instagram,youtube' }}
         run: |
           rc=0
           for s in ${{ steps.pick.outputs.slugs }}; do
-            python -m publish.run "$s" --platforms instagram || rc=1
+            python -m publish.run "$s" --platforms "$PLATFORMS" || rc=1
           done
           exit $rc
 

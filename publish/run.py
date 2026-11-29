@@ -14,13 +14,14 @@ from publish import caption  # noqa: E402
 
 AVAILABLE = {
     "instagram": ("IG_ACCESS_TOKEN", "IG_USER_ID"),
+    "youtube": ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"),
 }
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
-    ap.add_argument("--platforms", default="instagram")
+    ap.add_argument("--platforms", default="instagram,youtube")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -54,6 +55,11 @@ def main():
             if p == "instagram":
                 from publish import instagram
                 rec[p] = instagram.publish_reel(video, text)
+            elif p == "youtube":
+                from publish import youtube
+                rec[p] = youtube.publish_short(
+                    video, caption.youtube_title(topic), text, topic.get("hashtags"),
+                    privacy=os.environ.get("YT_PRIVACY", "public"))
             print(f"{p}: published -> {rec[p].get('url')}")
             json.dump(rec, open(rec_path, "w"), indent=2)
         except Exception as e:  # keep going with the other platforms
