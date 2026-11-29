@@ -1,29 +1,68 @@
 #!/usr/bin/env python3
-"""Pick the next topic that has not been posted to YouTube yet.
+"""Pick the next topic to post to YouTube, following a randomised daily schedule.
+
+Every day (Istanbul calendar day) gets 5 posting slots: one random minute inside each window
+below, re-shuffled every day from the date. The windows target the English-speaking audience
+abroad (US prime time, European lunch / after-work / prime time). The workflow runs every
+15 minutes; a topic is picked only when a slot has passed that has not been used yet, and at
+least MIN_GAP_MIN after the previous upload. At most MAX_PER_DAY uploads per day.
 
 Writes `slug=<name>` to $GITHUB_OUTPUT (empty when nothing to do).
-Skips topics that are published, marked failed (published/<slug>.failed), and stops when
-MAX_PER_DAY uploads already happened in the last 24 hours (YouTube API quota: ~6 per day).
+Skips topics that are published, on hold ("hold": true), or failed (published/<slug>.failed).
 """
-import glob, json, os, datetime as dt
+import glob, hashlib, json, os, random, datetime as dt
 
-LOCAL = dt.timezone(dt.timedelta(hours=3))   # Istanbul: the daily cap counts calendar days here
-
+LOCAL = dt.timezone(dt.timedelta(hours=3))   # Istanbul
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_PER_DAY = int(os.environ.get("MAX_PER_DAY", "5"))
+MIN_GAP_MIN = int(os.environ.get("MIN_GAP_MIN", "60"))
+
+# (start, end) in Istanbul time, minutes after midnight
+WINDOWS = [
+    (0 * 60, 2 * 60),           # 00:00-02:00  Europe late night, US East after work (17-19)
+    (3 * 60 + 30, 5 * 60 + 30), # 03:30-05:30  US prime time (East 19:30-21:30, West 16:30-18:30)
+    (14 * 60, 16 * 60),         # 14:00-16:00  Europe lunch, US morning
+    (18 * 60, 20 * 60),         # 18:00-20:00  Europe after work, US East noon
+    (21 * 60, 23 * 60),         # 21:00-23:00  Europe prime time, US East afternoon
+]
+
+
+def slots_for(day):
+    rnd = random.Random(hashlib.sha256(f"shorts-schedule-{day.isoformat()}".encode()).hexdigest())
+    out = []
+    for a, b in WINDOWS:
+        m = rnd.randint(a, b - 1)
+        out.append(dt.datetime.combine(day, dt.time(m // 60, m % 60), tzinfo=LOCAL))
+    return sorted(out)
+
+
+def uploads():
+    res = []
+    for f in glob.glob(os.path.join(ROOT, "published", "*.json")):
+        at = json.load(open(f)).get("youtube", {}).get("at")
+        if at:
+            res.append(dt.datetime.fromisoformat(at))
+    return res
 
 
 def main():
-    now = dt.datetime.now(dt.timezone.utc)
-    recent = 0
-    today = now.astimezone(LOCAL).date()
-    for f in glob.glob(os.path.join(ROOT, "published", "*.json")):
-        at = json.load(open(f)).get("youtube", {}).get("at")
-        if at and dt.datetime.fromisoformat(at).astimezone(LOCAL).date() == today:
-            recent += 1
+    now = dt.datetime.now(dt.timezone.utc).astimezone(LOCAL)
+    today = now.date()
+    slots = slots_for(today)
+    print("Today's slots (Istanbul):", ", ".join(s.strftime("%H:%M") for s in slots))
+    ups = uploads()
+    posted_today = sum(1 for u in ups if u.astimezone(LOCAL).date() == today)
+    due = sum(1 for s in slots if s <= now)
+    last = max(ups) if ups else None
     slug = ""
-    if recent >= MAX_PER_DAY:
-        print(f"Daily cap reached ({recent}/{MAX_PER_DAY} today, Istanbul time); nothing to do.")
+    if posted_today >= MAX_PER_DAY:
+        print(f"Daily cap reached ({posted_today}/{MAX_PER_DAY}); nothing to do.")
+    elif posted_today >= due:
+        nxt = next((s for s in slots if s > now), None)
+        print(f"No slot due ({posted_today} posted, {due} slots passed). Next slot: "
+              f"{nxt.strftime('%H:%M') if nxt else 'tomorrow'}")
+    elif last and now - last < dt.timedelta(minutes=MIN_GAP_MIN):
+        print(f"Slot due, but last upload was {int((now - last).total_seconds() // 60)} min ago; waiting.")
     else:
         files = sorted(glob.glob(os.path.join(ROOT, "topics", "*.json")))
         files.sort(key=lambda f: json.load(open(f)).get("queue", 999))   # explicit posting order

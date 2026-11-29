@@ -1,16 +1,12 @@
-name: Auto publish (5 times a day)
+name: Auto publish (randomised daily slots)
 
-# Five fixed slots a day (Istanbul time 09:17, 12:43, 16:07, 19:13, 22:37): take the next topic
-# that is not on YouTube yet and not on hold, render it, post it publicly. One video per slot.
+# Checks every 15 min; posts when today's next random slot has passed (see publish/next_topic.py:
+# 5 slots a day, re-randomised daily, focused on US / Europe viewing peaks). One video per run.
 # Stop it: Actions -> "Auto publish" -> ... menu -> Disable workflow.
 # Retry a failed topic: delete published/<slug>.failed.
 on:
-  schedule:            # UTC = Istanbul - 3h
-    - cron: "17 6 * * *"
-    - cron: "43 9 * * *"
-    - cron: "7 13 * * *"
-    - cron: "13 16 * * *"
-    - cron: "37 19 * * *"
+  schedule:
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
