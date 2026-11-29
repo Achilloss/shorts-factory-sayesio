@@ -23,3 +23,20 @@ Pipeline per topic: copy `wc_top_scorers.json`, fill `items` (rank, name, stat, 
 `python make_video.py topics/<slug>.json`.
 
 Done: `wc_top_scorers`. Built 2026-11-28: all 10 above (calendar-year goals dropped: sources disagree).
+
+## Batch 2 (built 2026-11-29)
+
+| # | slug | Title | Category |
+|---|---|---|---|
+| 1 | `highest_paid_2026` | Highest-Paid Footballers (Forbes 2026) | Lifestyle |
+| 2 | `richest_2026` | Richest Footballers at the 2026 World Cup | Lifestyle |
+| 3 | `instagram_followers` | Most-Followed Footballers on Instagram | Lifestyle |
+| 4 | `wc_biggest_crowds` | Biggest Crowds in World Cup History | World Cup |
+| 5 | `ballon_dor_wins` | Most Ballon d'Or Wins | Awards |
+| 6 | `wc_goals_one_tournament` | Most Goals at a Single World Cup | World Cup |
+| 7 | `wc_final_goals` | Most Goals in World Cup Finals | World Cup |
+| 8 | `ucl_appearances` | Most Champions League Appearances | Champions League |
+| 9 | `ucl_assists` | Most Champions League Assists | Champions League |
+| 10 | `ucl_titles_player` | Most Champions League Titles (Players) | Champions League |
+
+Photo rule: off-pitch topics use event/gala photos (`prefer`), award topics use trophy photos.

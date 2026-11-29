@@ -1,0 +1,404 @@
+{
+  "slug": "wc_biggest_crowds",
+  "title": "Top 10 Biggest Crowds in World Cup History",
+  "short_title": "TOP 10 BIGGEST WORLD CUP CROWDS",
+  "hook_title": "Biggest World Cup Crowds",
+  "data_as_of": "Wikipedia 'FIFA World Cup records and statistics' (highest attendance per tournament) as of 2026-11-29; one entry per World Cup.",
+  "hashtags": [
+    "#football",
+    "#worldcup",
+    "#soccer",
+    "#maracana",
+    "#azteca",
+    "#stadium",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "How many people can fit into one World Cup match? The record still stands from nineteen fifty.",
+    "show": "How many people can fit into one World Cup match? The record still stands from 1950.",
+    "image_queries": [
+      "Maracanã stadium crowd",
+      "Estádio do Maracanã"
+    ],
+    "must": [
+      "maracan"
+    ],
+    "exclude": [
+      "statue",
+      "estátua",
+      "estatua",
+      "wax",
+      "museu",
+      "mural",
+      "graffiti",
+      "painting",
+      "drawing"
+    ],
+    "prefer": [
+      "crowd",
+      "fans",
+      "supporters",
+      "stadium",
+      "full"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Mexico vs England",
+      "country": "AZTECA · WORLD CUP 2026",
+      "stat": "80,824",
+      "say": "Number ten, Mexico against England, eighty thousand at the Azteca, in twenty twenty six.",
+      "show": "Number ten. Mexico against England. 80,000 at the Azteca, in 2026.",
+      "image_queries": [
+        "Estadio Azteca crowd",
+        "Estadio Azteca"
+      ],
+      "must": [
+        "azteca"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "crowd",
+        "fans",
+        "supporters",
+        "stadium",
+        "full"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "West Germany vs Chile",
+      "country": "BERLIN · WORLD CUP 1974",
+      "stat": "83,168",
+      "say": "Nine, West Germany against Chile, eighty three thousand in Berlin.",
+      "show": "Nine. West Germany against Chile. 83,000 in Berlin.",
+      "image_queries": [
+        "Olympiastadion Berlin",
+        "Berlin Olympic Stadium"
+      ],
+      "must": [
+        "olympiastadion",
+        "olympic stadium"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "crowd",
+        "fans",
+        "supporters",
+        "stadium",
+        "full"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Netherlands vs Spain",
+      "country": "2010 FINAL · JOHANNESBURG",
+      "stat": "84,490",
+      "say": "Eight, the twenty ten final, Spain against the Netherlands, eighty four thousand.",
+      "show": "Eight. The 2010 final, Spain against the Netherlands. 84,000.",
+      "image_queries": [
+        "Soccer City stadium 2010 World Cup",
+        "FNB Stadium Johannesburg"
+      ],
+      "must": [
+        "soccer city",
+        "fnb"
+      ],
+      "exclude": [
+        "drawing",
+        "earth observatory",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "nasa",
+        "painting",
+        "satellite",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "crowd",
+        "fans",
+        "supporters",
+        "stadium",
+        "full"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Argentina vs France",
+      "country": "2022 FINAL · LUSAIL",
+      "stat": "88,966",
+      "say": "Seven, the twenty twenty two final, Messi against Mbappe, almost eighty nine thousand.",
+      "show": "Seven. The 2022 final, Messi against Mbappé. Almost 89,000.",
+      "image_queries": [
+        "Lusail Stadium",
+        "Lusail Stadium 2022 World Cup final"
+      ],
+      "must": [
+        "lusail"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "crowd",
+        "fans",
+        "supporters",
+        "stadium",
+        "full"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Brazil vs Italy",
+      "country": "1994 FINAL · ROSE BOWL",
+      "stat": "94,194",
+      "say": "Six, the nineteen ninety four final at the Rose Bowl, ninety four thousand.",
+      "show": "Six. The 1994 final at the Rose Bowl. 94,000.",
+      "image_queries": [
+        "Rose Bowl stadium Pasadena",
+        "Rose Bowl"
+      ],
+      "must": [
+        "rose bowl"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "crowd",
+        "fans",
+        "supporters",
+        "stadium",
+        "full"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Argentina vs Belgium",
+      "country": "1982 OPENER · CAMP NOU",
+      "stat": "95,500",
+      "say": "Five, Argentina against Belgium, ninety five thousand at the Camp Nou.",
+      "show": "Five. Argentina against Belgium. 95,000 at the Camp Nou.",
+      "image_queries": [
+        "Camp Nou crowd",
+        "Camp Nou"
+      ],
+      "must": [
+        "camp nou"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "crowd",
+        "fans",
+        "supporters",
+        "stadium",
+        "full"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "England vs France",
+      "country": "WEMBLEY · WORLD CUP 1966",
+      "stat": "98,270",
+      "say": "Four, England against France, ninety eight thousand at Wembley.",
+      "show": "Four. England against France. 98,000 at Wembley.",
+      "image_queries": [
+        "old Wembley Stadium",
+        "Wembley Stadium 1966"
+      ],
+      "must": [
+        "wembley"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "crowd",
+        "fans",
+        "supporters",
+        "stadium",
+        "full"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Mexico vs Belgium",
+      "country": "AZTECA · WORLD CUP 1970",
+      "stat": "108,192",
+      "say": "Three, Mexico against Belgium, one hundred eight thousand at the Azteca.",
+      "show": "Three. Mexico against Belgium. 108,000 at the Azteca.",
+      "image_queries": [
+        "Estadio Azteca crowd",
+        "Estadio Azteca"
+      ],
+      "must": [
+        "azteca"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "crowd",
+        "fans",
+        "supporters",
+        "stadium",
+        "full"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Argentina vs West Germany",
+      "country": "1986 FINAL · AZTECA",
+      "stat": "114,600",
+      "say": "Two, the nineteen eighty six final, Maradona's final, one hundred fourteen thousand.",
+      "show": "Two. The 1986 final, Maradona's final. 114,000.",
+      "image_queries": [
+        "Diego Maradona 1986",
+        "Maradona World Cup 1986"
+      ],
+      "must": [
+        "maradona"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "1986",
+        "trophy",
+        "world cup"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Brazil vs Uruguay",
+      "country": "1950 · MARACANÃ",
+      "stat": "173,850",
+      "say": "Number one, Brazil against Uruguay at the Maracana, one hundred seventy three thousand people.",
+      "show": "Number one. Brazil against Uruguay at the Maracanã. 173,000 people.",
+      "image_queries": [
+        "Maracanã stadium crowd",
+        "Estádio do Maracanã"
+      ],
+      "must": [
+        "maracan"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "crowd",
+        "fans",
+        "supporters",
+        "stadium",
+        "full"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [],
+    "must": [],
+    "photos": [
+      "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+    ]
+  },
+  "fallback_photos": [
+    "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+  ],
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "prefer": [
+    "crowd",
+    "fans",
+    "supporters",
+    "stadium",
+    "full"
+  ]
+}

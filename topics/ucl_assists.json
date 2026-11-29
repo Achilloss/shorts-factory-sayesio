@@ -1,0 +1,376 @@
+{
+  "slug": "ucl_assists",
+  "title": "Top 10 Most Assists in Champions League History",
+  "short_title": "TOP 10 MOST UCL ASSISTS",
+  "hook_title": "Most UCL Assists",
+  "data_as_of": "Wikipedia 'UEFA Champions League records and statistics' (assists) as of 2026-11-29. Mbappé, Raúl and Benzema tied on 27.",
+  "hashtags": [
+    "#football",
+    "#championsleague",
+    "#ucl",
+    "#giggs",
+    "#ronaldo",
+    "#messi",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "The Champions League assist king is not Messi, and not Ronaldo. Can you guess who it is?",
+    "show": "The Champions League assist king is not Messi, and not Ronaldo. Can you guess who it is?",
+    "image_queries": [
+      "Ryan Giggs Manchester United",
+      "Ryan Giggs"
+    ],
+    "must": [
+      "giggs"
+    ],
+    "exclude": [
+      "statue",
+      "estátua",
+      "estatua",
+      "wax",
+      "museu",
+      "mural",
+      "graffiti",
+      "painting",
+      "drawing"
+    ],
+    "prefer": [
+      "champions league",
+      "ucl",
+      "uefa"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Kylian Mbappé",
+      "country": "FRANCE",
+      "stat": "27 ASSISTS",
+      "say": "Number ten, Kylian Mbappe, twenty seven assists, level with Raul and Benzema.",
+      "show": "Number ten. Kylian Mbappé. 27 assists, level with Raúl and Benzema.",
+      "image_queries": [
+        "Kylian Mbappé Real Madrid",
+        "Kylian Mbappé"
+      ],
+      "must": [
+        "mbapp"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Kevin De Bruyne",
+      "country": "BELGIUM",
+      "stat": "28 ASSISTS",
+      "say": "Nine, Kevin De Bruyne, twenty eight assists.",
+      "show": "Nine. Kevin De Bruyne. 28 assists.",
+      "image_queries": [
+        "Kevin De Bruyne Manchester City",
+        "Kevin De Bruyne"
+      ],
+      "must": [
+        "bruyne"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Neymar",
+      "country": "BRAZIL",
+      "stat": "30 ASSISTS",
+      "say": "Eight, Neymar, thirty assists in only eighty one games.",
+      "show": "Eight. Neymar. 30 assists in only 81 games.",
+      "image_queries": [
+        "Neymar Barcelona",
+        "Neymar"
+      ],
+      "must": [
+        "neymar"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Xavi",
+      "country": "SPAIN",
+      "stat": "31 ASSISTS",
+      "say": "Seven, Xavi, thirty one assists for Barcelona.",
+      "show": "Seven. Xavi. 31 assists for Barcelona.",
+      "image_queries": [
+        "Xavi Hernández Barcelona",
+        "Xavi Hernández"
+      ],
+      "must": [
+        "xavi"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Luís Figo",
+      "country": "PORTUGAL",
+      "stat": "34 ASSISTS",
+      "say": "Six, Luis Figo, thirty four assists.",
+      "show": "Six. Luís Figo. 34 assists.",
+      "image_queries": [
+        "Luís Figo"
+      ],
+      "must": [
+        "figo"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "David Beckham",
+      "country": "ENGLAND",
+      "stat": "36 ASSISTS",
+      "say": "Five, David Beckham, thirty six assists, that right foot.",
+      "show": "Five. David Beckham. 36 assists, that right foot.",
+      "image_queries": [
+        "David Beckham Manchester United",
+        "David Beckham"
+      ],
+      "must": [
+        "beckham"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Ángel Di María",
+      "country": "ARGENTINA",
+      "stat": "38 ASSISTS",
+      "say": "Four, Angel Di Maria, thirty eight assists.",
+      "show": "Four. Ángel Di María. 38 assists.",
+      "image_queries": [
+        "Ángel Di María"
+      ],
+      "must": [
+        "di maría",
+        "di maria"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Lionel Messi",
+      "country": "ARGENTINA",
+      "stat": "39 ASSISTS",
+      "say": "Three, Lionel Messi, thirty nine assists.",
+      "show": "Three. Lionel Messi. 39 assists.",
+      "image_queries": [
+        "Lionel Messi Barcelona",
+        "Lionel Messi"
+      ],
+      "must": [
+        "messi"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Cristiano Ronaldo",
+      "country": "PORTUGAL",
+      "stat": "40 ASSISTS",
+      "say": "Two, Cristiano Ronaldo, forty assists.",
+      "show": "Two. Cristiano Ronaldo. 40 assists.",
+      "image_queries": [
+        "Cristiano Ronaldo Real Madrid",
+        "Cristiano Ronaldo"
+      ],
+      "must": [
+        "cristiano"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Ryan Giggs",
+      "country": "WALES",
+      "stat": "41 ASSISTS",
+      "say": "Number one, Ryan Giggs, forty one assists, all for Manchester United.",
+      "show": "Number one. Ryan Giggs. 41 assists, all for Manchester United.",
+      "image_queries": [
+        "Ryan Giggs Manchester United",
+        "Ryan Giggs"
+      ],
+      "must": [
+        "giggs"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [],
+    "must": [],
+    "photos": [
+      "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+    ]
+  },
+  "fallback_photos": [
+    "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+  ],
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "prefer": [
+    "champions league",
+    "ucl",
+    "uefa"
+  ]
+}

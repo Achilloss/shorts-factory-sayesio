@@ -1,0 +1,423 @@
+{
+  "slug": "ballon_dor_wins",
+  "title": "Top 10 Players With the Most Ballon d'Or Wins",
+  "short_title": "TOP 10 MOST BALLON D'OR WINS",
+  "hook_title": "Most Ballon d'Or Wins",
+  "data_as_of": "Wikipedia 'Ballon d'Or' (wins by player) as of 2026-11-29.",
+  "hashtags": [
+    "#football",
+    "#ballondor",
+    "#messi",
+    "#ronaldo",
+    "#cruyff",
+    "#legend",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "Football's most famous individual award. Who has won the Ballon d'Or the most?",
+    "show": "Football's most famous individual award. Who has won the Ballon d'Or the most?",
+    "image_queries": [
+      "Lionel Messi Ballon d'Or",
+      "Messi Ballon d'Or trophy"
+    ],
+    "must": [
+      "messi"
+    ],
+    "exclude": [
+      "statue",
+      "estátua",
+      "estatua",
+      "wax",
+      "museu",
+      "mural",
+      "graffiti",
+      "painting",
+      "drawing"
+    ],
+    "prefer": [
+      "ballon d'or",
+      "ballon d’or",
+      "ballon",
+      "golden ball",
+      "award",
+      "trophy",
+      "gala"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Karl-Heinz Rummenigge",
+      "country": "WEST GERMANY",
+      "stat": "2 BALLON D'OR",
+      "say": "Number ten, Karl Heinz Rummenigge, two Ballon d'Or wins, in nineteen eighty and eighty one.",
+      "show": "Number ten. Karl-Heinz Rummenigge. Two Ballon d'Or wins, in 1980 and 1981.",
+      "image_queries": [
+        "Karl-Heinz Rummenigge"
+      ],
+      "must": [
+        "rummenigge"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "ballon d'or",
+        "ballon d’or",
+        "ballon",
+        "golden ball",
+        "award",
+        "trophy",
+        "gala"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Kevin Keegan",
+      "country": "ENGLAND",
+      "stat": "2 BALLON D'OR",
+      "say": "Nine, Kevin Keegan, two wins, with Hamburg.",
+      "show": "Nine. Kevin Keegan. Two wins, with Hamburg.",
+      "image_queries": [
+        "Kevin Keegan"
+      ],
+      "must": [
+        "keegan"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "ballon d'or",
+        "ballon d’or",
+        "ballon",
+        "golden ball",
+        "award",
+        "trophy",
+        "gala"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Alfredo Di Stéfano",
+      "country": "SPAIN",
+      "stat": "2 BALLON D'OR",
+      "say": "Eight, Alfredo Di Stefano, two wins, the Real Madrid legend.",
+      "show": "Eight. Alfredo Di Stéfano. Two wins, the Real Madrid legend.",
+      "image_queries": [
+        "Alfredo Di Stéfano"
+      ],
+      "must": [
+        "stéfano",
+        "stefano"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "ballon d'or",
+        "ballon d’or",
+        "ballon",
+        "golden ball",
+        "award",
+        "trophy",
+        "gala"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Ronaldo Nazário",
+      "country": "BRAZIL",
+      "stat": "2 BALLON D'OR",
+      "say": "Seven, Ronaldo the Phenomenon, two wins, nineteen ninety seven and twenty oh two.",
+      "show": "Seven. Ronaldo the Phenomenon. Two wins, 1997 and 2002.",
+      "image_queries": [
+        "Ronaldo Nazário",
+        "Ronaldo Luís Nazário de Lima"
+      ],
+      "must": [
+        "nazário",
+        "nazario",
+        "ronaldo lu"
+      ],
+      "exclude": [
+        "cristiano",
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "ballon d'or",
+        "ballon d’or",
+        "ballon",
+        "golden ball",
+        "award",
+        "trophy",
+        "gala"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Franz Beckenbauer",
+      "country": "WEST GERMANY",
+      "stat": "2 BALLON D'OR",
+      "say": "Six, Franz Beckenbauer, two wins, the Kaiser.",
+      "show": "Six. Franz Beckenbauer. Two wins, the Kaiser.",
+      "image_queries": [
+        "Franz Beckenbauer"
+      ],
+      "must": [
+        "beckenbauer"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "ballon d'or",
+        "ballon d’or",
+        "ballon",
+        "golden ball",
+        "award",
+        "trophy",
+        "gala"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Marco van Basten",
+      "country": "NETHERLANDS",
+      "stat": "3 BALLON D'OR",
+      "say": "Five, Marco van Basten, three Ballon d'Or wins.",
+      "show": "Five. Marco van Basten. Three Ballon d'Or wins.",
+      "image_queries": [
+        "Marco van Basten"
+      ],
+      "must": [
+        "basten"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "ballon d'or",
+        "ballon d’or",
+        "ballon",
+        "golden ball",
+        "award",
+        "trophy",
+        "gala"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Johan Cruyff",
+      "country": "NETHERLANDS",
+      "stat": "3 BALLON D'OR",
+      "say": "Four, Johan Cruyff, three wins, in the nineteen seventies.",
+      "show": "Four. Johan Cruyff. Three wins, in the 1970s.",
+      "image_queries": [
+        "Johan Cruyff"
+      ],
+      "must": [
+        "cruijff",
+        "cruyff"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "ballon d'or",
+        "ballon d’or",
+        "ballon",
+        "golden ball",
+        "award",
+        "trophy",
+        "gala"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Michel Platini",
+      "country": "FRANCE",
+      "stat": "3 BALLON D'OR",
+      "say": "Three, Michel Platini, three in a row, from eighty three to eighty five.",
+      "show": "Three. Michel Platini. Three in a row, from '83 to '85.",
+      "image_queries": [
+        "Michel Platini"
+      ],
+      "must": [
+        "platini"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "ballon d'or",
+        "ballon d’or",
+        "ballon",
+        "golden ball",
+        "award",
+        "trophy",
+        "gala"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Cristiano Ronaldo",
+      "country": "PORTUGAL",
+      "stat": "5 BALLON D'OR",
+      "say": "Two, Cristiano Ronaldo, five Ballon d'Or wins.",
+      "show": "Two. Cristiano Ronaldo. Five Ballon d'Or wins.",
+      "image_queries": [
+        "Cristiano Ronaldo Ballon d'Or",
+        "Cristiano Ronaldo"
+      ],
+      "must": [
+        "cristiano"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "ballon d'or",
+        "ballon d’or",
+        "ballon",
+        "golden ball",
+        "award",
+        "trophy",
+        "gala"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Lionel Messi",
+      "country": "ARGENTINA",
+      "stat": "8 BALLON D'OR",
+      "say": "Number one, Lionel Messi, eight Ballon d'Or wins. Nobody else has more than five.",
+      "show": "Number one. Lionel Messi. Eight Ballon d'Or wins. Nobody else has more than five.",
+      "image_queries": [
+        "Lionel Messi Ballon d'Or",
+        "Lionel Messi"
+      ],
+      "must": [
+        "messi"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "ballon d'or",
+        "ballon d’or",
+        "ballon",
+        "golden ball",
+        "award",
+        "trophy",
+        "gala"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [],
+    "must": [],
+    "photos": [
+      "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+    ]
+  },
+  "fallback_photos": [
+    "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+  ],
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "prefer": [
+    "ballon d'or",
+    "ballon d’or",
+    "ballon",
+    "golden ball",
+    "award",
+    "trophy",
+    "gala"
+  ]
+}

@@ -51,7 +51,7 @@ def _search(query, limit=25):
     return sorted(pages.values(), key=lambda x: x.get("index", 99))
 
 
-def _candidate(page, must, exclude=()):
+def _candidate(page, must, exclude=(), prefer=()):
     info = (page.get("imageinfo") or [{}])[0]
     meta = info.get("extmetadata") or {}
     title = page.get("title", "")
@@ -69,12 +69,13 @@ def _candidate(page, must, exclude=()):
     if any(x.lower() in blob for x in exclude):
         return None
     score = (3 if h >= w else 0) + min(w, 3000) / 1000 - (2 if w / h > 2 else 0)
+    score += 6 * sum(1 for p in prefer if p.lower() in blob)   # e.g. gala / award / ballon d'or
     return dict(score=score, url=info["url"], title=title, license=lic,
                 artist=_strip((meta.get("Artist") or {}).get("value"))[:80] or "Unknown",
                 page=info.get("descriptionurl", ""), w=w, h=h)
 
 
-def fetch(queries, must, want=2, exclude=()):
+def fetch(queries, must, want=2, exclude=(), prefer=()):
     """Return up to `want` dicts: {path, credit, ...}. Never raises on empty results."""
     found, seen = [], set()
     for q in queries:
@@ -83,7 +84,7 @@ def fetch(queries, must, want=2, exclude=()):
         except Exception as e:  # network hiccup: keep going with what we have
             print(f"  ! search failed for {q!r}: {e}")
             continue
-        cands = [c for c in (_candidate(p, must, exclude) for p in pages) if c]
+        cands = [c for c in (_candidate(p, must, exclude, prefer) for p in pages) if c]
         cands.sort(key=lambda c: -c["score"])
         for c in cands[:4]:                 # at most 4 download attempts per query
             if c["url"] in seen:

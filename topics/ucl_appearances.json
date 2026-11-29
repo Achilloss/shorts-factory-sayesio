@@ -1,0 +1,379 @@
+{
+  "slug": "ucl_appearances",
+  "title": "Top 10 Most Appearances in Champions League History",
+  "short_title": "TOP 10 MOST UCL APPEARANCES",
+  "hook_title": "Most UCL Appearances",
+  "data_as_of": "Wikipedia 'UEFA Champions League records and statistics' (appearances) as of 2026-11-29. Modrić, Ramos and Raúl tied on 142.",
+  "hashtags": [
+    "#football",
+    "#championsleague",
+    "#ucl",
+    "#ronaldo",
+    "#messi",
+    "#casillas",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "Who has played the most Champions League games? Number one is out on his own.",
+    "show": "Who has played the most Champions League games? Number one is out on his own.",
+    "image_queries": [
+      "Cristiano Ronaldo Real Madrid Champions League",
+      "Cristiano Ronaldo Real Madrid"
+    ],
+    "must": [
+      "cristiano"
+    ],
+    "exclude": [
+      "statue",
+      "estátua",
+      "estatua",
+      "wax",
+      "museu",
+      "mural",
+      "graffiti",
+      "painting",
+      "drawing"
+    ],
+    "prefer": [
+      "champions league",
+      "ucl",
+      "uefa"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Luka Modrić",
+      "country": "CROATIA",
+      "stat": "142 GAMES",
+      "say": "Number ten, Luka Modric, one hundred forty two games, level with Ramos and Raul.",
+      "show": "Number ten. Luka Modrić. 142 games, level with Ramos and Raúl.",
+      "image_queries": [
+        "Luka Modrić Real Madrid",
+        "Luka Modrić"
+      ],
+      "must": [
+        "modri"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Robert Lewandowski",
+      "country": "POLAND",
+      "stat": "144 GAMES",
+      "say": "Nine, Robert Lewandowski, one hundred forty four games.",
+      "show": "Nine. Robert Lewandowski. 144 games.",
+      "image_queries": [
+        "Robert Lewandowski Bayern",
+        "Robert Lewandowski"
+      ],
+      "must": [
+        "lewandowski"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Toni Kroos",
+      "country": "GERMANY",
+      "stat": "151 GAMES",
+      "say": "Eight, Toni Kroos, one hundred fifty one games.",
+      "show": "Eight. Toni Kroos. 151 games.",
+      "image_queries": [
+        "Toni Kroos Real Madrid",
+        "Toni Kroos"
+      ],
+      "must": [
+        "kroos"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Xavi",
+      "country": "SPAIN",
+      "stat": "151 GAMES",
+      "say": "Seven, Xavi, also one hundred fifty one, all for Barcelona.",
+      "show": "Seven. Xavi. Also 151, all for Barcelona.",
+      "image_queries": [
+        "Xavi Hernández Barcelona",
+        "Xavi Hernández"
+      ],
+      "must": [
+        "xavi"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Karim Benzema",
+      "country": "FRANCE",
+      "stat": "152 GAMES",
+      "say": "Six, Karim Benzema, one hundred fifty two games.",
+      "show": "Six. Karim Benzema. 152 games.",
+      "image_queries": [
+        "Karim Benzema Real Madrid",
+        "Karim Benzema"
+      ],
+      "must": [
+        "benzema"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Thomas Müller",
+      "country": "GERMANY",
+      "stat": "163 GAMES",
+      "say": "Five, Thomas Muller, one hundred sixty three, all for Bayern.",
+      "show": "Five. Thomas Müller. 163, all for Bayern.",
+      "image_queries": [
+        "Thomas Müller Bayern",
+        "Thomas Müller"
+      ],
+      "must": [
+        "müller",
+        "muller"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "gerd",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Lionel Messi",
+      "country": "ARGENTINA",
+      "stat": "163 GAMES",
+      "say": "Four, Lionel Messi, also one hundred sixty three.",
+      "show": "Four. Lionel Messi. Also 163.",
+      "image_queries": [
+        "Lionel Messi Barcelona",
+        "Lionel Messi"
+      ],
+      "must": [
+        "messi"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Manuel Neuer",
+      "country": "GERMANY",
+      "stat": "164 GAMES",
+      "say": "Three, Manuel Neuer, one hundred sixty four, and still going.",
+      "show": "Three. Manuel Neuer. 164, and still going.",
+      "image_queries": [
+        "Manuel Neuer Bayern",
+        "Manuel Neuer"
+      ],
+      "must": [
+        "neuer"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Iker Casillas",
+      "country": "SPAIN",
+      "stat": "177 GAMES",
+      "say": "Two, Iker Casillas, one hundred seventy seven games in goal.",
+      "show": "Two. Iker Casillas. 177 games in goal.",
+      "image_queries": [
+        "Iker Casillas Real Madrid",
+        "Iker Casillas"
+      ],
+      "must": [
+        "casillas"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Cristiano Ronaldo",
+      "country": "PORTUGAL",
+      "stat": "183 GAMES",
+      "say": "Number one, Cristiano Ronaldo, one hundred eighty three Champions League games.",
+      "show": "Number one. Cristiano Ronaldo. 183 Champions League games.",
+      "image_queries": [
+        "Cristiano Ronaldo Real Madrid Champions League",
+        "Cristiano Ronaldo Real Madrid"
+      ],
+      "must": [
+        "cristiano"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "champions league",
+        "ucl",
+        "uefa"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [],
+    "must": [],
+    "photos": [
+      "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+    ]
+  },
+  "fallback_photos": [
+    "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+  ],
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "prefer": [
+    "champions league",
+    "ucl",
+    "uefa"
+  ]
+}

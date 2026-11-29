@@ -1,0 +1,413 @@
+{
+  "slug": "ucl_titles_player",
+  "title": "Top 10 Players With the Most Champions League Titles",
+  "short_title": "TOP 10 MOST UCL TITLES",
+  "hook_title": "Most UCL Titles (Players)",
+  "data_as_of": "Wikipedia 'UEFA Champions League records and statistics' (most titles as a player) as of 2026-11-29. Several more players also have 5.",
+  "hashtags": [
+    "#football",
+    "#championsleague",
+    "#ucl",
+    "#modric",
+    "#kroos",
+    "#realmadrid",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "Winning the Champions League once is a dream. These players won it five or six times.",
+    "show": "Winning the Champions League once is a dream. These players won it five or six times.",
+    "image_queries": [
+      "Luka Modrić Champions League trophy",
+      "Luka Modrić Real Madrid"
+    ],
+    "must": [
+      "modri"
+    ],
+    "exclude": [
+      "statue",
+      "estátua",
+      "estatua",
+      "wax",
+      "museu",
+      "mural",
+      "graffiti",
+      "painting",
+      "drawing"
+    ],
+    "prefer": [
+      "trophy",
+      "champions league",
+      "celebrat",
+      "final",
+      "cup",
+      "parade"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Cristiano Ronaldo",
+      "country": "PORTUGAL",
+      "stat": "5 TITLES",
+      "say": "Number ten, Cristiano Ronaldo, five titles, one with United, four with Real Madrid.",
+      "show": "Number ten. Cristiano Ronaldo. Five titles, one with United, four with Real Madrid.",
+      "image_queries": [
+        "Cristiano Ronaldo Champions League trophy",
+        "Cristiano Ronaldo Real Madrid"
+      ],
+      "must": [
+        "cristiano"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "trophy",
+        "champions league",
+        "celebrat",
+        "final",
+        "cup",
+        "parade"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Gareth Bale",
+      "country": "WALES",
+      "stat": "5 TITLES",
+      "say": "Nine, Gareth Bale, five titles, and that bicycle kick in Kyiv.",
+      "show": "Nine. Gareth Bale. Five titles, and that bicycle kick in Kyiv.",
+      "image_queries": [
+        "Gareth Bale Real Madrid",
+        "Gareth Bale"
+      ],
+      "must": [
+        "bale"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "trophy",
+        "champions league",
+        "celebrat",
+        "final",
+        "cup",
+        "parade"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Karim Benzema",
+      "country": "FRANCE",
+      "stat": "5 TITLES",
+      "say": "Eight, Karim Benzema, five titles with Real Madrid.",
+      "show": "Eight. Karim Benzema. Five titles with Real Madrid.",
+      "image_queries": [
+        "Karim Benzema Real Madrid",
+        "Karim Benzema"
+      ],
+      "must": [
+        "benzema"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "trophy",
+        "champions league",
+        "celebrat",
+        "final",
+        "cup",
+        "parade"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Paolo Maldini",
+      "country": "ITALY",
+      "stat": "5 TITLES",
+      "say": "Seven, Paolo Maldini, five titles, all with Milan.",
+      "show": "Seven. Paolo Maldini. Five titles, all with Milan.",
+      "image_queries": [
+        "Paolo Maldini Milan",
+        "Paolo Maldini"
+      ],
+      "must": [
+        "maldini"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "trophy",
+        "champions league",
+        "celebrat",
+        "final",
+        "cup",
+        "parade"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Alfredo Di Stéfano",
+      "country": "SPAIN",
+      "stat": "5 TITLES",
+      "say": "Six, Alfredo Di Stefano, five in a row, from nineteen fifty six.",
+      "show": "Six. Alfredo Di Stéfano. Five in a row, from 1956.",
+      "image_queries": [
+        "Alfredo Di Stéfano"
+      ],
+      "must": [
+        "stéfano",
+        "stefano"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "trophy",
+        "champions league",
+        "celebrat",
+        "final",
+        "cup",
+        "parade"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Nacho",
+      "country": "SPAIN",
+      "stat": "6 TITLES",
+      "say": "Five, Nacho, six titles with Real Madrid.",
+      "show": "Five. Nacho. Six titles with Real Madrid.",
+      "image_queries": [
+        "Nacho Fernández Real Madrid",
+        "Nacho Fernández"
+      ],
+      "must": [
+        "nacho"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "trophy",
+        "champions league",
+        "celebrat",
+        "final",
+        "cup",
+        "parade"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Dani Carvajal",
+      "country": "SPAIN",
+      "stat": "6 TITLES",
+      "say": "Four, Dani Carvajal, six titles.",
+      "show": "Four. Dani Carvajal. Six titles.",
+      "image_queries": [
+        "Dani Carvajal Real Madrid",
+        "Dani Carvajal"
+      ],
+      "must": [
+        "carvajal"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "trophy",
+        "champions league",
+        "celebrat",
+        "final",
+        "cup",
+        "parade"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Toni Kroos",
+      "country": "GERMANY",
+      "stat": "6 TITLES",
+      "say": "Three, Toni Kroos, six titles, one with Bayern, five with Real Madrid.",
+      "show": "Three. Toni Kroos. Six titles, one with Bayern, five with Real Madrid.",
+      "image_queries": [
+        "Toni Kroos Champions League",
+        "Toni Kroos Real Madrid"
+      ],
+      "must": [
+        "kroos"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "trophy",
+        "champions league",
+        "celebrat",
+        "final",
+        "cup",
+        "parade"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Luka Modrić",
+      "country": "CROATIA",
+      "stat": "6 TITLES",
+      "say": "Two, Luka Modric, six titles with Real Madrid.",
+      "show": "Two. Luka Modrić. Six titles with Real Madrid.",
+      "image_queries": [
+        "Luka Modrić Champions League trophy",
+        "Luka Modrić Real Madrid"
+      ],
+      "must": [
+        "modri"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "trophy",
+        "champions league",
+        "celebrat",
+        "final",
+        "cup",
+        "parade"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Paco Gento",
+      "country": "SPAIN",
+      "stat": "6 TITLES",
+      "say": "Number one, Paco Gento, the first player ever to win six European Cups.",
+      "show": "Number one. Paco Gento. The first player ever to win six European Cups.",
+      "image_queries": [
+        "Paco Gento",
+        "Francisco Gento"
+      ],
+      "must": [
+        "gento"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "trophy",
+        "champions league",
+        "celebrat",
+        "final",
+        "cup",
+        "parade"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [],
+    "must": [],
+    "photos": [
+      "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+    ]
+  },
+  "fallback_photos": [
+    "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+  ],
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "prefer": [
+    "trophy",
+    "champions league",
+    "celebrat",
+    "final",
+    "cup",
+    "parade"
+  ]
+}

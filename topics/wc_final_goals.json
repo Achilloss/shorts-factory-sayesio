@@ -1,0 +1,388 @@
+{
+  "slug": "wc_final_goals",
+  "title": "Top 10 Most Goals in World Cup Finals",
+  "short_title": "TOP 10 MOST WORLD CUP FINAL GOALS",
+  "hook_title": "Most Goals in World Cup Finals",
+  "data_as_of": "Wikipedia 'FIFA World Cup records and statistics' (most goals in final matches: Mbappé 4; Vavá, Pelé, Hurst, Zidane 3) as of 2026-11-29. Several players have 2; five famous ones shown.",
+  "hashtags": [
+    "#football",
+    "#worldcup",
+    "#mbappe",
+    "#pele",
+    "#zidane",
+    "#final",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "Scoring in a World Cup final is the dream. Number one has done it four times.",
+    "show": "Scoring in a World Cup final is the dream. Number one has done it four times.",
+    "image_queries": [
+      "Kylian Mbappé France World Cup",
+      "Kylian Mbappé"
+    ],
+    "must": [
+      "mbapp"
+    ],
+    "exclude": [
+      "statue",
+      "estátua",
+      "estatua",
+      "wax",
+      "museu",
+      "mural",
+      "graffiti",
+      "painting",
+      "drawing"
+    ],
+    "prefer": [
+      "final",
+      "trophy",
+      "world cup",
+      "celebrat"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Paul Breitner",
+      "country": "WEST GERMANY",
+      "stat": "2 FINAL GOALS",
+      "say": "Number ten, Paul Breitner, scored in two different finals.",
+      "show": "Number ten. Paul Breitner. Scored in two different finals.",
+      "image_queries": [
+        "Paul Breitner"
+      ],
+      "must": [
+        "breitner"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "final",
+        "trophy",
+        "world cup",
+        "celebrat"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Helmut Rahn",
+      "country": "WEST GERMANY",
+      "stat": "2 FINAL GOALS",
+      "say": "Nine, Helmut Rahn, two goals, including the winner in nineteen fifty four.",
+      "show": "Nine. Helmut Rahn. Two goals, including the winner in 1954.",
+      "image_queries": [
+        "Helmut Rahn"
+      ],
+      "must": [
+        "rahn"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "final",
+        "trophy",
+        "world cup",
+        "celebrat"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Mario Kempes",
+      "country": "ARGENTINA",
+      "stat": "2 FINAL GOALS",
+      "say": "Eight, Mario Kempes, two goals to win the nineteen seventy eight final.",
+      "show": "Eight. Mario Kempes. Two goals to win the 1978 final.",
+      "image_queries": [
+        "Mario Kempes"
+      ],
+      "must": [
+        "kempes"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "final",
+        "trophy",
+        "world cup",
+        "celebrat"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Ronaldo Nazário",
+      "country": "BRAZIL",
+      "stat": "2 FINAL GOALS",
+      "say": "Seven, Ronaldo, both goals in the twenty oh two final.",
+      "show": "Seven. Ronaldo. Both goals in the 2002 final.",
+      "image_queries": [
+        "Ronaldo Nazário",
+        "Ronaldo Luís Nazário de Lima"
+      ],
+      "must": [
+        "nazário",
+        "nazario",
+        "ronaldo lu"
+      ],
+      "exclude": [
+        "cristiano",
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "final",
+        "trophy",
+        "world cup",
+        "celebrat"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Lionel Messi",
+      "country": "ARGENTINA",
+      "stat": "2 FINAL GOALS",
+      "say": "Six, Lionel Messi, two goals in the twenty twenty two final, and the trophy.",
+      "show": "Six. Lionel Messi. Two goals in the 2022 final, and the trophy.",
+      "image_queries": [
+        "Lionel Messi World Cup trophy",
+        "Lionel Messi Argentina"
+      ],
+      "must": [
+        "messi"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "final",
+        "trophy",
+        "world cup",
+        "celebrat"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Zinedine Zidane",
+      "country": "FRANCE",
+      "stat": "3 FINAL GOALS",
+      "say": "Five, Zinedine Zidane, two headers in nineteen ninety eight, and a penalty in twenty oh six.",
+      "show": "Five. Zinedine Zidane. Two headers in 1998, and a penalty in 2006.",
+      "image_queries": [
+        "Zinedine Zidane"
+      ],
+      "must": [
+        "zidane"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "final",
+        "trophy",
+        "world cup",
+        "celebrat"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Geoff Hurst",
+      "country": "ENGLAND",
+      "stat": "3 FINAL GOALS",
+      "say": "Four, Geoff Hurst, a hat trick in the nineteen sixty six final.",
+      "show": "Four. Geoff Hurst. A hat-trick in the 1966 final.",
+      "image_queries": [
+        "Geoff Hurst"
+      ],
+      "must": [
+        "hurst"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "final",
+        "trophy",
+        "world cup",
+        "celebrat"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Pelé",
+      "country": "BRAZIL",
+      "stat": "3 FINAL GOALS",
+      "say": "Three, Pele, scored in two finals, twelve years apart.",
+      "show": "Three. Pelé. Scored in two finals, twelve years apart.",
+      "image_queries": [
+        "Pelé 1970",
+        "Pelé Brazil"
+      ],
+      "must": [
+        "pel"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "final",
+        "trophy",
+        "world cup",
+        "celebrat"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Vavá",
+      "country": "BRAZIL",
+      "stat": "3 FINAL GOALS",
+      "say": "Two, Vava, scored in the nineteen fifty eight and sixty two finals.",
+      "show": "Two. Vavá. Scored in the 1958 and 1962 finals.",
+      "image_queries": [
+        "Vavá Brazil",
+        "Vavá"
+      ],
+      "must": [
+        "vavá",
+        "vava"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "final",
+        "trophy",
+        "world cup",
+        "celebrat"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Kylian Mbappé",
+      "country": "FRANCE",
+      "stat": "4 FINAL GOALS",
+      "say": "Number one, Kylian Mbappe, four goals in World Cup finals, including a hat trick.",
+      "show": "Number one. Kylian Mbappé. Four goals in World Cup finals, including a hat-trick.",
+      "image_queries": [
+        "Kylian Mbappé France World Cup",
+        "Kylian Mbappé"
+      ],
+      "must": [
+        "mbapp"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "final",
+        "trophy",
+        "world cup",
+        "celebrat"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [],
+    "must": [],
+    "photos": [
+      "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+    ]
+  },
+  "fallback_photos": [
+    "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+  ],
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "prefer": [
+    "final",
+    "trophy",
+    "world cup",
+    "celebrat"
+  ]
+}

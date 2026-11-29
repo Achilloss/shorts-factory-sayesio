@@ -1,0 +1,513 @@
+{
+  "slug": "instagram_followers",
+  "title": "Top 10 Most-Followed Footballers on Instagram",
+  "short_title": "TOP 10 MOST-FOLLOWED FOOTBALLERS",
+  "hook_title": "Most-Followed on Instagram",
+  "data_as_of": "Wikipedia 'List of most-followed Instagram accounts' (Ronaldo 681M, Messi 517M, Neymar 241M, Mbappé 137M, Beckham 87.5M) as of 2026-11-29; #6-10 approximate from 2026 rankings (FootballPickr, Sportsmonkie).",
+  "hashtags": [
+    "#football",
+    "#instagram",
+    "#ronaldo",
+    "#messi",
+    "#neymar",
+    "#beckham",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "Number one has more followers than any other person on Instagram. Can you guess who?",
+    "show": "Number one has more followers than any other person on Instagram. Can you guess who?",
+    "image_queries": [
+      "Cristiano Ronaldo event",
+      "Cristiano Ronaldo award ceremony"
+    ],
+    "must": [
+      "cristiano"
+    ],
+    "exclude": [
+      "statue",
+      "estátua",
+      "estatua",
+      "wax",
+      "museu",
+      "mural",
+      "graffiti",
+      "painting",
+      "drawing"
+    ],
+    "prefer": [
+      "gala",
+      "award",
+      "ceremony",
+      "red carpet",
+      "premiere",
+      "event",
+      "suit",
+      "presentation",
+      "press conference",
+      "festival",
+      "party",
+      "visit",
+      "meets",
+      "interview"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Paulo Dybala",
+      "country": "ARGENTINA",
+      "stat": "~45M",
+      "say": "Number ten, Paulo Dybala, about forty five million followers.",
+      "show": "Number ten. Paulo Dybala. About 45 million followers.",
+      "image_queries": [
+        "Paulo Dybala"
+      ],
+      "must": [
+        "dybala"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Mohamed Salah",
+      "country": "EGYPT",
+      "stat": "~57M",
+      "say": "Nine, Mohamed Salah, around fifty seven million.",
+      "show": "Nine. Mohamed Salah. Around 57 million.",
+      "image_queries": [
+        "Mohamed Salah award",
+        "Mohamed Salah"
+      ],
+      "must": [
+        "salah"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Karim Benzema",
+      "country": "FRANCE",
+      "stat": "~60M",
+      "say": "Eight, Karim Benzema, around sixty million.",
+      "show": "Eight. Karim Benzema. Around 60 million.",
+      "image_queries": [
+        "Karim Benzema Ballon d'Or",
+        "Karim Benzema"
+      ],
+      "must": [
+        "benzema"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Vinícius Júnior",
+      "country": "BRAZIL",
+      "stat": "~68M",
+      "say": "Seven, Vinicius Junior, around sixty eight million.",
+      "show": "Seven. Vinícius Júnior. Around 68 million.",
+      "image_queries": [
+        "Vinícius Júnior award",
+        "Vinícius Júnior"
+      ],
+      "must": [
+        "vinícius",
+        "vinicius"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Ronaldinho",
+      "country": "BRAZIL",
+      "stat": "~78M",
+      "say": "Six, Ronaldinho, around seventy eight million, years after retiring.",
+      "show": "Six. Ronaldinho. Around 78 million, years after retiring.",
+      "image_queries": [
+        "Ronaldinho event",
+        "Ronaldinho Gaúcho"
+      ],
+      "must": [
+        "ronaldinho"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "David Beckham",
+      "country": "ENGLAND",
+      "stat": "87.5M",
+      "say": "Five, David Beckham, eighty seven million.",
+      "show": "Five. David Beckham. 87 million.",
+      "image_queries": [
+        "David Beckham premiere",
+        "David Beckham red carpet",
+        "David Beckham"
+      ],
+      "must": [
+        "beckham"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "victoria beckham only",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Kylian Mbappé",
+      "country": "FRANCE",
+      "stat": "137M",
+      "say": "Four, Kylian Mbappe, one hundred thirty seven million.",
+      "show": "Four. Kylian Mbappé. 137 million.",
+      "image_queries": [
+        "Kylian Mbappé event",
+        "Kylian Mbappé"
+      ],
+      "must": [
+        "mbapp"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Neymar",
+      "country": "BRAZIL",
+      "stat": "241M",
+      "say": "Three, Neymar, two hundred forty one million.",
+      "show": "Three. Neymar. 241 million.",
+      "image_queries": [
+        "Neymar event",
+        "Neymar"
+      ],
+      "must": [
+        "neymar"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Lionel Messi",
+      "country": "ARGENTINA",
+      "stat": "517M",
+      "say": "Two, Lionel Messi, five hundred seventeen million.",
+      "show": "Two. Lionel Messi. 517 million.",
+      "image_queries": [
+        "Lionel Messi event",
+        "Lionel Messi award",
+        "Lionel Messi"
+      ],
+      "must": [
+        "messi"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Cristiano Ronaldo",
+      "country": "PORTUGAL",
+      "stat": "681M",
+      "say": "Number one, Cristiano Ronaldo, six hundred eighty one million followers. The most followed person on Instagram.",
+      "show": "Number one. Cristiano Ronaldo. 681 million followers. The most followed person on Instagram.",
+      "image_queries": [
+        "Cristiano Ronaldo event",
+        "Cristiano Ronaldo award ceremony",
+        "Cristiano Ronaldo"
+      ],
+      "must": [
+        "cristiano"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [],
+    "must": [],
+    "photos": [
+      "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+    ]
+  },
+  "fallback_photos": [
+    "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+  ],
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "prefer": [
+    "gala",
+    "award",
+    "ceremony",
+    "red carpet",
+    "premiere",
+    "event",
+    "suit",
+    "presentation",
+    "press conference",
+    "festival",
+    "party",
+    "visit",
+    "meets",
+    "interview"
+  ]
+}

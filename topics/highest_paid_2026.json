@@ -1,0 +1,513 @@
+{
+  "slug": "highest_paid_2026",
+  "title": "Top 10 Highest-Paid Footballers in the World (2026)",
+  "short_title": "TOP 10 HIGHEST-PAID FOOTBALLERS",
+  "hook_title": "Highest-Paid Footballers",
+  "data_as_of": "Forbes 2026 soccer earnings list (pre-tax, salary + endorsements, estimates).",
+  "hashtags": [
+    "#football",
+    "#ronaldo",
+    "#messi",
+    "#mbappe",
+    "#forbes",
+    "#money",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "Who earns the most money in football? Number one makes more than double number two.",
+    "show": "Who earns the most money in football? Number one makes more than double number two.",
+    "image_queries": [
+      "Cristiano Ronaldo award ceremony",
+      "Cristiano Ronaldo event"
+    ],
+    "must": [
+      "cristiano"
+    ],
+    "exclude": [
+      "statue",
+      "estátua",
+      "estatua",
+      "wax",
+      "museu",
+      "mural",
+      "graffiti",
+      "painting",
+      "drawing"
+    ],
+    "prefer": [
+      "gala",
+      "award",
+      "ceremony",
+      "red carpet",
+      "premiere",
+      "event",
+      "suit",
+      "presentation",
+      "press conference",
+      "festival",
+      "party",
+      "visit",
+      "meets",
+      "interview"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Mohamed Salah",
+      "country": "EGYPT",
+      "stat": "$40M / YEAR",
+      "say": "Number ten, Mohamed Salah, forty million dollars a year.",
+      "show": "Number ten. Mohamed Salah. 40 million dollars a year.",
+      "image_queries": [
+        "Mohamed Salah award",
+        "Mohamed Salah"
+      ],
+      "must": [
+        "salah"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Harry Kane",
+      "country": "ENGLAND",
+      "stat": "$44M / YEAR",
+      "say": "Nine, Harry Kane, forty four million dollars.",
+      "show": "Nine. Harry Kane. 44 million dollars.",
+      "image_queries": [
+        "Harry Kane award",
+        "Harry Kane"
+      ],
+      "must": [
+        "kane"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Jude Bellingham",
+      "country": "ENGLAND",
+      "stat": "$45M / YEAR",
+      "say": "Eight, Jude Bellingham, forty five million dollars.",
+      "show": "Eight. Jude Bellingham. 45 million dollars.",
+      "image_queries": [
+        "Jude Bellingham award",
+        "Jude Bellingham"
+      ],
+      "must": [
+        "bellingham"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Sadio Mané",
+      "country": "SENEGAL",
+      "stat": "$54M / YEAR",
+      "say": "Seven, Sadio Mane, fifty four million dollars.",
+      "show": "Seven. Sadio Mané. 54 million dollars.",
+      "image_queries": [
+        "Sadio Mané award",
+        "Sadio Mané"
+      ],
+      "must": [
+        "mané",
+        "mane"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Lamine Yamal",
+      "country": "SPAIN",
+      "stat": "$55M / YEAR",
+      "say": "Six, Lamine Yamal, fifty five million dollars, still a teenager.",
+      "show": "Six. Lamine Yamal. 55 million dollars, still a teenager.",
+      "image_queries": [
+        "Lamine Yamal"
+      ],
+      "must": [
+        "yamal"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Vinícius Júnior",
+      "country": "BRAZIL",
+      "stat": "$76M / YEAR",
+      "say": "Five, Vinicius Junior, seventy six million dollars.",
+      "show": "Five. Vinícius Júnior. 76 million dollars.",
+      "image_queries": [
+        "Vinícius Júnior award",
+        "Vinícius Júnior"
+      ],
+      "must": [
+        "vinícius",
+        "vinicius"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Erling Haaland",
+      "country": "NORWAY",
+      "stat": "$85M / YEAR",
+      "say": "Four, Erling Haaland, eighty five million dollars.",
+      "show": "Four. Erling Haaland. 85 million dollars.",
+      "image_queries": [
+        "Erling Haaland award",
+        "Erling Haaland"
+      ],
+      "must": [
+        "haaland"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Kylian Mbappé",
+      "country": "FRANCE",
+      "stat": "$100M / YEAR",
+      "say": "Three, Kylian Mbappe, one hundred million dollars.",
+      "show": "Three. Kylian Mbappé. 100 million dollars.",
+      "image_queries": [
+        "Kylian Mbappé presentation",
+        "Kylian Mbappé event",
+        "Kylian Mbappé"
+      ],
+      "must": [
+        "mbapp"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Lionel Messi",
+      "country": "ARGENTINA",
+      "stat": "$145M / YEAR",
+      "say": "Two, Lionel Messi, one hundred forty five million dollars.",
+      "show": "Two. Lionel Messi. 145 million dollars.",
+      "image_queries": [
+        "Lionel Messi award",
+        "Lionel Messi event",
+        "Lionel Messi"
+      ],
+      "must": [
+        "messi"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Cristiano Ronaldo",
+      "country": "PORTUGAL",
+      "stat": "$300M / YEAR",
+      "say": "Number one, Cristiano Ronaldo, three hundred million dollars in one year.",
+      "show": "Number one. Cristiano Ronaldo. 300 million dollars in one year.",
+      "image_queries": [
+        "Cristiano Ronaldo award ceremony",
+        "Cristiano Ronaldo event",
+        "Cristiano Ronaldo"
+      ],
+      "must": [
+        "cristiano"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "gala",
+        "award",
+        "ceremony",
+        "red carpet",
+        "premiere",
+        "event",
+        "suit",
+        "presentation",
+        "press conference",
+        "festival",
+        "party",
+        "visit",
+        "meets",
+        "interview"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [],
+    "must": [],
+    "photos": [
+      "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+    ]
+  },
+  "fallback_photos": [
+    "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+  ],
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5,
+  "prefer": [
+    "gala",
+    "award",
+    "ceremony",
+    "red carpet",
+    "premiere",
+    "event",
+    "suit",
+    "presentation",
+    "press conference",
+    "festival",
+    "party",
+    "visit",
+    "meets",
+    "interview"
+  ]
+}

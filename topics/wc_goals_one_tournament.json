@@ -1,0 +1,336 @@
+{
+  "slug": "wc_goals_one_tournament",
+  "title": "Top 10 Most Goals at a Single World Cup",
+  "short_title": "TOP 10 MOST GOALS IN ONE WORLD CUP",
+  "hook_title": "Most Goals in One World Cup",
+  "data_as_of": "Wikipedia 'List of FIFA World Cup top goalscorers' (top scorer per tournament) as of 2026-11-29; Messi's 7 in 2022 is level with other 7-goal tallies.",
+  "hashtags": [
+    "#football",
+    "#worldcup",
+    "#mbappe",
+    "#ronaldo",
+    "#messi",
+    "#goals",
+    "#shorts",
+    "#top10"
+  ],
+  "hook": {
+    "say": "Thirteen goals at one World Cup? Number one set a record that has stood for almost seventy years.",
+    "show": "Thirteen goals at one World Cup? Number one set a record that has stood for almost seventy years.",
+    "image_queries": [
+      "Just Fontaine"
+    ],
+    "must": [
+      "fontaine"
+    ],
+    "exclude": [
+      "statue",
+      "estátua",
+      "estatua",
+      "wax",
+      "museu",
+      "mural",
+      "graffiti",
+      "painting",
+      "drawing"
+    ]
+  },
+  "items": [
+    {
+      "rank": 10,
+      "name": "Lionel Messi",
+      "country": "WORLD CUP 2022",
+      "stat": "7 GOALS",
+      "say": "Number ten, Lionel Messi, seven goals in twenty twenty two, and the trophy.",
+      "show": "Number ten. Lionel Messi. Seven goals in 2022, and the trophy.",
+      "image_queries": [
+        "Lionel Messi Argentina World Cup",
+        "Lionel Messi"
+      ],
+      "must": [
+        "messi"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "world cup",
+        "argentina"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Guillermo Stábile",
+      "country": "WORLD CUP 1930",
+      "stat": "8 GOALS",
+      "say": "Nine, Guillermo Stabile, eight goals at the very first World Cup.",
+      "show": "Nine. Guillermo Stábile. Eight goals at the very first World Cup.",
+      "image_queries": [
+        "Guillermo Stábile"
+      ],
+      "must": [
+        "stábile",
+        "stabile"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Kylian Mbappé",
+      "country": "WORLD CUP 2022",
+      "stat": "8 GOALS",
+      "say": "Eight, Kylian Mbappe, eight goals in twenty twenty two, including a final hat trick.",
+      "show": "Eight. Kylian Mbappé. Eight goals in 2022, including a final hat-trick.",
+      "image_queries": [
+        "Kylian Mbappé France World Cup",
+        "Kylian Mbappé"
+      ],
+      "must": [
+        "mbapp"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "world cup",
+        "france"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Ronaldo Nazário",
+      "country": "WORLD CUP 2002",
+      "stat": "8 GOALS",
+      "say": "Seven, Ronaldo, eight goals in twenty oh two, and Brazil's fifth title.",
+      "show": "Seven. Ronaldo. Eight goals in 2002, and Brazil's fifth title.",
+      "image_queries": [
+        "Ronaldo Nazário",
+        "Ronaldo Luís Nazário de Lima"
+      ],
+      "must": [
+        "nazário",
+        "nazario",
+        "ronaldo lu"
+      ],
+      "exclude": [
+        "cristiano",
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Ademir",
+      "country": "WORLD CUP 1950",
+      "stat": "9 GOALS",
+      "say": "Six, Ademir, nine goals for Brazil in nineteen fifty.",
+      "show": "Six. Ademir. Nine goals for Brazil in 1950.",
+      "image_queries": [
+        "Ademir de Menezes",
+        "Ademir Marques de Menezes"
+      ],
+      "must": [
+        "ademir"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Eusébio",
+      "country": "WORLD CUP 1966",
+      "stat": "9 GOALS",
+      "say": "Five, Eusebio, nine goals in nineteen sixty six, four in one game.",
+      "show": "Five. Eusébio. Nine goals in 1966, four in one game.",
+      "image_queries": [
+        "Eusébio"
+      ],
+      "must": [
+        "eusébio",
+        "eusebio"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Gerd Müller",
+      "country": "WORLD CUP 1970",
+      "stat": "10 GOALS",
+      "say": "Four, Gerd Muller, ten goals in nineteen seventy.",
+      "show": "Four. Gerd Müller. Ten goals in 1970.",
+      "image_queries": [
+        "Gerd Müller FC Bayern",
+        "Gerd Müller footballer"
+      ],
+      "must": [
+        "müller",
+        "muller"
+      ],
+      "exclude": [
+        "bmz",
+        "bundestag",
+        "csu",
+        "drawing",
+        "entwicklung",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "minister",
+        "mural",
+        "museu",
+        "painting",
+        "parteitag",
+        "politik",
+        "statue",
+        "wax"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Kylian Mbappé",
+      "country": "WORLD CUP 2026",
+      "stat": "10 GOALS",
+      "say": "Three, Mbappe again, ten goals at the twenty twenty six World Cup.",
+      "show": "Three. Mbappé again. Ten goals at the 2026 World Cup.",
+      "image_queries": [
+        "Kylian Mbappe France 2026",
+        "Kylian Mbappé"
+      ],
+      "must": [
+        "mbapp"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ],
+      "prefer": [
+        "2026"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Sándor Kocsis",
+      "country": "WORLD CUP 1954",
+      "stat": "11 GOALS",
+      "say": "Two, Sandor Kocsis, eleven goals in just five games.",
+      "show": "Two. Sándor Kocsis. Eleven goals in just five games.",
+      "image_queries": [
+        "Sándor Kocsis"
+      ],
+      "must": [
+        "kocsis"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "Just Fontaine",
+      "country": "WORLD CUP 1958",
+      "stat": "13 GOALS",
+      "say": "Number one, Just Fontaine, thirteen goals in six games. Nobody has come close since.",
+      "show": "Number one. Just Fontaine. Thirteen goals in six games. Nobody has come close since.",
+      "image_queries": [
+        "Just Fontaine"
+      ],
+      "must": [
+        "fontaine"
+      ],
+      "exclude": [
+        "drawing",
+        "estatua",
+        "estátua",
+        "graffiti",
+        "mural",
+        "museu",
+        "painting",
+        "statue",
+        "wax"
+      ]
+    }
+  ],
+  "outro": {
+    "say": "Follow for more football lists.",
+    "show": "Follow for more football lists.",
+    "image_queries": [],
+    "must": [],
+    "photos": [
+      "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+    ]
+  },
+  "fallback_photos": [
+    "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
+  ],
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+10%",
+  "pitch": "-2Hz",
+  "target_seconds": 61.5
+}
