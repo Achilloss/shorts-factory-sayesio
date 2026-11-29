@@ -68,9 +68,8 @@
         "trophy",
         "wax"
       ],
-      "photos": [
-        "File:Banquillo Rico Pérez 2010.JPG"
-      ]
+      "no_photo": true,
+      "card_years": "1997–2022"
     },
     {
       "rank": 9,
@@ -130,9 +129,8 @@
         "trophy",
         "wax"
       ],
-      "photos": [
-        "File:Banquillo Rico Pérez 2010.JPG"
-      ]
+      "no_photo": true,
+      "card_years": "1999–PRESENT"
     },
     {
       "rank": 7,
@@ -163,9 +161,8 @@
         "trophy",
         "wax"
       ],
-      "photos": [
-        "File:Banquillo Rico Pérez 2010.JPG"
-      ]
+      "no_photo": true,
+      "card_years": "1986–2016"
     },
     {
       "rank": 6,
@@ -195,9 +192,8 @@
         "trophy",
         "wax"
       ],
-      "photos": [
-        "File:Banquillo Rico Pérez 2010.JPG"
-      ]
+      "no_photo": true,
+      "card_years": "1994–2026"
     },
     {
       "rank": 5,
@@ -225,9 +221,8 @@
         "trophy",
         "wax"
       ],
-      "photos": [
-        "File:Banquillo Rico Pérez 2010.JPG"
-      ]
+      "no_photo": true,
+      "card_years": "1994–PRESENT"
     },
     {
       "rank": 4,
@@ -319,9 +314,8 @@
         "trophy",
         "wax"
       ],
-      "photos": [
-        "File:Banquillo Rico Pérez 2010.JPG"
-      ]
+      "no_photo": true,
+      "card_years": "1987–PRESENT"
     },
     {
       "rank": 1,
@@ -351,9 +345,8 @@
         "trophy",
         "wax"
       ],
-      "photos": [
-        "File:Banquillo Rico Pérez 2010.JPG"
-      ]
+      "no_photo": true,
+      "card_years": "1982–2026"
     }
   ],
   "outro": {

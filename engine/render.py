@@ -68,7 +68,8 @@ class Renderer:
         self.shade = Image.fromarray(np.repeat(m, W, 1).astype("uint8"))
         for s in segs:
             if not s["imgs"]:
-                s["imgs"] = [dict(im=fallback_bg(s["idx"]), credit="")]
+                card = bool(s.get("d", {}).get("no_photo"))
+                s["imgs"] = [dict(im=fallback_bg(s["idx"]), credit="", card=card)]
             s["hdr_out"] = min(max(s["stat_t"] + 1.7, 2.9), s["dur"] - 0.6)
             if s["kind"] == "outro":
                 s["hdr_out"] = 1e9
@@ -218,6 +219,15 @@ class Renderer:
             self._rank(s, lt)
         self._band(s, lt)
         self._captions(t)
+        if rec.get("card"):                          # text card for a person with no free photo
+            a = ease_out(lt / 0.5)
+            club = s["country"]
+            f = font("a", 120)
+            while f.getlength(club) > W - 120 and f.size > 50:
+                f = font("a", f.size - 4)
+            self.d.text((W / 2, 820), club, font=f, fill=WHITE + (int(235 * a),), anchor="mm")
+            self.d.text((W / 2, 960), s["d"].get("card_years", ""), font=font("o", 64),
+                        fill=YEL + (int(235 * a),), anchor="mm")
         if rec.get("credit"):
             self.d.text((W / 2, 1748), "Photo: " + rec["credit"][:90], font=font("o", 20),
                         fill=(255, 255, 255, 140), anchor="ma")

@@ -128,6 +128,9 @@ def main():
     for s in segs:
         if a.no_photos:
             continue
+        if s["d"].get("no_photo"):                    # agreed text card: no image at all
+            print(f"    {s['name'] or s['kind']:<20} text card (no free photo exists)")
+            continue
         if s["d"].get("photos"):                      # pinned, already checked by a human/Claude
             got = images.fetch_titles(s["d"]["photos"])
             if s["kind"] == "rank" and topic.get("people", True) and set(s["d"]["photos"]) & GENERIC_PHOTOS:
