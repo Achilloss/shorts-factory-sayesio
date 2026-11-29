@@ -9,6 +9,9 @@ on:
       queries:
         description: "Queries separated by |"
         required: true
+      source:
+        description: "commons or openverse"
+        default: "commons"
 
 permissions:
   contents: write
@@ -27,6 +30,7 @@ jobs:
           WIKI_MAX_WAIT: "600"
           Q: ${{ inputs.queries }}
           N: ${{ inputs.name }}
+          SOURCE: ${{ inputs.source }}
         run: |
           mkdir -p sheet
           IFS='|' read -ra QS <<< "$Q"

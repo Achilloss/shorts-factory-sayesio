@@ -126,6 +126,17 @@ def _fetch_titles_once(titles):
     found = []
     if not titles:
         return found
+    if any(t.startswith("ov:") for t in titles):        # Openverse pins, keep the given order
+        from engine import openverse
+        for t in titles:
+            try:
+                c = openverse.fetch(t[3:]) if t.startswith("ov:") else (_fetch_titles_once([t]) or [None])[0]
+            except Exception as e:
+                print(f"  ! pinned photo failed {t}: {e}")
+                c = None
+            if c:
+                found.append(c)
+        return found
     p = dict(action="query", format="json", titles="|".join(titles), prop="imageinfo",
              iiprop="url|size|mime|extmetadata")
     try:

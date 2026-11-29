@@ -10,7 +10,23 @@ from engine.render import font
 
 out, queries = sys.argv[1], sys.argv[2:]
 seen, cands = set(), []
-for q in queries:
+import os
+if os.environ.get("SOURCE") == "openverse":
+    from engine import openverse
+    for q in queries:
+        try:
+            res = openverse.search(q)
+        except Exception as e:
+            print("search failed", q, e); res = []
+        for x in res:
+            if x["id"] in seen or (x.get("width") or 9999) < 600:
+                continue
+            seen.add(x["id"])
+            cands.append(dict(title="ov:" + x["id"], w=x.get("width") or 0, h=x.get("height") or 0,
+                              lic=openverse._lic(x), thumb=x.get("thumbnail") or x["url"],
+                              desc=f"{(x.get('title') or '')[:70]} | {x.get('source')} | {(x.get('creator') or '')[:30]}"))
+        time.sleep(1)
+for q in (queries if os.environ.get("SOURCE") != "openverse" else []):
     for p in images._search(q, limit=30):
         t = p.get("title", "")
         info = (p.get("imageinfo") or [{}])[0]
@@ -22,14 +38,17 @@ for q in queries:
         seen.add(t)
         cands.append(dict(title=t, w=info["width"], h=info["height"], lic=lic))
     time.sleep(2)
-cands = cands[:40]
+cands = cands[:int(os.environ.get("MAXN", "40"))]
 tiles = []
 for i, c in enumerate(cands):
     p = dict(action="query", format="json", titles=c["title"], prop="imageinfo", iiprop="url", iiurlwidth=500)
     try:
-        u = next(iter(images._get(images.API, params=p, timeout=30).json()["query"]["pages"].values()))["imageinfo"][0]["thumburl"]
         import io
-        im = Image.open(io.BytesIO(images._get(u).content)).convert("RGB")
+        if "thumb" in c:
+            im = Image.open(io.BytesIO(openverse._get(c["thumb"]).content)).convert("RGB")
+        else:
+            u = next(iter(images._get(images.API, params=p, timeout=30).json()["query"]["pages"].values()))["imageinfo"][0]["thumburl"]
+            im = Image.open(io.BytesIO(images._get(u).content)).convert("RGB")
     except Exception as e:
         print("fail", c["title"], e); continue
     im.thumbnail((360, 360))
@@ -49,5 +68,5 @@ sheet.save(out, quality=85)
 with open(out.rsplit(".", 1)[0] + ".txt", "w") as f:
     for c in cands:
         if "n" in c:
-            f.write(f"{c['n']}\t{c['title']}\t{c['w']}x{c['h']}\t{c['lic']}\n")
+            f.write(f"{c['n']}\t{c['title']}\t{c['w']}x{c['h']}\t{c['lic']}\t{c.get('desc', '')}\n")
 print("ok", len(tiles))
