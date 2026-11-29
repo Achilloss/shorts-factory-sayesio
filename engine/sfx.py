@@ -187,8 +187,8 @@ def build(segments, voice, total):
     energy = np.interp(np.arange(n) / SR, [s["start"] for s in segments] + [total],
                        [0.55 + 0.45 * i / max(1, len(segments) - 1) for i in range(len(segments))]
                        + [0.4])
-    bed = crowd_bed(total) * 0.42 * energy[:, None]          # background atmosphere (louder)
-    bed += drone(total)[:, None] * 0.28 * energy[:, None]
+    bed = crowd_bed(total) * 0.34 * energy[:, None]          # background atmosphere (louder)
+    bed += drone(total)[:, None] * 0.22 * energy[:, None]
 
     sfx = np.zeros((n, 2))
     for s in segments:
