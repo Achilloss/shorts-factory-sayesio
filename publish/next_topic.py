@@ -31,8 +31,17 @@ WINDOWS = [
 ]
 
 
+OVERRIDE = os.path.join(ROOT, "publish", "schedule_override.json")   # {"YYYY-MM-DD": [[day_offset, "HH:MM"], ...]}
+
+
 def slots_for(qday):
-    """Random slot times for one YouTube quota day (re-shuffled every day from the date)."""
+    """Random slot times for one YouTube quota day (re-shuffled every day from the date).
+    publish/schedule_override.json can replace the slots of a given quota day (owner's request)."""
+    if os.path.exists(OVERRIDE):
+        ov = json.load(open(OVERRIDE)).get(qday.isoformat())
+        if ov:
+            return sorted(dt.datetime.combine(qday + dt.timedelta(days=o), dt.time(*map(int, t.split(":"))),
+                                              tzinfo=LOCAL) for o, t in ov)
     rnd = random.Random(hashlib.sha256(f"shorts-schedule-{qday.isoformat()}".encode()).hexdigest())
     out = []
     for off, a, b in WINDOWS:
