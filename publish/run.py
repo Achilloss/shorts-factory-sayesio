@@ -15,6 +15,7 @@ from publish import caption  # noqa: E402
 AVAILABLE = {
     "instagram": ("IG_ACCESS_TOKEN", "IG_USER_ID"),
     "youtube": ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"),
+    "tiktok": ("TT_CLIENT_KEY", "TT_CLIENT_SECRET", "TT_REFRESH_TOKEN"),   # uploads to DRAFTS
 }
 
 
@@ -55,6 +56,9 @@ def main():
             if p == "instagram":
                 from publish import instagram
                 rec[p] = instagram.publish_reel(video, text)
+            elif p == "tiktok":
+                from publish import tiktok
+                rec[p] = tiktok.upload_draft(video)
             elif p == "youtube":
                 from publish import youtube
                 rec[p] = youtube.publish_short(
