@@ -6,7 +6,7 @@ from PIL import Image
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "ShortsFactory/1.0 (football list video generator; open-source hobby project)"}
 OK_LICENSE = re.compile(r"^(cc[ -]?by(?!.*nc)(?!.*nd)|cc0|public domain|pd|attribution)", re.I)
-BAD_TITLE = re.compile(r"logo|flag|signature|map|stamp|banner|crest|badge|coat of arms|\.svg|\.gif|\.tif|\.webp", re.I)
+BAD_TITLE = re.compile(r"army black knights|movie night|logo|flag|signature|map|stamp|banner|crest|badge|coat of arms|\.svg|\.gif|\.tif|\.webp", re.I)
 CACHE = os.path.join(os.path.dirname(__file__), "..", "cache", "img")
 os.makedirs(CACHE, exist_ok=True)
 
@@ -103,8 +103,18 @@ def fetch(queries, must, want=2, exclude=(), prefer=(), avoid=(), exclude_title=
     return found
 
 
-def fetch_titles(titles):
-    """Download exact, pre-approved Commons files (pinned in the topic JSON)."""
+def fetch_titles(titles, tries=3):
+    """Download exact, pre-approved Commons files (pinned in the topic JSON). Retries, because a
+    pinned photo that silently fails would otherwise be replaced by a random search result."""
+    for k in range(tries):
+        got = _fetch_titles_once(titles)
+        if len(got) == len(titles) or k == tries - 1:
+            return got
+        print(f"  … pinned photos incomplete ({len(got)}/{len(titles)}), retrying in 60s")
+        time.sleep(60)
+
+
+def _fetch_titles_once(titles):
     found = []
     if not titles:
         return found
