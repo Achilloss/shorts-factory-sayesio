@@ -120,6 +120,7 @@ def main():
 
     print("2/5 photos (Wikimedia Commons, free licences)…")
     credits, missing = [], []
+    avoid = set(topic.get("avoid_photos", []))           # photos used by other videos
     for s in segs:
         if a.no_photos:
             continue
@@ -130,16 +131,17 @@ def main():
                                want=int(os.environ.get("PHOTOS_PER_SCENE", "1")),
                                exclude=s["d"].get("exclude", []),
                                prefer=s["d"].get("prefer", topic.get("prefer", [])),
-                               avoid=set(topic.get("avoid_photos", [])))
+                               avoid=avoid, exclude_title=s["d"].get("exclude_title", []))
         if not got and topic.get("fallback_photos"):      # pinned generic image (checked by hand)
-            got = images.fetch_titles(topic["fallback_photos"])
+            got = images.fetch_titles([p for p in topic["fallback_photos"] if p not in avoid])
             if got:
                 print(f"    (no photo of {s['name'] or s['kind']}: using the topic's generic image)")
         if not got and topic.get("fallback_queries"):     # never show a wrong person: generic scene
             got = images.fetch(topic["fallback_queries"], topic.get("fallback_must", []), want=1,
-                               exclude=topic.get("fallback_exclude", []))
+                               exclude=topic.get("fallback_exclude", []), avoid=avoid)
             if got:
                 print(f"    (no photo of {s['name'] or s['kind']}: using a generic football image)")
+        avoid.update(g["title"] for g in got)               # no repeats inside this video either
         if a.pin_photos and got:
             s["d"]["photos"] = [g["title"] for g in got]
         if not got:
