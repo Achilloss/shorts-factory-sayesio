@@ -9,10 +9,10 @@
     "#ucl",
     "#shorts",
     "#football",
-    "#ronaldo",
-    "#kane",
-    "#mbappe",
-    "#top10"
+    "#top10",
+    "#footballfacts",
+    "#footballrecords",
+    "#goals"
   ],
   "hook": {
     "say": "How many goals can one player score in a single Champions League season? Number one is still untouched.",
@@ -394,5 +394,6 @@
     "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
   ],
   "yt_title": "Most Goals in ONE Champions League Season 🔥 Top 10",
-  "cta": "Can anyone ever beat 17 goals in one UCL season? 👇"
+  "cta": "Can anyone ever beat this record? 👇",
+  "yt_desc": "A record that is still untouched. 🔥\nCan you guess whose it is before #1 appears?"
 }

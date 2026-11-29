@@ -8,11 +8,11 @@
     "#football",
     "#transfers",
     "#shorts",
-    "#neymar",
-    "#mbappe",
     "#soccer",
     "#top10",
-    "#transfernews"
+    "#transfernews",
+    "#footballfacts",
+    "#footballrecords"
   ],
   "hook": {
     "say": "Football's transfer record keeps getting broken. Here are the ten biggest fees ever.",
@@ -389,5 +389,6 @@
     "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
   ],
   "yt_title": "Top 10 Most Expensive Transfers EVER 💸 Neymar, Mbappé...",
-  "cta": "Which transfer was the biggest waste of money? 💸 Tell us below 👇"
+  "cta": "Which transfer was the biggest waste of money? 💸 Tell us below 👇",
+  "yt_desc": "Hundreds of millions on a single player. 💸\nWas it worth it? Wait for #1, the fee will make your jaw drop."
 }

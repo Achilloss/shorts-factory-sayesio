@@ -9,11 +9,11 @@
     "#worldcup",
     "#football",
     "#shorts",
-    "#mbappe",
-    "#messi",
     "#soccer",
     "#top10",
-    "#klose"
+    "#footballfacts",
+    "#footballrecords",
+    "#goals"
   ],
   "hook": {
     "say": "Who scored the most World Cup goals ever? It just changed.",
@@ -279,5 +279,6 @@
   "hook_title": "World Cup Goal Scorers",
   "pitch": "-2Hz",
   "yt_title": "Top 10 World Cup Goal Scorers of ALL TIME ⚽ Mbappé, Messi, Klose",
-  "cta": "Who ends up with the most World Cup goals ever? Mbappé or Messi? 👇"
+  "cta": "Who ends up with the most World Cup goals ever? 👇",
+  "yt_desc": "The World Cup scoring record just changed. 🏆\nDo you know who sits on top now? Watch to the end to find out."
 }

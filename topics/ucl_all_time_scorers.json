@@ -9,10 +9,10 @@
     "#ucl",
     "#shorts",
     "#football",
-    "#ronaldo",
-    "#messi",
-    "#mbappe",
-    "#top10"
+    "#top10",
+    "#footballfacts",
+    "#footballrecords",
+    "#goals"
   ],
   "hook": {
     "say": "Who has scored the most goals in Champions League history? One name is far ahead.",
@@ -392,5 +392,6 @@
     "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
   ],
   "yt_title": "Top 10 Champions League Goal Scorers of ALL TIME ⚽🔥",
-  "cta": "Ronaldo, Messi, Lewandowski… who is the best UCL scorer ever? 👇"
+  "cta": "Who is the best Champions League scorer ever? 👇",
+  "yt_desc": "One name has scored more in the Champions League than anyone in history. ⚽\nDo you know who? Check your guess at #1."
 }
