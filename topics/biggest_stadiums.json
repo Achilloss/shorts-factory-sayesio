@@ -23,6 +23,19 @@
     ],
     "must": [
       "camp nou"
+    ],
+    "exclude": [
+      "camisa",
+      "estatua",
+      "estátua",
+      "jersey",
+      "maillot",
+      "museu",
+      "museum",
+      "shirt",
+      "statue",
+      "trophy",
+      "wax"
     ]
   },
   "items": [
@@ -39,6 +52,19 @@
       "must": [
         "borg el arab",
         "borg el-arab"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -53,6 +79,21 @@
       ],
       "must": [
         "bukit jalil"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "keris",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "tugu",
+        "wax"
       ]
     },
     {
@@ -67,6 +108,19 @@
       ],
       "must": [
         "azteca"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -81,6 +135,19 @@
       ],
       "must": [
         "lusail"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -91,10 +158,25 @@
       "say": "Six, Wembley, ninety thousand seats, the home of English football.",
       "show": "Six. Wembley. 90,000 seats, the home of English football.",
       "image_queries": [
-        "Wembley Stadium"
+        "Wembley Stadium exterior",
+        "Wembley Stadium London arch"
       ],
       "must": [
         "wembley"
+      ],
+      "exclude": [
+        "camisa",
+        "cup",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -110,6 +192,19 @@
       ],
       "must": [
         "cotton bowl"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -126,6 +221,19 @@
       "must": [
         "administrative capital",
         "olympic city"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -142,6 +250,19 @@
       "must": [
         "fnb",
         "soccer city"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -157,6 +278,19 @@
       ],
       "must": [
         "camp nou"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -173,6 +307,19 @@
       "must": [
         "rungrado",
         "may day stadium"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     }
   ],
@@ -190,6 +337,9 @@
     ],
     "exclude": [
       "portrait"
+    ],
+    "photos": [
+      "File:Soccer City Stadium, Johannesburg.jpg"
     ]
   },
   "voice": "en-US-ChristopherNeural",
@@ -205,5 +355,8 @@
   ],
   "fallback_exclude": [
     "portrait"
+  ],
+  "fallback_photos": [
+    "File:Soccer City Stadium, Johannesburg.jpg"
   ]
 }

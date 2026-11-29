@@ -41,6 +41,19 @@
     ],
     "must": [
       "ceni"
+    ],
+    "exclude": [
+      "camisa",
+      "estatua",
+      "estátua",
+      "jersey",
+      "maillot",
+      "museu",
+      "museum",
+      "shirt",
+      "statue",
+      "trophy",
+      "wax"
     ]
   },
   "items": [
@@ -56,6 +69,19 @@
       ],
       "must": [
         "butt"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -70,6 +96,22 @@
       ],
       "must": [
         "patterson"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
+      ],
+      "photos": [
+        "File:Football-gloves Oliver Kahn.jpg"
       ]
     },
     {
@@ -88,7 +130,18 @@
         "goalkeeper"
       ],
       "exclude": [
-        "futsal"
+        "camisa",
+        "estatua",
+        "estátua",
+        "futsal",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -103,6 +156,19 @@
       ],
       "must": [
         "rampi"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -117,6 +183,19 @@
       ],
       "must": [
         "ivankov"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -127,10 +206,25 @@
       "say": "Five, Rene Higuita, forty three goals, the man behind the scorpion kick.",
       "show": "Five. René Higuita. Forty three goals, the man behind the scorpion kick.",
       "image_queries": [
-        "René Higuita"
+        "René Higuita",
+        "Higuita Colombia",
+        "René Higuita 2014"
       ],
       "must": [
         "higuita"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -148,9 +242,20 @@
         "fernandez"
       ],
       "exclude": [
+        "camisa",
+        "casino",
+        "estatua",
+        "estátua",
+        "jersey",
         "las vegas",
+        "maillot",
+        "museu",
+        "museum",
         "nevada",
-        "casino"
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -166,6 +271,19 @@
       ],
       "must": [
         "campos"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -181,6 +299,19 @@
       ],
       "must": [
         "chilavert"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -196,6 +327,19 @@
       ],
       "must": [
         "ceni"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     }
   ],
@@ -213,6 +357,12 @@
     ],
     "exclude": [
       "portrait"
+    ],
+    "photos": [
+      "File:Soccer City Stadium, Johannesburg.jpg"
     ]
-  }
+  },
+  "fallback_photos": [
+    "File:Football-gloves Oliver Kahn.jpg"
+  ]
 }

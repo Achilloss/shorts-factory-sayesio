@@ -129,6 +129,10 @@ def main():
             got = images.fetch(s["d"]["image_queries"], s["d"].get("must", []),
                                want=int(os.environ.get("PHOTOS_PER_SCENE", "1")),
                                exclude=s["d"].get("exclude", []))
+        if not got and topic.get("fallback_photos"):      # pinned generic image (checked by hand)
+            got = images.fetch_titles(topic["fallback_photos"])
+            if got:
+                print(f"    (no photo of {s['name'] or s['kind']}: using the topic's generic image)")
         if not got and topic.get("fallback_queries"):     # never show a wrong person: generic scene
             got = images.fetch(topic["fallback_queries"], topic.get("fallback_must", []), want=1,
                                exclude=topic.get("fallback_exclude", []))

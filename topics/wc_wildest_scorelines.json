@@ -23,6 +23,19 @@
     ],
     "must": [
       "pontaise"
+    ],
+    "exclude": [
+      "camisa",
+      "estatua",
+      "estátua",
+      "jersey",
+      "maillot",
+      "museu",
+      "museum",
+      "shirt",
+      "statue",
+      "trophy",
+      "wax"
     ]
   },
   "items": [
@@ -40,6 +53,19 @@
       "must": [
         "klose",
         "sapporo dome"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -56,6 +82,19 @@
       "must": [
         "mineirão",
         "mineirao"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -70,6 +109,19 @@
       ],
       "must": [
         "parkstadion"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -87,6 +139,19 @@
         "puskás",
         "puskas",
         "hungary"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -102,6 +167,19 @@
       ],
       "must": [
         "hard rock stadium"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -116,6 +194,19 @@
       ],
       "must": [
         "fontaine"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -133,6 +224,19 @@
         "wilimowski",
         "leônidas",
         "leonidas"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -150,6 +254,19 @@
         "puskás",
         "puskas",
         "st. jakob"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -167,6 +284,19 @@
         "martínez valero",
         "martinez valero",
         "elche"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -182,6 +312,19 @@
       ],
       "must": [
         "pontaise"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     }
   ],
@@ -199,6 +342,9 @@
     ],
     "exclude": [
       "portrait"
+    ],
+    "photos": [
+      "File:Soccer City Stadium, Johannesburg.jpg"
     ]
   },
   "voice": "en-US-ChristopherNeural",
@@ -216,5 +362,8 @@
   ],
   "fallback_exclude": [
     "portrait"
+  ],
+  "fallback_photos": [
+    "File:Soccer City Stadium, Johannesburg.jpg"
   ]
 }

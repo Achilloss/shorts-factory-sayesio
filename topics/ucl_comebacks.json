@@ -24,6 +24,19 @@
     "must": [
       "sergi roberto",
       "camp nou"
+    ],
+    "exclude": [
+      "camisa",
+      "estatua",
+      "estátua",
+      "jersey",
+      "maillot",
+      "museu",
+      "museum",
+      "shirt",
+      "statue",
+      "trophy",
+      "wax"
     ]
   },
   "items": [
@@ -40,6 +53,19 @@
       ],
       "must": [
         "solskj"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -55,6 +81,19 @@
       ],
       "must": [
         "rodrygo"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -70,6 +109,19 @@
       ],
       "must": [
         "rashford"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -85,6 +137,19 @@
       ],
       "must": [
         "lucas moura"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -101,6 +166,19 @@
       "must": [
         "riazor",
         "deportivo"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -117,6 +195,19 @@
       "must": [
         "manolas",
         "olimpico"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -132,6 +223,19 @@
       ],
       "must": [
         "benzema"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -149,6 +253,19 @@
         "gerrard",
         "atatürk",
         "ataturk"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -165,6 +282,19 @@
       "must": [
         "origi",
         "anfield"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -181,6 +311,19 @@
       "must": [
         "sergi roberto",
         "camp nou"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     }
   ],
@@ -198,6 +341,9 @@
     ],
     "exclude": [
       "portrait"
+    ],
+    "photos": [
+      "File:Soccer City Stadium, Johannesburg.jpg"
     ]
   },
   "voice": "en-US-ChristopherNeural",
@@ -215,5 +361,8 @@
   ],
   "fallback_exclude": [
     "portrait"
+  ],
+  "fallback_photos": [
+    "File:Soccer City Stadium, Johannesburg.jpg"
   ]
 }

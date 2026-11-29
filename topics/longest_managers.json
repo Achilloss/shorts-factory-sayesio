@@ -23,6 +23,19 @@
     ],
     "must": [
       "ferguson"
+    ],
+    "exclude": [
+      "camisa",
+      "estatua",
+      "estátua",
+      "jersey",
+      "maillot",
+      "museu",
+      "museum",
+      "shirt",
+      "statue",
+      "trophy",
+      "wax"
     ]
   },
   "items": [
@@ -38,6 +51,19 @@
       ],
       "must": [
         "cugley"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -53,6 +79,19 @@
       ],
       "must": [
         "ferguson"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -68,6 +107,22 @@
       ],
       "must": [
         "dorking"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
+      ],
+      "photos": [
+        "File:Banquillo Rico Pérez 2010.JPG"
       ]
     },
     {
@@ -85,6 +140,19 @@
         "mcfall",
         "portadown",
         "shamrock park"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -101,6 +169,22 @@
       "must": [
         "dives",
         "cabourg"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
+      ],
+      "photos": [
+        "File:Banquillo Rico Pérez 2010.JPG"
       ]
     },
     {
@@ -115,6 +199,19 @@
       ],
       "must": [
         "jomo sono"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -132,6 +229,19 @@
         "roly howard",
         "rossett park",
         "marine a.f.c"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -146,6 +256,19 @@
       ],
       "must": [
         "guy roux"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -161,6 +284,22 @@
       ],
       "must": [
         "larissa"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
+      ],
+      "photos": [
+        "File:Banquillo Rico Pérez 2010.JPG"
       ]
     },
     {
@@ -177,6 +316,19 @@
       "must": [
         "fresco",
         "virtus verona"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     }
   ],
@@ -194,6 +346,9 @@
     ],
     "exclude": [
       "portrait"
+    ],
+    "photos": [
+      "File:Soccer City Stadium, Johannesburg.jpg"
     ]
   },
   "voice": "en-US-ChristopherNeural",
@@ -212,5 +367,8 @@
   ],
   "fallback_exclude": [
     "portrait"
+  ],
+  "fallback_photos": [
+    "File:Banquillo Rico Pérez 2010.JPG"
   ]
 }

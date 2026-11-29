@@ -25,6 +25,19 @@
       "curaçao",
       "curacao",
       "willemstad"
+    ],
+    "exclude": [
+      "camisa",
+      "estatua",
+      "estátua",
+      "jersey",
+      "maillot",
+      "museu",
+      "museum",
+      "shirt",
+      "statue",
+      "trophy",
+      "wax"
     ]
   },
   "items": [
@@ -43,6 +56,19 @@
         "uruguay",
         "montevideo",
         "uruguai"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -53,13 +79,27 @@
       "say": "Nine, Slovenia, about two million people, in twenty oh two.",
       "show": "Nine. Slovenia. About 2 million people, in 2002.",
       "image_queries": [
-        "Slovenia national football team",
-        "Ljubljana"
+        "Ljubljana",
+        "Slovenia national football team"
       ],
       "must": [
         "slovenia",
         "ljubljana",
         "slovenija"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "slovakia",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -77,6 +117,19 @@
         "emirates",
         "uae",
         "dubai"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -87,11 +140,25 @@
       "say": "Seven, Kuwait, one point seven million, in Spain nineteen eighty two.",
       "show": "Seven. Kuwait. 1.7 million, in Spain 1982.",
       "image_queries": [
-        "Kuwait national football team",
-        "Kuwait City"
+        "Kuwait City skyline",
+        "Kuwait Towers"
       ],
       "must": [
         "kuwait"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax",
+        "women"
       ]
     },
     {
@@ -102,13 +169,27 @@
       "say": "Six, Paraguay, one point five million, back in nineteen fifty.",
       "show": "Six. Paraguay. 1.5 million, back in 1950.",
       "image_queries": [
-        "Paraguay national football team",
-        "Asunción"
+        "Estadio Defensores del Chaco",
+        "Asunción Paraguay"
       ],
       "must": [
-        "paraguay",
+        "defensores del chaco",
         "asunción",
         "asuncion"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "harrison",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -126,6 +207,19 @@
         "northern ireland",
         "belfast",
         "windsor park"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -142,6 +236,19 @@
       "must": [
         "trinidad",
         "port of spain"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -159,6 +266,19 @@
         "cape verde",
         "cabo verde",
         "praia"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -176,6 +296,19 @@
         "iceland",
         "ísland",
         "reykjav"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -193,6 +326,19 @@
         "curaçao",
         "curacao",
         "willemstad"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     }
   ],
@@ -210,6 +356,9 @@
     ],
     "exclude": [
       "portrait"
+    ],
+    "photos": [
+      "File:Soccer City Stadium, Johannesburg.jpg"
     ]
   },
   "voice": "en-US-ChristopherNeural",
@@ -227,5 +376,8 @@
   ],
   "fallback_exclude": [
     "portrait"
+  ],
+  "fallback_photos": [
+    "File:Soccer City Stadium, Johannesburg.jpg"
   ]
 }

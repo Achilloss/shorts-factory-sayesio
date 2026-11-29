@@ -23,6 +23,19 @@
     ],
     "must": [
       "cristiano"
+    ],
+    "exclude": [
+      "camisa",
+      "estatua",
+      "estátua",
+      "jersey",
+      "maillot",
+      "museu",
+      "museum",
+      "shirt",
+      "statue",
+      "trophy",
+      "wax"
     ]
   },
   "items": [
@@ -38,6 +51,19 @@
       ],
       "must": [
         "figueroa"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -52,6 +78,19 @@
       ],
       "must": [
         "guardado"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -62,11 +101,31 @@
       "say": "Eight, Ahmed Hassan, Egypt, one hundred eighty four caps, and four African titles.",
       "show": "Eight. Ahmed Hassan, Egypt. 184 caps, and four African titles.",
       "image_queries": [
-        "Ahmed Hassan footballer Egypt",
-        "Ahmed Hassan Egypt"
+        "Ahmed Hassan Egypt football",
+        "Ahmed Hassan footballer"
       ],
       "must": [
-        "ahmed hassan"
+        "football",
+        "footballer",
+        "pharaoh",
+        "al ahly",
+        "zamalek",
+        "anderlecht"
+      ],
+      "exclude": [
+        "camisa",
+        "ecommerce",
+        "estatua",
+        "estátua",
+        "jersey",
+        "kadra",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -83,6 +142,19 @@
       "must": [
         "kano",
         "mahaijri"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -98,6 +170,19 @@
       "must": [
         "haydos",
         "heidos"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -112,6 +197,19 @@
       ],
       "must": [
         "soh chin ann"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -126,6 +224,19 @@
       ],
       "must": [
         "mutawa"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -141,6 +252,19 @@
       ],
       "must": [
         "modri"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -156,6 +280,19 @@
       ],
       "must": [
         "messi"
+      ],
+      "exclude": [
+        "camisa",
+        "estatua",
+        "estátua",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
+        "wax"
       ]
     },
     {
@@ -173,9 +310,17 @@
         "cristiano"
       ],
       "exclude": [
-        "statue",
-        "museu",
+        "camisa",
+        "estatua",
+        "estátua",
         "hotel",
+        "jersey",
+        "maillot",
+        "museu",
+        "museum",
+        "shirt",
+        "statue",
+        "trophy",
         "wax"
       ]
     }
@@ -194,6 +339,9 @@
     ],
     "exclude": [
       "portrait"
+    ],
+    "photos": [
+      "File:Soccer City Stadium, Johannesburg.jpg"
     ]
   },
   "voice": "en-US-ChristopherNeural",
@@ -211,5 +359,8 @@
   ],
   "fallback_exclude": [
     "portrait"
+  ],
+  "fallback_photos": [
+    "File:Soccer City Stadium, Johannesburg.jpg"
   ]
 }
