@@ -72,6 +72,14 @@ def _candidate(page, must, exclude=(), prefer=(), exclude_title=()):
         return None
     score = (3 if h >= w else 0) + min(w, 3000) / 1000 - (2 if w / h > 2 else 0)
     score += 6 * sum(1 for p in prefer if p.lower() in blob)   # e.g. gala / award / ballon d'or
+    # one person, face visible: penalise group shots, team photos and "X and Y" titles
+    tl = title.lower()
+    if any(k in tl for k in (" and ", " & ", " y ", " et ", " und ", " with ", " vs", " v ")) or tl.count(",") >= 1:
+        score -= 5
+    if any(k in tl for k in ("team", "players", "squad", "plantel", "équipe", "elftal", "group")):
+        score -= 8
+    if any(k in tl for k in ("portrait", "porträt", "(cropped)", "headshot", "face")):
+        score += 3
     return dict(score=score, url=info["url"], title=title, license=lic,
                 artist=_strip((meta.get("Artist") or {}).get("value"))[:80] or "Unknown",
                 page=info.get("descriptionurl", ""), w=w, h=h)

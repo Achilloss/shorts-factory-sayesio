@@ -24,6 +24,9 @@ upload.wikimedia.org and speech.platform.bing.com.
 - Ties: order sensibly and keep it fair. Never invent a stat.
 
 ## 3b. Every person must have a real photo
+Each photo must show that person alone, face clearly visible, and be checked by eye (extract a frame per
+scene and look). No group/team shots, no back views, no tiny far-away figures.
+
 Before choosing a list about people, search Wikimedia Commons for each of the 10 names. If anyone has
 no free photo, pick another topic. A person shown with a generic image blocks publishing.
 
