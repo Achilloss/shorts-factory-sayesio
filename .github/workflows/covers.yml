@@ -1,0 +1,35 @@
+name: Make covers (no posting)
+
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "Space separated topic slugs"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Make covers
+        env:
+          WIKI_MAX_WAIT: "900"
+        run: python -m publish.make_cover ${{ inputs.slugs }}
+      - name: Push covers to the covers branch
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tmp=$(mktemp -d)
+          for s in ${{ inputs.slugs }}; do mkdir -p "$tmp/$s"; cp out/$s/cover*.jpg "$tmp/$s/" 2>/dev/null || true; done
+          cd "$tmp" && git init -q -b covers && git add -A && git commit -qm "covers" \
+            && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" covers
+        env:
+          GH_TOKEN: ${{ github.token }}
