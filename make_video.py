@@ -125,14 +125,25 @@ def main():
     print("2/5 photos (Wikimedia Commons, free licences)…")
     credits, missing = [], []
     avoid = set(topic.get("avoid_photos", []))           # photos used by other videos
+    pub_file = os.path.join(os.path.dirname(__file__), "published_photos.json")
+    published = set(json.load(open(pub_file))) if os.path.exists(pub_file) else set()
+    mine = {topic["slug"]}
+    published = {t for t in published if set(json.load(open(pub_file))[t]) - mine}
+    avoid |= published                                   # never reuse a photo from a posted video
+    hook_imgs, hook_credit = [], []
     for s in segs:
         if a.no_photos:
+            continue
+        if s["kind"] == "outro":                      # outro reuses the hook photo: no extra image
+            s["imgs"] = list(hook_imgs)
             continue
         if s["d"].get("no_photo"):                    # agreed text card: no image at all
             print(f"    {s['name'] or s['kind']:<20} text card (no free photo exists)")
             continue
         if s["d"].get("photos"):                      # pinned, already checked by a human/Claude
             got = images.fetch_titles(s["d"]["photos"])
+            for t in set(s["d"]["photos"]) & published:
+                missing.append(f"{s['name'] or s['kind']} (photo already used in a posted video: {t})")
             if s["kind"] == "rank" and topic.get("people", True) and set(s["d"]["photos"]) & GENERIC_PHOTOS:
                 missing.append(f"{s['name']} (generic image, no real photo)")   # blocks publishing
         else:
@@ -163,6 +174,8 @@ def main():
             s["imgs"].append(dict(im=Image.open(g["path"]).convert("RGB"), credit=g["credit"]))
             credits.append(dict(segment=s["name"] or s["kind"], file=g["title"], author=g["artist"],
                                 license=g["license"], source=g["page"]))
+        if s["kind"] == "hook":
+            hook_imgs = list(s["imgs"])
         print(f"    {s['name'] or s['kind']:<20} {len(got)} photo(s)")
 
     json.dump(dict(missing_photos=missing), open(os.path.join(out_dir, "report.json"), "w"))
