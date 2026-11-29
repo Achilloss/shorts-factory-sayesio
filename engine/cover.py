@@ -2,8 +2,8 @@
 
 cover.jpg       1080x1920  Reels / TikTok / Shorts cover
 cover_16x9.jpg  1280x720   YouTube custom thumbnail
-Design: sharp #1 photo, dark gradient, giant yellow "TOP 10", the topic in white, red
-"WAIT FOR #1" pill (curiosity gap). Text stays inside the safe area of each platform.
+Design ("mystery"): a famous player from the list (never revealing the ranking), half the
+image blacked out with a giant "?", "CAN YOU GUESS THE #1?" and the topic in a red pill.
 """
 import os
 from PIL import Image, ImageDraw, ImageFilter
@@ -59,36 +59,28 @@ def _words(topic):
 
 
 def make(photo, topic, out_dir):
-    """Blurred full-bleed backdrop + sharp framed photo (faces never sit under text)."""
-    title = _words(topic)
+    """"Mystery" cover: the photo on the left, the right half blurred to black with a giant
+    yellow question mark, "CAN YOU GUESS THE #1?" on top, the topic in a red pill below.
+    Never shows a ranking."""
+    from PIL import ImageEnhance
+    label = (topic.get("cover_label") or _words(topic)).upper()
     for name, (w, h) in (("cover.jpg", (1080, 1920)), ("cover_16x9.jpg", (1280, 720))):
         vertical = h > w
-        bg = _fill(photo, w, h, 0.3).filter(ImageFilter.GaussianBlur(28))
-        bg = Image.blend(bg, Image.new("RGB", (w, h), (10, 14, 30)), 0.55)
+        half = w // 2
+        pic = ImageEnhance.Color(ImageEnhance.Contrast(photo).enhance(1.18)).enhance(1.25)
+        im = _fill(pic, w, h, 0.2).filter(ImageFilter.GaussianBlur(30))      # backdrop
+        im = ImageEnhance.Brightness(im).enhance(0.18)
+        im.paste(_fill(pic, half, h, 0.15 if vertical else 0.2), (0, 0))   # subject centred in the left half
+        black, mask = _grad(w, h, 0.22 if vertical else 0.30, 0.74 if vertical else 0.70, 230)
+        im.paste(black, mask=mask)
+        d = ImageDraw.Draw(im)
         if vertical:
-            box = (40, 520, w - 40, 1340)                     # photo frame
+            _stroke_text(d, (w * 3 / 4, h / 2 - 40), "?", font("a", 700), YEL, stroke=16)
+            _stroke_text(d, (w / 2, 150), "CAN YOU GUESS", _fit("CAN YOU GUESS", 140, w - 80), WHITE, stroke=12)
+            _stroke_text(d, (w / 2, 300), "THE #1?", font("a", 170), YEL, stroke=12)
+            _pill(d, w / 2, 1690, label, _fit(label, 96, w - 260))
         else:
-            box = (640, 0, w, h)
-        fw, fh = box[2] - box[0], box[3] - box[1]
-        fg = _fill(photo, fw, fh, 0.12)                       # faces are usually in the upper part
-        d = ImageDraw.Draw(bg)
-        bg.paste(fg, box[:2])
-        d.rectangle(box, outline=YEL, width=10)
-        if vertical:
-            _stroke_text(d, (w / 2, 300), "TOP 10", font("a", 330), YEL, stroke=14)
-            words = title.split(" ")
-            half = (len(words) + 1) // 2
-            for i, line in enumerate((" ".join(words[:half]), " ".join(words[half:]))):
-                if line:
-                    _stroke_text(d, (w / 2, 1425 + i * 135), line, _fit(line, 140, w - 120), WHITE, stroke=8)
-            _pill(d, w / 2, 1745, "WAIT FOR #1", font("a", 110))
-        else:
-            cx = 320
-            _stroke_text(d, (cx, 150), "TOP 10", font("a", 230), YEL, stroke=12)
-            words = title.split(" ")
-            half = (len(words) + 1) // 2
-            for i, line in enumerate((" ".join(words[:half]), " ".join(words[half:]))):
-                if line:
-                    _stroke_text(d, (cx, 330 + i * 100), line, _fit(line, 100, 580), WHITE, stroke=7)
-            _pill(d, cx, 580, "WAIT FOR #1", font("a", 90))
-        bg.convert("RGB").save(os.path.join(out_dir, name), quality=92)
+            _stroke_text(d, (w * 3 / 4, h / 2 + 10), "?", font("a", 420), YEL, stroke=12)
+            _stroke_text(d, (w / 2, 80), "CAN YOU GUESS THE #1?", _fit("CAN YOU GUESS THE #1?", 104, w - 80), WHITE, stroke=9)
+            _pill(d, w / 2, 630, label, _fit(label, 70, w - 260))
+        im.convert("RGB").save(os.path.join(out_dir, name), quality=92)
