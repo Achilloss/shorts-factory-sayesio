@@ -59,8 +59,9 @@ def main():
                 from publish import youtube
                 rec[p] = youtube.publish_short(
                     video, caption.youtube_title(topic), text, caption.youtube_tags(topic),
-                    privacy=os.environ.get("YT_PRIVACY", "public"))
-            print(f"{p}: published -> {rec[p].get('url')}")
+                    privacy=os.environ.get("YT_PRIVACY", "public"),
+                    thumbnail=os.path.join(ROOT, "out", a.slug, "cover.jpg"))
+            print(f"{p}: published -> {rec[p].get('url')}" + (f" (thumbnail: {rec[p]['thumbnail']})" if 'thumbnail' in rec[p] else ""))
             json.dump(rec, open(rec_path, "w"), indent=2)
         except Exception as e:  # keep going with the other platforms
             failed = True

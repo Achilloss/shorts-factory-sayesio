@@ -20,7 +20,7 @@ def _access_token():
     return r.json()["access_token"]
 
 
-def publish_short(video_path, title, description, tags=None, privacy="public"):
+def publish_short(video_path, title, description, tags=None, privacy="public", thumbnail=None):
     tok = _access_token()
     meta = dict(
         snippet=dict(title=title[:100], description=description[:5000],
@@ -40,5 +40,19 @@ def publish_short(video_path, title, description, tags=None, privacy="public"):
     if up.status_code not in (200, 201):
         raise RuntimeError(f"upload failed: {up.status_code} {up.text}")
     vid = up.json()["id"]
-    return dict(id=vid, url=f"https://youtube.com/shorts/{vid}", privacy=privacy,
+    thumb = set_thumbnail(tok, vid, thumbnail) if thumbnail and os.path.exists(thumbnail) else "none"
+    return dict(id=vid, thumbnail=thumb, url=f"https://youtube.com/shorts/{vid}", privacy=privacy,
                 at=datetime.datetime.now(datetime.timezone.utc).isoformat())
+
+
+def set_thumbnail(tok, video_id, path):
+    """Best effort: a thumbnail problem must never fail an upload that already succeeded.
+    Needs a verified channel; may need the broader youtube scope (re-run youtube_auth.py)."""
+    try:
+        r = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set",
+                          params=dict(videoId=video_id, uploadType="media"),
+                          headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"},
+                          data=open(path, "rb").read(), timeout=120)
+        return "ok" if r.status_code == 200 else f"failed {r.status_code}: {r.text[:200]}"
+    except Exception as e:
+        return f"failed: {e}"
