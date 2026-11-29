@@ -30,7 +30,7 @@ def main():
         got = images.fetch_titles([t["cover_photo"]]) if t.get("cover_photo") else []
         if not got and t.get("cover_query"):
             got = images.fetch([t["cover_query"]], t.get("cover_must", []), want=1, avoid=used,
-                               exclude=["statue", "wax", "mural", "museum"])
+                               exclude=["statue", "wax", "mural", "museum", "baseball", "lccn", "new york al"])
         if not got:
             print(f"{slug}: no cover photo found"); continue
         out = os.path.join(ROOT, "out", slug)

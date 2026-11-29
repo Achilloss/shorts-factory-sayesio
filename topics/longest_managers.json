@@ -398,8 +398,9 @@
   "yt_title": "Managers Who Never Left Their Club 😳 Top 10",
   "cta": "Which manager would you keep for life at your club? 👇",
   "yt_desc": "One manager. One club. A whole lifetime. ⏳\nIn modern football that sounds impossible, and #1 proves it is not.",
-  "cover_query": "Alex Ferguson",
+  "cover_query": "Sir Alex Ferguson Manchester United",
   "cover_must": [
-    "ferguson"
+    "sir alex",
+    "alex ferguson"
   ]
 }
