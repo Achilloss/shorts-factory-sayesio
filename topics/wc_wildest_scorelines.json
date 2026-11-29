@@ -249,6 +249,9 @@
         "trophy",
         "view of earth",
         "wax"
+      ],
+      "photos": [
+        "File:Puskas Top scorer of 20th century.JPG"
       ]
     },
     {
@@ -404,19 +407,19 @@
       "say": "Three, Hungary eight, West Germany three, but Germany won the final.",
       "show": "Three. Hungary 8, West Germany 3, but Germany won the final.",
       "image_queries": [
-        "Ferenc Puskás",
+        "St. Jakob-Park Basel",
         "St. Jakob Stadium Basel"
       ],
       "must": [
-        "puskás",
-        "puskas",
-        "st. jakob"
+        "jakob"
       ],
       "exclude": [
+        "army",
         "camisa",
         "estatua",
         "estátua",
         "foundation sign",
+        "grave",
         "hamas",
         "huellas",
         "interviewing",
@@ -425,6 +428,7 @@
         "maillot",
         "meeting",
         "minister",
+        "movie",
         "museu",
         "museum",
         "nasa",
@@ -536,6 +540,9 @@
         "trophy",
         "view of earth",
         "wax"
+      ],
+      "photos": [
+        "File:Stade Olympique de la Pontaise.jpg"
       ]
     }
   ],
@@ -596,7 +603,7 @@
   "cta": "What is the craziest World Cup match you have ever watched? 👇",
   "yt_desc": "Scorelines so wild they look like typos. 🤯\nGuess the wildest one before #1!",
   "queue": 5,
-  "cover_photo": "File:Kylian Mbappe France v Sweden 6.30.26-222.jpg",
+  "cover_photo": "File:Puskas Top scorer of 20th century.JPG",
   "avoid_photos": [
     "File:17.1.60. Foot. Simon (TFC) et Just Fontaine (Reims) (1960) - 53Fi6501 (Fontaine).jpg",
     "File:1961–62 European Cup - Juventus v Real Madrid - John Charles and Francisco Gento.jpg",
