@@ -50,6 +50,16 @@ def reverb(x, wet=0.35, decay=1.1):
     return x * (1 - wet) + _norm(tail, np.max(np.abs(x))) * wet
 
 
+def tock(f0=170, deep=False):
+    """Soft, full "tok": warm low wooden thump with a falling pitch, no harsh highs."""
+    t = _t(0.35)
+    f = f0 * (0.72 + 0.28 * np.exp(-t / 0.025))               # quick downward settle
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / (0.09 if deep else 0.07))
+    knock = _bp(rng.standard_normal(len(t)), 700, 1800) * np.exp(-t / 0.006) * 0.25
+    x = _lp(body + knock, 2200) * np.minimum(1, t / 0.002)
+    return reverb(_norm(x, 0.8), wet=0.12, decay=0.4)
+
+
 def blink(f0=1320, double=False):
     """Short, bright "blink": quick upward glint + octave sparkle, tiny room. Easy on the ear."""
     def one(f):
@@ -185,6 +195,7 @@ def build(segments, voice, total):
         t0, kind = s["start"], s["kind"]
         if kind == "rank":
             last = s["rank"] == 1
+            _place(sfx, tock(150 if last else 170, deep=last), t0, 0.32 if last else 0.26)   # soft "tok" transition
             _place(sfx, bell(880 if not last else 1320), s.get("stat_t", 1.55) + t0, 0.18 if not last else 0.28)
             # pulse that restarts on every reveal (tight to the impact)
             beat = 60 / 118
@@ -195,7 +206,7 @@ def build(segments, voice, total):
                 _place(sfx, hat(), t0 + k * beat + beat / 2, 0.10 + 0.1 * (10 - s["rank"]) / 10)
                 k += 1
         elif kind == "hook":
-            pass
+            _place(sfx, tock(160), t0 + 0.02, 0.24)
         elif kind == "outro":
             _place(sfx, bell(660), t0 + 0.1, 0.4)
 
