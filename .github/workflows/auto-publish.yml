@@ -1,7 +1,7 @@
 name: Auto publish (randomised daily slots)
 
 # Checks every 15 min; posts when today's next random slot has passed (see publish/next_topic.py:
-# 5 slots a day, re-randomised daily, focused on US / Europe viewing peaks). One video per run.
+# 6 slots a day, re-randomised daily, focused on US / Europe viewing peaks). One video per run.
 # Stop it: Actions -> "Auto publish" -> ... menu -> Disable workflow.
 # Retry a failed topic: delete published/<slug>.failed.
 on:

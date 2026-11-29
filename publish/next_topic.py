@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pick the next topic to post to YouTube, following a randomised daily schedule.
 
-Every day (Istanbul calendar day) gets 5 posting slots: one random minute inside each window
+Every day (Istanbul calendar day) gets 6 posting slots: one random minute inside each window
 below, re-shuffled every day from the date. The windows target the English-speaking audience
 abroad (US prime time, European lunch / after-work / prime time). The workflow runs every
 15 minutes; a topic is picked only when a slot has passed that has not been used yet, and at
@@ -16,16 +16,17 @@ from zoneinfo import ZoneInfo
 LOCAL = dt.timezone(dt.timedelta(hours=3))   # Istanbul
 QUOTA_TZ = ZoneInfo("America/Los_Angeles")    # YouTube API quota resets at midnight Pacific
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MAX_PER_DAY = int(os.environ.get("MAX_PER_DAY", "5"))
+MAX_PER_DAY = int(os.environ.get("MAX_PER_DAY", "6"))   # API quota: 10,000 units / 1,600 per upload
 MIN_GAP_MIN = int(os.environ.get("MIN_GAP_MIN", "60"))
 
 # (start, end) in Istanbul time, minutes after midnight
 WINDOWS = [
-    (0 * 60, 2 * 60),           # 00:00-02:00  Europe late night, US East after work (17-19)
-    (3 * 60 + 30, 5 * 60 + 30), # 03:30-05:30  US prime time (East 19:30-21:30, West 16:30-18:30)
-    (14 * 60, 16 * 60),         # 14:00-16:00  Europe lunch, US morning
-    (18 * 60, 20 * 60),         # 18:00-20:00  Europe after work, US East noon
-    (21 * 60, 23 * 60),         # 21:00-23:00  Europe prime time, US East afternoon
+    (0 * 60, 2 * 60),             # 00:00-02:00  US East after work (17-19), Europe late night
+    (3 * 60 + 30, 5 * 60 + 30),   # 03:30-05:30  US prime time (East 19:30-21:30, West 16:30-18:30)
+    (13 * 60, 14 * 60 + 30),      # 13:00-14:30  Europe lunch
+    (16 * 60, 17 * 60 + 30),      # 16:00-17:30  Europe afternoon, US morning
+    (19 * 60, 20 * 60 + 30),      # 19:00-20:30  Europe after work, US East noon
+    (21 * 60 + 30, 23 * 60),      # 21:30-23:00  Europe prime time, US East afternoon
 ]
 
 
