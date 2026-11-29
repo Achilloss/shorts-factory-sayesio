@@ -7,12 +7,12 @@
   "hashtags": [
     "#football",
     "#stadium",
+    "#shorts",
     "#soccer",
+    "#top10",
     "#campnou",
     "#wembley",
-    "#azteca",
-    "#shorts",
-    "#top10"
+    "#azteca"
   ],
   "hook": {
     "say": "Some football stadiums hold more people than whole towns. Here are the ten biggest on Earth.",
@@ -395,5 +395,7 @@
   ],
   "fallback_photos": [
     "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
-  ]
+  ],
+  "yt_title": "Top 10 BIGGEST Football Stadiums on Earth 🏟️ #1 Is Insane",
+  "cta": "Which stadium would you love to watch a match in? Drop it below 👇"
 }

@@ -58,7 +58,7 @@ def main():
             elif p == "youtube":
                 from publish import youtube
                 rec[p] = youtube.publish_short(
-                    video, caption.youtube_title(topic), text, topic.get("hashtags"),
+                    video, caption.youtube_title(topic), text, caption.youtube_tags(topic),
                     privacy=os.environ.get("YT_PRIVACY", "public"))
             print(f"{p}: published -> {rec[p].get('url')}")
             json.dump(rec, open(rec_path, "w"), indent=2)

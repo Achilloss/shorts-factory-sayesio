@@ -7,12 +7,12 @@
   "hashtags": [
     "#football",
     "#manager",
+    "#shorts",
     "#soccer",
+    "#top10",
     "#fergie",
     "#guyroux",
-    "#loyalty",
-    "#shorts",
-    "#top10"
+    "#loyalty"
   ],
   "hook": {
     "say": "In modern football, managers get sacked within months. These men stayed for decades.",
@@ -394,5 +394,7 @@
   ],
   "fallback_photos": [
     "File:Banquillo Rico Pérez 2010.JPG"
-  ]
+  ],
+  "yt_title": "Managers Who Stayed 40+ YEARS at ONE Club 😳 Top 10",
+  "cta": "Which manager would you keep for life at your club? 👇"
 }

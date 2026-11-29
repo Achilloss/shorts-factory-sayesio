@@ -7,12 +7,12 @@
   "hashtags": [
     "#football",
     "#worldcup",
+    "#shorts",
     "#soccer",
+    "#top10",
     "#curacao",
     "#iceland",
-    "#capeverde",
-    "#shorts",
-    "#top10"
+    "#capeverde"
   ],
   "hook": {
     "say": "Which tiny nation made World Cup history? Number one has fewer people than many cities.",
@@ -412,5 +412,7 @@
   ],
   "fallback_photos": [
     "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
-  ]
+  ],
+  "yt_title": "Smallest Countries Ever at a World Cup 🤯 Top 10",
+  "cta": "Which tiny nation deserves a World Cup run next? 🌍 Comment below 👇"
 }

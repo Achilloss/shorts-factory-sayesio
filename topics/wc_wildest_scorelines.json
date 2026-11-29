@@ -5,14 +5,14 @@
   "hook_title": "Wildest World Cup Scorelines",
   "data_as_of": "Wikipedia 'FIFA World Cup records and statistics' (highest-scoring matches, biggest wins) as of 2026-11-28, plus Germany 7-1 Brazil (2014). Curated: ranked by total goals.",
   "hashtags": [
-    "#football",
     "#worldcup",
+    "#football",
+    "#shorts",
     "#soccer",
+    "#top10",
     "#history",
     "#hungary",
-    "#germany",
-    "#shorts",
-    "#top10"
+    "#germany"
   ],
   "hook": {
     "say": "Twelve goals in one World Cup match? These are the wildest scorelines in World Cup history.",
@@ -398,5 +398,7 @@
   ],
   "fallback_photos": [
     "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
-  ]
+  ],
+  "yt_title": "Wildest World Cup Scorelines EVER 🤯 12 Goals in ONE Match",
+  "cta": "What is the craziest World Cup match you have ever watched? 👇"
 }
