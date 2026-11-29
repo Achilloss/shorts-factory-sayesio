@@ -5,13 +5,13 @@
   "hook_title": "Greatest UCL Comebacks",
   "data_as_of": "Curated ranking (subjective order); every scoreline and detail checked against UEFA/SI/The Analyst coverage.",
   "hashtags": [
-    "#football",
     "#championsleague",
     "#ucl",
+    "#shorts",
+    "#football",
+    "#comeback",
     "#barcelona",
     "#liverpool",
-    "#realmadrid",
-    "#shorts",
     "#top10"
   ],
   "hook": {
@@ -397,5 +397,7 @@
   ],
   "fallback_photos": [
     "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
-  ]
+  ],
+  "yt_title": "Greatest Champions League Comebacks EVER 🤯 Top 10",
+  "cta": "Which comeback gave you chills? Drop it below 👇"
 }

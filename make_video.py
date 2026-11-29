@@ -182,9 +182,9 @@ def main():
     ff.wait()
 
     print("5/5 metadata…")
-    names = ", ".join(i["name"] for i in topic["items"][::-1][:3])
-    desc = (f"{topic['title']}\n\nWho made the list? {names}… and more. Comment your #1!\n\n"
-            + " ".join(topic["hashtags"]) + "\n\nPhoto credits (Wikimedia Commons):\n"
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from publish import caption
+    desc = (caption.build(topic) + "\n\nPhoto credits (Wikimedia Commons):\n"
             + "\n".join(f"- {c['segment']}: {c['author']} ({c['license']}) {c['source']}" for c in credits)
             + f"\n\nData: {topic['data_as_of']}\n")
     open(os.path.join(out_dir, "description.txt"), "w").write(desc)

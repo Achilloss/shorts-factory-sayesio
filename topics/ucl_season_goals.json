@@ -5,13 +5,13 @@
   "hook_title": "Most Goals in One UCL Season",
   "data_as_of": "Wikipedia 'UEFA Champions League records and statistics' (most goals in a season) as of 2026-11-28. Three players share 13 goals; Raphinha shown.",
   "hashtags": [
-    "#football",
     "#championsleague",
     "#ucl",
-    "#ronaldo",
-    "#mbappe",
-    "#kane",
     "#shorts",
+    "#football",
+    "#ronaldo",
+    "#kane",
+    "#mbappe",
     "#top10"
   ],
   "hook": {
@@ -392,5 +392,7 @@
   ],
   "fallback_photos": [
     "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
-  ]
+  ],
+  "yt_title": "Most Goals in ONE Champions League Season 🔥 Top 10",
+  "cta": "Can anyone ever beat 17 goals in one UCL season? 👇"
 }

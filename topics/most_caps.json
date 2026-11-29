@@ -7,12 +7,12 @@
   "hashtags": [
     "#football",
     "#ronaldo",
+    "#shorts",
     "#messi",
     "#modric",
     "#soccer",
-    "#internationalfootball",
-    "#shorts",
-    "#top10"
+    "#top10",
+    "#internationalfootball"
   ],
   "hook": {
     "say": "Who has played the most matches for his country? Number one is still going.",
@@ -395,5 +395,7 @@
   ],
   "fallback_photos": [
     "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
-  ]
+  ],
+  "yt_title": "Most International Caps EVER 🌍 Ronaldo vs Messi vs Modrić",
+  "cta": "Who will end with the most caps in history? Ronaldo is still going 👇"
 }

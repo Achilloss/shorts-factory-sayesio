@@ -5,13 +5,13 @@
   "hook_title": "UCL All-Time Top Scorers",
   "data_as_of": "Wikipedia 'List of European Cup and UEFA Champions League top scorers' as of 2026-11-28; active players' totals keep changing.",
   "hashtags": [
-    "#football",
     "#championsleague",
     "#ucl",
+    "#shorts",
+    "#football",
     "#ronaldo",
     "#messi",
     "#mbappe",
-    "#shorts",
     "#top10"
   ],
   "hook": {
@@ -390,5 +390,7 @@
   ],
   "fallback_photos": [
     "File:Wembley Stadium - The first football match - geograph.org.uk - 3869535.jpg"
-  ]
+  ],
+  "yt_title": "Top 10 Champions League Goal Scorers of ALL TIME ⚽🔥",
+  "cta": "Ronaldo, Messi, Lewandowski… who is the best UCL scorer ever? 👇"
 }

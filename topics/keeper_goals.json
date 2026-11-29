@@ -11,12 +11,12 @@
   "hashtags": [
     "#football",
     "#goalkeeper",
+    "#shorts",
     "#soccer",
+    "#top10",
     "#ceni",
     "#chilavert",
-    "#higuita",
-    "#shorts",
-    "#top10"
+    "#higuita"
   ],
   "fallback_queries": [
     "goalkeeper gloves football",
@@ -394,5 +394,7 @@
   },
   "fallback_photos": [
     "File:Football-gloves Oliver Kahn.jpg"
-  ]
+  ],
+  "yt_title": "A Goalkeeper Scored 131 Goals! 🤯 Top 10 Scoring Keepers",
+  "cta": "Rogério Ceni scored 131. Who is the best goalscoring keeper you have ever seen? 👇"
 }
