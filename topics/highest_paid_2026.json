@@ -18,22 +18,50 @@
     "say": "Who earns the most money in football? Number one makes more than double number two.",
     "show": "Who earns the most money in football? Number one makes more than double number two.",
     "image_queries": [
+      "Cristiano Ronaldo event",
       "Cristiano Ronaldo award ceremony",
-      "Cristiano Ronaldo event"
+      "Cristiano Ronaldo gala",
+      "Cristiano Ronaldo red carpet",
+      "Cristiano Ronaldo interview",
+      "Cristiano Ronaldo press conference"
     ],
     "must": [
       "cristiano"
     ],
     "exclude": [
-      "statue",
-      "estátua",
+      " v ",
+      " vs",
+      "camisa",
+      "celebrat",
+      "copa",
+      "drawing",
+      "entrenamiento",
       "estatua",
-      "wax",
-      "museu",
-      "mural",
+      "estátua",
+      "fc ",
+      "final de",
+      "football club",
+      "fußball",
+      "game",
+      "goal",
       "graffiti",
+      "jersey",
+      "league",
+      "maillot",
+      "match",
+      "mural",
+      "museu",
+      "national team",
       "painting",
-      "drawing"
+      "partido",
+      "spiel",
+      "stadium",
+      "statue",
+      "training",
+      "uefa",
+      "warm",
+      "wax",
+      "world cup"
     ],
     "prefer": [
       "gala",
@@ -50,9 +78,6 @@
       "visit",
       "meets",
       "interview"
-    ],
-    "photos": [
-      "File:Cristiano Ronaldo - Ballon d'Or (cropped).jpg"
     ]
   },
   "items": [
@@ -64,22 +89,49 @@
       "say": "Number ten, Mohamed Salah, forty million dollars a year.",
       "show": "Number ten. Mohamed Salah. 40 million dollars a year.",
       "image_queries": [
-        "Mohamed Salah award",
-        "Mohamed Salah"
+        "Mohamed Salah event",
+        "Mohamed Salah award ceremony",
+        "Mohamed Salah gala",
+        "Mohamed Salah red carpet",
+        "Mohamed Salah interview",
+        "Mohamed Salah press conference"
       ],
       "must": [
         "salah"
       ],
       "exclude": [
+        " v ",
+        " vs",
+        "camisa",
+        "copa",
         "drawing",
+        "entrenamiento",
         "estatua",
         "estátua",
+        "fc ",
+        "final de",
+        "football club",
+        "fußball",
+        "game",
+        "goal",
         "graffiti",
+        "jersey",
+        "league",
+        "maillot",
+        "match",
         "mural",
         "museu",
+        "national team",
         "painting",
+        "partido",
+        "spiel",
+        "stadium",
         "statue",
-        "wax"
+        "training",
+        "uefa",
+        "warm",
+        "wax",
+        "world cup"
       ],
       "prefer": [
         "gala",
@@ -96,9 +148,6 @@
         "visit",
         "meets",
         "interview"
-      ],
-      "photos": [
-        "File:Mohamed Salah Argentina v Egypt 7 July 2026-159.jpg"
       ]
     },
     {
@@ -109,22 +158,49 @@
       "say": "Nine, Harry Kane, forty four million dollars.",
       "show": "Nine. Harry Kane. 44 million dollars.",
       "image_queries": [
-        "Harry Kane award",
-        "Harry Kane"
+        "Harry Kane event",
+        "Harry Kane award ceremony",
+        "Harry Kane gala",
+        "Harry Kane red carpet",
+        "Harry Kane interview",
+        "Harry Kane press conference"
       ],
       "must": [
         "kane"
       ],
       "exclude": [
+        " v ",
+        " vs",
+        "camisa",
+        "copa",
         "drawing",
+        "entrenamiento",
         "estatua",
         "estátua",
+        "fc ",
+        "final de",
+        "football club",
+        "fußball",
+        "game",
+        "goal",
         "graffiti",
+        "jersey",
+        "league",
+        "maillot",
+        "match",
         "mural",
         "museu",
+        "national team",
         "painting",
+        "partido",
+        "spiel",
+        "stadium",
         "statue",
-        "wax"
+        "training",
+        "uefa",
+        "warm",
+        "wax",
+        "world cup"
       ],
       "prefer": [
         "gala",
@@ -141,9 +217,6 @@
         "visit",
         "meets",
         "interview"
-      ],
-      "photos": [
-        "File:Harry Kane England v Panama 27 June 26-062.jpg"
       ]
     },
     {
@@ -154,22 +227,49 @@
       "say": "Eight, Jude Bellingham, forty five million dollars.",
       "show": "Eight. Jude Bellingham. 45 million dollars.",
       "image_queries": [
-        "Jude Bellingham award",
-        "Jude Bellingham"
+        "Jude Bellingham event",
+        "Jude Bellingham award ceremony",
+        "Jude Bellingham gala",
+        "Jude Bellingham red carpet",
+        "Jude Bellingham interview",
+        "Jude Bellingham press conference"
       ],
       "must": [
         "bellingham"
       ],
       "exclude": [
+        " v ",
+        " vs",
+        "camisa",
+        "copa",
         "drawing",
+        "entrenamiento",
         "estatua",
         "estátua",
+        "fc ",
+        "final de",
+        "football club",
+        "fußball",
+        "game",
+        "goal",
         "graffiti",
+        "jersey",
+        "league",
+        "maillot",
+        "match",
         "mural",
         "museu",
+        "national team",
         "painting",
+        "partido",
+        "spiel",
+        "stadium",
         "statue",
-        "wax"
+        "training",
+        "uefa",
+        "warm",
+        "wax",
+        "world cup"
       ],
       "prefer": [
         "gala",
@@ -199,23 +299,50 @@
       "say": "Seven, Sadio Mane, fifty four million dollars.",
       "show": "Seven. Sadio Mané. 54 million dollars.",
       "image_queries": [
-        "Sadio Mané award",
-        "Sadio Mané"
+        "Sadio Mané event",
+        "Sadio Mané award ceremony",
+        "Sadio Mané gala",
+        "Sadio Mané red carpet",
+        "Sadio Mané interview",
+        "Sadio Mané press conference"
       ],
       "must": [
         "mané",
         "mane"
       ],
       "exclude": [
+        " v ",
+        " vs",
+        "camisa",
+        "copa",
         "drawing",
+        "entrenamiento",
         "estatua",
         "estátua",
+        "fc ",
+        "final de",
+        "football club",
+        "fußball",
+        "game",
+        "goal",
         "graffiti",
+        "jersey",
+        "league",
+        "maillot",
+        "match",
         "mural",
         "museu",
+        "national team",
         "painting",
+        "partido",
+        "spiel",
+        "stadium",
         "statue",
-        "wax"
+        "training",
+        "uefa",
+        "warm",
+        "wax",
+        "world cup"
       ],
       "prefer": [
         "gala",
@@ -245,21 +372,49 @@
       "say": "Six, Lamine Yamal, fifty five million dollars, still a teenager.",
       "show": "Six. Lamine Yamal. 55 million dollars, still a teenager.",
       "image_queries": [
-        "Lamine Yamal"
+        "Lamine Yamal event",
+        "Lamine Yamal award ceremony",
+        "Lamine Yamal gala",
+        "Lamine Yamal red carpet",
+        "Lamine Yamal interview",
+        "Lamine Yamal press conference"
       ],
       "must": [
         "yamal"
       ],
       "exclude": [
+        " v ",
+        " vs",
+        "camisa",
+        "copa",
         "drawing",
+        "entrenamiento",
         "estatua",
         "estátua",
+        "fc ",
+        "final de",
+        "football club",
+        "fußball",
+        "game",
+        "goal",
         "graffiti",
+        "jersey",
+        "league",
+        "maillot",
+        "match",
         "mural",
         "museu",
+        "national team",
         "painting",
+        "partido",
+        "spiel",
+        "stadium",
         "statue",
-        "wax"
+        "training",
+        "uefa",
+        "warm",
+        "wax",
+        "world cup"
       ],
       "prefer": [
         "gala",
@@ -276,9 +431,6 @@
         "visit",
         "meets",
         "interview"
-      ],
-      "photos": [
-        "File:Lamine Yamal France v Spain 7.24.26-144.jpg"
       ]
     },
     {
@@ -289,23 +441,50 @@
       "say": "Five, Vinicius Junior, seventy six million dollars.",
       "show": "Five. Vinícius Júnior. 76 million dollars.",
       "image_queries": [
-        "Vinícius Júnior award",
-        "Vinícius Júnior"
+        "Vinícius Júnior event",
+        "Vinícius Júnior award ceremony",
+        "Vinícius Júnior gala",
+        "Vinícius Júnior red carpet",
+        "Vinícius Júnior interview",
+        "Vinícius Júnior press conference"
       ],
       "must": [
         "vinícius",
         "vinicius"
       ],
       "exclude": [
+        " v ",
+        " vs",
+        "camisa",
+        "copa",
         "drawing",
+        "entrenamiento",
         "estatua",
         "estátua",
+        "fc ",
+        "final de",
+        "football club",
+        "fußball",
+        "game",
+        "goal",
         "graffiti",
+        "jersey",
+        "league",
+        "maillot",
+        "match",
         "mural",
         "museu",
+        "national team",
         "painting",
+        "partido",
+        "spiel",
+        "stadium",
         "statue",
-        "wax"
+        "training",
+        "uefa",
+        "warm",
+        "wax",
+        "world cup"
       ],
       "prefer": [
         "gala",
@@ -322,9 +501,6 @@
         "visit",
         "meets",
         "interview"
-      ],
-      "photos": [
-        "File:2025 04 26 Final de la Copa del Rey - 54482387776 (Vinícius Júnior, Jude Bellingham e Rodrygo Goés) (cropped).jpg"
       ]
     },
     {
@@ -335,22 +511,49 @@
       "say": "Four, Erling Haaland, eighty five million dollars.",
       "show": "Four. Erling Haaland. 85 million dollars.",
       "image_queries": [
-        "Erling Haaland award",
-        "Erling Haaland"
+        "Erling Haaland event",
+        "Erling Haaland award ceremony",
+        "Erling Haaland gala",
+        "Erling Haaland red carpet",
+        "Erling Haaland interview",
+        "Erling Haaland press conference"
       ],
       "must": [
         "haaland"
       ],
       "exclude": [
+        " v ",
+        " vs",
+        "camisa",
+        "copa",
         "drawing",
+        "entrenamiento",
         "estatua",
         "estátua",
+        "fc ",
+        "final de",
+        "football club",
+        "fußball",
+        "game",
+        "goal",
         "graffiti",
+        "jersey",
+        "league",
+        "maillot",
+        "match",
         "mural",
         "museu",
+        "national team",
         "painting",
+        "partido",
+        "spiel",
+        "stadium",
         "statue",
-        "wax"
+        "training",
+        "uefa",
+        "warm",
+        "wax",
+        "world cup"
       ],
       "prefer": [
         "gala",
@@ -367,9 +570,6 @@
         "visit",
         "meets",
         "interview"
-      ],
-      "photos": [
-        "File:Erling Braut Haaland Norway.jpg"
       ]
     },
     {
@@ -380,23 +580,49 @@
       "say": "Three, Kylian Mbappe, one hundred million dollars.",
       "show": "Three. Kylian Mbappé. 100 million dollars.",
       "image_queries": [
-        "Kylian Mbappé presentation",
         "Kylian Mbappé event",
-        "Kylian Mbappé"
+        "Kylian Mbappé award ceremony",
+        "Kylian Mbappé gala",
+        "Kylian Mbappé red carpet",
+        "Kylian Mbappé interview",
+        "Kylian Mbappé press conference"
       ],
       "must": [
         "mbapp"
       ],
       "exclude": [
+        " v ",
+        " vs",
+        "camisa",
+        "copa",
         "drawing",
+        "entrenamiento",
         "estatua",
         "estátua",
+        "fc ",
+        "final de",
+        "football club",
+        "fußball",
+        "game",
+        "goal",
         "graffiti",
+        "jersey",
+        "league",
+        "maillot",
+        "match",
         "mural",
         "museu",
+        "national team",
         "painting",
+        "partido",
+        "spiel",
+        "stadium",
         "statue",
-        "wax"
+        "training",
+        "uefa",
+        "warm",
+        "wax",
+        "world cup"
       ],
       "prefer": [
         "gala",
@@ -413,9 +639,6 @@
         "visit",
         "meets",
         "interview"
-      ],
-      "photos": [
-        "File:Kylian Mbappé receives the best young player award at the 2018 Football World Cup Russia.jpg"
       ]
     },
     {
@@ -426,23 +649,49 @@
       "say": "Two, Lionel Messi, one hundred forty five million dollars.",
       "show": "Two. Lionel Messi. 145 million dollars.",
       "image_queries": [
-        "Lionel Messi award",
         "Lionel Messi event",
-        "Lionel Messi"
+        "Lionel Messi award ceremony",
+        "Lionel Messi gala",
+        "Lionel Messi red carpet",
+        "Lionel Messi interview",
+        "Lionel Messi press conference"
       ],
       "must": [
         "messi"
       ],
       "exclude": [
+        " v ",
+        " vs",
+        "camisa",
+        "copa",
         "drawing",
+        "entrenamiento",
         "estatua",
         "estátua",
+        "fc ",
+        "final de",
+        "football club",
+        "fußball",
+        "game",
+        "goal",
         "graffiti",
+        "jersey",
+        "league",
+        "maillot",
+        "match",
         "mural",
         "museu",
+        "national team",
         "painting",
+        "partido",
+        "spiel",
+        "stadium",
         "statue",
-        "wax"
+        "training",
+        "uefa",
+        "warm",
+        "wax",
+        "world cup"
       ],
       "prefer": [
         "gala",
@@ -459,9 +708,6 @@
         "visit",
         "meets",
         "interview"
-      ],
-      "photos": [
-        "File:Lionel MESSI Florent TORCHUT.jpg"
       ]
     },
     {
@@ -472,23 +718,49 @@
       "say": "Number one, Cristiano Ronaldo, three hundred million dollars in one year.",
       "show": "Number one. Cristiano Ronaldo. 300 million dollars in one year.",
       "image_queries": [
-        "Cristiano Ronaldo award ceremony",
         "Cristiano Ronaldo event",
-        "Cristiano Ronaldo"
+        "Cristiano Ronaldo award ceremony",
+        "Cristiano Ronaldo gala",
+        "Cristiano Ronaldo red carpet",
+        "Cristiano Ronaldo interview",
+        "Cristiano Ronaldo press conference"
       ],
       "must": [
         "cristiano"
       ],
       "exclude": [
+        " v ",
+        " vs",
+        "camisa",
+        "copa",
         "drawing",
+        "entrenamiento",
         "estatua",
         "estátua",
+        "fc ",
+        "final de",
+        "football club",
+        "fußball",
+        "game",
+        "goal",
         "graffiti",
+        "jersey",
+        "league",
+        "maillot",
+        "match",
         "mural",
         "museu",
+        "national team",
         "painting",
+        "partido",
+        "spiel",
+        "stadium",
         "statue",
-        "wax"
+        "training",
+        "uefa",
+        "warm",
+        "wax",
+        "world cup"
       ],
       "prefer": [
         "gala",
@@ -505,9 +777,6 @@
         "visit",
         "meets",
         "interview"
-      ],
-      "photos": [
-        "File:Cristiano Ronaldo - Ballon d'Or (cropped).jpg"
       ]
     }
   ],
@@ -548,5 +817,99 @@
   "cover_photo": "File:Cristiano Ronaldo - Ballon d'Or (cropped).jpg",
   "yt_title": "Footballers Who Earn MORE Than Entire Clubs 💰 Top 10",
   "yt_desc": "Some players earn more in one year than whole clubs are worth. 💰\nThe #1 salary will shock you. Can you guess who earns the most?",
-  "cta": "Who deserves a pay rise? Tell us below 👇"
+  "cta": "Who deserves a pay rise? Tell us below 👇",
+  "avoid_photos": [
+    "File:17.1.60. Foot. Simon (TFC) et Just Fontaine (Reims) (1960) - 53Fi6501 (Fontaine).jpg",
+    "File:20.01.67 Jean-Baptiste Doumeng et Just Fontaine. (1967) - 53Fi635.jpg",
+    "File:2012 2013 - Sergi Roberto - Flickr - Castroquini-FCB.jpg",
+    "File:2015-02-06 Rummenigge 0353.JPG",
+    "File:2020-03-10 Fußball, Männer, UEFA Champions League Achtelfinale, RB Leipzig - Tottenham Hotspur 1DX 3703 by Stepro.jpg",
+    "File:2025 04 26 Final de la Copa del Rey - 54482387776 (Vinícius Júnior, Jude Bellingham e Rodrygo Goés) (cropped).jpg",
+    "File:Aerial view of Lusail Stadium during the daytime.png",
+    "File:Aiden McGeady, Maynor Figueroa 2014.jpg",
+    "File:Alfredo Di Stéfano - El Gráfico 2270.jpg",
+    "File:Andrés Guardado1 (cropped).jpg",
+    "File:Banquillo Rico Pérez 2010.JPG",
+    "File:Barcelona BW 2019-10-07 10-49-35.jpg",
+    "File:Bayer-Munchen traint in Olympisch Stadion, G Muller en trainer Udo Katlek, Bestanddeelnr 926-2637.jpg",
+    "File:Borg El Arab Stadium, 2017.jpg",
+    "File:Bradley Barcola France v Spain 7.24.26-112.jpg",
+    "File:Castle of Ljubljana (15).jpg",
+    "File:Clôture de la coupe d'Afrique des Nations1.jpg",
+    "File:Cristiano Ronaldo - Ballon d'Or (cropped).jpg",
+    "File:Cristiano Ronaldo Croatia v Portugal 2 July 2026-075.jpg",
+    "File:Cristiano Ronaldo Croatia v Portugal 2 July 2026-087.jpg",
+    "File:Cristiano RonaldoEn el Real Madrid.JPG",
+    "File:D. ivankov.jpg",
+    "File:Divock Origi (25273591916).jpg",
+    "File:Dubai skyline unsplash.jpg",
+    "File:Elliot Anderson England v Panama 27 June 26-075.jpg",
+    "File:Enzo Fernandez Argentina v Egypt 7 July 2026-066.jpg",
+    "File:Erling Braut Haaland Norway.jpg",
+    "File:Estadio Azteca1706p1.jpg",
+    "File:Estadio Defensores del Chaco en 2019.jpg",
+    "File:Estadio de Riazor - 2.jpg",
+    "File:FIFA World Cup Trophy (Ank Kumar, Infosys Limited) 04.jpg",
+    "File:FIFA World Cup Trophy (Jules Rimet Trophy) at National Football Museum, Manchester 01.jpg",
+    "File:Fair Park August 2016 40 (Cotton Bowl Stadium).jpg",
+    "File:Fillol chilavert.jpg",
+    "File:Football-gloves Oliver Kahn.jpg",
+    "File:Franz Beckenbauer - 2019102190253 2019-04-12 Radio Regenbogen Award 2019 - Sven - 1D X MK II - 0369 - AK8I9538.jpg",
+    "File:Gdansk MOSiR GER trening 19.jpg",
+    "File:Gerd Müller & Udo Lattek (1973).jpg",
+    "File:Guy Roux, mai 2014, Rennes, France-1.jpg",
+    "File:Harry Kane 9 England v Ghana at 2026 Fifa World Cup by YantsImages 04.jpg",
+    "File:Harry Kane England v Panama 27 June 26-062.jpg",
+    "File:Harry Kane England v Panama 27 June 26-141.jpg",
+    "File:Jorge Campos in 2016.jpg",
+    "File:João Félix USMNT v Portugal Mar 31 2026-22.jpg",
+    "File:Juventus FC 1972-1973 José Altafini.jpg",
+    "File:Jörg Butt – Tag der Legenden 2016 04.jpg",
+    "File:Jürgen Klinsmann (Confed-Cup 2005).JPG",
+    "File:Karim Benzema with a mask on in 2021.jpg",
+    "File:Kuwait City Skyline at Night 3.jpg",
+    "File:Kylian Mbappe France v Spain 7.24.26-052.jpg",
+    "File:Kylian Mbappe France v Sweden 6.30.26-222.jpg",
+    "File:Kylian Mbappe celebrating - March 2018.jpg",
+    "File:Kylian Mbappé (2).jpg",
+    "File:Lionel MESSI Florent TORCHUT.jpg",
+    "File:Lionel Messi Argentina v Egypt 7 July 2026-207.jpg",
+    "File:Lionel Messi Argentina v Egypt 7 July 2026-316.jpg",
+    "File:Lionel Messi, Player of FC Barcelona team.JPG",
+    "File:Luka Modric Croatia v Portugal 2 July 2026-177.jpg",
+    "File:Marcus Rashford, FWC 2018 - Round of 16 - COL v ENG - Photo 106 (cropped).jpg",
+    "File:Miroslav Klose, Porträt.jpg",
+    "File:Morgan Rogers England v Panama 27 June 26-156.jpg",
+    "File:National Stadium Bukit Jalil 2014 AFF Suzuki Cup final.jpg",
+    "File:New Administrative Capital Stadium.jpg",
+    "File:New Crosender Stand at Rossett Park.jpg",
+    "File:Neymar Presentation.jpg",
+    "File:North Korea - Rungrado 1st of May Stadium - IMG 5082 (3107022128).jpg",
+    "File:Northern Ireland national football team in 2021.jpg",
+    "File:Ole Gunnar Solskjaer Cardiff manager cropped.jpg",
+    "File:POS SKYLINE 2024 BEAUTIFUL EVAN-P 2024 10-8.jpg",
+    "File:Pelé 1960.jpg",
+    "File:Pelé madurga.JPG",
+    "File:Penha Building, Willemstad, Curaçao - February 2020.jpg",
+    "File:Praia coast Cape Verde 2011.jpg",
+    "File:Raphinha Brazil V Morocco 13 June 2026-208.jpg",
+    "File:Raul Gonzalez 2012 2.jpg",
+    "File:Robert Lewandowski NYCFC v Chicago 25 July 2026-341.jpg",
+    "File:Robert Lewandowski Training 2017-05 FC Bayern Muenchen-1.jpg",
+    "File:Rogerio-Ceni-Sao-Paulo-Juventude-jun-2022-2.jpg",
+    "File:Ronaldo Luís Nazário de Lima 2019 (3x4 cropped).jpg",
+    "File:Ronaldo Presidente 2.jpg",
+    "File:Sid James and Kevin Keegan.jpg",
+    "File:Sir Alex Ferguson meets NWAA.jpg",
+    "File:Stadio Olimpico (Rome) - 2014 - AS Roma v Juventus FC.jpg",
+    "File:Steven Gerrard, 2014 (cropped).jpg",
+    "File:Thomas Mueller Training FC Bayern München-2.jpg",
+    "File:Thorgrimur Thrainsson, Iceland's National Team.jpg",
+    "File:Trainer Klinsmann.JPG",
+    "File:Tuchel & Mbappé PSG 2019.jpg",
+    "File:UEFA EURO qualifiers Sweden vs Spain 20191015 Alexander Isak 56.jpg",
+    "File:Uruguay plantel 1950.jpg",
+    "File:Van Nistelrooy (2007).JPG",
+    "File:Yan Diomande Cote D'Ivoire v Ecuador 14 June 2026-111.jpg"
+  ]
 }

@@ -75,7 +75,7 @@ def _candidate(page, must, exclude=(), prefer=()):
                 page=info.get("descriptionurl", ""), w=w, h=h)
 
 
-def fetch(queries, must, want=2, exclude=(), prefer=()):
+def fetch(queries, must, want=2, exclude=(), prefer=(), avoid=()):
     """Return up to `want` dicts: {path, credit, ...}. Never raises on empty results."""
     found, seen = [], set()
     for q in queries:
@@ -84,7 +84,8 @@ def fetch(queries, must, want=2, exclude=(), prefer=()):
         except Exception as e:  # network hiccup: keep going with what we have
             print(f"  ! search failed for {q!r}: {e}")
             continue
-        cands = [c for c in (_candidate(p, must, exclude, prefer) for p in pages) if c]
+        cands = [c for c in (_candidate(p, must, exclude, prefer) for p in pages)
+                 if c and c["title"] not in avoid]          # never reuse a photo from another video
         cands.sort(key=lambda c: -c["score"])
         for c in cands[:4]:                 # at most 4 download attempts per query
             if c["url"] in seen:

@@ -129,7 +129,8 @@ def main():
             got = images.fetch(s["d"]["image_queries"], s["d"].get("must", []),
                                want=int(os.environ.get("PHOTOS_PER_SCENE", "1")),
                                exclude=s["d"].get("exclude", []),
-                               prefer=s["d"].get("prefer", topic.get("prefer", [])))
+                               prefer=s["d"].get("prefer", topic.get("prefer", [])),
+                               avoid=set(topic.get("avoid_photos", [])))
         if not got and topic.get("fallback_photos"):      # pinned generic image (checked by hand)
             got = images.fetch_titles(topic["fallback_photos"])
             if got:
