@@ -1,0 +1,36 @@
+name: Set YouTube thumbnail
+
+# Adds the generated cover to a video that is ALREADY on YouTube. Never uploads a video.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Topic slug (must already be in published/)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Set thumbnail
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          WIKI_MAX_WAIT: "300"
+        run: python -m publish.set_thumbnail "${{ inputs.slug }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cover-${{ inputs.slug }}
+          path: out/*/cover*.jpg
