@@ -150,12 +150,21 @@ def main():
         print(f"    {s['name'] or s['kind']:<20} {len(got)} photo(s)")
 
     json.dump(dict(missing_photos=missing), open(os.path.join(out_dir, "report.json"), "w"))
-    try:                                              # cover image: the #1 photo (hook photo as fallback)
+    try:                                              # cover image (spoiler-free)
         from engine import cover
-        pick = [x for x in segs if x["kind"] == "rank" and x["rank"] == 1 and x["imgs"]] or \
-               [x for x in segs if x["kind"] == "hook" and x["imgs"]]
-        if pick:
-            cover.make(pick[0]["imgs"][0]["im"], topic, out_dir)
+        # Never show the #1 on the cover (no spoilers): a hand-picked famous name from the list
+        # ("cover_photo"), else the hook photo, else any photo that is not the #1.
+        photo = None
+        if topic.get("cover_photo"):
+            got_c = images.fetch_titles([topic["cover_photo"]])
+            if got_c:
+                photo = Image.open(got_c[0]["path"]).convert("RGB")
+        if photo is None:
+            pick = [x for x in segs if x["kind"] == "hook" and x["imgs"]] or \
+                   [x for x in segs if x["kind"] == "rank" and x["rank"] != 1 and x["imgs"]]
+            photo = pick[0]["imgs"][0]["im"] if pick else None
+        if photo is not None:
+            cover.make(photo, topic, out_dir)
             print("    cover.jpg + cover_16x9.jpg written")
     except Exception as e:                            # a cover problem must never block the video
         print(f"    (cover skipped: {e})")
