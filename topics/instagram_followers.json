@@ -97,6 +97,9 @@
       "fußball",
       "stadium",
       "warm"
+    ],
+    "photos": [
+      "File:La alcaldesa recibe al Real Madrid, campeón una vez más de la Champions League 17.jpg#crop=0.33,0.0,0.6,1.0"
     ]
   },
   "items": [
@@ -460,6 +463,9 @@
         "fußball",
         "stadium",
         "warm"
+      ],
+      "photos": [
+        "File:Ofrenda de la Liga y la Champions-18-L.Millán (52108254687).jpg#crop=0.5,0.0,0.95,1.0"
       ]
     },
     {
@@ -733,7 +739,7 @@
         "warm"
       ],
       "photos": [
-        "File:Kylian Mbappé and Luka Modrić receive the award for the best young player and best player in the 2018 World Cup respectively (cropped).jpg#crop=0.0,0.0,0.55,1.0"
+        "File:Kylian Mbappé and Luka Modrić receive the award for the best young player and best player in the 2018 World Cup respectively (cropped).jpg#crop=0.45,0.0,1.0,1.0"
       ]
     },
     {
@@ -1005,6 +1011,9 @@
         "fußball",
         "stadium",
         "warm"
+      ],
+      "photos": [
+        "File:Cristiano Ronaldo, 2010.jpg"
       ]
     }
   ],

@@ -97,6 +97,9 @@
       "fußball",
       "stadium",
       "warm"
+    ],
+    "photos": [
+      "File:La alcaldesa recibe al Real Madrid, campeón una vez más de la Champions League 18.jpg#crop=0.33,0.0,0.66,1.0"
     ]
   },
   "items": [
@@ -188,7 +191,7 @@
         "warm"
       ],
       "photos": [
-        "File:Salah in press conference - CAF Awards 2017.jpg"
+        "File:Salah in press conference - CAF Awards 2017.jpg#crop=0.17,0.0,0.73,1.0"
       ]
     },
     {
@@ -643,6 +646,9 @@
         "fußball",
         "stadium",
         "warm"
+      ],
+      "photos": [
+        "File:Vinicius Jr 2021.jpg"
       ]
     },
     {
@@ -731,6 +737,9 @@
         "fußball",
         "stadium",
         "warm"
+      ],
+      "photos": [
+        "File:Norway Italy - June 2025 A 05.jpg#crop=0.07,0.0,0.52,1.0"
       ]
     },
     {
@@ -819,9 +828,6 @@
         "fußball",
         "stadium",
         "warm"
-      ],
-      "photos": [
-        "File:Kylian Mbappé receives the best young player award at the 2018 Football World Cup Russia.jpg"
       ]
     },
     {
@@ -912,7 +918,7 @@
         "warm"
       ],
       "photos": [
-        "File:Cristina Fernández y la Selección Argentina de fútbol 2014 ,3.jpg#crop=0.0,0.12,0.36,1.0"
+        "File:Cristina Fernández y la Selección Argentina de fútbol 2014 ,3.jpg#crop=0.0,0.38,0.3,1.0"
       ]
     },
     {
@@ -1001,6 +1007,9 @@
         "fußball",
         "stadium",
         "warm"
+      ],
+      "photos": [
+        "File:CR7Portugal24.jpg"
       ]
     }
   ],
