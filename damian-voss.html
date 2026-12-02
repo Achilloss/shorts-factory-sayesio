@@ -1,0 +1,321 @@
+<title>Damian Voss</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: a 9:16 short-video frame beside a character sheet; stacks on phones. Single dark noir look by choice. */
+  :root {
+    --ink: #0c0e13;
+    --wall: #151922;
+    --wine: #6b1a26;
+    --brass: #cfa95a;
+    --bone: #ece6d8;
+    --skin: #c79a7c;
+    --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    --font-body: "IBM Plex Sans", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--ink);
+    color: var(--bone);
+    font-family: var(--font-body);
+    padding-block: 24px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .stage-col { width: min(360px, 100%); display: flex; flex-direction: column; gap: 12px; }
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--wall);
+    box-shadow: 0 0 0 1px #2a2f3b, 0 24px 60px rgba(0,0,0,.6);
+  }
+  .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .tag {
+    position: absolute; top: 16px; left: 16px; z-index: 3;
+    font-family: var(--font-display); font-weight: 700; letter-spacing: .14em;
+    font-size: 14px; color: var(--brass); text-transform: uppercase;
+  }
+  .subs {
+    position: absolute; left: 14px; right: 14px; bottom: 7%; z-index: 3;
+    text-align: center; display: flex; flex-direction: column; gap: 6px;
+    min-height: 90px; justify-content: flex-end;
+  }
+  .subs .en {
+    font-size: 15px; line-height: 1.3; font-weight: 500; color: var(--bone);
+    text-shadow: 0 2px 6px #000, 0 0 2px #000;
+  }
+  .subs .tr {
+    font-family: var(--font-display); font-weight: 800; font-size: 25px; line-height: 1.1;
+    color: #ffd84d; text-transform: uppercase; letter-spacing: .02em;
+    text-shadow: 0 2px 0 #000, 0 0 8px #000;
+  }
+  .subs .line { animation: pop .35s ease-out; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+
+  .controls { display: flex; gap: 8px; }
+  button {
+    font: inherit; font-size: 14px; color: var(--bone);
+    background: #1b202b; border: 1px solid #323948; border-radius: 8px;
+    padding: 8px 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--brass); }
+  button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+  .sheet { flex: 1 1 300px; min-width: 0; max-width: 460px; display: flex; flex-direction: column; gap: 22px; padding-top: 6px; }
+  .sheet h1 {
+    font-family: var(--font-display); font-weight: 800; font-size: clamp(48px, 9vw, 76px);
+    line-height: .92; margin: 0; text-transform: uppercase; letter-spacing: .01em;
+  }
+  .sheet h1 span { color: var(--wine); filter: brightness(1.7); }
+  .meta { color: #9aa0ad; font-size: 14px; margin: 6px 0 0; }
+  .sheet h2 {
+    font-family: var(--font-display); font-size: 15px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--brass); margin: 0 0 8px; font-weight: 700;
+  }
+  .sheet p, .sheet li { font-size: 15px; line-height: 1.55; margin: 0; color: #d3cdbf; }
+  .sheet ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .quote {
+    border-left: 3px solid var(--wine); padding: 4px 0 4px 14px;
+    font-size: 17px; line-height: 1.4; color: var(--bone); font-style: italic;
+  }
+
+  /* character animation */
+  .body { transform-origin: 180px 640px; animation: breathe 4.5s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.012) translateY(-2px); } }
+  .head { transform-origin: 180px 400px; animation: headtilt 12s ease-in-out infinite; }
+  @keyframes headtilt { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-1.6deg); } 60% { transform: rotate(1.2deg); } }
+  .lid { transform-box: fill-box; transform-origin: 50% 0; animation: blink 5s infinite; }
+  @keyframes blink { 0%,92%,100% { transform: scaleY(0); } 95% { transform: scaleY(1); } }
+  .brow-l { transform-box: fill-box; transform-origin: 100% 100%; animation: brow 12s ease-in-out infinite; }
+  @keyframes brow { 0%,40%,100% { transform: translateY(0); } 50%,60% { transform: translateY(-3px) rotate(-4deg); } }
+  .smirk { animation: smirk 12s ease-in-out infinite; transform-origin: 188px 392px; }
+  @keyframes smirk { 0%,35%,100% { transform: scaleX(1); } 50%,65% { transform: scaleX(1.18) translateY(-1px); } }
+  .glint { animation: glint 6s ease-in-out infinite; }
+  @keyframes glint { 0%,70%,100% { opacity: .2; } 80% { opacity: 1; } }
+  .lamp { animation: lamp 7s steps(1) infinite; }
+  @keyframes lamp { 0%,100% { opacity: .55; } 46% { opacity: .5; } 47% { opacity: .3; } 49% { opacity: .55; } }
+  .rain line { stroke: #7f93b5; stroke-width: 1; opacity: .5; animation: rain linear infinite; }
+  @keyframes rain { from { transform: translateY(-60px); } to { transform: translateY(260px); } }
+  .pawn { transform-box: fill-box; transform-origin: 50% 100%; animation: topple 24s ease-in infinite; }
+  @keyframes topple { 0%,58% { transform: rotate(0); } 63%,100% { transform: rotate(78deg) translateX(8px); } }
+  .king { animation: kingnod 24s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes kingnod { 0%,60%,100% { transform: rotate(0); } 66% { transform: rotate(-3deg); } 72% { transform: rotate(0); } }
+
+  .paused * { animation-play-state: paused !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .body, .head, .lid, .brow-l, .smirk, .glint, .lamp, .rain line, .pawn, .king, .subs .line { animation: none !important; }
+  }
+</style>
+
+<div class="wrap">
+  <div class="stage-col">
+    <div class="stage" id="stage" aria-label="Damian Voss animasyonu">
+      <div class="tag">Damian Voss · 34</div>
+      <svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Takım elbiseli, sakin bakışlı bir adam; arkasında yağmurlu pencere, önünde satranç taşları">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1b2130"/><stop offset="1" stop-color="#0c0e13"/>
+          </linearGradient>
+          <radialGradient id="lampglow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#cfa95a" stop-opacity=".75"/><stop offset="1" stop-color="#cfa95a" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="win"><rect x="36" y="70" width="288" height="230" rx="4"/></clipPath>
+          <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#1c2029"/><stop offset=".55" stop-color="#232834"/><stop offset="1" stop-color="#12151b"/>
+          </linearGradient>
+        </defs>
+        <rect width="360" height="640" fill="url(#bg)"/>
+
+        <!-- window with rain and city lights -->
+        <rect x="30" y="64" width="300" height="242" rx="6" fill="#0a0c11"/>
+        <g clip-path="url(#win)">
+          <rect x="36" y="70" width="288" height="230" fill="#10151f"/>
+          <circle cx="70" cy="230" r="9" fill="#cfa95a" opacity=".35"/>
+          <circle cx="120" cy="250" r="6" fill="#6b1a26" opacity=".6"/>
+          <circle cx="250" cy="235" r="10" fill="#cfa95a" opacity=".3"/>
+          <circle cx="295" cy="255" r="6" fill="#8fa6d1" opacity=".4"/>
+          <rect x="52" y="210" width="26" height="90" fill="#0b0e14"/>
+          <rect x="96" y="190" width="34" height="110" fill="#0b0e14"/>
+          <rect x="236" y="200" width="30" height="100" fill="#0b0e14"/>
+          <rect x="276" y="220" width="40" height="80" fill="#0b0e14"/>
+          <g class="rain" id="rain"></g>
+        </g>
+        <rect x="30" y="64" width="300" height="242" rx="6" fill="none" stroke="#2a2f3b" stroke-width="4"/>
+        <line x1="180" y1="64" x2="180" y2="306" stroke="#2a2f3b" stroke-width="4"/>
+
+        <!-- lamp glow behind figure -->
+        <circle class="lamp" cx="300" cy="360" r="130" fill="url(#lampglow)"/>
+
+        <g class="body">
+          <!-- jacket -->
+          <path d="M14 640 L36 510 Q56 458 128 442 L232 442 Q304 458 324 510 L346 640 Z" fill="url(#jacket)"/>
+          <!-- shirt + tie -->
+          <polygon points="148,440 212,440 180,548" fill="#e9e4d6"/>
+          <polygon points="173,452 187,452 192,540 180,566 168,540" fill="#6b1a26"/>
+          <polygon points="173,452 187,452 184,466 176,466" fill="#4f1019"/>
+          <!-- lapels -->
+          <path d="M128 442 L180 548 L150 640 L110 520 Z" fill="#0f1218"/>
+          <path d="M232 442 L180 548 L210 640 L250 520 Z" fill="#0f1218"/>
+          <!-- pocket square -->
+          <polygon points="255,520 276,516 274,530 258,532" fill="#cfa95a" opacity=".85"/>
+
+          <!-- neck -->
+          <path d="M160 392 L160 448 Q180 466 200 448 L200 392 Z" fill="#a97d62"/>
+
+          <g class="head">
+            <!-- ears -->
+            <ellipse cx="127" cy="352" rx="8" ry="15" fill="#b98a6c"/>
+            <ellipse cx="233" cy="352" rx="8" ry="15" fill="#a97d62"/>
+            <!-- face -->
+            <path d="M128 330 Q128 270 180 266 Q232 270 232 330 L230 366 Q222 420 180 428 Q138 420 130 366 Z" fill="var(--skin)"/>
+            <!-- shadow half -->
+            <path d="M180 266 Q232 270 232 330 L230 366 Q222 420 180 428 Q196 350 180 266 Z" fill="#000" opacity=".32"/>
+            <!-- hair -->
+            <path d="M124 322 Q112 252 176 240 Q244 236 238 318 Q228 290 214 284 Q184 270 146 286 Q130 296 124 322 Z" fill="#14100f"/>
+            <!-- jaw stubble -->
+            <path d="M138 384 Q180 436 224 384 Q222 410 180 428 Q142 410 138 384 Z" fill="#1d1816" opacity=".35"/>
+            <!-- nose -->
+            <path d="M180 338 L174 368 Q180 372 188 368" fill="none" stroke="#8c6450" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- brows -->
+            <path class="brow-l" d="M146 330 L168 324" stroke="#14100f" stroke-width="5" stroke-linecap="round"/>
+            <path d="M194 324 L216 331" stroke="#14100f" stroke-width="5" stroke-linecap="round"/>
+            <!-- eyes -->
+            <ellipse cx="158" cy="344" rx="9" ry="5" fill="#ece6d8"/>
+            <ellipse cx="204" cy="344" rx="9" ry="5" fill="#ece6d8"/>
+            <circle cx="160" cy="344" r="4" fill="#1a1412"/>
+            <circle cx="206" cy="344" r="4" fill="#1a1412"/>
+            <circle class="glint" cx="161.5" cy="342.5" r="1.3" fill="#fff"/>
+            <circle class="glint" cx="207.5" cy="342.5" r="1.3" fill="#fff"/>
+            <rect class="lid" x="148" y="338" width="20" height="12" fill="var(--skin)"/>
+            <rect class="lid" x="194" y="338" width="20" height="12" fill="#a97d62"/>
+            <!-- mouth -->
+            <path class="smirk" d="M164 396 Q178 398 192 392 Q196 390 199 386" fill="none" stroke="#6e4838" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- desk and chess pieces -->
+        <rect x="0" y="574" width="360" height="66" fill="#0a0c10"/>
+        <rect x="0" y="574" width="360" height="3" fill="#2a2f3b"/>
+        <g class="king">
+          <rect x="52" y="530" width="30" height="44" rx="3" fill="#ece6d8"/>
+          <rect x="60" y="506" width="14" height="28" rx="3" fill="#ece6d8"/>
+          <rect x="64.5" y="490" width="5" height="18" fill="#ece6d8"/>
+          <rect x="59" y="496" width="16" height="5" fill="#ece6d8"/>
+        </g>
+        <rect x="104" y="548" width="22" height="26" rx="3" fill="#6b1a26"/>
+        <g class="pawn">
+          <circle cx="288" cy="534" r="9" fill="#6b1a26"/>
+          <rect x="280" y="540" width="16" height="34" rx="3" fill="#6b1a26"/>
+        </g>
+        <rect x="236" y="560" width="22" height="14" rx="3" fill="#6b1a26"/>
+        <!-- dark vignette -->
+        <rect width="360" height="640" fill="#000" opacity=".12"/>
+      </svg>
+
+      <div class="subs" id="subs" aria-live="polite">
+        <div class="line">
+          <div class="en">My family thinks I'm the cold one.</div>
+          <div class="tr">Ailem benim soğuk olan olduğumu sanıyor.</div>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="toggle" type="button">Duraklat</button>
+      <button id="replay" type="button">Baştan oynat</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div>
+      <h1>Damian<br><span>Voss</span></h1>
+      <p class="meta">34 yaşında · Voss ailesinin ortanca oğlu · Finans danışmanı</p>
+    </div>
+    <div class="quote">"My family thinks I'm the cold one. That's fine. Someone has to be."</div>
+    <div>
+      <h2>Silahı</h2>
+      <p>Bilgi. Kimin kime borçlu olduğunu, kimin neyi sakladığını bilir. Hiçbirini hemen kullanmaz, doğru anı bekler.</p>
+    </div>
+    <div>
+      <h2>Zayıf yanı</h2>
+      <ul>
+        <li>Kontrolü kaybetmekten ölesiye korkar.</li>
+        <li>Herkesi satranç taşı gibi görür, yakın kimsesi yok.</li>
+        <li>Tek güvendiği kişi büyükannesi Eleanor.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Gizli yanı</h2>
+      <p>Ailenin çökmesini engelleyen kişi o. Ama bunu yaparken aileye kendisi de zarar veriyor.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var lines = [
+      ["My family thinks I'm the cold one.", "Ailem benim soğuk olan olduğumu sanıyor."],
+      ["That's fine. Someone has to be.", "Sorun değil. Birinin olması gerek."],
+      ["Uncle Marcus asked for another loan today.", "Marcus amca bugün yine borç istedi."],
+      ["I said yes. He didn't ask why.", "Evet dedim. Nedenini sormadı."],
+      ["That's his mistake.", "Hatası da bu."],
+      ["Everyone has a secret. I keep the receipts.", "Herkesin bir sırrı var. Kanıtlar bende."]
+    ];
+    var subs = document.getElementById("subs");
+    var stage = document.getElementById("stage");
+    var toggle = document.getElementById("toggle");
+    var replay = document.getElementById("replay");
+    var i = 0, timer = null, paused = false;
+
+    // rain streaks
+    var rain = document.getElementById("rain");
+    var ns = "http://www.w3.org/2000/svg";
+    for (var r = 0; r < 26; r++) {
+      var l = document.createElementNS(ns, "line");
+      var x = 40 + Math.random() * 280;
+      l.setAttribute("x1", x); l.setAttribute("x2", x - 3);
+      l.setAttribute("y1", 70); l.setAttribute("y2", 94);
+      l.style.animationDuration = (0.7 + Math.random() * 0.8) + "s";
+      l.style.animationDelay = (-Math.random() * 1.5) + "s";
+      rain.appendChild(l);
+    }
+
+    function show(n) {
+      var d = document.createElement("div");
+      d.className = "line";
+      var en = document.createElement("div"); en.className = "en"; en.textContent = lines[n][0];
+      var tr = document.createElement("div"); tr.className = "tr"; tr.textContent = lines[n][1];
+      d.appendChild(en); d.appendChild(tr);
+      subs.replaceChildren(d);
+    }
+    function tick() { i = (i + 1) % lines.length; show(i); }
+    function start() { clearInterval(timer); timer = setInterval(tick, 4000); }
+
+    toggle.addEventListener("click", function () {
+      paused = !paused;
+      stage.classList.toggle("paused", paused);
+      toggle.textContent = paused ? "Devam et" : "Duraklat";
+      if (paused) clearInterval(timer); else start();
+    });
+    replay.addEventListener("click", function () {
+      i = 0; show(0);
+      // restart CSS animations
+      var svg = stage.querySelector("svg");
+      svg.style.display = "none"; void svg.offsetWidth; svg.style.display = "";
+      if (paused) { paused = false; stage.classList.remove("paused"); toggle.textContent = "Duraklat"; }
+      start();
+    });
+    start();
+  })();
+</script>
