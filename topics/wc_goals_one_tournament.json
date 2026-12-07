@@ -50,6 +50,9 @@
       "summit",
       "view of earth",
       "wax"
+    ],
+    "photos": [
+      "File:7.7.71. Foot. Just Fontaine et Mme (1971) - 53Fi6525.jpg"
     ]
   },
   "items": [
@@ -284,6 +287,9 @@
         "summit",
         "view of earth",
         "wax"
+      ],
+      "photos": [
+        "File:Ademir de Menezes, Estadio, 1950-08-05 (377).jpg"
       ]
     },
     {
@@ -513,6 +519,9 @@
         "summit",
         "view of earth",
         "wax"
+      ],
+      "photos": [
+        "File:7.7.71. Foot. Just Fontaine et Mme (1971) - 53Fi6518.jpg"
       ]
     }
   ],
@@ -716,5 +725,6 @@
     "plaque",
     "sign,",
     "portrait"
-  ]
+  ],
+  "cover_photo": "File:Eusébio 1972.jpg"
 }

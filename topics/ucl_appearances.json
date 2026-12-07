@@ -212,7 +212,7 @@
         "uefa"
       ],
       "photos": [
-        "File:Toni Kroos - CdR - RM v ATL.jpg"
+        "File:CSKA-RM18 (7).jpg"
       ]
     },
     {
@@ -413,6 +413,9 @@
         "champions league",
         "ucl",
         "uefa"
+      ],
+      "photos": [
+        "File:Barça 6 - PSG 1; Dimecres 8 de març de 2017 - 33185085432.jpg#crop=0.0,0.0,1.0,0.65"
       ]
     },
     {
@@ -560,6 +563,9 @@
         "champions league",
         "ucl",
         "uefa"
+      ],
+      "photos": [
+        "File:Shahter-Reak M 2015 (18).jpg"
       ]
     }
   ],
@@ -764,5 +770,6 @@
     "plaque",
     "sign,",
     "portrait"
-  ]
+  ],
+  "cover_photo": "File:Robert Lewandowski Training FC Bayern München-5.jpg"
 }
