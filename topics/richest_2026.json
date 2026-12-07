@@ -559,7 +559,7 @@
         "warm"
       ],
       "photos": [
-        "File:Mohamed Salah 06042025 (2).jpg"
+        "File:LFC Parade 2019 03.jpg#crop=0.15,0.0,0.72,0.72"
       ]
     },
     {
@@ -650,7 +650,7 @@
         "warm"
       ],
       "photos": [
-        "File:Harry Kane 2023 (cropped).jpg"
+        "File:FC Red Bull Salzburg gegen Bayern München (2025-01-06 Testspiel) 16 (cropped).jpg"
       ]
     },
     {
@@ -1236,5 +1236,6 @@
     "plaque",
     "sign,",
     "portrait"
-  ]
+  ],
+  "cover_photo": "File:Lionel Messi Player of the Year 3, 2011.jpg"
 }
