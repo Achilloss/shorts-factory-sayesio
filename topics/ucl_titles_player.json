@@ -61,7 +61,7 @@
       "parade"
     ],
     "photos": [
-      "File:Luka Modrić at celebration after winning the 2018 UEFA Champions League Final (cropped).jpg"
+      "File:Ofrenda de la Liga y la Champions-57-L.Millán (Nacho e o Troféu).jpg#crop=0.0,0.5,1.0,1.0"
     ]
   },
   "items": [
@@ -116,7 +116,7 @@
         "parade"
       ],
       "photos": [
-        "File:Cristiano Ronaldo (163461621).jpeg"
+        "File:Cristiano Ronaldo (163461621).jpeg#crop=0.15,0.0,0.5,1.0"
       ]
     },
     {
@@ -278,7 +278,7 @@
         "parade"
       ],
       "photos": [
-        "File:Maldini Italia.jpg"
+        "File:Maldini2008.JPG"
       ]
     },
     {
@@ -332,7 +332,7 @@
         "parade"
       ],
       "photos": [
-        "File:Estadio Alfredo di Stéfano.jpg"
+        "File:Alfredo Di Stéfano 1962.jpg"
       ]
     },
     {
@@ -386,7 +386,7 @@
         "parade"
       ],
       "photos": [
-        "File:Real Madrid players, 2012.jpg"
+        "File:Nacho Real Madrid 2012 (cropped).jpg"
       ]
     },
     {
@@ -599,7 +599,7 @@
         "parade"
       ],
       "photos": [
-        "File:1961–62 European Cup - Juventus v Real Madrid - John Charles and Francisco Gento.jpg"
+        "File:Gento with Leo Horn , Di Stefano (cropped).jpg#crop=0.0,0.0,1.0,0.6"
       ]
     }
   ],
@@ -804,5 +804,6 @@
     "plaque",
     "sign,",
     "portrait"
-  ]
+  ],
+  "cover_photo": "File:Luka Modrić Real Madrid.jpg"
 }
