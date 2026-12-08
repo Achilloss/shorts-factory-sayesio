@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: EN,Inter,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,2,120,120,700
+Style: TR,Inter,52,&H0040D8FF,&H0040D8FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,2,120,120,610
+Style: CARD,Inter,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,8,100,100,380
+Style: CNT,Inter,150,&H004040FF,&H004040FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,3,8,100,100,520
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.30,0:00:02.40,EN,,0,0,0,,I'M BANKRUPT.
+Dialogue: 0,0:00:00.30,0:00:02.40,TR,,0,0,0,,İflas ettim.
+Dialogue: 0,0:00:02.50,0:00:03.50,EN,,0,0,0,,Busy lol.
+Dialogue: 0,0:00:02.50,0:00:03.50,TR,,0,0,0,,Meşgulüm.
+Dialogue: 0,0:00:03.50,0:00:04.50,EN,,0,0,0,,At the gym.
+Dialogue: 0,0:00:03.50,0:00:04.50,TR,,0,0,0,,Spordayım.
+Dialogue: 0,0:00:04.50,0:00:05.50,EN,,0,0,0,,Who's this?
+Dialogue: 0,0:00:04.50,0:00:05.50,TR,,0,0,0,,Bu kim?
+Dialogue: 0,0:00:05.50,0:00:06.50,EN,,0,0,0,,...
+Dialogue: 0,0:00:05.50,0:00:06.50,TR,,0,0,0,,...
+Dialogue: 0,0:00:06.60,0:00:09.50,EN,,0,0,0,,214 messages. Zero replies.
+Dialogue: 0,0:00:06.60,0:00:09.50,TR,,0,0,0,,214 mesaj. Sıfır cevap.
+Dialogue: 0,0:00:12.60,0:00:14.20,EN,,0,0,0,,Boss, I brought dinner.
+Dialogue: 0,0:00:12.60,0:00:14.20,TR,,0,0,0,,Patron, yemek getirdim.
+Dialogue: 0,0:00:15.30,0:00:17.90,EN,,0,0,0,,I went broke for one day.\NBest audit of my life.
+Dialogue: 0,0:00:15.30,0:00:17.90,TR,,0,0,0,,Bir günlüğüne battım.\NHayatımın en iyi denetimi.
+Dialogue: 0,0:00:06.60,0:00:09.50,CNT,,0,0,0,,214
+Dialogue: 0,0:00:17.20,0:00:17.95,CARD,,0,0,0,,Real friends show up on your worst day.\NGerçek dost en kötü gününde gelir.
