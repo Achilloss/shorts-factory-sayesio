@@ -336,9 +336,15 @@ def draw_caption(c, chunks, tt):
             pp = min(max((tt - ch["t"]) / 0.15, 0), 1)
             y0 = 1590 - (len(lines) - 1) * size * 0.6
             c.save(); c.translate(S.W / 2, 1600); sc_ = 0.94 + 0.06 * pp; c.scale(sc_, sc_); c.translate(-S.W / 2, -1600)
+            tc, oc = S.caption_colors()
+            font = "Anton" if S.STYLE == "comic" else "Inter"
+            if S.STYLE == "comic":           # yellow narration box
+                bw = max(S.text_width(c, l, size, font=font) for l in lines) + 60
+                bh = len(lines) * size * 1.2 + 30
+                S.wrect(c, S.W / 2 - bw / 2, y0 - size - 8, bw, bh, w=6, fill=(1, 0.9, 0.3), key="capbox", alpha=pp)
             for i, l in enumerate(lines):
-                S.text(c, l, S.W / 2, y0 + i * size * 1.2, size, col=S.INK, outline=15, outline_col=(1, 0.98, 0.94),
-                       alpha=pp)
+                S.text(c, l, S.W / 2, y0 + i * size * 1.2, size, font=font, col=tc,
+                       outline=0 if S.STYLE == "comic" else 15, outline_col=oc, alpha=pp)
             c.restore()
             return
 
@@ -370,7 +376,7 @@ def draw_scene(c, sc, t, paper):
         args += [sc["part_t"], sc["words"]]
     sc["draw"](*args)
     c.restore()
-    if sc.get("flash"):
+    if sc.get("flash") and S.STYLE in ("sketch", "watercolor", "comic"):
         c.save()
         c.set_operator(cairo.OPERATOR_MULTIPLY)
         c.set_source_rgb(0.93, 0.8, 0.62); c.paint()
@@ -380,19 +386,23 @@ def draw_scene(c, sc, t, paper):
         c.set_source(g); c.paint()
     if sc.get("overlay"):
         sc["overlay"](c, t, sc["T"], cue)
+    if S.STYLE == "comic":                # panel border
+        c.set_source_rgb(0, 0, 0); c.set_line_width(14); c.rectangle(28, 28, S.W - 56, S.H - 56); c.stroke()
 
 
-def render(st, scenes, total, chunks, wav, out_mp4, only=None):
+def render(st, scenes, total, chunks, wav, out_mp4, only=None, span=None):
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, S.W, S.H)
     c = cairo.Context(surf)
     c.set_antialias(cairo.ANTIALIAS_GOOD)
-    paper = S.paper_surface()
+    paper = S.bg_surface()
     nfr = int(total * FPS)
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{S.W}x{S.H}", "-r", str(FPS),
-           "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+           "-i", "-", *(["-ss", f"{span[0]:.3f}", "-t", f"{span[1] - span[0]:.3f}"] if span else []), "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
            "-movflags", "+faststart", "-shortest", out_mp4]
     frames = range(nfr) if only is None else only
+    if span:
+        frames = range(int(span[0] * FPS), int(span[1] * FPS))
     proc = None if only is not None else subprocess.Popen(cmd, stdin=subprocess.PIPE)
     shots = []
     for f in frames:
@@ -407,9 +417,11 @@ def render(st, scenes, total, chunks, wav, out_mp4, only=None):
         else:
             draw_scene(c, sc, lt, paper)
         draw_caption(c, chunks, tt)
-        if f < 6:                      # quick fade in from black
+        if span:
+            pass
+        elif f < 6:                    # quick fade in from black
             c.set_source_rgba(0, 0, 0, 1 - f / 6); c.paint()
-        if tt > total - 0.8:
+        if not span and tt > total - 0.8:
             c.set_source_rgba(0, 0, 0, (tt - (total - 0.8)) / 0.8); c.paint()
         surf.flush()
         if proc:
@@ -430,7 +442,7 @@ def ensure_fonts():
     d = os.path.expanduser("~/.local/share/fonts")
     os.makedirs(d, exist_ok=True)
     new = False
-    for f in ("Caveat.ttf", "Inter-ExtraBold.otf"):
+    for f in ("Caveat.ttf", "Inter-ExtraBold.otf", "Anton-Regular.ttf"):
         if not os.path.exists(os.path.join(d, f)):
             shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", f), d)
             new = True
@@ -451,6 +463,20 @@ def main():
         print(f"  {s['id']:8} {s['start']:6.2f}s  +{s['T']:.2f}s")
     print(f"total {total:.2f}s")
     chunks = caption_chunks(scenes)
+    if "--style" in sys.argv:
+        S.set_style(sys.argv[sys.argv.index("--style") + 1])
+    if "--sample" in sys.argv:            # --sample <scene_id> <seconds>: short style preview
+        i = sys.argv.index("--sample")
+        sc = next(s for s in scenes if s["id"] == sys.argv[i + 1])
+        a = sc["start"] + 0.1
+        b = a + float(sys.argv[i + 2])
+        wav = os.path.join(out, "audio.wav")
+        if not os.path.exists(wav):
+            mix_audio(scenes, total, wav)
+        os.makedirs(os.path.join(out, "styles"), exist_ok=True)
+        render(st, scenes, total, chunks, wav, os.path.join(out, "styles", f"{S.STYLE}.mp4"), span=(a, b))
+        print("sample:", os.path.join(out, "styles", f"{S.STYLE}.mp4"))
+        return
     if "--stills" in sys.argv:
         fr = [int((s["start"] + s["T"] * q) * FPS) for s in scenes for q in (0.35, 0.9)]
         render(st, scenes, total, chunks, None, os.path.join(out, "still.mp4"), only=fr)

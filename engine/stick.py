@@ -49,16 +49,7 @@ def wline(c, pts, w=7, col=INK, amp=1.6, key=0, close=False, fill=None, alpha=1.
         c.line_to(*p)
     if close:
         c.close_path()
-    if fill is not None:
-        c.set_source_rgba(*fill[:3], (fill[3] if len(fill) > 3 else 1) * alpha)
-        c.fill_preserve()
-    if w > 0:
-        c.set_source_rgba(*col, alpha)
-        c.set_line_width(w)
-        c.set_line_cap(cairo.LINE_CAP_ROUND)
-        c.set_line_join(cairo.LINE_JOIN_ROUND)
-        c.stroke()
-    c.new_path()
+    _paint(c, fill, col, w, alpha)
 
 
 def wcircle(c, x, y, r, w=7, col=INK, fill=None, key=0, amp=1.4, alpha=1.0, a0=0, a1=2 * math.pi):
@@ -76,15 +67,7 @@ def wcircle(c, x, y, r, w=7, col=INK, fill=None, key=0, amp=1.4, alpha=1.0, a0=0
         c.line_to(*p)
     if full:
         c.close_path()
-    if fill is not None:
-        c.set_source_rgba(*fill[:3], (fill[3] if len(fill) > 3 else 1) * alpha)
-        c.fill_preserve()
-    if w > 0:
-        c.set_source_rgba(*col, alpha)
-        c.set_line_width(w)
-        c.set_line_cap(cairo.LINE_CAP_ROUND)
-        c.stroke()
-    c.new_path()
+    _paint(c, fill, col, w, alpha)
 
 
 def wrect(c, x, y, rw, rh, **kw):
@@ -120,6 +103,143 @@ def text_width(c, s, size, font="Inter", bold=True):
                        cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
     c.set_font_size(size)
     return c.text_extents(s).x_advance
+
+
+# ------------------------------------------------------------------ visual styles
+STYLE = "sketch"
+STYLES = ("sketch", "chalk", "neon", "silhouette", "watercolor", "comic")
+SIL = (0.07, 0.04, 0.09)
+
+
+def set_style(name):
+    global STYLE
+    STYLE = name
+
+
+def _lum(col):
+    return 0.3 * col[0] + 0.59 * col[1] + 0.11 * col[2]
+
+
+def _sat(col, k, bright=1.0):
+    l = _lum(col)
+    return tuple(min(max((l + (x - l) * k) * bright, 0), 1) for x in col[:3])
+
+
+def _neon(col):
+    if _lum(col) < 0.3:
+        return (0.3, 0.95, 1.0)
+    m = max(col[:3]) or 1
+    return _sat(tuple(x / m for x in col[:3]), 1.8)
+
+
+def style_fill(fill):
+    r, g, b = fill[:3]
+    a = fill[3] if len(fill) > 3 else 1.0
+    if STYLE == "chalk":
+        return (*_sat((r, g, b), 0.6, 1.05), a * 0.4)
+    if STYLE == "neon":
+        return (*_neon((r, g, b)), a * 0.13)
+    if STYLE == "silhouette":
+        return (*SIL, a)
+    if STYLE == "watercolor":
+        return (*_sat((r, g, b), 1.15), a * 0.55)
+    if STYLE == "comic":
+        return (*_sat((r, g, b), 1.4), a)
+    return (r, g, b, a)
+
+
+def style_stroke(col, w):
+    """[(rgb, alpha multiplier, width), ...] drawn in order."""
+    dark = _lum(col) < 0.35
+    if STYLE == "chalk":
+        cc = (0.95, 0.95, 0.9) if dark else _sat(col, 0.7, 1.25)
+        return [(cc, 0.18, w * 1.8), (cc, 0.85, w * 0.85)]
+    if STYLE == "neon":
+        n = _neon(col)
+        return [(n, 0.08, w * 4.5), (n, 0.22, w * 2.2), (n, 1.0, w * 0.8), ((1, 1, 1), 0.55, w * 0.3)]
+    if STYLE == "silhouette":
+        return [(SIL, 1.0, w)]
+    if STYLE == "watercolor":
+        return [((0.28, 0.2, 0.14) if dark else _sat(col, 1.0, 0.7), 0.7, w * 0.5)]
+    if STYLE == "comic":
+        k = 1.35 if w >= 6 else 1.0
+        return [((0, 0, 0), 1.0, w * k)] if dark else [(_sat(col, 1.4), 1.0, w * 1.1)]
+    return [(col, 1.0, w)]
+
+
+def ink(c, alpha=1.0):
+    col, am, _ = style_stroke(INK, 1)[-1]
+    c.set_source_rgba(*col, alpha * (1 if STYLE != "chalk" else 0.9))
+
+
+def _paint(c, fill, col, w, alpha):
+    if fill is not None:
+        f = style_fill(fill)
+        c.set_source_rgba(*f[:3], f[3] * alpha)
+        if STYLE == "watercolor":         # pooled pigment at the edges
+            c.fill_preserve()
+            c.set_source_rgba(*_sat(f[:3], 1.1, 0.8), 0.35 * alpha)
+            c.set_line_width(7)
+            c.stroke_preserve()
+        else:
+            c.fill_preserve()
+    if w > 0:
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.set_line_join(cairo.LINE_JOIN_ROUND)
+        for col2, am, w2 in style_stroke(col, w):
+            c.set_source_rgba(*col2, alpha * am)
+            c.set_line_width(w2)
+            c.stroke_preserve()
+    c.new_path()
+
+
+def caption_colors():
+    """(text, outline) for captions."""
+    return {"chalk": ((0.97, 0.97, 0.93), (0.12, 0.17, 0.15)), "neon": ((0.85, 1, 1), (0.05, 0.03, 0.12)),
+            "silhouette": ((1, 1, 1), (0.1, 0.05, 0.1)), "comic": ((0, 0, 0), (1, 1, 1))}.get(
+        STYLE, (INK, (1, 0.98, 0.94)))
+
+
+def bg_surface():
+    rng = np.random.default_rng(4)
+    yy, xx = np.mgrid[0:H, 0:W]
+    fy = (yy / H)[..., None]
+    if STYLE == "sketch":
+        return paper_surface()
+    if STYLE == "chalk":
+        base = np.array((0.16, 0.23, 0.2)) * np.ones((H, W, 3))
+        blot = np.kron(rng.standard_normal((H // 60 + 1, W // 60 + 1)), np.ones((60, 60)))[:H, :W]
+        from scipy.ndimage import gaussian_filter
+        blot = gaussian_filter(blot, 25)
+        base += blot[..., None] * 0.05 + rng.standard_normal((H, W, 1)) * 0.01
+    elif STYLE == "neon":
+        base = (np.array((0.03, 0.03, 0.09)) * (1 - fy) + np.array((0.09, 0.03, 0.14)) * fy) * np.ones((H, W, 3))
+    elif STYLE == "silhouette":
+        stops = [(0, (0.3, 0.18, 0.42)), (0.35, (0.85, 0.42, 0.38)), (0.62, (1.0, 0.72, 0.42)), (1.0, (0.55, 0.25, 0.3))]
+        base = np.zeros((H, W, 3))
+        f = yy / H
+        for (a, ca), (b, cb) in zip(stops, stops[1:]):
+            m = (f >= a) & (f <= b)
+            k = ((f - a) / (b - a))[m][:, None]
+            base[m] = np.array(ca) * (1 - k) + np.array(cb) * k
+        d = np.sqrt(((xx - W * 0.7) / 260) ** 2 + ((yy - H * 0.6) / 260) ** 2)
+        base += (np.clip(1.2 - d, 0, 1) ** 2)[..., None] * np.array((0.2, 0.15, 0.05))
+    elif STYLE == "watercolor":
+        base = np.array((0.98, 0.965, 0.93)) * np.ones((H, W, 3))
+        from scipy.ndimage import gaussian_filter
+        for col in ((0.95, 0.8, 0.7), (0.75, 0.85, 0.95), (0.95, 0.9, 0.7)):
+            m = gaussian_filter(rng.standard_normal((H // 8, W // 8)), 9)
+            m = np.kron(m, np.ones((8, 8)))[:H, :W]
+            m = np.clip(m / (np.abs(m).max() + 1e-9) * 2.2, 0, 1)[..., None] * 0.35
+            base = base * (1 - m) + np.array(col) * m
+        base *= (1 + rng.standard_normal((H, W, 1)) * 0.015)
+    else:  # comic
+        base = np.array((1.0, 0.96, 0.84)) * np.ones((H, W, 3))
+        dots = (((xx % 22) - 11) ** 2 + ((yy % 22) - 11) ** 2) < 9
+        base[dots] = (0.97, 0.82, 0.62)
+    d = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.7)) ** 2)
+    base *= (1 - 0.25 * np.clip(d - 0.35, 0, 1) ** 1.4)[..., None]
+    return np_to_surface(base)
 
 
 # ------------------------------------------------------------------ paper
@@ -287,7 +407,7 @@ def _face(c, hx, hy, hr, face, look, kind, t, tears, lw, k, alpha, mouth_open):
         if face in ("closed", "cry") or blink:
             wline(c, [(cx - hr * 0.12, ey + 2), (cx + hr * 0.12, ey + 2)], w=lw * 0.7, key=k(("eye", s)), alpha=alpha)
         else:
-            c.set_source_rgba(*INK, alpha)
+            ink(c, alpha)
             c.arc(cx, ey, hr * 0.085, 0, 2 * math.pi)
             c.fill()
         if face in ("sad", "cry"):           # worried brows: inner ends raised
@@ -306,7 +426,7 @@ def _face(c, hx, hy, hr, face, look, kind, t, tears, lw, k, alpha, mouth_open):
     my = hy + hr * 0.48
     mx = hx + ox
     if mouth_open > 0.05:
-        c.set_source_rgba(*INK, alpha)
+        ink(c, alpha)
         c.save(); c.translate(mx, my); c.scale(hr * 0.16, hr * 0.12 * (0.4 + mouth_open)); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
     elif face in ("smile",):
         wcircle(c, mx, my - hr * 0.2, hr * 0.28, w=lw * 0.7, key=k("m"), a0=0.2 * math.pi, a1=0.8 * math.pi, alpha=alpha)
@@ -357,7 +477,7 @@ def padlock(c, x, y, s, open_=0.0, key=0, alpha=1.0):
     wline(c, [(x + s * 0.32, y - s * 0.45 - lift), (x + s * 0.32, y - s * 0.3)], w=lw * 1.3,
           col=(0.4, 0.4, 0.42), key=(key, "r"), alpha=alpha)
     wrect(c, x - s * 0.45, y - s * 0.32, s * 0.9, s * 0.7, w=lw, fill=GOLD, key=(key, "b"), alpha=alpha)
-    c.set_source_rgba(*INK, alpha); c.arc(x, y, s * 0.08, 0, 2 * math.pi); c.fill()
+    ink(c, alpha); c.arc(x, y, s * 0.08, 0, 2 * math.pi); c.fill()
     wline(c, [(x, y), (x, y + s * 0.18)], w=lw * 0.8, key=(key, "kh"), alpha=alpha)
 
 

@@ -54,8 +54,11 @@ def clock(c, x, y, r, minutes, key="clk"):
 
 
 def cafe(c, t, minutes=190, rain=False, window=True, clk=True, lamp=True):
-    c.set_source_rgba(*WALL, 0.85); c.rectangle(0, 400, W, GROUND - 400); c.fill()
-    c.set_source_rgba(*FLOOR, 0.9); c.rectangle(0, GROUND, W, H - GROUND); c.fill()
+    if S.STYLE in ("sketch", "watercolor", "comic"):
+        c.set_source_rgba(*S.style_fill(WALL)[:3], 0.85); c.rectangle(0, 400, W, GROUND - 400); c.fill()
+        c.set_source_rgba(*S.style_fill(FLOOR)[:3], 0.9); c.rectangle(0, GROUND, W, H - GROUND); c.fill()
+    elif S.STYLE == "silhouette":
+        c.set_source_rgba(*S.SIL, 1); c.rectangle(0, GROUND, W, H - GROUND); c.fill()
     for i in range(10):            # floor boards
         S.wline(c, [(i * 120 - 40, GROUND + 4), (i * 120 - 160, H)], w=3, col=(0.7, 0.6, 0.5), key=("fb", i))
     S.wline(c, [(0, 400), (W, 402)], w=6, key="ceil")
@@ -63,7 +66,7 @@ def cafe(c, t, minutes=190, rain=False, window=True, clk=True, lamp=True):
     if window:
         wx0, wy0, ww, wh = 580, 500, 420, 430
         sky = (0.62, 0.67, 0.72) if rain else (0.82, 0.9, 0.97)
-        S.wrect(c, wx0, wy0, ww, wh, w=9, fill=sky, key="win")
+        S.wrect(c, wx0, wy0, ww, wh, w=9, fill=None if S.STYLE == "silhouette" else sky, key="win")
         if rain:
             c.save(); c.rectangle(wx0, wy0, ww, wh); c.clip()
             for i in range(26):
@@ -72,7 +75,7 @@ def cafe(c, t, minutes=190, rain=False, window=True, clk=True, lamp=True):
                 c.set_source_rgba(0.9, 0.95, 1, 0.7); c.set_line_width(3)
                 c.move_to(rx, ry); c.line_to(rx - 8, ry + 40); c.stroke()
             c.restore()
-        else:
+        elif S.STYLE != "silhouette":
             S.wcircle(c, wx0 + ww * 0.75, wy0 + wh * 0.25, 45, w=0, fill=(1, 0.9, 0.5, 0.8), key="sun")
         S.wline(c, [(wx0 + ww / 2, wy0), (wx0 + ww / 2, wy0 + wh)], w=7, key="wm")
         S.wline(c, [(wx0, wy0 + wh / 2), (wx0 + ww, wy0 + wh / 2)], w=7, key="wh")
@@ -118,7 +121,8 @@ def cup(c, x, y, steam=1.0, t=0.0, key="cup", alpha=1.0):
             c.new_path(); c.move_to(*pts[0])
             for p in pts[1:]:
                 c.line_to(*p)
-            c.set_source_rgba(0.55, 0.5, 0.45, 0.45 * steam * alpha); c.set_line_width(4); c.stroke()
+            sc_ = (0.55, 0.5, 0.45) if S.STYLE in ("sketch", "watercolor", "comic") else (0.95, 0.95, 0.95)
+            c.set_source_rgba(*sc_, 0.45 * steam * alpha); c.set_line_width(4); c.stroke()
 
 
 def counter(c, x0=40, x1=420, key="ct"):
