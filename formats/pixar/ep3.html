@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Episode 3, "A Text From a Wrong Number at 3 AM". window.renderAt(t)
+import {THREE, setup, mat, add, rbox, sph, cyl, group, v3, E, R1, back, lerpV, makePerson, face, dust, timeline, fonts} from './lib.js';
+import {room, windowOn, bed, nightstand, phone, paintChat, paintLock, street, shelf, frameOnWall, DARKWOOD} from './kit.js';
+
+await fonts();
+const TL = await timeline('ep3_timeline.json');
+const SC = TL.SC, cue = TL.cue;
+const {scene, cam, composer, bokeh, grade} = setup();
+const S = id => SC[id].start, END = id => SC[id].start + SC[id].T;
+const C = (id, w, d) => cue(id, w) ?? (S(id) + (d ?? 1));
+
+// ------------------------------------------------------------------ bedroom
+room(scene, {x0: -2.2, x1: 2.4, z0: -0.6, z1: 3.5, wall: 0x9fa8c0});
+const win = windowOn(scene, 0.9, 1.65, 1.1, 1.2, -0.6);
+const bd = bed(scene, -0.55, 0.55, 0, {blanket: 0x6a7fae});
+const ns = nightstand(scene, 0.55, -0.25);
+const clockTex = (() => { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 96; const t = new THREE.CanvasTexture(cv); t.userData = {cv, g: cv.getContext('2d')}; return t; })();
+const clockM = new THREE.MeshBasicMaterial({map: clockTex, toneMapped: false});
+const clk = group(scene, 0.42, 0.5, -0.27);
+add(clk, rbox(0.16, 0.07, 0.06, 0.01), mat(0x222226), 0, 0.035, 0);
+add(clk, new THREE.PlaneGeometry(0.13, 0.045), clockM, 0, 0.037, 0.031, false);
+let lastClock = '';
+function setClock(s) { if (s === lastClock) return; lastClock = s; const g = clockTex.userData.g; g.fillStyle = '#100808'; g.fillRect(0, 0, 256, 96);
+  g.fillStyle = '#ff5a4a'; g.font = 'bold 76px monospace'; g.textAlign = 'center'; g.fillText(s, 128, 76); clockTex.needsUpdate = true; }
+shelf(scene, -1.2, 1.75, -0.5, 1.0);
+const famTex = (() => { const cv = document.createElement('canvas'); cv.width = 200; cv.height = 150; const g = cv.getContext('2d');
+  g.fillStyle = '#c9b48e'; g.fillRect(0, 0, 200, 150); g.fillStyle = '#6a5a4a'; for (const x of [70, 130]) { g.beginPath(); g.arc(x, 60, 18, 0, 7); g.fill(); g.fillRect(x - 20, 78, 40, 60); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+frameOnWall(scene, -0.55, 1.55, -0.58, 0.36, 0.27, famTex);
+add(scene, rbox(1.2, 0.02, 0.8, 0.01), mat(0x8a6a8a, {rough: 0.95}), -0.2, 0.01, 1.45);
+const PH = phone(scene);
+
+const her = makePerson(scene, {pose: 'sit', hairStyle: 'bob', hair: 0x6a5048, top: 0x8fa6c8, bottom: 0x8fa6c8, skin: 0xe9b896, eye: 0x4a3a2a, blinkOff: 0.8, browW: 0.01});
+her.root.position.set(0.05, 0.08, 0.55); her.root.rotation.y = 0.35;
+
+// ------------------------------------------------------------------ street at night (x offset 30)
+const SX = 30;
+const streetG = group(scene, SX, 0, 0);
+const ST = street(streetG, {zHouse: -1.8, x0: -7, x1: 7});
+const bench = group(streetG, 2.0, 0, 0.25);
+for (const y of [0.45, 0.5]) add(bench, rbox(1.5, 0.04, 0.14, 0.01), DARKWOOD(), 0, y, y === 0.45 ? 0.08 : -0.08);
+add(bench, rbox(1.5, 0.3, 0.04, 0.01), DARKWOOD(), 0, 0.72, -0.18);
+for (const a of [-0.65, 0.65]) add(bench, rbox(0.05, 0.45, 0.4, 0.01), mat(0x2a2a2e, {metal: 0.6}), a, 0.23, 0);
+const him = makePerson(scene, {pose: 'sit', hairStyle: 'man', hair: 0x2a1a12, top: 0x6a7486, bottom: 0x2e3440, skin: 0xe2b08c, blinkOff: 2.1});
+him.root.position.set(SX + 1.85, 0.0, 0.32);
+const hood = add(him.head, new THREE.SphereGeometry(0.245, 40, 24, 0, Math.PI * 2, 0, Math.PI * 0.62), mat(0x6a7486, {rough: 0.9, side: THREE.DoubleSide}), 0, 0.02, -0.06);
+hood.scale.set(1.02, 1.05, 1.05); hood.rotation.x = -0.75;
+const PH2 = phone(scene);
+
+// ------------------------------------------------------------------ lights
+const hemi = new THREE.HemisphereLight(0x9ab0e0, 0x1a1420, 0.35); scene.add(hemi);
+const moon = new THREE.DirectionalLight(0x8aa8ff, 0.8); moon.position.set(2.5, 3.5, -3); moon.target.position.set(0, 0.5, 0.8);
+moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); for (const k of ['left', 'bottom']) moon.shadow.camera[k] = -4; for (const k of ['right', 'top']) moon.shadow.camera[k] = 4;
+scene.add(moon, moon.target);
+const sun = new THREE.DirectionalLight(0xffb070, 0); sun.position.set(1.5, 2.2, -3.5); sun.target.position.set(-0.3, 0.6, 1.0);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); scene.add(sun, sun.target);
+const fill = new THREE.PointLight(0x9ab0ff, 0.5, 5, 1.5); fill.position.set(1.5, 2.2, 2.5); scene.add(fill);
+const stLight = new THREE.HemisphereLight(0x6a80b0, 0x101018, 0.0); scene.add(stLight);
+const motes = dust(scene, 70, 0xc8d8ff);
+
+// ------------------------------------------------------------------ chat log
+const MSG = [
+  {me: 0, text: "Mom, I'm sorry.", t: 0},
+  {me: 1, text: "It's okay, sweetheart. Where are you?", t: C('reply', 'wrote', 3) + 1.2},
+  {me: 0, text: "Somewhere cold. I just needed to know you're not angry.", t: S('talk') + 0.3},
+  {me: 1, text: "I'm not angry. I'm right here.", t: C('talk', 'kept', 3)},
+  {me: 0, text: "why are you being so nice to me", t: C('talk', 'Then', 4)},
+  {me: 1, text: "Tell me where you are. I'll stay with you.", t: S('dark') + 1.5},
+  {me: 1, text: "I'm making pancakes in the morning. Blueberry ones.", t: C('stay', 'pancakes', 2)},
+  {me: 1, text: "The sun comes up at 6:40. Watch it with me?", t: C('stay', 'sunrise', 3)},
+  {me: 0, text: "ok. i'll watch it", t: C('stay', 'tomorrow', 4)},
+  {me: 0, text: "I knew this wasn't my mom's number. I just needed someone to answer.", t: S('twist') + 0.2},
+  {me: 0, text: "Thank you. I'm still here.", t: TL.part('twist', 1) + 0.1},
+];
+let chatKey = '';
+function chat(P, t, header, time) {
+  const msgs = MSG.map(m => ({me: !!m.me, text: m.text, a: Math.max(0, Math.min(1, (t - m.t) / 0.3))}));
+  const key = header + msgs.map(m => m.a.toFixed(2)).join();
+  if (key === chatKey) return; chatKey = key;
+  P.userData.paint((c, W, H) => paintChat(c, W, H, header, msgs, {time}));
+}
+let lockKey = '';
+function lock(P, time, note) { const k = time + (note || ''); if (k === lockKey) return; lockKey = k; chatKey = '';
+  P.userData.paint((c, W, H) => paintLock(c, W, H, time, note)); }
+
+function shot(pos, tgt, fov, fp) { cam.position.copy(pos); cam.lookAt(tgt); cam.fov = fov; cam.updateProjectionMatrix(); bokeh.uniforms.focus.value = cam.position.distanceTo(fp || tgt); }
+function holdPhone(P, ph, k = 1, dist = 0.34) {
+  const hp = P.head.getWorldPosition(v3());
+  const rest = P.local(0.05, P.L.sh - 0.42, 0.32);
+  const up = hp.clone().add(P.fwd().multiplyScalar(dist)).add(v3(0, -0.2, 0));
+  ph.position.copy(lerpV(rest, up, k)); ph.lookAt(hp); ph.rotateX(-0.25);
+  ph.updateMatrixWorld(true);
+  P.arm(0, ph.localToWorld(v3(0.03, -0.075, -0.035)), ph.localToWorld(v3(0.03, 0.3, -0.06)));
+  P.arm(1, ph.localToWorld(v3(-0.03, -0.078, -0.035)), ph.localToWorld(v3(-0.03, 0.3, -0.06)));
+}
+let SS = null;
+const screenShot = (ph, d = 0.26, off = v3(0, 0.0, 0)) => { SS = [ph.localToWorld(v3(0.0, -0.01, d)).add(off), ph.localToWorld(v3(0, -0.005, 0)), 38, ph.position.clone()]; };
+function sky(dawn) {   // 0 night .. 1 morning
+  const lerpC = (a, b) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), dawn).getHexString();
+  win.userData.setSky(lerpC('#0a1028', '#f4a868'), lerpC('#1c2448', '#ffe0b0'), dawn < 0.3 ? 60 : 0);
+}
+let lastDawn = -1;
+
+window.renderAt = function (t) {
+  const id = TL.at(t).id, lt = t - S(id);
+  // time of day
+  const dawn = id === 'end' ? 1 : id === 'twist' ? 0.95 : id === 'morning' ? R1(lt, 0, 2.5) * 0.9 : id === 'stay' ? R1(lt, 1.0, SC.stay.T) * 0.35 : 0;
+  if (Math.abs(dawn - lastDawn) > 0.01) { sky(dawn); lastDawn = dawn; }
+  moon.intensity = 0.8 * (1 - dawn); sun.intensity = 2.6 * dawn; hemi.intensity = 0.3 + 0.35 * dawn;
+  hemi.color.set(new THREE.Color(0x9ab0e0).lerp(new THREE.Color(0xffd8b0), dawn));
+  fill.intensity = 0.4 + 0.5 * dawn;
+  const street = id === 'dark' || (id === 'talk' && t < C('talk', 'We', 2.5)) || (id === 'twist' && t > TL.part('twist', 1) + 1.2);
+  ST.night(street && id !== 'twist' ? 1 : 0.2);
+  stLight.intensity = id === 'twist' ? 0.9 : 0;
+  grade.uniforms.cool.value = street && id !== 'twist' ? 0.7 : 0.35 * (1 - dawn);
+  const clockS = ['3:07', '3:07', '4:52', '5:10', '6:21', '7:00', '7:00', '7:14'][['hook', 'reply', 'talk', 'dark', 'stay', 'morning', 'twist', 'end'].indexOf(id)];
+  setClock(clockS);
+  her.setVisible(true); him.setVisible(street);
+  PH.userData.on(1); PH2.userData.on(street ? 0.8 : 0);
+  her.tear.visible = false;
+  let pos, tgt, fov = 40, fp;
+
+  // the young man's pose (only seen on the street)
+  if (street) {
+    him.root.rotation.y = 0;
+    holdPhone(him, PH2, 1, 0.3); face(him, PH2.position);
+    him.face({ly: -0.6, sad: id === 'twist' ? 0.3 : 0.8, close: 0.1}, t);
+    PH2.userData.paint && chat(PH2, t, 'Mom', clockS);
+  }
+
+  if (id === 'hook') {
+    const wake = R1(lt, 0.4, 1.4), pick = R1(lt, 2.2, 1.2);
+    // phone lies on the nightstand, then she lifts it
+    const rest = v3(0.62, 0.505, -0.2);
+    if (pick <= 0) { PH.position.copy(rest); PH.rotation.set(-Math.PI / 2, 0, 0.3); her.restArms(); her.arm(1, her.local(0.2, 0.62, 0.38)); }
+    else holdPhone(her, PH, pick);
+    lock(PH, '3:07', ['Unknown number', "Mom, I'm sorry."]);
+    PH.userData.on(Math.min(1, lt / 0.3));
+    face(her, PH.position); her.face({close: 1 - wake, ly: -0.4, sad: 0.3 * wake}, t);
+    if (lt < 2.3) { const k = E(lt / 2.3);
+      pos = lerpV(v3(0.95, 0.85, 0.35), v3(0.92, 0.88, 0.28), k); tgt = rest.clone().add(v3(-0.05, 0.04, 0)); fov = 34; fp = rest;
+    } else { const k = E((lt - 2.3) / (SC.hook.T - 2.3));
+      pos = lerpV(v3(1.1, 1.35, 2.0), v3(0.95, 1.3, 1.75), k); tgt = v3(0.05, 1.05, 0.6); fov = 40; fp = her.head.getWorldPosition(v3()); }
+  } else if (['reply', 'stay', 'morning', 'end'].includes(id) || (id === 'talk' && !street) || (id === 'twist' && !street)) {
+    const late = id === 'end' && t > C('end', 'saved', 2) + 2.4;
+    holdPhone(her, PH, late ? 0.25 : 1);
+    const hp = her.head.getWorldPosition(v3());
+    const typing = id === 'reply' || id === 'stay';
+    face(her, late ? v3(0.9, 1.6, -0.6) : PH.position);
+    const smile = id === 'stay' ? 0.6 : id === 'end' ? 0.8 : 0;
+    her.face({ly: -0.5, sad: id === 'twist' ? 0.9 : id === 'reply' ? 0.4 : 0.2, smile, close: id === 'twist' && t > TL.part('twist', 1) + 0.4 ? 0.6 : 0}, t);
+    if (id === 'twist' && t > TL.part('twist', 1) + 0.5) { her.tear.visible = true; const kk = (lt * 0.35) % 1; her.tear.position.y = -0.035 - kk * 0.05; }
+    if (id === 'morning' && lt < 1.0) lock(PH, '7:00', ['Unknown number', 'New message']);
+    else if (id === 'end' && t > C('end', 'saved', 2)) { lockKey = ''; chatKey = ''; PH.userData.paint((c, W, H) => paintChat(c, W, H, 'Still here', MSG.map(m => ({me: !!m.me, text: m.text, a: 1})), {time: '7:14'})); }
+    else chat(PH, t, 'Unknown number', clockS);
+    if (typing) { const tap = Math.sin(t * 22) * 0.006; her.arms[1].h.position.y += tap; }
+    const T = SC[id].T;
+    if (id === 'reply') {
+      if (lt < T * 0.45) { const k = E(lt / (T * 0.45)); pos = hp.clone().add(lerpV(v3(0.9, 0.05, 1.1), v3(0.7, 0.02, 0.85), k)); tgt = hp.clone().add(v3(0, -0.15, 0)); fov = 38; fp = hp; }
+      else screenShot(PH, 0.27 - 0.03 * E((lt - T * 0.45) / (T * 0.55)));
+    } else if (id === 'talk') {
+      screenShot(PH, 0.26);
+    } else if (id === 'stay') {
+      if (lt < T * 0.5) { const k = E(lt / (T * 0.5)); pos = lerpV(v3(1.35, 1.35, 2.2), v3(1.15, 1.3, 1.9), k); tgt = v3(0.0, 1.0, 0.5); fov = 42; fp = hp; }
+      else screenShot(PH, 0.26);
+    } else if (id === 'morning') {
+      if (lt < 1.0) screenShot(PH, 0.25);
+      else { const k = E((lt - 1) / (T - 1)); pos = lerpV(v3(-1.3, 1.3, 2.4), v3(-1.1, 1.25, 2.1), k); tgt = v3(0.3, 1.1, 0.3); fov = 40; fp = hp; }
+    } else if (id === 'twist') {
+      if (t < TL.part('twist', 1) - 0.2) screenShot(PH, 0.27);
+      else { const f = her.fwd(), r = v3(f.z, 0, -f.x); pos = hp.clone().addScaledVector(f, 0.85).addScaledVector(r, -0.4).add(v3(0, -0.04, 0)); tgt = hp.clone().add(v3(0, -0.06, 0)); fov = 34; fp = hp; }
+    } else if (id === 'end') {
+      if (t < C('end', 'saved', 2) + 0.2) { const k = E(lt / 3); pos = lerpV(v3(1.2, 1.3, 1.8), v3(1.05, 1.28, 1.55), k); tgt = v3(0.0, 1.05, 0.5); fov = 40; fp = hp; }
+      else if (t < C('end', 'saved', 2) + 2.4) screenShot(PH, 0.26);
+      else { const k = E((t - C('end', 'saved', 2) - 2.4) / (END('end') - C('end', 'saved', 2) - 2.4)); pos = lerpV(v3(1.3, 1.35, 2.2), v3(1.9, 1.7, 3.3), k); tgt = lerpV(v3(0.1, 1.05, 0.5), v3(0.5, 1.3, -0.2), k); fov = 42; fp = hp; }
+    }
+  }
+  if (street && !(id === 'hook')) {
+    const hp = him.head.getWorldPosition(v3());
+    const T = SC[id].T;
+    if (id === 'talk') { const k = E(lt / 2.5); pos = hp.clone().add(lerpV(v3(0.9, -0.05, 1.3), v3(0.7, -0.05, 1.0), k)); tgt = hp.clone().add(v3(0, -0.15, 0)); fov = 38; fp = hp; }
+    else if (id === 'dark') { const k = E(lt / T); pos = lerpV(v3(SX + 2.4, 1.2, 2.0), v3(SX + 3.6, 2.6, 6.5), k); tgt = lerpV(hp.clone().add(v3(0, -0.2, 0)), v3(SX + 1.6, 1.2, 0), k); fov = 40; fp = hp; }
+    else if (id === 'twist') { const k = E((t - TL.part('twist', 1) - 1.2) / (END('twist') - TL.part('twist', 1) - 1.2));
+      face(him, v3(SX + 4, 2.4, 6)); him.face({smile: 0.7, sad: 0.4, close: 0.2}, t);
+      pos = lerpV(v3(SX + 1.0, 1.1, 1.6), v3(SX + 0.8, 1.2, 2.2), k); tgt = hp.clone().add(v3(0, -0.1, 0)); fov = 38; fp = hp; }
+  }
+  // fades: hard cut feel softened by a short dip at the twist
+  grade.uniforms.fade.value = Math.max(1 - R1(t, 0, 0.25), R1(t, TL.total - 0.5, 0.45));
+  grade.uniforms.t.value = t;
+  if (!pos && SS) [pos, tgt, fov, fp] = SS;
+  SS = null;
+  shot(pos, tgt, fov, fp);
+  motes.userData.update(t, [-1.5, 0.3, -0.4, 1.8, 2.4, 2.4]);
+  composer.render();
+};
+window.ready = true;
+</script></body></html>

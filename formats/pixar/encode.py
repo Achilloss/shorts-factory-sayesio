@@ -14,7 +14,7 @@ W, H, FPS = 1080, 1920, 30
 OUT = os.path.join(ROOT, "out", "formats", "pixar")
 EPS = {
     "ep1": dict(audio="out/babamin_cekmecesi/audio.wav", out="ep1_babamin_cekmecesi_pixar3d.mp4"),
-    "ep2": dict(audio="out/ayni_saatte_gelen_adam/audio.wav", out="ep2_ayni_saatte_gelen_adam_pixar3d.mp4"),
+    "ep2": dict(audio="out/ayni_saatte_gelen_adam/audio.wav", out="ep2_ayni_saatte_gelen_adam_pixar3d.mp4", extra=1.0),
 }
 YELLOW = (1.0, 0.84, 0.1)
 CREAM = (1, 0.98, 0.94)
@@ -155,18 +155,39 @@ def overlays_ep2(c, t, sc):
                alpha=ramp(t, a0 + T - 2.0, 0.7), outline=12, outline_col=(0.12, 0.08, 0.06))
 
 
+def overlays_generic(c, t, sc, tl):
+    """Hook title (big red line + small line) over the first scene, closing two lines over the last 2.6 s."""
+    hk, ou = tl.get("hook", ["", ""]), tl.get("outro", ["", ""])
+    if t < sc[0]["start"] + sc[0]["T"] and hk[0]:
+        a = pop(t, 0.05, 0.4) * (1 - ramp(t, sc[0]["T"] - 0.35, 0.3))
+        if a > 0.01:
+            c.save(); c.translate(W / 2, 250); c.scale(a, a); c.translate(-W / 2, -250)
+            S.text(c, hk[0], W / 2, 195, 120, col=RED, outline=16, outline_col=CREAM)
+            S.text(c, hk[1], W / 2, 282, 58, col=INK, outline=12, outline_col=CREAM)
+            c.restore()
+    end = tl["total"]
+    a = ramp(t, end - 2.8, 0.7)
+    if a > 0 and ou[0]:
+        S.text(c, ou[0], W / 2, 200, 92, font="Caveat", col=(1, 0.98, 0.94), alpha=a, outline=12, outline_col=(0.12, 0.08, 0.06))
+        S.text(c, ou[1], W / 2, 300, 92, font="Caveat", col=(1, 0.42, 0.38), alpha=ramp(t, end - 2.2, 0.7), outline=12,
+               outline_col=(0.12, 0.08, 0.06))
+
+
 def main(ep):
-    cfg = EPS[ep]
     tl = json.load(open(os.path.join(ROOT, "out", "formats", "cine", f"{ep}_timeline.json")))
+    cfg = EPS.get(ep) or dict(audio=f"out/{tl['slug']}/audio.wav", out=f"{ep}_{tl['slug']}_pixar3d.mp4")
     caps = caption_words(tl)
-    n = int(round(tl["total"] * FPS))
+    n_src = int(round(tl["total"] * FPS))
+    total = max(tl["total"] + cfg.get("extra", 0), 62.0)      # every video runs at least 62 s
+    n = int(round(total * FPS))
     frames = os.path.join(OUT, f"{ep}_frames")
     out = os.path.join(OUT, cfg["out"])
-    over = overlays_ep1 if ep == "ep1" else overlays_ep2
+    over = {"ep1": overlays_ep1, "ep2": overlays_ep2}.get(ep) or (lambda c, t, sc: overlays_generic(c, t, sc, tl))
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{W}x{H}", "-r", str(FPS),
-           "-i", "-", "-i", os.path.join(ROOT, cfg["audio"]), "-map", "0:v", "-map", "1:a", "-c:v", "libx264",
+           "-i", "-", "-i", os.path.join(ROOT, cfg["audio"]), "-map", "0:v", "-map", "1:a", "-af", "apad",
+           "-t", f"{n / FPS:.3f}", "-c:v", "libx264",
            "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-           "-movflags", "+faststart", "-shortest", out]
+           "-movflags", "+faststart", out]
     only = [float(x) for x in sys.argv[2:]]
     proc = None if only else subprocess.Popen(cmd, stdin=subprocess.PIPE)
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
@@ -175,7 +196,7 @@ def main(ep):
         t = f / FPS
         if only and not any(abs(t - o) < 0.5 / FPS for o in only):
             continue
-        p = os.path.join(frames, f"f{min(f, n - 1):04d}.png")
+        p = os.path.join(frames, f"f{min(f, n_src - 1):04d}.png")
         img = cairo.ImageSurface.create_from_png(p)
         c.set_source_surface(img, 0, 0); c.paint()
         c.save(); over(c, t, tl["scenes"]); c.restore()

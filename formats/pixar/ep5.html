@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Episode 5, "The Boy With the Empty Lunchbox". window.renderAt(t)
+import {THREE, setup, mat, add, rbox, sph, cyl, group, v3, E, R1, back, lerpV, canvasTex, makePerson, face, dust, timeline, fonts} from './lib.js';
+import {room, windowOn, classroom, lunchbox, sandwich, door, shelf, frameOnWall, armchair, table, WOOD} from './kit.js';
+
+await fonts();
+const TL = await timeline('ep5_timeline.json');
+const SC = TL.SC, cue = TL.cue;
+const {scene, cam, composer, bokeh, grade} = setup();
+const S = id => SC[id].start, END = id => SC[id].start + SC[id].T;
+const C = (id, w, d) => cue(id, w) ?? (S(id) + (d ?? 1));
+
+// ------------------------------------------------------------------ classroom (origin)
+room(scene, {x0: -2.6, x1: 2.6, z0: -0.6, z1: 3.6, wall: 0xe8dcc0, wainscot: 0x9ab0a0});
+const CL = classroom(scene, -0.6);
+const win = windowOn(scene, 0, 1.6, 1.3, 1.2, 0); win.rotation.y = Math.PI / 2; win.position.set(-2.6, 1.6, 1.5);
+win.userData.setSky('#8cc0ea', '#e6f2fa');
+const tdesk = table(scene, 1.75, 0.2, {w: 1.0, d: 0.55, h: 0.76});
+add(scene, sph(0.06, 20, 14), mat(0xc0392b, {coat: 0.6}), 1.95, 0.84, 0.2);     // apple on the teacher's desk
+const boyDesk = CL.desks[0];               // front-left desk, by the window
+const BOX = lunchbox(scene, 0x3a78c8);
+const sw = sandwich(BOX); sw.position.set(-0.04, 0.158, 0.0); sw.scale.setScalar(1.0);
+const apple = add(BOX, sph(0.045, 20, 14), mat(0xc0392b, {coat: 0.6}), 0.07, 0.19, 0.0);
+const cup = group(scene); add(cup, cyl(0.035, 0.03, 0.1, 20, true), mat(0xd8e8f4, {transparent: true, opacity: 0.55, rough: 0.05, side: THREE.DoubleSide}), 0, 0.05, 0);
+add(cup, cyl(0.03, 0.028, 0.06, 20), mat(0xb8d8f0, {transparent: true, opacity: 0.6, rough: 0.05}), 0, 0.035, 0);
+const kidFood = [];
+for (const d of [CL.desks[1], CL.desks[3], CL.desks[4]]) { const s = sandwich(scene); s.position.copy(d.position).add(v3(0, 0.7, 0.05)); kidFood.push(s); }
+
+const teacher = makePerson(scene, {hairStyle: 'bob', hair: 0x6a3a22, top: 0x5a8a7a, bottom: 0x3a3a4a, skin: 0xf0c4a4, eye: 0x4a6a3a, blinkOff: 0.4});
+const KID = {pose: 'sit', s: 0.62, headScale: 1.35, eyeScale: 1.1};
+const boy = makePerson(scene, Object.assign({}, KID, {hairStyle: 'man', hair: 0x2a1a12, top: 0x8a8a7a, bottom: 0x4a4a52, skin: 0xe8b890, blinkOff: 1.1}));
+const kids = [
+  makePerson(scene, Object.assign({}, KID, {hairStyle: 'pigtails', hair: 0xb06a2a, top: 0xe07a8a, bottom: 0x3a4a6a, blinkOff: 0.2})),
+  makePerson(scene, Object.assign({}, KID, {hairStyle: 'man', hair: 0xd8b060, top: 0x4a8ac8, bottom: 0x3a3a48, blinkOff: 2.4})),
+  makePerson(scene, Object.assign({}, KID, {hairStyle: 'bob', hair: 0x1a1210, top: 0xe0c040, bottom: 0x3a4a6a, skin: 0xb07850, blinkOff: 1.7})),
+];
+function seatKid(P, d) { P.root.position.copy(d.position).add(v3(0, 0.42 - 0.46 * 0.62, 0.42)); P.root.rotation.y = Math.PI; }
+seatKid(boy, boyDesk); seatKid(kids[0], CL.desks[1]); seatKid(kids[1], CL.desks[3]); seatKid(kids[2], CL.desks[4]);
+
+// ------------------------------------------------------------------ the teacher's home, years later (x offset 30)
+const HX = 30;
+const home = group(scene, HX, 0, 0);
+room(home, {x0: -2.0, x1: 2.0, z0: -0.6, z1: 3.0, wall: 0xd8c8a8});
+const dr = door(home, 0.2, -0.55, 0, 0x6a4028);
+const outL = new THREE.PointLight(0xfff0d8, 0, 4, 1.4); outL.position.set(HX + 0.2, 1.6, -1.2); scene.add(outL);
+shelf(home, -1.2, 1.7, -0.5, 0.9);
+armchair(home, -1.3, 1.2, 0.6, 0x9a6a5a);
+const photoTex = canvasTex(240, 180, g => { g.fillStyle = '#d8c8a0'; g.fillRect(0, 0, 240, 180); g.fillStyle = '#6a5a4a';
+  for (let i = 0; i < 6; i++) { const x = 30 + i * 36; g.beginPath(); g.arc(x, 90, 12, 0, 7); g.fill(); g.fillRect(x - 13, 102, 26, 50); }
+  g.font = '22px Caveat'; g.fillText('Class of 2009', 60, 30); });
+frameOnWall(home, 1.25, 1.55, -0.58, 0.4, 0.3, photoTex);
+const oldT = makePerson(scene, {hairStyle: 'bob', hair: 0xc8c0b8, top: 0x7a6a8a, bottom: 0x3a3a4a, skin: 0xf0c4a4, eye: 0x4a6a3a, glasses: true, blinkOff: 0.4});
+const man = makePerson(scene, {s: 1.08, hairStyle: 'man', hair: 0x2a1a12, top: 0x2f3a4e, bottom: 0x2f3a4e, collar: 0xf4f4f4, skin: 0xe8b890, blinkOff: 1.1});
+const BOX2 = lunchbox(scene, 0x3a6ab0);
+BOX2.scale.setScalar(1.0); BOX2.rotation.z = 0.05;
+const dent = add(BOX2, sph(0.03, 12, 8), mat(0x2a5090, {metal: 0.5, rough: 0.4}), 0.06, 0.1, 0.06); dent.scale.set(1.2, 0.6, 0.3);
+const sw2 = sandwich(BOX2); sw2.position.set(-0.02, 0.158, 0);
+const noteTex = canvasTex(400, 250, g => { g.fillStyle = '#fbf6e8'; g.fillRect(0, 0, 400, 250); g.fillStyle = '#c8d8e8'; for (let y = 60; y < 250; y += 44) g.fillRect(0, y, 400, 2);
+  g.fillStyle = '#1f3f8f'; g.font = '46px Caveat'; g.textAlign = 'center'; g.fillText('For the kid in your class', 200, 105); g.fillText('who needs it.', 200, 160);
+  g.fillStyle = '#c0392b'; g.font = '40px Caveat'; g.fillText('♥', 330, 215); });
+const note = group(scene);
+add(note, new THREE.PlaneGeometry(0.2, 0.125), mat(0xfbf6e8, {map: noteTex, rough: 0.9, side: THREE.DoubleSide}));
+
+// ------------------------------------------------------------------ lights
+const hemi = new THREE.HemisphereLight(0xfff4e0, 0x6a5a4a, 0.7); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffe0b0, 2.4); sun.position.set(-4, 3.5, 2.5); sun.target.position.set(0, 0.6, 1.2);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); for (const k of ['left', 'bottom']) sun.shadow.camera[k] = -4; for (const k of ['right', 'top']) sun.shadow.camera[k] = 4;
+scene.add(sun, sun.target);
+const fill = new THREE.PointLight(0xffe0c0, 1.2, 6, 1.5); fill.position.set(1.0, 2.4, 2.6); scene.add(fill);
+const hfill = new THREE.PointLight(0xffd8a8, 2.0, 6, 1.5); hfill.position.set(HX + 0.8, 2.3, 1.8); scene.add(hfill);
+const motes = dust(scene, 80, 0xfff0c8);
+
+function shot(pos, tgt, fov, fp) { cam.position.copy(pos); cam.lookAt(tgt); cam.fov = fov; cam.updateProjectionMatrix(); bokeh.uniforms.focus.value = cam.position.distanceTo(fp || tgt); }
+const head = P => P.head.getWorldPosition(v3());
+const boxOnDesk = () => boyDesk.position.clone().add(v3(0.05, 0.7, 0.05));
+
+window.renderAt = function (t) {
+  const id = TL.at(t).id, lt = t - S(id), T = SC[id].T;
+  const school = ['hook', 'notice', 'secret', 'never'].includes(id) || (id === 'years' && lt < 2.0);
+  [teacher, boy, ...kids, oldT, man].forEach(p => p.setVisible(false));
+  BOX.visible = school; BOX2.visible = false; note.visible = false; cup.visible = false; kidFood.forEach(s => s.visible = false);
+  sw.visible = apple.visible = false; sw2.visible = false;
+  grade.uniforms.sepia.value = 0; outL.intensity = 0; dr.userData.open(0);
+  let pos, tgt, fov = 40, fp;
+  BOX.position.copy(boxOnDesk()); BOX.rotation.set(0, Math.PI, 0); BOX.userData.lid.rotation.x = 0;
+
+  if (school) {
+    boy.setVisible(true); boy.restArms();
+    if (id !== 'secret') kids.forEach(k => { k.setVisible(true); k.arm(0, k.local(-0.12, 0.72, 0.3)); k.arm(1, k.local(0.12, 0.72, 0.3)); face(k, k.local(0, 0.6, 0.6)); k.face({smile: 0.6}, t); });
+  }
+  if (id === 'hook') {
+    teacher.setVisible(true); teacher.root.position.set(1.5, 0, 0.55); teacher.root.rotation.y = -2.4; teacher.restArms(); face(teacher, head(boy)); teacher.face({sad: 0.3}, t);
+    const op = R1(t, C('hook', 'empty', 4) - 0.5, 0.6);
+    BOX.userData.lid.rotation.x = -1.7 * op;
+    boy.arm(0, BOX.localToWorld(v3(-0.08, 0.18, 0.06))); boy.arm(1, BOX.localToWorld(v3(0.08, 0.18, 0.06)));
+    face(boy, BOX.position); boy.face({ly: -0.6, sad: 0.6 * op}, t);
+    if (lt < T * 0.5) { const k = E(lt / (T * 0.5)); pos = lerpV(v3(1.3, 1.8, 3.6), v3(1.0, 1.6, 3.0), k); tgt = v3(-0.6, 0.9, 1.1); fov = 44; fp = head(boy); }
+    else { const bp = BOX.position; pos = bp.clone().add(v3(0.12, 0.55, -0.32)); tgt = bp.clone().add(v3(0, 0.05, 0.12)); fov = 44; fp = bp; }
+  } else if (id === 'notice') {
+    teacher.setVisible(true); teacher.root.position.set(1.75, 0, -0.1); teacher.root.rotation.y = 0.0; teacher.restArms();
+    face(teacher, head(boy)); teacher.face({sad: 0.6}, t);
+    kidFood.forEach(s => s.visible = true);
+    cup.visible = true;
+    const sip = Math.max(0, Math.sin(lt * 1.2)) ** 3;
+    const cp = lerpV(BOX.position.clone().add(v3(0.25, 0.0, 0.05)), head(boy).add(v3(0, -0.12, -0.1)), sip);
+    cup.position.copy(cp); boy.arm(1, cup.localToWorld(v3(-0.04, 0.05, 0)));
+    face(boy, sip > 0.3 ? head(boy).add(v3(0, 0.2, -1)) : v3(-2.6, 1.6, 1.4)); boy.face({sad: 0.4, ly: 0.1}, t);
+    BOX.userData.lid.rotation.x = 0;
+    if (lt < T * 0.5) { const hb = head(boy); pos = hb.clone().add(v3(-0.45, 0.05, -1.2)); tgt = hb.clone().add(v3(0.1, -0.15, 0)); fov = 38; fp = hb; }
+    else { const k = E((lt - T * 0.5) / (T * 0.5)); pos = lerpV(v3(0.4, 1.35, -0.3), v3(0.6, 1.4, -0.35), k); tgt = v3(-0.6, 0.85, 1.4); fov = 44; fp = head(boy); }
+  } else if (id === 'secret') {
+    // early morning: empty classroom, she slips a sandwich and an apple in
+    boy.setVisible(false);
+    teacher.setVisible(true);
+    teacher.root.position.copy(boyDesk.position).add(v3(0.35, 0, -0.45)); teacher.root.rotation.y = -0.7; teacher.walk(0, 0);
+    const k1 = R1(t, C('secret', 'slipped', 3) - 0.4, 1.2);
+    BOX.userData.lid.rotation.x = -1.7 * R1(lt, 0.6, 0.5) * (1 - R1(lt, T - 1.4, 0.5));
+    sw.visible = apple.visible = k1 > 0;
+    const into = BOX.localToWorld(v3(0, 0.05, 0));
+    const hand = lerpV(teacher.local(0.25, 1.0, 0.4), into.clone().add(v3(0, 0.1, 0)), k1 < 1 ? Math.sin(k1 * Math.PI) * 0.9 + k1 * 0.1 : 0);
+    teacher.arm(1, hand); teacher.arm(0, BOX.localToWorld(v3(0.1, 0.3, -0.05)));
+    if (k1 > 0 && k1 < 0.6) { sw.visible = true; }
+    face(teacher, BOX.position); teacher.face({smile: 0.5, ly: -0.5}, t);
+    grade.uniforms.cool.value = 0.25;
+    if (lt < T * 0.35) { pos = v3(1.6, 1.7, 3.3); tgt = v3(-0.6, 0.9, 0.6); fov = 42; fp = head(teacher); }
+    else { const bp = BOX.position; pos = bp.clone().add(v3(-0.2, 0.55, -0.35)); tgt = bp.clone().add(v3(0, 0.06, 0.05)); fov = 44; fp = bp; }
+  } else if (id === 'never') {
+    teacher.setVisible(true); teacher.root.position.set(0.9, 0, 0.05); teacher.root.rotation.y = 0.3; teacher.arm(1, v3(1.2, 1.6, -0.5)); teacher.arm(0, teacher.rest(-1));
+    const peek = Math.sin(lt * 0.9) > 0.3;
+    face(teacher, peek ? head(boy) : v3(1.2, 1.6, -0.6)); teacher.face({smile: peek ? 0.8 : 0.3}, t);
+    BOX.userData.lid.rotation.x = -1.7; sw.visible = apple.visible = true;
+    const bite = Math.max(0, Math.sin(lt * 1.6)) ** 2;
+    boy.arm(1, lerpV(BOX.localToWorld(v3(0, 0.1, 0)), head(boy).add(v3(0.02, -0.12, -0.12)), bite)); boy.arm(0, BOX.localToWorld(v3(-0.1, 0.18, 0.06)));
+    face(boy, peek ? head(teacher) : BOX.position); boy.face({smile: 0.85, talk: bite * 0.3}, t);
+    const k = E(lt / T);
+    pos = lerpV(v3(0.2, 1.3, -0.25), v3(0.35, 1.35, -0.3), k); tgt = lerpV(v3(-0.9, 0.85, 1.2), v3(-0.7, 0.9, 1.2), k); fov = 46; fp = head(boy);
+  } else if (id === 'years' && lt < 2.0) {
+    // the classroom empties: just the desk and the lunchbox in the light
+    boy.setVisible(false); kids.forEach(k => k.setVisible(false));
+    pos = v3(0.6, 1.4, 3.0); tgt = v3(-0.7, 0.8, 1.2); fov = 40; fp = BOX.position;
+  } else {
+    // years later at her door
+    oldT.setVisible(true); sun.intensity = 1.2; hfill.intensity = 2.0;
+    oldT.root.position.set(HX + 0.6, 0, 0.6); oldT.root.rotation.y = -2.6;
+    const kn = C('years', 'knocked', 3);
+    const openK = id === 'years' ? R1(t, kn + 1.0, 1.0) * (lt > 2.0 ? 1 : 0) : 1;
+    if (id === 'years') {
+      const walk = R1(t, kn + 0.2, 1.2);
+      oldT.root.position.copy(lerpV(v3(HX - 1.1, 0, 1.4), v3(HX + 0.75, 0, -0.05), walk)); oldT.root.rotation.y = walk < 1 ? Math.atan2(1.85, -1.45) : Math.PI;
+      oldT.walk(t * 6, walk > 0 && walk < 1 ? 0.35 : 0);
+      oldT.restArms(); if (walk >= 1) oldT.arm(0, dr.localToWorld(v3(0.35, 1.0, 0.1)));
+      face(oldT, v3(HX + 0.2, 1.6, -0.6)); oldT.face({}, t);
+      dr.userData.open(openK);
+      if (openK > 0) { man.setVisible(true); man.root.position.set(HX + 0.25, 0, -0.85); man.root.rotation.y = 0; man.restArms(); man.face({}, t); outL.intensity = 2 * openK; }
+      const k = E((lt - 2) / (T - 2));
+      pos = lerpV(v3(HX - 0.5, 1.55, 3.3), v3(HX - 0.3, 1.5, 3.0), k); tgt = v3(HX + 0.2, 1.15, 0.2); fov = 48; fp = v3(HX + 0.2, 1.2, -0.5);
+    } else {
+      dr.userData.open(1); outL.intensity = 2;
+      man.setVisible(true); BOX2.visible = true;
+      const inK = id === 'door' ? R1(lt, 0.3, 1.2) : 1;
+      man.root.position.copy(lerpV(v3(HX + 0.25, 0, -0.85), v3(HX + 0.2, 0, -0.1), inK)); man.root.rotation.y = 0.5 * inK;
+      man.walk(t * 6, inK > 0 && inK < 1 ? 0.3 : 0);
+      oldT.root.position.set(HX + 0.95, 0, 0.55); oldT.root.rotation.y = -2.3;
+      const give = id === 'end' ? 1 : id === 'twist' ? R1(t, TL.part('twist', 1) - 0.2, 1.0) : 0;
+      const bpos = lerpV(man.local(0, 1.05, 0.35), lerpV(man.local(0, 1.05, 0.35), oldT.local(0, 1.0, 0.36), 0.5), give);
+      if (id === 'end') { BOX2.position.copy(oldT.local(0, 1.0, 0.34)); } else BOX2.position.copy(bpos);
+      BOX2.rotation.set(0, man.root.rotation.y, 0);
+      const open = id === 'end' ? R1(t, C('end', 'Inside', 1) - 0.4, 0.6) : 0;
+      BOX2.userData.lid.rotation.x = -1.7 * open; sw2.visible = open > 0.2;
+      scene.updateMatrixWorld(true);
+      if (id !== 'end') { man.arm(0, BOX2.localToWorld(v3(0.13, 0.08, 0))); man.arm(1, BOX2.localToWorld(v3(-0.13, 0.08, 0))); }
+      else man.restArms();
+      if (give > 0.4 || id === 'end') { oldT.arm(0, BOX2.localToWorld(v3(0.13, 0.06, 0.02))); oldT.arm(1, BOX2.localToWorld(v3(-0.13, 0.06, 0.02))); } else oldT.restArms();
+      const talk = TL.talking(t, 'm');
+      face(man, head(oldT)); man.face({smile: id === 'twist' ? 0.8 : 0.6, talk: talk * 0.6, sad: 0.1}, t);
+      // the note in her hand at the end
+      const nk = id === 'end' ? R1(t, C('end', 'note', 3), 0.8) : 0;
+      if (nk > 0) { note.visible = true; const hp = head(oldT), f = oldT.fwd(); note.position.copy(lerpV(BOX2.localToWorld(v3(0, 0.1, 0)), hp.clone().addScaledVector(f, 0.3).add(v3(0, -0.2, 0)), nk)); note.lookAt(hp.clone().addScaledVector(f, 2.0).add(v3(0, -0.1, 0))); }
+      face(oldT, nk > 0.5 ? note.position : id === 'end' && open > 0.5 ? BOX2.position : head(man));
+      oldT.face({sad: id === 'twist' ? 0.9 : 0.4, smile: id === 'end' ? 0.8 : 0, close: id === 'twist' && t > TL.part('twist', 1) ? 0.2 : 0}, t);
+      oldT.tear.visible = id === 'twist' || id === 'end'; const kk = ((lt * 0.3) % 1); oldT.tear.position.y = -0.035 - kk * 0.045;
+      const hm = head(man), ho = head(oldT);
+      if (id === 'door') { const k = E(lt / T); pos = lerpV(v3(HX - 0.7, 1.55, 2.9), v3(HX - 0.55, 1.5, 2.5), k); tgt = v3(HX + 0.55, 1.2, 0.2); fov = 44; fp = hm; }
+      else if (id === 'twist') {
+        if (t < TL.part('twist', 1) - 0.3) { pos = hm.clone().add(v3(0.4, -0.05, 1.25)); tgt = hm.clone().add(v3(0, -0.12, 0)); fov = 36; fp = hm; }
+        else { pos = ho.clone().add(v3(-1.15, -0.05, 0.55)); tgt = ho.clone().add(v3(0, -0.12, 0)); fov = 36; fp = ho; }
+      } else {
+        if (nk < 0.5) { const bp = BOX2.position, f = oldT.fwd(); pos = bp.clone().addScaledVector(f, 0.5).add(v3(0, 0.55, 0)); tgt = bp.clone().add(v3(0, 0.08, 0)); fov = 42; fp = bp; }
+        else if (t < END('end') - 3.2) { pos = note.localToWorld(v3(0.0, 0.06, 0.55)); tgt = note.position; fov = 40; fp = note.position; }
+        else { const k = E((t - END('end') + 3.2) / 3.2); pos = lerpV(v3(HX - 0.6, 1.5, 2.6), v3(HX - 0.9, 1.8, 3.5), k); tgt = v3(HX + 0.55, 1.2, 0.2); fov = 42; fp = ho; }
+      }
+    }
+  }
+  grade.uniforms.fade.value = Math.max(1 - R1(t, 0, 0.25), R1(t, TL.total - 0.5, 0.45),
+    Math.max(0, 1 - Math.abs(t - (S('years') + 2.0)) / 0.25));
+  grade.uniforms.t.value = t;
+  shot(pos, tgt, fov, fp);
+  motes.userData.update(t, school ? [-2, 0.4, -0.3, 2, 2.4, 3] : [HX - 1.5, 0.4, -0.3, HX + 1.5, 2.4, 2.5]);
+  composer.render();
+};
+window.ready = true;
+</script></body></html>

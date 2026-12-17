@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Episode 4, "The Stray Dog Who Walked Me Home". window.renderAt(t)
+import {THREE, setup, mat, add, rbox, sph, cyl, group, v3, E, R1, back, lerpV, makePerson, face, dust, timeline, fonts} from './lib.js';
+import {street, makeDog} from './kit.js';
+
+await fonts();
+const TL = await timeline('ep4_timeline.json');
+const SC = TL.SC, cue = TL.cue;
+const {scene, cam, composer, bokeh, grade} = setup();
+const S = id => SC[id].start, END = id => SC[id].start + SC[id].T;
+const C = (id, w, d) => cue(id, w) ?? (S(id) + (d ?? 1));
+scene.background = new THREE.Color(0xe8a070);
+scene.fog = new THREE.Fog(0xd89a78, 9, 26);
+
+const ZH = -1.5;
+const ST = street(scene, {zHouse: ZH, x0: -10, x1: 10});
+const H = ST.houses[4], N = ST.houses[5];          // my house, the neighbour's
+const myDoor = v3(H.x - H.w / 4, 0, ZH + 0.05), herDoor = v3(N.x - N.w / 4, 0, ZH + 0.05);
+const PZ = ZH + 1.25;
+ST.lamps.forEach(l => { const g = l.bulb.parent; if (Math.abs(g.position.x - myDoor.x) < 2.2) g.visible = false; });                               // walking line on the sidewalk
+// sky gradient behind everything
+const skyTex = (() => { const cv = document.createElement('canvas'); cv.width = 8; cv.height = 256; const g = cv.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#6a78b0'); gr.addColorStop(0.55, '#e89a80'); gr.addColorStop(1, '#f8d098');
+  g.fillStyle = gr; g.fillRect(0, 0, 8, 256); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const sky = add(scene, new THREE.PlaneGeometry(80, 30), new THREE.MeshBasicMaterial({map: skyTex, fog: false}), 0, 10, -14, false);
+// a few trees and a bowl
+for (const x of [-6.2, -1.3, 7.4]) { if (Math.abs(x - myDoor.x) < 3.5) continue; const g = group(scene, x, 0, ZH + 3.0);
+  add(g, cyl(0.07, 0.1, 1.6, 10), mat(0x5a3a26), 0, 0.8, 0); add(g, sph(0.65, 24, 18), mat(0x5a7a3a, {rough: 0.9}), 0, 2.0, 0).scale.set(1, 1.1, 1); }
+const bowl = group(scene, myDoor.x + 0.6, 0, ZH + 0.55);
+add(bowl, cyl(0.12, 0.09, 0.06, 24, true), mat(0xc0392b, {coat: 0.6, side: THREE.DoubleSide}), 0, 0.03, 0);
+add(bowl, cyl(0.1, 0.1, 0.02, 24), mat(0x8a5a3a, {rough: 0.9}), 0, 0.035, 0);
+const doorL = new THREE.PointLight(0xffc880, 0, 4, 1.4); doorL.position.set(myDoor.x, 1.6, ZH + 0.8); scene.add(doorL);
+const doorGlow = add(scene, new THREE.PlaneGeometry(0.9, 2.0), mat(0xffffff, {emissive: 0xffd8a0, ei: 1.0}), myDoor.x, 1.0, ZH + 0.035, false);
+doorGlow.visible = false;
+
+const me = makePerson(scene, {hairStyle: 'man', hair: 0x3a2618, top: 0x3a5a7a, bottom: 0x2e3440, skin: 0xe9b48e, blinkOff: 0.5});
+const lady = makePerson(scene, {hairStyle: 'bob', hair: 0xd8d4cc, top: 0x9a6a8a, bottom: 0x5a4a5a, skin: 0xf0c4a8, glasses: true, eye: 0x5a7a9a, blinkOff: 1.7});
+const harris = makePerson(scene, {hairStyle: 'bald', hair: 0xc8c4bc, moustache: 0xd0ccc4, brow: 0xd0ccc4, flatcap: 0x5a4a3a, coatLong: true, top: 0x7a6a50, bottom: 0x4a4a52, skin: 0xeab896, nose: 1.2});
+const max = makeDog(scene, {fur: 0xc08a4e, belly: 0xf0dcc0, s: 1.0});
+
+const hemi = new THREE.HemisphereLight(0xffd8c0, 0x4a3a40, 0.7); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffa868, 2.4); sun.position.set(9, 4, 6); sun.target.position.set(0, 0, ZH + 1);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); for (const k of ['left', 'bottom']) sun.shadow.camera[k] = -10; for (const k of ['right', 'top']) sun.shadow.camera[k] = 10;
+scene.add(sun, sun.target);
+const motes = dust(scene, 60, 0xffe0b0);
+
+function shot(pos, tgt, fov, fp) { cam.position.copy(pos); cam.lookAt(tgt); cam.fov = fov; cam.updateProjectionMatrix(); bokeh.uniforms.focus.value = cam.position.distanceTo(fp || tgt); }
+function walker(P, p, dir, t, moving) {
+  P.root.position.copy(p); P.root.rotation.y = Math.atan2(dir.x, dir.z);
+  P.walk(t * 7, moving ? 0.42 : 0);
+  const sw = moving ? Math.sin(t * 7) : 0;
+  P.arm(0, P.rest(-1).add(P.fwd().multiplyScalar(0.08 * sw))); P.arm(1, P.rest(1).add(P.fwd().multiplyScalar(-0.08 * sw)));
+}
+function dogAt(p, dir, t, moving, sit = 0) {
+  max.root.position.copy(p); max.root.rotation.y = Math.atan2(dir.x, dir.z);
+  max.walk(t * 10, moving ? 0.5 : 0); max.sit(sit); max.wag(t, moving ? 0.4 : 0.15);
+}
+const head = P => P.head.getWorldPosition(v3());
+
+window.renderAt = function (t) {
+  const id = TL.at(t).id, lt = t - S(id), T = SC[id].T;
+  [me, lady, harris].forEach(p => p.setVisible(false)); max.setVisible(true);
+  const dusk = Math.min(1, t / 50);
+  ST.night(id === 'end' ? 0.4 + 0.6 * R1(lt, 2, 6) : 0.15 + 0.35 * dusk);
+  sun.intensity = 2.4 * (1 - 0.6 * dusk); hemi.intensity = 0.7 - 0.25 * dusk;
+  grade.uniforms.sepia.value = id === 'twist' ? 0.85 : 0; grade.uniforms.cool.value = id === 'passed' ? 0.35 : 0;
+  doorGlow.visible = false; doorL.intensity = 0; H.door.visible = true; bowl.visible = id === 'ask';
+  let pos, tgt, fov = 40, fp;
+
+  if (id === 'hook' || id === 'follow') {
+    me.setVisible(true);
+    // walk along the sidewalk toward my door; the dog two steps behind
+    const x0 = id === 'hook' ? myDoor.x - 6 : myDoor.x - 12, x1 = id === 'hook' ? myDoor.x : myDoor.x - 4;
+    const k = id === 'hook' ? R1(lt, 0.1, T - 2.2) : lt / T;
+    const px = x0 + (x1 - x0) * k;
+    const moving = id === 'follow' || k < 1;
+    walker(me, v3(px, 0, PZ), v3(1, 0, 0), t, moving);
+    face(me, v3(px + 3, 1.6, PZ));
+    me.face({sad: 0.1}, t);
+    const turn = id === 'hook' ? R1(lt, C('hook', 'turned') - S('hook') - 0.2, 0.8) : 0;
+    const dx = px - 1.25 + (id === 'hook' ? E(Math.min(1, Math.max(0, (k - 0.85) / 0.15))) * 0.4 : 0);
+    if (turn > 0) { dogAt(v3(dx - turn * 1.2, 0, PZ - 0.15 + turn * 0.4), v3(turn > 0.5 ? -1 : 1, 0, 0), t, true); }
+    else dogAt(v3(dx, 0, PZ - 0.15), v3(1, 0, 0), t, moving);
+    if (id === 'follow' && t > C('follow', 'Six', 2) - 0.2 && t < C('follow', 'Six', 2) + 1.6) { me.arm(0, me.local(-0.05, 1.25, 0.32), head(me)); face(me, me.local(-0.05, 1.2, 0.3)); }
+    if (id === 'hook') {
+      if (lt < T * 0.55) { pos = v3(px + 0.2, 1.3, PZ + 4.6); tgt = v3(px - 0.5, 1.0, PZ); fov = 44; fp = me.root.position; }
+      else { pos = v3(myDoor.x + 1.6, 1.2, PZ + 3.4); tgt = v3(myDoor.x - 0.7, 0.9, PZ); fov = 46; fp = max.root.position; }
+    } else {
+      if (lt < T * 0.45) { pos = v3(px - 0.7, 0.55, PZ + 1.9); tgt = v3(px - 0.9, 0.6, PZ); fov = 44; fp = max.root.position; }
+      else { pos = v3(px - 0.2, 1.3, PZ + 4.4); tgt = v3(px - 0.6, 1.0, PZ); fov = 42; fp = me.root.position; }
+    }
+  } else if (id === 'door') {
+    // I go in; the dog sits on the sidewalk, looks up at my window, then walks away
+    const inK = R1(lt, 0.2, 1.6);
+    if (inK < 1) { me.setVisible(true); walker(me, lerpV(v3(myDoor.x - 0.2, 0, PZ), v3(myDoor.x, 0, ZH + 0.2), inK), v3(0.1, 0, -1), t, true); }
+    doorGlow.visible = inK > 0.3 && inK < 1; H.door.visible = !doorGlow.visible;
+    const leave = R1(lt, T - 2.4, 2.2);
+    const dp = v3(myDoor.x - 0.2 - leave * 2.5, 0, PZ + 0.3);
+    dogAt(dp, leave > 0 ? v3(-1, 0, 0.2) : v3(0.1, 0, -1), t, leave > 0, leave > 0 ? 0 : R1(lt, 1.4, 0.6));
+    max.look(v3(myDoor.x + H.w / 5, 1.6 + (leave > 0 ? 0 : 1.2), ZH));
+    ST.windows[12] && (ST.windows[12].material.emissiveIntensity = 1.5);
+    const k = E(lt / T);
+    pos = lerpV(v3(myDoor.x - 0.6, 0.6, PZ + 2.4), v3(myDoor.x - 0.7, 0.55, PZ + 2.1), k).add(v3(-1.2 * leave, 0.3 * leave, 0.8 * leave)); tgt = lerpV(v3(myDoor.x + 0.3, 1.8, ZH), v3(dp.x, 0.8, dp.z), leave); fov = 52; fp = max.root.position;
+  } else if (id === 'ask') {
+    me.setVisible(true);
+    const food = C('ask', 'food', 1.0), asked = C('ask', 'asked', 3);
+    dogAt(v3(myDoor.x - 1.2, 0, PZ + 0.5), v3(0.3, 0, -1), t, false, 1); max.look(bowl.position);
+    if (t < asked - 1.2) {
+      walker(me, v3(myDoor.x + 0.3, 0, ZH + 0.8), v3(0, 0, 1), t, false);
+      const crouch = R1(t, food - 0.3, 0.5) * (1 - R1(t, asked - 1.8, 0.5));
+      me.root.position.y = -0.25 * crouch; me.arm(1, lerpV(me.rest(1), bowl.position.clone().add(v3(-0.05, 0.08, 0)), crouch));
+      face(me, max.head.getWorldPosition(v3())); me.face({sad: 0.4}, t);
+      pos = v3(myDoor.x - 0.6, 1.3, PZ + 3.4); tgt = v3(myDoor.x - 0.3, 0.75, ZH + 0.8); fov = 44; fp = bowl.position;
+    } else {
+      const k = R1(t, asked - 1.2, 1.4);
+      walker(me, lerpV(v3(myDoor.x + 0.3, 0, ZH + 0.8), v3(herDoor.x - 0.1, 0, ZH + 0.75), k), v3(1, 0, -0.2), t, k < 1);
+      if (k >= 1) { me.root.rotation.y = Math.PI; const kn = R1(t, asked + 0.2, 0.25) * (1 - R1(t, asked + 1.0, 0.3)); me.arm(1, lerpV(me.rest(1), herDoor.clone().add(v3(0.1, 1.4, 0.05)), kn)); }
+      face(me, herDoor.clone().add(v3(0, 1.5, 0)));
+      const op = R1(t, asked + 1.2, 0.8);
+      if (op > 0) { lady.setVisible(true); lady.root.position.set(herDoor.x, 0, ZH + 0.15 + 0.2 * op); lady.root.rotation.y = 0; lady.restArms(); face(lady, head(me)); lady.face({smile: 0.6}, t); }
+      const mx = me.root.position.x; pos = v3(mx - 0.4, 1.5, ZH + 4.4); tgt = v3(mx + 0.25, 1.1, ZH + 0.5); fov = 46; fp = me.root.position;
+    }
+  } else if (id === 'lady' || id === 'passed') {
+    lady.setVisible(true); me.setVisible(true);
+    lady.root.position.set(herDoor.x, 0, ZH + 0.35); lady.root.rotation.y = 0.35;
+    me.root.position.set(herDoor.x + 0.15, 0, ZH + 1.1); me.root.rotation.y = Math.PI - 0.3; me.walk(0, 0); me.restArms();
+    face(me, head(lady)); face(lady, head(me));
+    const talk = TL.talking(t, 'o');
+    lady.face({smile: id === 'lady' ? 0.7 : 0, sad: id === 'passed' ? 0.8 : 0, talk: talk * 0.6}, t);
+    me.face({sad: id === 'passed' ? 0.9 : 0.2, ly: id === 'passed' ? -0.3 : 0}, t);
+    lady.arm(1, lady.local(0.15, 1.0, 0.3)); lady.arm(0, lady.local(-0.12, 1.0, 0.3));
+    dogAt(v3(myDoor.x + 0.1, 0, ZH + 0.5), v3(0, 0, 1), t, false, 1); max.look(v3(myDoor.x, 1.0, PZ + 3));
+    if (id === 'lady') {
+      if (lt < T * 0.5) { const hp = head(lady); pos = hp.clone().add(v3(-0.75, -0.05, 1.0)); tgt = hp.clone().add(v3(0, -0.15, 0)); fov = 36; fp = hp; }
+      else { pos = v3(herDoor.x - 1.6, 1.45, ZH + 3.6); tgt = v3(herDoor.x - 0.1, 1.15, ZH + 0.6); fov = 42; fp = head(lady); }
+    } else {
+      // the dog alone at my doorstep; the line lands on him
+      if (lt < 2.0) { const hp = head(lady); pos = hp.clone().add(v3(-0.75, -0.05, 1.0)); tgt = hp.clone().add(v3(0, -0.12, 0)); fov = 36; fp = hp; }
+      else { const k = E((lt - 2) / (T - 2)); const dh = max.head.getWorldPosition(v3());
+        pos = lerpV(dh.clone().add(v3(-0.4, 0.2, 1.6)), dh.clone().add(v3(-0.3, 0.12, 1.2)), k); tgt = dh.clone().add(v3(0, -0.08, 0)); fov = 34; fp = dh; }
+    }
+  } else if (id === 'twist') {
+    // memory: Mr Harris walks home with Max beside him
+    harris.setVisible(true);
+    const k = R1(lt, 0, T - 1.5);
+    const px = myDoor.x - 5 + 4.8 * k;
+    walker(harris, v3(px, 0, PZ), v3(1, 0, 0), t, k < 1);
+    face(harris, max.head.getWorldPosition(v3())); harris.face({smile: 0.9}, t);
+    dogAt(v3(px + 0.1, 0, PZ + 0.55), v3(1, 0, 0), t, k < 1); max.look(head(harris)); max.wag(t, 1);
+    if (k > 0.98) { harris.root.rotation.y = 0.2; harris.arm(1, max.head.getWorldPosition(v3()).add(v3(0, 0.12, 0))); }
+    if (lt < T * 0.55) { pos = v3(px + 0.6, 1.3, PZ + 4.5); tgt = v3(px, 1.0, PZ); fov = 42; fp = harris.root.position; }
+    else { pos = v3(px + 1.8, 0.9, PZ + 3.0); tgt = v3(px, 0.9, PZ + 0.3); fov = 42; fp = max.root.position; }
+  } else if (id === 'end') {
+    me.setVisible(true);
+    const open = C('end', 'open', 1.2), came = C('end', 'came', 3.5), stayed = C('end', 'stayed', 5);
+    doorGlow.visible = t > open; doorL.intensity = t > open ? 2.5 : 0; H.door.visible = !doorGlow.visible;
+    me.root.position.set(myDoor.x + 0.5, 0, ZH + 0.55); me.root.rotation.y = -0.4; me.walk(0, 0);
+    const kneel = R1(t, came + 0.6, 0.8);
+    me.root.position.y = -0.3 * kneel;
+    face(me, max.head.getWorldPosition(v3())); me.face({smile: 0.6 + 0.3 * kneel}, t);
+    // the dog stops on the sidewalk, looks, then walks in through the open door
+    const look = t < came;
+    const inK = R1(t, came - 0.3, 2.4);
+    const dp = lerpV(v3(myDoor.x - 0.6, 0, PZ + 0.5), v3(myDoor.x + 0.05, 0, ZH + 0.45), inK);
+    dogAt(dp, look ? v3(0.4, 0, -1) : v3(0.6, 0, -1), t, !look && inK < 1, look ? 0.6 : (inK >= 1 ? 1 : 0)); max.look(head(me));
+    if (inK >= 1) max.wag(t, 1);
+    me.arm(0, lerpV(me.rest(-1), max.head.getWorldPosition(v3()).add(v3(0, 0.13, 0)), kneel)); me.arm(1, me.rest(1));
+    if (t < came) { const dh = max.head.getWorldPosition(v3()); pos = dh.clone().add(v3(-0.7, 0.3, 1.9)); tgt = v3(myDoor.x + 0.2, 1.0, ZH); fov = 48; fp = dh; }
+    else if (t < stayed + 1.0) { pos = v3(myDoor.x + 0.7, 1.3, PZ + 3.2); tgt = v3(myDoor.x + 0.2, 0.9, ZH + 0.4); fov = 44; fp = max.root.position; }
+    else { const k = E((t - stayed - 1.0) / (END('end') - stayed - 1.0));
+      pos = lerpV(v3(myDoor.x - 1.0, 1.4, PZ + 3.4), v3(myDoor.x - 1.8, 2.8, PZ + 7.0), k); tgt = lerpV(v3(myDoor.x + 0.1, 0.8, ZH + 0.4), v3(myDoor.x + 0.3, 2.0, ZH), k); fov = 42; fp = max.root.position; }
+  }
+  grade.uniforms.fade.value = Math.max(1 - R1(t, 0, 0.25), R1(t, TL.total - 0.5, 0.45),
+    Math.max(0, 1 - Math.abs(t - S('twist')) / 0.15), Math.max(0, 1 - Math.abs(t - END('twist')) / 0.15));
+  grade.uniforms.t.value = t;
+  shot(pos, tgt, fov, fp);
+  motes.userData.update(t, [myDoor.x - 6, 0.3, ZH, myDoor.x + 3, 2.5, PZ + 3]);
+  composer.render();
+};
+window.ready = true;
+</script></body></html>

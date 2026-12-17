@@ -21,6 +21,12 @@ CHAIN = ("highpass=f=75,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3000:t=q:w=1.2
 CHAIN_MEMORY = ("highpass=f=90,lowpass=f=6500,equalizer=f=250:t=q:w=1:g=2,"
                 "acompressor=threshold=-22dB:ratio=3:attack=8:release=160:makeup=3,"
                 "aecho=0.85:0.55:55|110:0.22|0.12")
+CHAIN_PHONE = ("highpass=f=320,lowpass=f=3400,equalizer=f=1500:t=q:w=1:g=4,"
+               "acompressor=threshold=-24dB:ratio=4:attack=5:release=120:makeup=4")
+CHAIN_FAR = ("highpass=f=380,lowpass=f=2600,volume=0.55,aecho=0.8:0.6:40|90:0.3|0.18,"
+             "acompressor=threshold=-26dB:ratio=3:attack=5:release=150:makeup=3")
+SOFT_SFX = {"step", "rustle", "papers", "unfold", "knock", "click", "drawer"}
+FX_CHAINS = {"memory": CHAIN_MEMORY, "phone": CHAIN_PHONE, "far": CHAIN_FAR}
 
 
 _ST = None
@@ -49,7 +55,7 @@ def tts(text, voice, rate, pitch, fx=None):
         else:
             raise RuntimeError("TTS failed")
     words = json.load(open(js))
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-af", CHAIN_MEMORY if fx == "memory" else CHAIN,
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-af", FX_CHAINS.get(fx, CHAIN),
                           "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     a = np.frombuffer(raw, dtype=np.float32).copy()
     idx = np.where(np.abs(a) > 0.012)[0]
@@ -236,6 +242,29 @@ def sfx_sound(kind):
         return X._norm(X._bp(noise(0.7), 1200, 6000) * np.sin(np.pi * t(0.7) / 0.7) ** 2, 0.45)
     if kind == "swell":
         return X._norm(X.riser(2.5), 0.3)
+    if kind == "buzz":       # phone vibrating on a table: two short buzzes
+        x = np.zeros(int(1.0 * SR))
+        for j0 in (0.0, 0.45):
+            d = 0.3
+            b = X._bp(np.sign(np.sin(2 * np.pi * 160 * t(d))) * 0.5 + noise(d) * 0.2, 120, 2500) * np.minimum(1, np.minimum(t(d) / 0.02, (d - t(d)) / 0.03))
+            j = int(j0 * SR); x[j:j + len(b)] += b
+        return X._norm(x, 0.35)
+    if kind == "knock":      # three knocks on a wooden door
+        x = np.zeros(int(1.2 * SR))
+        for j0 in (0.0, 0.22, 0.44):
+            b = X._bp(noise(0.12), 150, 1800) * np.exp(-t(0.12) / 0.018) + np.sin(2 * np.pi * 180 * t(0.12)) * np.exp(-t(0.12) / 0.03) * 0.6
+            j = int(j0 * SR); x[j:j + len(b)] += b
+        return X._norm(x, 0.7)
+    if kind == "step":
+        x = np.zeros(int(2.0 * SR))
+        for i in range(5):
+            b = X._lp(noise(0.08), 900) * np.exp(-t(0.08) / 0.02)
+            j = int(i * 0.42 * SR); x[j:j + len(b)] += b
+        return X._norm(x, 0.35)
+    if kind == "bus":
+        d = 4.0
+        x = X._lp(noise(d), 260) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.7 * t(d))) * np.minimum(1, np.minimum(t(d) / 0.6, (d - t(d)) / 0.6))
+        return X._norm(x, 0.25)
     if kind == "tick":
         x = np.zeros(int(4.0 * SR))
         for i in range(8):
@@ -267,11 +296,11 @@ def mix_audio(scenes, total, out_wav):
             voice[i:i + len(a)] += a[:n - i]
         if sc.get("quiet"):
             quiet.append((sc["start"], sc["start"] + sc["T"]))
-        if sc["id"] == "found":
-            swell = sc["start"]
         cue = make_cue(sc)
         for s in sc.get("sfx", []):
             kind, _, w = s.partition("@")
+            if kind not in SOFT_SFX:      # no bells, gongs, dings, buzzes, rumbles or train-like noise, ever
+                continue
             lt = cue(w) if w else 0.02
             if lt is None:
                 continue
