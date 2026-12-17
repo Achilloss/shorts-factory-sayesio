@@ -71,19 +71,26 @@ def build(st):
         sc = dict(sc)
         cur = 0.0
         sc["part_t"], sc["words"], sc["audio"] = [], [], []
-        for pi, (spk, txt, pause) in enumerate(sc["parts"]):
+        sc["caps"] = []
+        for pi, (spk, pairs, pause) in enumerate(sc["parts"]):
             cur += pause
             sc["part_t"].append(cur)
-            if not txt:
+            if not pairs:
                 continue
             v = voices[spk]
+            txt = " ".join(en for en, _ in pairs)
             a, ws = tts(txt, v["voice"], v["rate"], v["pitch"], v.get("fx"))
-            disp = txt.split()
-            if len(disp) != len(ws):
-                disp = [w["text"] for w in ws]
-            for w, d in zip(ws, disp):
-                sc["words"].append(dict(text=w["text"], show=d, t=cur + w["start"], end=cur + w["end"],
-                                        part=pi, spk=spk))
+            for w in ws:
+                sc["words"].append(dict(text=w["text"], t=cur + w["start"], end=cur + w["end"], part=pi, spk=spk))
+            # map each (english, turkish) pair onto the spoken words by word count
+            k = 0
+            for j, (en, tr) in enumerate(pairs):
+                n = len(en.split())
+                seg = ws[min(k, len(ws) - 1):min(k + n, len(ws))] or ws[-1:]
+                if j == len(pairs) - 1:
+                    seg = ws[min(k, len(ws) - 1):]
+                sc["caps"].append(dict(text=tr, t=cur + seg[0]["start"], end=cur + seg[-1]["end"], spk=spk))
+                k += n
             sc["audio"].append((cur, a))
             cur += len(a) / SR
         sc["T"] = cur + sc.get("tail", 0.4)
@@ -273,47 +280,45 @@ def mix_audio(scenes, total, out_wav):
 
 # ------------------------------------------------------------------ captions
 def caption_chunks(scenes):
+    """Turkish subtitle per English sentence: [dict(text, t, end)] in global time."""
     chunks = []
     for sc in scenes:
         if sc.get("caption") is False:
             continue
-        cur = []
-        ws = [w for w in sc["words"] if w["spk"] == "n"]
-        for i, w in enumerate(ws):
-            cur.append(w)
-            if len(cur) >= 3 or re.search(r"[.,!?…]$", w["show"]) or i == len(ws) - 1:
-                chunks.append([dict(w, t=w["t"] + sc["start"], end=w["end"] + sc["start"]) for w in cur])
-                cur = []
+        for cp in sc["caps"]:
+            if cp["spk"] != "n":
+                continue
+            chunks.append(dict(text=cp["text"], t=cp["t"] + sc["start"], end=cp["end"] + sc["start"]))
     for i, ch in enumerate(chunks):
-        nxt = chunks[i + 1][0]["t"] if i + 1 < len(chunks) else ch[-1]["end"] + 0.6
-        ch_end = min(ch[-1]["end"] + 0.6, nxt)
-        for w in ch:
-            w["chunk_end"] = ch_end
+        nxt = chunks[i + 1]["t"] if i + 1 < len(chunks) else ch["end"] + 0.7
+        ch["chunk_end"] = min(ch["end"] + 0.7, nxt)
     return chunks
+
+
+def wrap(c, words, size, maxw):
+    lines, cur = [], []
+    for w in words:
+        if cur and S.text_width(c, " ".join(cur + [w]), size) > maxw:
+            lines.append(cur); cur = []
+        cur.append(w)
+    lines.append(cur)
+    return [" ".join(l) for l in lines]
 
 
 def draw_caption(c, chunks, tt):
     for ch in chunks:
-        if ch[0]["t"] - 0.05 <= tt < ch[0]["chunk_end"]:
-            size = 78
-            words = [w["show"].upper().replace("I", "I") for w in ch]
-            words = [tr_upper(w["show"]) for w in ch]
-            space = S.text_width(c, " ", size)
-            widths = [S.text_width(c, w, size) for w in words]
-            total = sum(widths) + space * (len(words) - 1)
-            scale = min(1.0, 960 / total)
-            x = S.W / 2 - total * scale / 2
-            y = 1610
-            age = tt - ch[0]["t"]
-            pp = min(max(age / 0.12, 0), 1)
-            c.save(); c.translate(S.W / 2, y); c.scale(scale * (0.92 + 0.08 * pp), scale * (0.92 + 0.08 * pp))
-            c.translate(-S.W / 2, -y)
-            x = S.W / 2 - total / 2
-            for w, s, wd in zip(ch, words, widths):
-                active = w["t"] <= tt
-                col = (0.85, 0.3, 0.08) if (active and tt < w["end"] + 0.15) else S.INK
-                S.text(c, s, x, y, size, col=col, align="left", outline=16, outline_col=(1, 0.98, 0.94))
-                x += wd + space
+        if ch["t"] - 0.05 <= tt < ch["chunk_end"]:
+            size = 68
+            lines = wrap(c, ch["text"].split(), size, 940)
+            while len(lines) > 2 and size > 48:
+                size -= 4
+                lines = wrap(c, ch["text"].split(), size, 940)
+            pp = min(max((tt - ch["t"]) / 0.15, 0), 1)
+            y0 = 1590 - (len(lines) - 1) * size * 0.6
+            c.save(); c.translate(S.W / 2, 1600); sc_ = 0.94 + 0.06 * pp; c.scale(sc_, sc_); c.translate(-S.W / 2, -1600)
+            for i, l in enumerate(lines):
+                S.text(c, l, S.W / 2, y0 + i * size * 1.2, size, col=S.INK, outline=15, outline_col=(1, 0.98, 0.94),
+                       alpha=pp)
             c.restore()
             return
 
@@ -326,7 +331,7 @@ def srt(chunks, path):
     f = lambda x: f"{int(x // 3600):02}:{int(x % 3600 // 60):02}:{int(x % 60):02},{int(x * 1000 % 1000):03}"
     with open(path, "w") as fh:
         for i, ch in enumerate(chunks, 1):
-            fh.write(f"{i}\n{f(ch[0]['t'])} --> {f(ch[0]['chunk_end'])}\n{' '.join(w['show'] for w in ch)}\n\n")
+            fh.write(f"{i}\n{f(ch['t'])} --> {f(ch['chunk_end'])}\n{ch['text']}\n\n")
 
 
 # ------------------------------------------------------------------ video
