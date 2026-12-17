@@ -23,6 +23,9 @@ CHAIN_MEMORY = ("highpass=f=90,lowpass=f=6500,equalizer=f=250:t=q:w=1:g=2,"
                 "aecho=0.85:0.55:55|110:0.22|0.12")
 
 
+_ST = None
+
+
 def load_story(path):
     spec = importlib.util.spec_from_file_location("story", path)
     m = importlib.util.module_from_spec(spec)
@@ -65,7 +68,7 @@ def norm_word(s):
 
 
 def build(st):
-    voices = dict(n=st.NARR, d=st.DAD)
+    voices = getattr(st, "VOICES", None) or dict(n=st.NARR, d=st.DAD)
     scenes = []
     for sc in st.SCENES:
         sc = dict(sc)
@@ -138,11 +141,11 @@ def midi(n):
     return 440 * 2 ** ((n - 69) / 12)
 
 
-def music(total, quiet_spans, swell_t):
+def music(total, quiet_spans, swell_t, prog=None):
     n = int(total * SR)
     out = np.zeros(n)
     # A minor: Am - F - C - G ... ; last loop resolves F - C
-    prog = [(57, [57, 60, 64]), (53, [53, 57, 60]), (48, [48, 52, 55]), (55, [55, 59, 62])]
+    prog = prog or [(57, [57, 60, 64]), (53, [53, 57, 60]), (48, [48, 52, 55]), (55, [55, 59, 62])]
     bar = 3.2
     step = bar / 8
     t0, i = 0.15, 0
@@ -234,6 +237,23 @@ def sfx_sound(kind):
         return X._norm(X._bp(noise(0.7), 1200, 6000) * np.sin(np.pi * t(0.7) / 0.7) ** 2, 0.45)
     if kind == "swell":
         return X._norm(X.riser(2.5), 0.3)
+    if kind == "tick":
+        x = np.zeros(int(4.0 * SR))
+        for i in range(8):
+            b = X._bp(noise(0.03), 2500, 6000) * np.exp(-t(0.03) / 0.004) * (1 if i % 2 == 0 else 0.7)
+            j = int(i * 0.5 * SR); x[j:j + len(b)] += b
+        return X._norm(x, 0.5)
+    if kind == "rain":
+        d = 6.0
+        x = X._lp(X._hp(noise(d), 400), 5000) * np.minimum(1, np.minimum(t(d) / 0.8, (d - t(d)) / 0.8))
+        return X._norm(x, 0.22)
+    if kind == "clink":
+        x = sum(np.sin(2 * np.pi * f * t(0.5)) * np.exp(-t(0.5) / 0.08) for f in (2900, 4100, 5300))
+        return X._norm(x, 0.35)
+    if kind == "pour":
+        d = 1.2
+        x = X._bp(noise(d), 600, 3000) * np.sin(np.pi * t(d) / d) ** 0.5 * (0.7 + 0.3 * np.sin(2 * np.pi * 9 * t(d)))
+        return X._norm(x, 0.35)
     raise ValueError(kind)
 
 
@@ -261,7 +281,7 @@ def mix_audio(scenes, total, out_wav):
             if i < 0:
                 continue
             fx[i:i + len(snd)] += snd[:n - i] * 0.8
-    mus = music(total + 1, quiet, swell)[:n]
+    mus = music(total + 1, quiet, swell, getattr(_ST, "PROG", None))[:n]
     env = np.abs(voice)
     k = int(0.08 * SR)
     env = np.convolve(env, np.ones(k) / k, mode="same")
@@ -286,7 +306,7 @@ def caption_chunks(scenes):
         if sc.get("caption") is False:
             continue
         for cp in sc["caps"]:
-            if cp["spk"] != "n":
+            if cp["spk"] not in getattr(_ST, "CAPTION_SPEAKERS", ("n",)):
                 continue
             chunks.append(dict(text=cp["en"], t=cp["t"] + sc["start"], end=cp["end"] + sc["start"]))
     for i, ch in enumerate(chunks):
@@ -422,6 +442,8 @@ def main():
     ensure_fonts()
     path = sys.argv[1]
     st = load_story(path)
+    global _ST
+    _ST = st
     out = os.path.join("out", st.SLUG)
     os.makedirs(out, exist_ok=True)
     scenes, total = build(st)
@@ -438,7 +460,7 @@ def main():
     srt(chunks, os.path.join(out, "captions.srt"))
     render(st, scenes, total, chunks, wav, os.path.join(out, "video.mp4"))
     with open(os.path.join(out, "description.txt"), "w") as fh:
-        fh.write(f"{st.TITLE}\n\nAfter my father died, I opened the drawer he kept locked for 30 years...\n\n{st.HASHTAGS}\n")
+        fh.write(f"{st.TITLE}\n\n{getattr(st, 'DESCRIPTION', '')}\n\n{st.HASHTAGS}\n")
     print("done:", os.path.join(out, "video.mp4"))
 
 

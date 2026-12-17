@@ -213,14 +213,20 @@ def person(c, x, y, u, kind="woman", pose="stand", face="neutral", look=0, tilt=
         wline(c, [top, (hip[0] - u * 0.38, hip[1] + u * 0.22), (hip[0] + u * 0.38, hip[1] + u * 0.22)],
               close=True, w=lw * 0.9, fill=RED, key=k("dress"), alpha=alpha)
     wline(c, [hip, sh, neck], w=lw, key=k("body"), alpha=alpha)
-    if kind == "woman":       # mustard scarf
+    if kind == "barista":     # brown apron
+        wline(c, [(sh[0] - u * 0.13, sh[1] + u * 0.22), (sh[0] + u * 0.13, sh[1] + u * 0.22),
+                  (hip[0] + u * 0.22, hip[1] + u * 0.38), (hip[0] - u * 0.22, hip[1] + u * 0.38)],
+              close=True, w=lw * 0.7, fill=(0.5, 0.33, 0.2), key=k("apron"), alpha=alpha)
+    if kind in ("woman", "barista", "daughter"):       # scarf
+        sc = {"woman": (0.88, 0.62, 0.18), "barista": (0.88, 0.62, 0.18), "daughter": (0.2, 0.6, 0.62)}[kind]
         wline(c, [(neck[0] - u * 0.14, neck[1] + u * 0.02), (neck[0] + u * 0.14, neck[1] + u * 0.02),
                   (neck[0] + u * 0.1, neck[1] + u * 0.32), (neck[0] + u * 0.02, neck[1] + u * 0.1)],
-              close=True, w=lw * 0.7, fill=(0.88, 0.62, 0.18), key=k("scarf"), alpha=alpha)
-    if kind == "father":      # brown cardigan vest
+              close=True, w=lw * 0.7, fill=sc, key=k("scarf"), alpha=alpha)
+    if kind in ("father", "oldman"):      # cardigan vest
         wline(c, [(sh[0] - u * 0.16, sh[1] + u * 0.05), (sh[0] + u * 0.16, sh[1] + u * 0.05),
                   (hip[0] + u * 0.15, hip[1] - u * 0.02), (hip[0] - u * 0.15, hip[1] - u * 0.02)],
-              close=True, w=lw * 0.7, fill=(0.55, 0.38, 0.27), key=k("vest"), alpha=alpha)
+              close=True, w=lw * 0.7, fill=(0.55, 0.38, 0.27) if kind == "father" else (0.36, 0.42, 0.55),
+              key=k("vest"), alpha=alpha)
 
     # arms
     shp = (sh[0] + (hip[0] - sh[0]) * 0.08, sh[1] + (hip[1] - sh[1]) * 0.08)
@@ -240,8 +246,10 @@ def person(c, x, y, u, kind="woman", pose="stand", face="neutral", look=0, tilt=
 
     # head
     hx, hy = head
-    if kind in ("woman", "girl"):        # hair behind head
-        if kind == "woman":
+    if kind == "daughter":               # bob haircut framing the face
+        wcircle(c, hx, hy + hr * 0.15, hr * 1.18, w=lw, fill=(0.3, 0.2, 0.15), key=k("bob"), alpha=alpha)
+    if kind in ("woman", "girl", "barista"):        # hair behind head
+        if kind in ("woman", "barista"):
             px = hx - (hr * 0.95 if look >= 0 else -hr * 0.95)
             wline(c, [(px, hy - hr * 0.2), (px - (hr * 0.5 if look >= 0 else -hr * 0.5), hy + hr * 0.6),
                       (px - (hr * 0.15 if look >= 0 else -hr * 0.15), hy + hr * 1.0)],
@@ -251,8 +259,17 @@ def person(c, x, y, u, kind="woman", pose="stand", face="neutral", look=0, tilt=
                 bx = hx + s * hr * 1.05
                 wcircle(c, bx + s * hr * 0.25, hy + hr * 0.15, hr * 0.32, w=lw * 0.8, fill=INK, key=k(("pig", s)), alpha=alpha)
     wcircle(c, hx, hy, hr, w=lw, fill=(1, 0.98, 0.95), key=k("head"), alpha=alpha)
-    if kind in ("woman", "girl"):
+    if kind == "daughter":
+        wcircle(c, hx, hy, hr, w=lw * 2.4, col=(0.3, 0.2, 0.15), key=k("hairtop"), a0=math.pi * 1.0, a1=math.pi * 2.0, alpha=alpha)
+    if kind in ("woman", "girl", "barista"):
         wcircle(c, hx, hy, hr, w=lw * 1.6, key=k("hairtop"), a0=math.pi * 1.05, a1=math.pi * 1.95, alpha=alpha)
+    if kind == "oldman":                 # flat cap
+        wline(c, [(hx - hr * 1.0, hy - hr * 0.35), (hx - hr * 0.8, hy - hr * 0.95), (hx + hr * 0.2, hy - hr * 1.15),
+                  (hx + hr * 0.95, hy - hr * 0.6), (hx + hr * 1.0, hy - hr * 0.35)], close=True, w=lw * 0.8,
+              fill=(0.4, 0.33, 0.28), key=k("cap"), alpha=alpha)
+        bd = 1 if look >= 0 else -1
+        wline(c, [(hx + bd * hr * 0.3, hy - hr * 0.38), (hx + bd * hr * 1.45, hy - hr * 0.3)], w=lw * 1.4,
+              key=k("brim"), alpha=alpha)
     if kind == "father":
         wcircle(c, hx, hy, hr, w=lw * 1.4, key=k("hairtop"), a0=math.pi * 1.1, a1=math.pi * 1.9,
                 col=(0.45, 0.45, 0.45), alpha=alpha)
@@ -279,7 +296,7 @@ def _face(c, hx, hy, hr, face, look, kind, t, tears, lw, k, alpha, mouth_open):
         if face == "stern":
             wline(c, [(cx - s * hr * 0.14, ey - hr * 0.18), (cx + s * hr * 0.16, ey - hr * 0.32)],
                   w=lw * 0.6, key=k(("brow", s)), alpha=alpha)
-    if kind == "father":                       # glasses + moustache
+    if kind in ("father", "oldman"):           # glasses + moustache
         for s in (-1, 1):
             wcircle(c, hx + ox + s * ex, ey, hr * 0.2, w=lw * 0.45, key=k(("gl", s)), alpha=alpha)
         wline(c, [(hx + ox - hr * 0.16, ey), (hx + ox + hr * 0.16, ey)], w=lw * 0.4, key=k("glb"), alpha=alpha)
