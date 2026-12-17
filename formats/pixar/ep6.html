@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Episode 6, "My Mom's Last Voicemail". window.renderAt(t)
+import {THREE, setup, mat, add, rbox, sph, cyl, group, v3, E, R1, back, lerpV, canvasTex, makePerson, face, dust, timeline, fonts} from './lib.js';
+import {room, windowOn, armchair, lamp, phone, shelf, frameOnWall, table, chair, mug, WOOD, DARKWOOD} from './kit.js';
+
+await fonts();
+const TL = await timeline('ep6_timeline.json');
+const SC = TL.SC, cue = TL.cue;
+const {scene, cam, composer, bokeh, grade} = setup();
+const S = id => SC[id].start, END = id => SC[id].start + SC[id].T;
+const C = (id, w, d) => cue(id, w) ?? (S(id) + (d ?? 1));
+
+// ------------------------------------------------------------------ her apartment at night (origin)
+room(scene, {x0: -2.2, x1: 2.4, z0: -0.6, z1: 3.4, wall: 0x8a9ab8});
+const win = windowOn(scene, 0.9, 1.6, 1.2, 1.3, -0.6);
+win.userData.setSky('#0c1430', '#2a2a50', 0, (c, W, H) => { for (let i = 0; i < 18; i++) { const x = (i * 9) % W, h = 40 + (i * 53) % 110;
+  c.fillStyle = '#141a30'; c.fillRect(x, H - h, 8, h); c.fillStyle = 'rgba(255,214,140,0.8)'; for (let y = H - h + 6; y < H - 4; y += 12) if ((x + y) % 3) c.fillRect(x + 2, y, 3, 4); } });
+const AC = armchair(scene, -0.3, 0.55, 0.45, 0x7a5a6a);
+const LMP = lamp(scene, -1.05, 0, 0.1, 1.5);
+const sideT = table(scene, 0.45, 0.25, {w: 0.45, d: 0.45, h: 0.55, m: DARKWOOD()});
+mug(scene, 0.5, 0.575, 0.3, 0xd8c8b8);
+shelf(scene, -1.2, 1.9, -0.5, 1.0);
+const momTex = canvasTex(200, 250, g => { g.fillStyle = '#e8d8c0'; g.fillRect(0, 0, 200, 250); g.fillStyle = '#8a5a4a'; g.beginPath(); g.arc(100, 95, 45, 0, 7); g.fill();
+  g.fillStyle = '#f0c4a4'; g.beginPath(); g.arc(100, 105, 36, 0, 7); g.fill(); g.fillStyle = '#c86a6a'; g.fillRect(50, 150, 100, 100);
+  g.strokeStyle = '#6a3a2a'; g.lineWidth = 3; g.beginPath(); g.arc(100, 115, 12, 0.2, Math.PI - 0.2); g.stroke(); });
+frameOnWall(scene, -0.3, 1.65, -0.58, 0.3, 0.38, momTex);
+const PH = phone(scene);
+const her = makePerson(scene, {pose: 'sit', hairStyle: 'long', hair: 0x4a2a1a, top: 0xd8c8b0, bottom: 0x5a6a8a, skin: 0xf0c4a4, eye: 0x5a3a22, blinkOff: 0.9});
+her.root.position.copy(AC.position).add(v3(0.04, 0.07, 0.07)); her.root.rotation.y = 0.45;
+
+// ------------------------------------------------------------------ mom's kitchen (x offset 30), warm
+const KX = 30;
+const kit = group(scene, KX, 0, 0);
+room(kit, {x0: -2.0, x1: 2.2, z0: -0.6, z1: 3.2, wall: 0xf0d8a8, planks: true});
+const kwin = windowOn(kit, -0.9, 1.65, 0.9, 0.9, -0.6); kwin.userData.setSky('#f6b878', '#fde0b0');
+add(kit, rbox(2.6, 0.9, 0.6, 0.02), mat(0xe8e0d0, {rough: 0.6}), 0.6, 0.45, -0.3);
+add(kit, rbox(2.7, 0.05, 0.65, 0.01), mat(0x8a6a4a, {rough: 0.4, coat: 0.6}), 0.6, 0.92, -0.3);
+for (let i = 0; i < 4; i++) add(kit, rbox(0.6, 0.75, 0.02, 0.01), mat(0xc8b890, {rough: 0.6}), -0.35 + i * 0.64, 0.45, 0.005);
+add(kit, rbox(0.7, 0.02, 0.5, 0.01), mat(0x2a2a2e, {metal: 0.6, rough: 0.4}), 0.9, 0.955, -0.3);
+const pot = group(kit, 0.9, 0.97, -0.3);
+add(pot, cyl(0.16, 0.15, 0.2, 32, true), mat(0xc0392b, {coat: 0.8, side: THREE.DoubleSide}), 0, 0.1, 0);
+add(pot, cyl(0.15, 0.15, 0.01, 32), mat(0xe8a040, {rough: 0.3, coat: 1}), 0, 0.15, 0);
+for (const s of [-1, 1]) add(pot, rbox(0.06, 0.02, 0.03, 0.008), mat(0x2a2a2e), s * 0.18, 0.17, 0);
+const spoon = group(scene); add(spoon, cyl(0.008, 0.008, 0.32, 8), mat(0xa87a4a, {rough: 0.5}), 0, 0.16, 0); add(spoon, sph(0.03, 12, 8), mat(0xa87a4a), 0, 0.0, 0).scale.set(1, 0.4, 1);
+const radio = group(kit, -0.2, 0.945, -0.42);
+add(radio, rbox(0.36, 0.2, 0.14, 0.03), mat(0x6a8a7a, {coat: 0.6}), 0, 0.1, 0);
+add(radio, cyl(0.06, 0.06, 0.01, 24).rotateX(Math.PI / 2), mat(0xe8e0c8), -0.08, 0.1, 0.071);
+add(radio, cyl(0.004, 0.004, 0.3, 6), mat(0x888888, {metal: 0.8}), 0.12, 0.33, 0).rotation.z = -0.4;
+const KT = table(kit, 0.2, 1.4, {w: 1.0, d: 0.7});
+chair(kit, -0.5, 1.4, Math.PI / 2); chair(kit, 0.9, 1.4, -Math.PI / 2);
+mug(kit, 0.4, 0.765, 1.35);
+const PH2 = phone(scene);
+const steamTex = canvasTex(64, 64, g => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+const steam = [];
+for (let i = 0; i < 7; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: steamTex, transparent: true, depthWrite: false, opacity: 0.2})); scene.add(sp); steam.push(sp); }
+const mom = makePerson(scene, {hairStyle: 'bob', hair: 0x8a6a5a, top: 0xc86a6a, bottom: 0x4a4a5a, apron: 0xf0e8d8, skin: 0xf0c4a4, eye: 0x5a3a22, blinkOff: 0.3, browW: 0.01});
+const dad = makePerson(scene, {pose: 'sit', hairStyle: 'man', hair: 0x9a948c, top: 0x5a6a5a, bottom: 0x3a3a48, glasses: true, blinkOff: 1.2});
+dad.root.position.set(KX + 0.9, 0, 1.4); dad.root.rotation.y = -Math.PI / 2;
+
+// ------------------------------------------------------------------ lights
+const hemi = new THREE.HemisphereLight(0x8aa0d0, 0x1a1420, 0.35); scene.add(hemi);
+const moon = new THREE.DirectionalLight(0x8aa8ff, 0.5); moon.position.set(2, 3.5, -3); moon.target.position.set(0, 0.5, 0.8); scene.add(moon, moon.target);
+const ksun = new THREE.DirectionalLight(0xffc890, 0); ksun.position.set(KX - 2.5, 3.5, -2.5); ksun.target.position.set(KX + 0.4, 0.6, 0.8);
+ksun.castShadow = true; ksun.shadow.mapSize.set(2048, 2048); for (const k of ['left', 'bottom']) ksun.shadow.camera[k] = -4; for (const k of ['right', 'top']) ksun.shadow.camera[k] = 4;
+scene.add(ksun, ksun.target);
+const kfill = new THREE.PointLight(0xffd8a8, 0, 6, 1.5); kfill.position.set(KX + 1.4, 2.0, 1.0); scene.add(kfill);
+const faceL = new THREE.PointLight(0xffd8b8, 1.0, 3.5, 1.5); faceL.position.set(0.7, 1.5, 1.7); scene.add(faceL);
+const motes = dust(scene, 70, 0xfff0c8);
+
+// ------------------------------------------------------------------ voicemail screen
+let vmKey = '';
+function voicemail(P, prog, playing, label = 'Mom', ago = '3 years ago') {
+  const key = [prog.toFixed(3), playing, label].join(); if (key === vmKey) return; vmKey = key;
+  P.userData.paint((c, W, H) => {
+    c.fillStyle = '#f6f5f2'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#111'; c.font = 'bold 34px Inter, sans-serif'; c.textAlign = 'left'; c.fillText('Voicemail', 24, 70);
+    c.fillStyle = '#fff'; c.beginPath(); c.roundRect(14, 110, W - 28, 330, 26); c.fill();
+    c.fillStyle = '#2f7cf6'; c.beginPath(); c.arc(36, 160, 8, 0, 7); playing || prog > 0 ? 0 : c.fill();
+    c.fillStyle = '#111'; c.font = 'bold 30px Inter, sans-serif'; c.fillText(label + ' ♥', 56, 170);
+    c.fillStyle = '#888'; c.font = '22px Inter, sans-serif'; c.fillText(ago, 56, 204); c.textAlign = 'right'; c.fillText('1:52', W - 34, 170);
+    // waveform
+    const n = 40;
+    for (let i = 0; i < n; i++) { const h = 10 + 60 * Math.abs(Math.sin(i * 1.7) * Math.sin(i * 0.37 + 1)) * (i > 22 ? 0.35 : 1);
+      c.fillStyle = i / n < prog ? '#2f7cf6' : '#c8ccd4'; c.fillRect(30 + i * 7.5, 300 - h / 2, 5, h); }
+    c.fillStyle = '#2f7cf6'; c.fillRect(30, 352, (W - 60) * prog, 5); c.fillStyle = '#ddd'; c.fillRect(30 + (W - 60) * prog, 352, (W - 60) * (1 - prog), 5);
+    // play button
+    c.fillStyle = '#2f7cf6'; c.beginPath(); c.arc(W / 2, 560, 62, 0, 7); c.fill(); c.fillStyle = '#fff';
+    if (playing) { c.fillRect(W / 2 - 20, 535, 13, 50); c.fillRect(W / 2 + 7, 535, 13, 50); }
+    else { c.beginPath(); c.moveTo(W / 2 - 16, 530); c.lineTo(W / 2 + 26, 560); c.lineTo(W / 2 - 16, 590); c.fill(); }
+  });
+}
+function shot(pos, tgt, fov, fp) { cam.position.copy(pos); cam.lookAt(tgt); cam.fov = fov; cam.updateProjectionMatrix(); bokeh.uniforms.focus.value = cam.position.distanceTo(fp || tgt); }
+const head = P => P.head.getWorldPosition(v3());
+function holdPhone(P, ph, k = 1, dist = 0.34) {
+  const hp = head(P);
+  const rest = P.local(0.02, P.L.sh - 0.45, 0.3);
+  const up = hp.clone().add(P.fwd().multiplyScalar(dist)).add(v3(0, -0.2, 0));
+  ph.position.copy(lerpV(rest, up, k)); ph.lookAt(hp); ph.rotateX(-0.25); ph.updateMatrixWorld(true);
+  P.arm(0, ph.localToWorld(v3(0.03, -0.075, -0.035)), ph.localToWorld(v3(0.03, 0.3, -0.06)));
+  P.arm(1, ph.localToWorld(v3(-0.03, -0.078, -0.035)), ph.localToWorld(v3(-0.03, 0.3, -0.06)));
+}
+let SS = null;
+const screenShot = (ph, d = 0.26) => { SS = [ph.localToWorld(v3(0, -0.01, d)), ph.localToWorld(v3(0, -0.005, 0)), 38, ph.position.clone()]; };
+
+window.renderAt = function (t) {
+  const id = TL.at(t).id, lt = t - S(id), T = SC[id].T;
+  // where we are: her room, or (while the voicemail plays) mom's kitchen
+  const msgT0 = S('msg'), playEnd = END('twist');
+  const prog = t < C('press', 'pressed', 1) ? 0 : Math.min(1, (t - C('press', 'pressed', 1)) / (playEnd - C('press', 'pressed', 1)));
+  const playing = prog > 0 && t < playEnd;
+  const kitchen = (id === 'msg' && lt < T * 0.62) || (id === 'but' && lt > T * 0.45) || (id === 'twist' && lt < T * 0.62);
+  her.setVisible(!kitchen); mom.setVisible(kitchen); dad.setVisible(kitchen && id === 'twist');
+  steam.forEach(s => s.visible = kitchen); spoon.visible = kitchen;
+  LMP.userData.set(kitchen ? 0 : 0.85); faceL.intensity = kitchen ? 0 : 1.0;
+  ksun.intensity = kitchen ? 2.4 : 0; kfill.intensity = kitchen ? 1.6 : 0; hemi.intensity = kitchen ? 0.65 : 0.3;
+  hemi.color.set(kitchen ? 0xffe8c8 : 0x8aa0d0);
+  grade.uniforms.sepia.value = kitchen ? 0.35 : 0; grade.uniforms.cool.value = kitchen ? 0 : 0.25;
+  PH.userData.on(1); her.tear.visible = false;
+  let pos, tgt, fov = 40, fp;
+
+  if (!kitchen) {
+    const phoneUp = id === 'end' ? 1 - R1(t, C('end', 'every', 3), 1.0) * 0.65 : 1;
+    holdPhone(her, PH, phoneUp);
+    voicemail(PH, prog, playing);
+    const hp = head(her);
+    const listen = id !== 'hook' && id !== 'why' && id !== 'press';
+    if (listen && id !== 'end') { // phone at the ear while listening
+      const ear = her.local(0.17, her.L.head - 0.02, 0.02);
+      PH.position.copy(ear); PH.lookAt(ear.clone().add(her.local(1, 0, 0).sub(her.root.position))); PH.updateMatrixWorld(true);
+      her.arm(1, PH.localToWorld(v3(0, -0.06, -0.01))); her.arm(0, her.local(-0.1, 0.62, 0.42));
+    }
+    if (id === 'press') { const tap = R1(t, C('press', 'pressed', 1) - 0.25, 0.15) * (1 - R1(t, C('press', 'pressed', 1) + 0.05, 0.2)); her.arms[1].h.position.add(PH.localToWorld(v3(0, 0, 0.02)).sub(PH.position).multiplyScalar(tap)); }
+    face(her, listen && id !== 'end' ? hp.clone().add(her.fwd()).add(v3(0, -0.2, 0)) : PH.position);
+    const sad = {hook: 0.6, why: 0.8, press: 0.5, msg: 0.3, ordinary: 0.4, but: 0.6, twist: 1, end: 0.4}[id];
+    her.face({ly: listen ? -0.3 : -0.5, sad, smile: id === 'ordinary' || id === 'end' ? 0.7 : 0, close: id === 'msg' || id === 'twist' ? 0.85 : 0}, t);
+    if (id === 'twist' || id === 'end') { her.tear.visible = true; const kk = (lt * 0.3) % 1; her.tear.position.y = -0.035 - kk * 0.045; }
+    if (id === 'hook') { if (lt < T * 0.5) screenShot(PH, 0.27); else { const k = E((lt - T * 0.5) / (T * 0.5)); pos = hp.clone().add(lerpV(v3(0.35, -0.02, 1.0), v3(0.28, -0.03, 0.8), k)); tgt = hp.clone().add(v3(0, -0.12, 0)); fov = 36; fp = hp; } }
+    else if (id === 'why') { const k = E(lt / T); pos = lerpV(v3(1.6, 1.5, 2.7), v3(1.3, 1.4, 2.3), k); tgt = v3(-0.2, 0.95, 0.6); fov = 42; fp = hp; }
+    else if (id === 'press') screenShot(PH, 0.25);
+    else if (id === 'end') { const k = E(lt / T); pos = lerpV(v3(0.6, 1.25, 1.7), v3(1.7, 1.8, 3.2), k); tgt = lerpV(hp.clone().add(v3(0, -0.15, 0)), v3(0.2, 1.2, 0.0), k); fov = 40; fp = hp; }
+    else { pos = hp.clone().add(v3(0.35, -0.02, 0.95)); tgt = hp.clone().add(v3(0.03, -0.1, 0)); fov = 34; fp = hp; }
+  } else {
+    // kitchen: mom cooks, talks on the phone, sets it down and forgets it; then talks to dad
+    const mp = v3(KX + 0.75, 0, 0.25);
+    const onPhone = id === 'msg';
+    mom.root.position.copy(mp); mom.root.rotation.y = Math.PI - (onPhone ? 1.2 : 0.5);
+    const potW = pot.getWorldPosition(v3());
+    // spoon stirring
+    const st = t * 2.2; spoon.position.copy(potW).add(v3(Math.cos(st) * 0.07, 0.18, Math.sin(st) * 0.07)); spoon.rotation.set(0.25 * Math.sin(st), 0, 0.25 * Math.cos(st));
+    steam.forEach((sp, i) => { const k = ((t * 0.35 + i / steam.length) % 1); sp.position.copy(potW).add(v3(0.03 * Math.sin(t + i), 0.2 + k * 0.5, 0.02 * Math.cos(t * 1.3 + i))); sp.scale.setScalar(0.1 + k * 0.2); sp.material.opacity = 0.25 * Math.sin(Math.PI * k); });
+    if (onPhone) {
+      const ear = mom.local(-0.17, mom.L.head - 0.02, 0.02);
+      PH2.position.copy(ear); PH2.lookAt(ear.clone().add(mom.local(-1, 0, 0).sub(mom.root.position))); PH2.updateMatrixWorld(true);
+      mom.arm(0, PH2.localToWorld(v3(0, -0.06, -0.01))); mom.arm(1, spoon.position.clone().add(v3(0, 0.25, 0)));
+      face(mom, v3(KX + 1.9, 1.35, -0.05)); mom.face({smile: 0.8, talk: TL.talking(t, 'm') * 0.7, ly: -0.2, lx: -0.3}, t);
+      const k = E(lt / (T * 0.62)); pos = lerpV(v3(KX + 2.05, 1.55, -0.15), v3(KX + 1.9, 1.52, -0.1), k); tgt = head(mom).add(v3(0, -0.35, 0)); fov = 56; fp = head(mom);
+    } else {
+      // phone lies on the counter, still connected
+      PH2.position.set(KX + 0.35, 0.95, -0.18); PH2.rotation.set(-Math.PI / 2, 0, 0.3);
+      PH2.userData.paint((c, W, H) => { c.fillStyle = '#1a1e2a'; c.fillRect(0, 0, W, H); c.fillStyle = '#4ad07a'; c.font = 'bold 34px Inter, sans-serif'; c.textAlign = 'center'; c.fillText('Call in progress', W / 2, 200); c.fillStyle = '#fff'; c.font = '60px Inter, sans-serif'; c.fillText('1:' + String(10 + Math.floor(t) % 50).padStart(2, '0'), W / 2, 300); });
+      PH2.userData.on(1);
+      if (id === 'but') {
+        mom.arm(1, spoon.position.clone().add(v3(0, 0.25, 0))); mom.arm(0, radio.getWorldPosition(v3()).add(v3(0.08, 0.12, 0.1)));
+        face(mom, radio.getWorldPosition(v3())); mom.face({smile: 0.7}, t);
+        pos = v3(KX + 0.2, 1.25, 0.55); tgt = PH2.position.clone().add(v3(0.1, 0.05, 0)); fov = 40; fp = PH2.position;
+      } else {
+        // twist: she turns to dad at the table and says it, not knowing anyone is listening
+        mom.root.rotation.y = Math.PI - 0.5 - 2.34 * R1(lt, 0.0, 0.8);
+        mom.root.position.copy(mp).add(v3(-0.1, 0, 0.35));
+        mom.restArms(); mom.arm(1, mom.local(0.1, 0.95, 0.3)); mom.arm(0, mom.local(-0.1, 0.95, 0.3));
+        face(mom, head(dad)); mom.face({smile: 0.9, talk: TL.talking(t, 'f') * 0.6, sad: 0.15}, t);
+        face(dad, head(mom)); dad.face({smile: 0.8}, t); dad.arm(0, dad.local(-0.15, 0.8, 0.42)); dad.arm(1, dad.local(0.15, 0.8, 0.42));
+        const hm = head(mom);
+        pos = hm.clone().add(v3(0.25, -0.02, 0.95)); tgt = hm.clone().add(v3(0, -0.12, 0)); fov = 36; fp = hm;
+        if (lt > T * 0.35) { pos = v3(KX - 0.7, 1.45, 2.7); tgt = v3(KX + 0.75, 1.0, 0.95); fov = 44; fp = hm; }
+      }
+    }
+  }
+  if (!pos && SS) [pos, tgt, fov, fp] = SS; SS = null;
+  grade.uniforms.fade.value = Math.max(1 - R1(t, 0, 0.25), R1(t, TL.total - 0.5, 0.45));
+  grade.uniforms.t.value = t;
+  shot(pos, tgt, fov, fp);
+  motes.userData.update(t, kitchen ? [KX - 1.5, 0.4, -0.3, KX + 1.8, 2.4, 2.4] : [-1.5, 0.4, -0.3, 1.8, 2.4, 2.4]);
+  composer.render();
+};
+window.ready = true;
+</script></body></html>

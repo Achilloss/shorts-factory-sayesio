@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Episode 7, "The Words Behind My Wallpaper". window.renderAt(t)
+import {THREE, setup, mat, add, rbox, sph, cyl, group, v3, E, R1, back, lerpV, makePerson, face, dust, timeline, fonts} from './lib.js';
+import {room, windowOn, WOOD} from './kit.js';
+
+await fonts();
+const TL = await timeline('ep7_timeline.json');
+const SC = TL.SC, cue = TL.cue;
+const {scene, cam, composer, bokeh, grade} = setup();
+const S = id => SC[id].start, END = id => SC[id].start + SC[id].T;
+const C = (id, w, d) => cue(id, w) ?? (S(id) + (d ?? 1));
+
+room(scene, {x0: -2.6, x1: 2.4, z0: -0.6, z1: 3.6, wall: 0xe8e0d0});
+const win = windowOn(scene, 1.65, 1.55, 0.9, 1.3, -0.6); win.userData.setSky('#9cc8ee', '#eef6fb');
+// moving boxes
+const BOXM = mat(0xc8a070, {rough: 0.9}), TAPE = mat(0xe8d8a8, {rough: 0.5});
+for (const [x, z, w, h, r] of [[1.2, 1.6, 0.55, 0.45, 0.2], [1.3, 1.65, 0.45, 0.35, -0.1], [-1.9, 1.8, 0.6, 0.5, 0.4], [0.9, 2.4, 0.5, 0.4, 0.6]]) {
+  const g = group(scene, x, 0, z); g.rotation.y = r; add(g, rbox(w, h, w * 0.8, 0.01), BOXM, 0, h / 2, 0); add(g, rbox(w + 0.004, 0.005, 0.08, 0.002), TAPE, 0, h + 0.001, 0);
+}
+// the stacked second box sits on the first
+scene.children.filter(o => o.isGroup && Math.abs(o.position.x - 1.3) < 0.01).forEach(g => g.position.y = 0.45);
+const ladder = group(scene, -2.3, 0, 0.3); ladder.rotation.y = 0.5;
+for (const s of [-1, 1]) add(ladder, rbox(0.04, 1.5, 0.04, 0.01), WOOD(), s * 0.2, 0.75, 0).rotation.x = 0.12;
+for (let i = 0; i < 4; i++) add(ladder, rbox(0.4, 0.03, 0.06, 0.01), WOOD(), 0, 0.3 + i * 0.35, -0.04 * i + 0.06);
+
+// ------------------------------------------------------------------ the wall: wallpaper over plaster with notes
+const WX0 = -2.6, WX1 = 1.1, WY0 = 0, WY1 = 2.6;
+const CW = 2048, CH = Math.round(2048 * (WY1 - WY0) / (WX1 - WX0));
+const U = x => (x - WX0) / (WX1 - WX0) * CW, V = y => (WY1 - y) / (WY1 - WY0) * CH, PX = CW / (WX1 - WX0);
+const plaster = document.createElement('canvas'); plaster.width = CW; plaster.height = CH;
+const paper = document.createElement('canvas'); paper.width = CW; paper.height = CH;
+const outC = document.createElement('canvas'); outC.width = CW; outC.height = CH;
+const NOTES = [
+  {x: -2.05, y: 1.95, lines: ['June 1962', 'Anna & Tom.', 'Our first home. ♥'], size: 0.085},
+  {x: -2.2, y: 1.2, lines: ['1965', 'Our baby girl took', 'her first steps here.'], size: 0.07},
+  {x: -1.12, y: 1.15, lines: ['1980', 'She left for college today.', 'The house is too quiet.'], size: 0.062},
+  {x: -0.65, y: 2.05, lines: ['2002', 'Forty years.', 'Still dancing in this kitchen.'], size: 0.068},
+  {x: -0.25, y: 1.32, lines: ['2009', 'Tom is gone.', 'I still talk to him here,', 'every morning.'], size: 0.062},
+  {x: 0.32, y: 1.85, lines: ['To whoever lives here next:', 'we were so happy here.', 'Please be happy too.', '— Anna'], size: 0.056, shaky: true},
+];
+const MINE = {x: 0.2, y: 0.86, lines: ['2026 — Thank you, Anna.', "I'll try."], size: 0.06};
+function drawPlaster(mineProg) {
+  const g = plaster.getContext('2d');
+  g.fillStyle = '#e9e2d2'; g.fillRect(0, 0, CW, CH);
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${150 + (i % 50)},${140 + (i % 40)},120,0.06)`; g.fillRect((i * 733) % CW, (i * 397) % CH, 3 + (i % 7), 2 + (i % 5)); }
+  // growth chart next to the 1965 note
+  g.strokeStyle = '#7a4a2a'; g.lineWidth = 3; g.font = `${0.045 * PX}px Caveat`; g.fillStyle = '#7a4a2a';
+  [[0.62, 'Lily 2'], [0.78, 'Lily 4'], [0.95, 'Lily 6']].forEach(([h, s]) => { g.beginPath(); g.moveTo(U(-2.55), V(h)); g.lineTo(U(-2.38), V(h)); g.stroke(); g.fillText(s, U(-2.55), V(h) - 6); });
+  g.textAlign = 'left';
+  for (const n of NOTES) { g.fillStyle = '#2a3a6a'; g.font = `${n.size * PX}px Caveat`;
+    n.lines.forEach((l, i) => { g.save(); g.translate(U(n.x), V(n.y) + i * n.size * PX * 1.12); if (n.shaky) g.rotate(-0.02 + i * 0.012); g.fillText(l, 0, 0); g.restore(); }); }
+  if (mineProg > 0) { g.fillStyle = '#111'; g.font = `${MINE.size * PX}px Caveat`;
+    const total = MINE.lines.join('').length; let left = Math.floor(total * mineProg);
+    MINE.lines.forEach((l, i) => { const s = l.slice(0, Math.max(0, left)); left -= l.length; g.fillText(s, U(MINE.x), V(MINE.y) + i * MINE.size * PX * 1.12); }); }
+}
+(function drawPaper() {
+  const g = paper.getContext('2d');
+  g.fillStyle = '#9fb09a'; g.fillRect(0, 0, CW, CH);
+  for (let y = 0; y < CH; y += 90) for (let x = (y / 90) % 2 * 60; x < CW; x += 120) {
+    g.fillStyle = 'rgba(240,235,215,0.45)'; g.beginPath(); for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; g.ellipse(x + Math.cos(a) * 12, y + Math.sin(a) * 12, 9, 5, a, 0, 7); } g.fill();
+    g.fillStyle = 'rgba(190,140,120,0.5)'; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); }
+  for (let x = 0; x < CW; x += 256) { g.fillStyle = 'rgba(0,0,0,0.06)'; g.fillRect(x, 0, 2, CH); }
+})();
+const wallTex = new THREE.CanvasTexture(outC); wallTex.colorSpace = THREE.SRGBColorSpace; wallTex.anisotropy = 8;
+const wall = add(scene, new THREE.PlaneGeometry(WX1 - WX0, WY1 - WY0), mat(0xffffff, {map: wallTex, rough: 0.9}), (WX0 + WX1) / 2, (WY0 + WY1) / 2, -0.585);
+wall.receiveShadow = true;
+// reveal patches: world rect + time + duration
+const PATCH = [
+  {r: [-2.15, 1.45, -0.7, 2.12], t: C('hook', 'peeled', 1.2) + 0.2, d: 2.4},
+  {r: [-2.58, 0.5, -1.2, 1.35], t: S('more') + 0.6, d: 2.2},
+  {r: [-1.25, 0.55, -0.38, 1.3], t: S('more') + 3.0, d: 2.2},
+  {r: [-0.75, 1.5, 0.2, 2.2], t: S('later') + 0.1, d: 2.0},
+  {r: [-0.33, 0.68, 0.5, 1.45], t: C('later', 'Tom', 3) - 0.7, d: 1.6},
+  {r: [0.26, 0.8, 1.08, 2.05], t: S('last') + 0.5, d: 2.6},
+];
+function jag(g, x0, y0, x1, y1, seed) {   // torn-paper polygon in canvas space
+  g.beginPath(); const n = 14;
+  for (let i = 0; i <= n; i++) g.lineTo(x0 + (x1 - x0) * i / n, y0 + Math.sin(i * 2.7 + seed) * 10);
+  for (let i = 0; i <= n; i++) g.lineTo(x1 + Math.sin(i * 3.1 + seed) * 10, y0 + (y1 - y0) * i / n);
+  for (let i = n; i >= 0; i--) g.lineTo(x0 + (x1 - x0) * i / n, y1 + Math.sin(i * 2.3 + seed) * 10);
+  for (let i = n; i >= 0; i--) g.lineTo(x0 + Math.sin(i * 1.9 + seed) * 10, y0 + (y1 - y0) * i / n);
+  g.closePath();
+}
+let lastKey = '';
+function compose(t, mineProg) {
+  const prog = PATCH.map(p => E((t - p.t) / p.d));
+  const key = prog.map(p => p.toFixed(3)).join() + mineProg.toFixed(3);
+  if (key === lastKey) return prog; lastKey = key;
+  drawPlaster(mineProg);
+  const g = outC.getContext('2d');
+  g.drawImage(paper, 0, 0);
+  PATCH.forEach((p, i) => { if (prog[i] <= 0) return;
+    const [x0, y0, x1, y1] = p.r; const xe = x0 + (x1 - x0) * prog[i];
+    g.save(); jag(g, U(x0), V(y1), U(xe), V(y0), i * 3.3); g.clip(); g.drawImage(plaster, 0, 0);
+    g.restore();
+    // a rough shadowed edge where the paper is torn
+    g.save(); jag(g, U(x0), V(y1), U(xe), V(y0), i * 3.3); g.strokeStyle = 'rgba(250,246,236,0.9)'; g.lineWidth = 7; g.stroke(); g.restore();
+  });
+  wallTex.needsUpdate = true;
+  return prog;
+}
+// the hanging, half-torn strip at the active edge
+const strip = add(scene, new THREE.PlaneGeometry(0.22, 0.5), new THREE.MeshPhysicalMaterial({color: 0x9fb09a, roughness: 0.9, side: THREE.DoubleSide}), 0, 0, 0);
+strip.geometry.translate(0, -0.25, 0);
+const scraper = group(scene); add(scraper, rbox(0.1, 0.012, 0.07, 0.004), mat(0xb8b8c0, {metal: 0.8, rough: 0.3}), 0, 0, 0.04); add(scraper, cyl(0.016, 0.016, 0.12, 10).rotateX(Math.PI / 2), mat(0xc0392b, {coat: 0.5}), 0, 0, -0.05);
+const marker = group(scene); add(marker, cyl(0.01, 0.01, 0.13, 10), mat(0x111111, {coat: 0.6}), 0, 0, 0);
+
+const me = makePerson(scene, {hairStyle: 'man', hair: 0x5a3a22, top: 0x8a6a4a, bottom: 0x3a4a5a, skin: 0xe9b48e, blinkOff: 0.6});
+const GH = {glasses: true, skin: 0xf0c4a8};
+const anna = makePerson(scene, Object.assign({hairStyle: 'bob', hair: 0xd8d4cc, top: 0xd88a8a, dress: 0xd88a8a, bottom: 0x6a5a6a, blinkOff: 0.4}, GH));
+const tom = makePerson(scene, Object.assign({hairStyle: 'bald', hair: 0xc8c4bc, moustache: 0xd0ccc4, top: 0x6a7a9a, bottom: 0x4a4a52, blinkOff: 1.3}, GH));
+const ghostMats = [];
+for (const P of [anna, tom]) for (const p of P.parts) p.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.5;
+  o.material.emissive = new THREE.Color(0xffe0b8); o.material.emissiveIntensity = 0.35; o.material.depthWrite = false; o.castShadow = false; ghostMats.push(o.material); } });
+
+const hemi = new THREE.HemisphereLight(0xfff4e8, 0x6a5a4a, 0.75); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffe4b8, 2.2); sun.position.set(3.5, 3.0, 2.5); sun.target.position.set(-0.8, 1.0, -0.4);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); for (const k of ['left', 'bottom']) sun.shadow.camera[k] = -4; for (const k of ['right', 'top']) sun.shadow.camera[k] = 4;
+scene.add(sun, sun.target);
+const fill = new THREE.PointLight(0xffe8d0, 1.2, 6, 1.5); fill.position.set(-0.6, 2.0, 2.4); scene.add(fill);
+const motes = dust(scene, 120, 0xfff0d0);
+
+function shot(pos, tgt, fov, fp) { cam.position.copy(pos); cam.lookAt(tgt); cam.fov = fov; cam.updateProjectionMatrix(); bokeh.uniforms.focus.value = cam.position.distanceTo(fp || tgt); }
+const head = P => P.head.getWorldPosition(v3());
+const readShot = (n, dk = 1, dx = 0) => { const w = n.lines.reduce((a, l) => Math.max(a, l.length), 0) * n.size * 0.4;
+  const d = (w / 2 + 0.08) / 0.205 * dk;
+  const c = v3(n.x + w / 2 + dx, n.y + n.size * 0.6 - n.lines.length * n.size * 0.56, -0.585); return [c.clone().add(v3(0.05, 0.02, d)), c, 40, c]; };
+
+window.renderAt = function (t) {
+  const id = TL.at(t).id, lt = t - S(id), T = SC[id].T;
+  const mineT0 = C('end', 'added', 2) - 0.2, mineProg = id === 'end' ? Math.min(1, Math.max(0, (t - mineT0) / 3.2)) : 0;
+  const prog = compose(t, mineProg);
+  // active patch: the latest one still growing (or just finished)
+  let ai = -1; PATCH.forEach((p, i) => { if (t >= p.t - 0.6 && t <= p.t + p.d + 0.4) ai = i; });
+  me.setVisible(true); anna.setVisible(false); tom.setVisible(false); scraper.visible = false; marker.visible = false; strip.visible = false;
+  let pos, tgt, fov = 40, fp;
+  // the man: at the active patch's growing edge, or writing at the end, or looking at the wall
+  let hand = null;
+  if (ai >= 0 && id !== 'end') {
+    const p = PATCH[ai], [x0, y0, x1, y1] = p.r, k = prog[ai];
+    const ex = x0 + (x1 - x0) * k, ey = y0 + (y1 - y0) * (0.5 + 0.35 * Math.sin(t * 3));
+    hand = v3(ex, Math.min(1.75, Math.max(0.9, ey)), -0.55);
+    me.root.position.set(Math.min(1.0, Math.max(-2.2, ex - 0.22)), 0, -0.12); me.root.rotation.y = Math.PI - 0.3;
+    scraper.visible = true; scraper.position.copy(hand).add(v3(0, 0, 0.04)); scraper.rotation.set(0.3, 0, 0);
+    if (k > 0 && k < 1) { strip.visible = true; strip.position.set(ex + 0.03, Math.min(y1, 2.1), -0.55); strip.rotation.set(-0.5 - 0.3 * Math.sin(t * 2), 0.6, 0.1); }
+  } else if (id === 'end') {
+    me.root.position.set(0.95, 0, -0.15); me.root.rotation.y = Math.PI - 0.35;
+    const total = MINE.lines.join('').length; const ci = mineProg * total; const line = ci < MINE.lines[0].length ? 0 : 1;
+    const inLine = line === 0 ? ci : ci - MINE.lines[0].length;
+    hand = v3(MINE.x + Math.min(inLine, 24) * MINE.size * 0.42, MINE.y - line * MINE.size * 1.12 + 0.01, -0.56);
+    if (mineProg > 0 && mineProg < 1) { marker.visible = true; marker.position.copy(hand).add(v3(0.02, 0.03, 0.04)); marker.rotation.set(-0.6, 0, -0.4); }
+    else hand = null;
+  } else { me.root.position.set(-2.0, 0, 1.4); me.root.rotation.y = Math.PI - 0.5; }
+  if (hand) { me.arm(0, hand.clone().add(v3(0, 0, 0.05)), hand.clone().add(v3(0, 0.2, -0.1))); me.arm(1, me.rest(1)); }
+  else me.restArms();
+  me.walk(0, 0);
+  const shad = id !== 'end'; if (me._sh !== shad) { me._sh = shad; for (const p of me.parts) p.traverse(o => { if (o.isMesh) o.castShadow = shad; }); }
+  face(me, hand || v3(-1, 1.5, -0.6)); me.face({smile: ['first', 'later', 'end'].includes(id) ? 0.6 : 0, sad: id === 'twist' ? 0.6 : 0}, t);
+
+  // ghosts: the couple dancing while "forty years" is read, then Anna alone
+  const tomGone = C('later', 'Tom', 3);
+  if (id === 'later' || id === 'twist') {
+    const g = id === 'later' ? R1(lt, 0.3, 0.8) : R1(lt, T * 0.7, 0.6) * (1 - R1(lt, T - 1.0, 0.9));
+    anna.setVisible(true); const tomA = id === 'later' ? g * (1 - R1(t, tomGone + 0.3, 1.0)) : 0; tom.setVisible(tomA > 0.01);
+    ghostMats.forEach(m => m.opacity = 0.5 * g);
+    for (const m of tom.parts.flatMap(p => { const a = []; p.traverse(o => o.isMesh && a.push(o.material)); return a; })) m.opacity = 0.5 * tomA;
+    if (id === 'later') {
+      const a = t * 0.9, cx = -0.4, cz = 1.2;
+      anna.root.position.set(cx + Math.cos(a) * 0.22, 0, cz + Math.sin(a) * 0.22); tom.root.position.set(cx - Math.cos(a) * 0.22, 0, cz - Math.sin(a) * 0.22);
+      anna.root.rotation.y = Math.atan2(-Math.cos(a), -Math.sin(a)); tom.root.rotation.y = Math.atan2(Math.cos(a), Math.sin(a));
+      anna.walk(t * 4, 0.15); tom.walk(t * 4 + 1, 0.15);
+      face(anna, head(tom)); face(tom, head(anna));
+      if (tomA > 0.01) { anna.arm(1, tom.local(0.12, 1.42, 0.05)); anna.arm(0, tom.local(-0.24, 1.15, 0.1)); tom.arm(0, anna.local(0.22, 1.1, 0.05)); tom.arm(1, anna.local(-0.22, 1.2, 0.12)); }
+      else { anna.restArms(); anna.root.position.set(-1.75, 0, 1.0); anna.root.rotation.y = Math.PI * 0.85; face(anna, v3(-0.6, 1.3, -0.6)); }
+      anna.face({smile: tomA > 0.1 ? 0.9 : 0.3, sad: tomA > 0.1 ? 0 : 0.5}, t); tom.face({smile: 0.9}, t);
+    } else {
+      anna.root.position.set(0.15, 0, 0.35); anna.root.rotation.y = 0.5; anna.restArms(); face(anna, head(me)); anna.face({smile: 0.9, talk: TL.talking(t, 'a') * 0.5}, t);
+    }
+  }
+  grade.uniforms.sepia.value = id === 'later' ? 0.25 : 0;
+
+  const hm = head(me);
+  if (id === 'hook') {
+    if (lt < T * 0.55) { const k = E(lt / (T * 0.55)); pos = lerpV(v3(-0.2, 1.5, 2.6), v3(-0.5, 1.5, 2.1), k); tgt = v3(-1.2, 1.4, -0.4); fov = 44; fp = hm; }
+    else [pos, tgt, fov, fp] = readShot(NOTES[0], 1.2);
+  } else if (id === 'first') { [pos, tgt, fov, fp] = readShot(NOTES[0], 1.05 - 0.12 * E(lt / T)); }
+  else if (id === 'more') { const k = E(lt / T); pos = lerpV(v3(-0.4, 1.4, 2.7), v3(-0.8, 1.35, 2.3), k); tgt = v3(-1.4, 1.15, -0.5); fov = 46; fp = hm; }
+  else if (id === 'notes') { const q = C('notes', 'She', 3); [pos, tgt, fov, fp] = t < q - 0.2 ? readShot(NOTES[1]) : readShot(NOTES[2]); }
+  else if (id === 'later') {
+    if (t < tomGone - 0.8) { const k = E(lt / (tomGone - 0.8 - S('later'))); pos = lerpV(v3(0.9, 1.4, 3.3), v3(0.7, 1.35, 3.0), k); tgt = v3(-0.4, 1.1, 0.6); fov = 44; fp = head(anna); }
+    else [pos, tgt, fov, fp] = readShot(NOTES[4], 1.05);
+  } else if (id === 'last') { const k = E(lt / T); pos = lerpV(v3(1.4, 1.5, 2.4), v3(1.2, 1.45, 1.9), k); tgt = v3(0.5, 1.4, -0.5); fov = 44; fp = hm; }
+  else if (id === 'twist') { if (lt < T * 0.7) [pos, tgt, fov, fp] = readShot(NOTES[5], 1.1 - 0.12 * E(lt / (T * 0.7))); else { pos = v3(1.3, 1.5, 3.0); tgt = v3(0.35, 1.25, 0.1); fov = 42; fp = head(anna); } }
+  else if (id === 'end') {
+    if (t < mineT0) { pos = v3(-0.7, 1.45, 2.1); tgt = v3(0.6, 1.25, -0.3); fov = 42; fp = hm; }
+    else if (t < mineT0 + 3.6) { const c = v3(0.5, 0.82, -0.585); pos = c.clone().add(v3(-0.3, 0.15, 2.0)); tgt = c.clone().add(v3(0.05, 0.2, 0)); fov = 40; fp = c; }
+    else { const k = E((t - mineT0 - 3.6) / (END('end') - mineT0 - 3.6)); pos = lerpV(v3(0.4, 1.4, 2.4), v3(-0.2, 1.55, 4.2), k); tgt = lerpV(v3(-0.3, 1.3, -0.5), v3(-0.6, 1.3, -0.5), k); fov = 46; fp = v3(-0.6, 1.3, -0.5); }
+  }
+  grade.uniforms.fade.value = Math.max(1 - R1(t, 0, 0.25), R1(t, TL.total - 0.5, 0.45));
+  grade.uniforms.t.value = t;
+  shot(pos, tgt, fov, fp);
+  motes.userData.update(t, [-2.2, 0.4, -0.4, 1.5, 2.4, 2.8]);
+  composer.render();
+};
+window.ready = true;
+</script></body></html>
