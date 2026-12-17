@@ -1,0 +1,99 @@
+{
+  "series": "İnsanlık Deneyi",
+  "episode": 6,
+  "slug": "herkesin_zengin_oldugu_dunya",
+  "title": "Herkesin Eşit Derecede Zengin Olduğu Dünya",
+  "theme": "Eşitlik ve statü",
+  "emotion": "Sorgulama",
+  "language": "tr",
+  "aspect": "9:16",
+  "target": "60–90 sn",
+  "voice": "tr-TR-AhmetNeural",
+  "rate": "-8%",
+  "music": "clean minimal electronic pulse, turning into soft acoustic guitar for the gardener",
+  "look": "photorealistic cinematic film still, vertical 9:16, 35mm film grain, soft natural light, shallow depth of field, muted color grade, no text, no logos, no watermark",
+  "characters": {
+    "GARDENER": "a man in his 60s with weathered hands, straw hat, green work apron",
+    "JOURNALIST": "a young woman in a sleek modern outfit holding a small floating camera drone"
+  },
+  "hook": {
+    "say": "Bir sabah, dünyadaki bütün servet eşit olarak paylaştırıldı. Sonra ne oldu?",
+    "on_screen": "HERKES EŞİT DERECEDE ZENGİN"
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "say": "Herkes aynı paraya, aynı eve, aynı hayata sahip oldu. Makineler bütün temel ihtiyaçları karşılıyordu.",
+      "visual": "aerial view of identical elegant houses in perfect rows, delivery robots gliding between them",
+      "est_seconds": 6.8
+    },
+    {
+      "n": 2,
+      "say": "Kimse aç değildi. Kimse evsiz değildi. İnsanlık sonunda eşitliği başarmıştı.",
+      "visual": "a long communal table outdoors, diverse people eating together, bright daylight",
+      "est_seconds": 5.0
+    },
+    {
+      "n": 3,
+      "say": "Ama birkaç yıl sonra, insanlar birbirlerini başka şeylerle ölçmeye başladı.",
+      "visual": "people on a city street glancing sideways at each other, holographic follower counts floating above their heads",
+      "est_seconds": 5.0
+    },
+    {
+      "n": 4,
+      "say": "Kim daha güzel. Kim daha zeki. Kim daha yetenekli. Kim daha çok seviliyor.",
+      "visual": "quick montage: a mirror selfie, a quiz show, a dancer on stage, a giant screen of hearts",
+      "est_seconds": 6.4
+    },
+    {
+      "n": 5,
+      "say": "Yeni dünyanın en değerli serveti, başkalarının ilgisi oldu. Eskiden milyarder olmak isteyenler, artık milyonlarca kişi tarafından tanınmak istiyordu.",
+      "visual": "a huge plaza screen showing a ranking of the most-watched people, crowds staring up at it",
+      "est_seconds": 8.6
+    },
+    {
+      "n": 6,
+      "say": "Aynı dünyada sıradan bir bahçıvan, her gün aynı parkta çalışıyordu. Ne ünlüydü, ne de kimseden üstün.",
+      "visual": "GARDENER kneeling in a small quiet park planting flowers, early morning light",
+      "est_seconds": 7.7
+    },
+    {
+      "n": 7,
+      "say": "Bir gazeteci ona sordu. Herkesle aynı imkâna sahipsiniz. Neden daha önemli biri olmaya çalışmıyorsunuz?",
+      "visual": "JOURNALIST standing over GARDENER with her camera drone hovering, curious",
+      "est_seconds": 6.8
+    },
+    {
+      "n": 8,
+      "say": "Bahçıvan çiçeklerini sulamaya devam etti. Çünkü önemli biri olmakla, önemli bir şey yapmak aynı şey değil.",
+      "visual": "GARDENER watering a bed of flowers, water catching the sunlight, he doesn't look up",
+      "est_seconds": 7.7
+    },
+    {
+      "n": 9,
+      "say": "Gazeteci sustu.",
+      "visual": "JOURNALIST lowering her drone, silent, looking at the flowers",
+      "est_seconds": 1.5
+    }
+  ],
+  "final": {
+    "say": "İnsanların bütün ihtiyaçlarını eşitleyebiliriz. Peki birbirinden üstün olma arzusunu da silebilir miyiz? Sen o dünyada neyin peşinden koşardın?",
+    "on_screen": "Herkes eşit olsaydı, sen neyin peşinden koşardın?"
+  },
+  "outro": {
+    "say": "İnsanlık Deneyi. Bir sonraki deneyde görüşmek üzere.",
+    "on_screen": "İNSANLIK DENEYİ #6 — EŞITLIK VE STATÜ"
+  },
+  "caption": "Herkesin Eşit Derecede Zengin Olduğu Dünya. İnsanlık Deneyi #6: Eşitlik ve statü.\n\nHerkes eşit olsaydı, sen neyin peşinden koşardın?\nYorumlara yaz 👇",
+  "hashtags": [
+    "#insanlıkdeneyi",
+    "#felsefe",
+    "#bilimkurgu",
+    "#düşüncedeneyi",
+    "#kısahikaye",
+    "#shorts",
+    "#eşitlik",
+    "#toplum"
+  ],
+  "est_seconds": 74.3
+}

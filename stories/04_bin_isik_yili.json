@@ -1,0 +1,128 @@
+{
+  "series": "İnsanlık Deneyi",
+  "episode": 4,
+  "slug": "bin_isik_yili",
+  "title": "Dünya'dan 1000 Işık Yılı Uzağa Giden Adam",
+  "theme": "Görelilik ve gelecek",
+  "emotion": "Yalnızlık",
+  "language": "tr",
+  "aspect": "9:16",
+  "target": "2–3 dk",
+  "voice": "tr-TR-AhmetNeural",
+  "rate": "-8%",
+  "music": "slow cosmic synth pad, deep and wide, a music-box motif for the daughter",
+  "look": "photorealistic cinematic film still, vertical 9:16, 35mm film grain, soft natural light, shallow depth of field, muted color grade, no text, no logos, no watermark",
+  "characters": {
+    "ASTRONAUT": "a male astronaut in his late 30s, short cropped hair, white and grey spacesuit",
+    "DAUGHTER": "his 6-year-old daughter with curly hair and a red cardigan",
+    "GUIDE": "a calm museum guide of the far future in a simple pale robe, gentle face"
+  },
+  "hook": {
+    "say": "Bin ışık yılı uzağa gitti. Döndüğünde, Dünya'da iki bin yıl geçmişti.",
+    "on_screen": "DÖNDÜĞÜNDE 2000 YIL GEÇMİŞTİ"
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "say": "Bir astronot, insanlık tarihinin en uzun yolculuğuna seçildi. Hedef, bin ışık yılı uzaktaki bir yıldızdı.",
+      "visual": "ASTRONAUT standing before a massive starship on a launch platform at dawn",
+      "est_seconds": 10.3,
+      "hold_seconds": 3
+    },
+    {
+      "n": 2,
+      "say": "Gemisi ışık hızına çok yakın gidiyordu. Onun için yalnızca birkaç yıl geçecekti. Dünya için ise, gidiş dönüş, yaklaşık iki bin yıl.",
+      "visual": "a starship streaking through space, stars stretching into lines of light",
+      "est_seconds": 13.9,
+      "hold_seconds": 4
+    },
+    {
+      "n": 3,
+      "say": "Kalkıştan önce küçük kızına sarıldı. Bunu biliyordu. Ama bilmekle kabullenmenin aynı şey olmadığını, ancak dönünce anlayacaktı.",
+      "visual": "ASTRONAUT kneeling to hug DAUGHTER tightly in a hangar, her face buried in his shoulder",
+      "est_seconds": 11.7,
+      "hold_seconds": 4
+    },
+    {
+      "n": 4,
+      "say": "Yıllar sonra, Dünya'nın yörüngesine girdi. Kıtaları tanıdı. Ama şehirlerin ışıkları başka yerlerde yanıyordu.",
+      "visual": "view of Earth at night from orbit, unfamiliar patterns of city lights, ASTRONAUT's face reflected in the window",
+      "est_seconds": 10.4,
+      "hold_seconds": 4
+    },
+    {
+      "n": 5,
+      "say": "Ülkeler, diller, sınırlar... bildiği medeniyet artık yoktu.",
+      "visual": "a far-future city of organic white architecture and gardens, people in simple flowing clothes",
+      "est_seconds": 6.7,
+      "hold_seconds": 3
+    },
+    {
+      "n": 6,
+      "say": "İnsanlar onu bir tarih kitabından çıkmış biri gibi karşıladı. Onu bir müzeye götürdüler.",
+      "visual": "ASTRONAUT in a worn spacesuit walking among curious far-future people who stare at him in awe",
+      "est_seconds": 6.4
+    },
+    {
+      "n": 7,
+      "say": "Salonun ortasında kendi uzay giysisinin bir kopyası duruyordu. Duvarlarda, kalkıştan önceki görüntüleri oynuyordu.",
+      "visual": "a vast museum hall, a replica of his spacesuit on a pedestal, old video footage glowing on the walls",
+      "est_seconds": 9.4,
+      "hold_seconds": 3
+    },
+    {
+      "n": 8,
+      "say": "Ailesiyle vedalaştığı görüntünün altında şu yazıyordu. İnsanlığın uzak yıldızlara gönderdiği ilk kâşiflerden biri.",
+      "visual": "a large wall screen showing grainy footage of him hugging DAUGHTER, a museum plaque beneath it",
+      "est_seconds": 6.4
+    },
+    {
+      "n": 9,
+      "say": "Ekrandaki kızına baktı. Onun hafızasında hâlâ küçük bir çocuktu.",
+      "visual": "close-up of ASTRONAUT's face lit by the screen, tears forming",
+      "est_seconds": 8.6,
+      "hold_seconds": 4
+    },
+    {
+      "n": 10,
+      "say": "Oysa kızı yaşamış, büyümüş, yaşlanmış... ve neredeyse iki bin yıl önce ölmüştü.",
+      "visual": "a slow series of old portraits: DAUGHTER as a teenager, as a woman, as an old woman, fading",
+      "est_seconds": 10.9,
+      "hold_seconds": 5
+    },
+    {
+      "n": 11,
+      "say": "Görevli sordu. Eve dönmek nasıl bir duygu?",
+      "visual": "GUIDE standing beside him, asking softly",
+      "est_seconds": 5.7,
+      "hold_seconds": 2
+    },
+    {
+      "n": 12,
+      "say": "Astronot pencereden mavi gezegene baktı. Burası evim olan gezegen. Ama artık evim olan dünya değil.",
+      "visual": "ASTRONAUT silhouetted at a tall window looking at a blue sky over an unfamiliar landscape",
+      "est_seconds": 12.3,
+      "hold_seconds": 5
+    }
+  ],
+  "final": {
+    "say": "İnsanlığın geleceğini görmenin bedeli, sevdiğin herkesin geçmişte kalmasıysa... o gemiye yine de biner miydin?",
+    "on_screen": "Sevdiğin herkesi geride bırakmak pahasına, o gemiye biner miydin?"
+  },
+  "outro": {
+    "say": "İnsanlık Deneyi. Bir sonraki deneyde görüşmek üzere.",
+    "on_screen": "İNSANLIK DENEYİ #4 — GÖRELILIK VE GELECEK"
+  },
+  "caption": "Dünya'dan 1000 Işık Yılı Uzağa Giden Adam. İnsanlık Deneyi #4: Görelilik ve gelecek.\n\nSevdiğin herkesi geride bırakmak pahasına, o gemiye biner miydin?\nYorumlara yaz 👇",
+  "hashtags": [
+    "#insanlıkdeneyi",
+    "#felsefe",
+    "#bilimkurgu",
+    "#düşüncedeneyi",
+    "#kısahikaye",
+    "#shorts",
+    "#uzay",
+    "#görelilik"
+  ],
+  "est_seconds": 129.7
+}

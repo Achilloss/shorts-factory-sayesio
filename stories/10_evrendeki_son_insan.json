@@ -1,0 +1,147 @@
+{
+  "series": "İnsanlık Deneyi",
+  "episode": 10,
+  "slug": "evrendeki_son_insan",
+  "title": "Evrendeki Son İnsan",
+  "theme": "Varoluş",
+  "emotion": "Kozmik yalnızlık",
+  "language": "tr",
+  "aspect": "9:16",
+  "target": "2–3 dk",
+  "voice": "tr-TR-AhmetNeural",
+  "rate": "-8%",
+  "music": "vast slow orchestral ambient, a lullaby melody for the archive scenes, swelling for the final message",
+  "look": "photorealistic cinematic film still, vertical 9:16, 35mm film grain, soft natural light, shallow depth of field, muted color grade, no text, no logos, no watermark",
+  "characters": {
+    "LAST MAN": "a man in his 50s with a long grey beard, worn grey jumpsuit, calm tired eyes",
+    "STATION": "a colossal ring-shaped space station drifting alone in deep space",
+    "AI": "a soft blue light that pulses when it speaks, no body"
+  },
+  "hook": {
+    "say": "Evrende tek bir insan kaldı. Ve kimse onu duymuyordu.",
+    "on_screen": "EVRENDEKİ SON İNSAN"
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "say": "İnsanlığın yok oluşundan binlerce yıl sonra, evrende yalnızca bir insan kalmıştı.",
+      "visual": "STATION drifting alone in an endless starfield, tiny against a distant nebula",
+      "est_seconds": 9.5,
+      "hold_seconds": 4
+    },
+    {
+      "n": 2,
+      "say": "Devasa bir uzay istasyonunda yaşıyordu. Uyku kapsülleri sayesinde yüzyıllardır hayattaydı.",
+      "visual": "LAST MAN stepping out of a frosted cryo-sleep pod in a dim corridor, breath visible",
+      "est_seconds": 5.0
+    },
+    {
+      "n": 3,
+      "say": "İstasyonun yapay zekâsı insanlığın bütün kayıtlarını saklıyordu. Müzikler, filmler, savaşlar, aşk mektupları, milyarlarca hayattan parçalar.",
+      "visual": "an enormous archive hall of glowing data columns rising into darkness, AI light pulsing",
+      "est_seconds": 9.3,
+      "hold_seconds": 2
+    },
+    {
+      "n": 4,
+      "say": "Adam yıllarca yıldızlara sinyal gönderdi. Başka bir medeniyet, başka bir ses, herhangi biri.",
+      "visual": "LAST MAN at a giant radio dish controls, sending a signal beam into space",
+      "est_seconds": 8.4,
+      "hold_seconds": 2
+    },
+    {
+      "n": 5,
+      "say": "Hiçbir cevap gelmedi.",
+      "visual": "a flat line on a receiver screen, static, LAST MAN's face lit by it",
+      "est_seconds": 5.9,
+      "hold_seconds": 4
+    },
+    {
+      "n": 6,
+      "say": "Bir gün yapay zekâ sordu. İnsanlığın son temsilcisi olarak göreviniz nedir? Başka birilerini bulmak. Ya başka hiç kimse yoksa?",
+      "visual": "LAST MAN sitting in the dark command room facing AI light pulsing gently",
+      "est_seconds": 9.0
+    },
+    {
+      "n": 7,
+      "say": "Adam cevap veremedi.",
+      "visual": "LAST MAN staring out a huge window into black space, silent",
+      "est_seconds": 6.9,
+      "hold_seconds": 5
+    },
+    {
+      "n": 8,
+      "say": "Ertesi gün arşivleri açtı. Bir annenin bebeğine söylediği ninniyi dinledi.",
+      "visual": "a holographic archive projection of a mother singing to her baby, LAST MAN watching with headphones",
+      "est_seconds": 8.0,
+      "hold_seconds": 3
+    },
+    {
+      "n": 9,
+      "say": "Eski bir düğünü izledi. Bir çocuğun denizi ilk kez gördüğü anı seyretti.",
+      "visual": "holographic projections of an old wedding dance and a child running into ocean waves, light on LAST MAN's face",
+      "est_seconds": 8.9,
+      "hold_seconds": 3
+    },
+    {
+      "n": 10,
+      "say": "Sonra milyarlarca yıl yol alabilecek küçük bir kapsül hazırladı. İçine insanlığın tarihini değil, insan olmanın ne demek olduğunu anlatan anları koydu.",
+      "visual": "LAST MAN carefully placing small glowing memory crystals into a sleek metal capsule in a workshop",
+      "est_seconds": 11.9,
+      "hold_seconds": 2
+    },
+    {
+      "n": 11,
+      "say": "Son kaydı kendisi yaptı. Eğer bunu bir gün bulursanız... biz burada yaşadık.",
+      "visual": "LAST MAN speaking into a recorder in front of the capsule, close-up, steady voice",
+      "est_seconds": 5.9
+    },
+    {
+      "n": 12,
+      "say": "Birbirimizi sevdik. Birbirimize zarar verdik. Hatalar yaptık. Ve yıldızların ötesinde ne olduğunu merak ettik.",
+      "visual": "montage of archive fragments: lovers, a battlefield, children, an old telescope pointed at the stars",
+      "est_seconds": 6.8
+    },
+    {
+      "n": 13,
+      "say": "Kusursuz değildik. Ama var olduk.",
+      "visual": "extreme close-up of LAST MAN's eyes, a single tear, faint smile",
+      "est_seconds": 6.8,
+      "hold_seconds": 4
+    },
+    {
+      "n": 14,
+      "say": "Kapsülü bilinmeyen bir yıldıza gönderdi. Ve karanlığa baktı.",
+      "visual": "the capsule launching from STATION and shrinking into a tiny point of light toward a distant star",
+      "est_seconds": 9.2,
+      "hold_seconds": 5
+    },
+    {
+      "n": 15,
+      "say": "Artık görevi birilerini bulmak değildi. İnsanlığın bir gün bulunabilmesini sağlamaktı.",
+      "visual": "LAST MAN at the window, the capsule's light fading among the stars, the station tiny in the cosmos",
+      "est_seconds": 9.0,
+      "hold_seconds": 4
+    }
+  ],
+  "final": {
+    "say": "Bir medeniyeti hatırlayan kimse kalmazsa, o medeniyetin yaşadıklarının bir anlamı olur mu? Sen o kapsüle hangi anı koyardın?",
+    "on_screen": "Sen o kapsüle hangi anı koyardın?"
+  },
+  "outro": {
+    "say": "İnsanlık Deneyi. Bir sonraki deneyde görüşmek üzere.",
+    "on_screen": "İNSANLIK DENEYİ #10 — VAROLUŞ"
+  },
+  "caption": "Evrendeki Son İnsan. İnsanlık Deneyi #10: Varoluş.\n\nSen o kapsüle hangi anı koyardın?\nYorumlara yaz 👇",
+  "hashtags": [
+    "#insanlıkdeneyi",
+    "#felsefe",
+    "#bilimkurgu",
+    "#düşüncedeneyi",
+    "#kısahikaye",
+    "#shorts",
+    "#uzay",
+    "#varoluş"
+  ],
+  "est_seconds": 138.4
+}

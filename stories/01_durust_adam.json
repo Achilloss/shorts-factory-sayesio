@@ -1,0 +1,94 @@
+{
+  "series": "İnsanlık Deneyi",
+  "episode": 1,
+  "slug": "durust_adam",
+  "title": "Dünyanın En Dürüst Adamı",
+  "theme": "Dürüstlük",
+  "emotion": "Empati",
+  "language": "tr",
+  "aspect": "9:16",
+  "target": "60–90 sn",
+  "voice": "tr-TR-AhmetNeural",
+  "rate": "-8%",
+  "music": "solo piano, gentle, slightly melancholic, warm at the end",
+  "look": "photorealistic cinematic film still, vertical 9:16, 35mm film grain, soft natural light, shallow depth of field, muted color grade, no text, no logos, no watermark",
+  "characters": {
+    "MAN": "a man in his early 40s, short dark hair, neat beard, grey sweater, tired kind eyes",
+    "WIFE": "a woman in her late 30s, shoulder-length brown hair",
+    "BOY": "a 9-year-old boy in a worn jacket holding a crayon drawing"
+  },
+  "hook": {
+    "say": "Hayatında tek bir yalan söylememiş bir adam... tek bir günde her şeyini kaybetti.",
+    "on_screen": "HİÇ YALAN SÖYLEMEMİŞ BİR ADAM"
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "say": "Sabah karısı sordu. Beni hâlâ seviyor musun? Adam düşünmeden cevap verdi. Seni seviyorum. Ama eskisi kadar değil.",
+      "visual": "MAN and WIFE at a small kitchen table in morning light, coffee cups, her smile fading as she looks at him",
+      "est_seconds": 8.2
+    },
+    {
+      "n": 2,
+      "say": "İş yerinde patronu yeni projesini sordu. Projeniz kötü. Çalışanlarınız da bunu biliyor. Ama sizden korkuyorlar.",
+      "visual": "MAN standing calmly in a glass-walled office meeting room, a stern boss frozen mid-gesture, colleagues looking down at the table",
+      "est_seconds": 7.3
+    },
+    {
+      "n": 3,
+      "say": "Öğlen en yakın arkadaşı, hayallerinin peşinden gitmeli mi diye sordu. Vazgeçmeni istemem. Ama yeterince çalışmadığını ikimiz de biliyoruz.",
+      "visual": "MAN and his best friend on a park bench at noon, the friend turning away hurt",
+      "est_seconds": 8.6
+    },
+    {
+      "n": 4,
+      "say": "Akşam olduğunda karısı kırılmış, arkadaşı uzaklaşmış, patronu onu kovmuştu.",
+      "visual": "MAN walking alone on a city street at dusk carrying a cardboard box of office belongings",
+      "est_seconds": 4.6
+    },
+    {
+      "n": 5,
+      "say": "Eve dönerken, sokakta resim satan küçük bir çocuk ona seslendi. Sizce büyüyünce büyük bir ressam olabilir miyim?",
+      "visual": "BOY on a sidewalk under a streetlight, eagerly holding up a clumsy crayon drawing of a house and sun toward MAN",
+      "est_seconds": 8.2
+    },
+    {
+      "n": 6,
+      "say": "Adam resme baktı. Resim kötüydü. Uzun süre sustu.",
+      "visual": "close-up of MAN's face looking down at the drawing, long hesitant silence, warm streetlight",
+      "est_seconds": 4.2
+    },
+    {
+      "n": 7,
+      "say": "Bugün çizdiğinden çok daha güzel resimler çizebilirsin. Çocuk gülümseyerek koştu.",
+      "visual": "BOY running away down the street smiling, clutching his drawing, MAN watching him go",
+      "est_seconds": 5.0
+    },
+    {
+      "n": 8,
+      "say": "Adam o gün ilk kez anladı. Dürüstlük, aklına gelen her şeyi söylemek değildi.",
+      "visual": "MAN standing still on the empty street at night, a faint thoughtful smile",
+      "est_seconds": 6.4
+    }
+  ],
+  "final": {
+    "say": "Gerçeği söylemek dürüstlüktür. Peki hangi gerçeği söyleyeceğini seçmek de dürüstlüğün bir parçası mı? Sen olsaydın, çocuğa ne söylerdin?",
+    "on_screen": "Sen olsaydın, çocuğa ne söylerdin?"
+  },
+  "outro": {
+    "say": "İnsanlık Deneyi. Bir sonraki deneyde görüşmek üzere.",
+    "on_screen": "İNSANLIK DENEYİ #1 — DÜRÜSTLÜK"
+  },
+  "caption": "Dünyanın En Dürüst Adamı. İnsanlık Deneyi #1: Dürüstlük.\n\nSen olsaydın, çocuğa ne söylerdin?\nYorumlara yaz 👇",
+  "hashtags": [
+    "#insanlıkdeneyi",
+    "#felsefe",
+    "#bilimkurgu",
+    "#düşüncedeneyi",
+    "#kısahikaye",
+    "#shorts",
+    "#dürüstlük",
+    "#empati"
+  ],
+  "est_seconds": 72.2
+}

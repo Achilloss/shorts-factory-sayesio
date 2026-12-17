@@ -1,0 +1,107 @@
+{
+  "series": "İnsanlık Deneyi",
+  "episode": 2,
+  "slug": "sinirlenmeyen_adam",
+  "title": "Hayatında Hiç Sinirlenmemiş Adam",
+  "theme": "Öfke ve vicdan",
+  "emotion": "Farkındalık",
+  "language": "tr",
+  "aspect": "9:16",
+  "target": "60–90 sn",
+  "voice": "tr-TR-AhmetNeural",
+  "rate": "-8%",
+  "music": "low strings, calm then rising, a single warm swell at the confrontation",
+  "look": "photorealistic cinematic film still, vertical 9:16, 35mm film grain, soft natural light, shallow depth of field, muted color grade, no text, no logos, no watermark",
+  "characters": {
+    "MAN": "a 45-year-old man, calm gentle face, receding hairline, beige coat",
+    "GIRL": "his 7-year-old daughter, braided hair, yellow raincoat",
+    "VENDOR": "an elderly street fruit vendor with a white mustache and a flat cap",
+    "BULLY": "a broad-shouldered man in his 30s in a leather jacket"
+  },
+  "hook": {
+    "say": "Kırk beş yıl boyunca bir kez bile öfkelenmedi. Herkes bunu bir erdem sandı.",
+    "on_screen": "45 YIL, TEK BİR ÖFKE ANI BİLE YOK"
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "say": "Çocukken oyuncaklarını kırdılar. Gülümsedi.",
+      "visual": "a small boy smiling softly at a broken wooden toy on the floor, other kids laughing behind him, warm 1980s tones",
+      "est_seconds": 2.4
+    },
+    {
+      "n": 2,
+      "say": "Gençken arkadaşları ona ihanet etti. Affetti.",
+      "visual": "a young man standing alone outside a school gate while former friends walk away, he nods quietly",
+      "est_seconds": 3.3
+    },
+    {
+      "n": 3,
+      "say": "Patronu yıllarca emeğini sömürdü. Sesini çıkarmadı. İnsanlar onu dünyanın en huzurlu adamı sanıyordu.",
+      "visual": "MAN working late at a desk in a dim office, a boss dropping more files on his desk, he smiles politely",
+      "est_seconds": 6.4
+    },
+    {
+      "n": 4,
+      "say": "Bir gün parkta küçük kızıyla yürürken, bir adam yaşlı bir seyyar satıcının tezgâhını tekmeleyip devirdi.",
+      "visual": "BULLY kicking over VENDOR's fruit cart in a park, oranges and apples flying, MAN and GIRL walking hand in hand nearby",
+      "est_seconds": 7.3
+    },
+    {
+      "n": 5,
+      "say": "Herkes izledi. Kimse kıpırdamadı. O da kıpırdamadı.",
+      "visual": "bystanders frozen and watching, MAN standing completely still, expressionless",
+      "est_seconds": 3.7
+    },
+    {
+      "n": 6,
+      "say": "Ama küçük kızı elini bıraktı. Koşup yere saçılan meyveleri toplamaya başladı.",
+      "visual": "GIRL kneeling on the path picking up scattered fruit beside the shaken VENDOR",
+      "est_seconds": 5.5
+    },
+    {
+      "n": 7,
+      "say": "Sonra babasına döndü. Baba, sen neden hiçbir şey yapmadın? Çünkü öfkelenmek hiçbir şeyi çözmez kızım.",
+      "visual": "GIRL looking up at MAN with an orange in her hands, questioning eyes",
+      "est_seconds": 7.3
+    },
+    {
+      "n": 8,
+      "say": "Kız gözlerinin içine baktı. Peki hiçbir şey yapmamak neyi çözüyor?",
+      "visual": "extreme close-up of GIRL's serious face, then MAN's face slowly changing",
+      "est_seconds": 5.0
+    },
+    {
+      "n": 9,
+      "say": "Adam göğsünde ilk kez yanan bir sıcaklık hissetti. Yürüdü, ve haksızlık yapan adamın karşısına dikildi.",
+      "visual": "MAN stepping firmly in front of BULLY, standing tall between him and VENDOR, other people starting to step forward",
+      "est_seconds": 7.3
+    },
+    {
+      "n": 10,
+      "say": "O gün hayatında ilk kez öfkelendi. Ve ilk kez, gerçekten cesur hissetti.",
+      "visual": "MAN and GIRL walking away hand in hand at golden hour, he looks changed, alive",
+      "est_seconds": 5.9
+    }
+  ],
+  "final": {
+    "say": "Belki öfke her zaman kötü değildir. Bazen vicdanın susmayı reddetmesidir. Sen olsaydın, o parkta kıpırdar mıydın?",
+    "on_screen": "Sen olsaydın, o parkta kıpırdar mıydın?"
+  },
+  "outro": {
+    "say": "İnsanlık Deneyi. Bir sonraki deneyde görüşmek üzere.",
+    "on_screen": "İNSANLIK DENEYİ #2 — ÖFKE VE VICDAN"
+  },
+  "caption": "Hayatında Hiç Sinirlenmemiş Adam. İnsanlık Deneyi #2: Öfke ve vicdan.\n\nSen olsaydın, o parkta kıpırdar mıydın?\nYorumlara yaz 👇",
+  "hashtags": [
+    "#insanlıkdeneyi",
+    "#felsefe",
+    "#bilimkurgu",
+    "#düşüncedeneyi",
+    "#kısahikaye",
+    "#shorts",
+    "#vicdan",
+    "#cesaret"
+  ],
+  "est_seconds": 72.9
+}

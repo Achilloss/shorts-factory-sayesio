@@ -1,0 +1,134 @@
+{
+  "series": "İnsanlık Deneyi",
+  "episode": 3,
+  "slug": "1026_yilindan_gelen",
+  "title": "1026 Yılından Gelen Adam",
+  "theme": "Zaman ve aidiyet",
+  "emotion": "Özlem",
+  "language": "tr",
+  "aspect": "9:16",
+  "target": "2–3 dk",
+  "voice": "tr-TR-AhmetNeural",
+  "rate": "-8%",
+  "music": "medieval-tinged ambient, low drone, a lone flute for memories of home",
+  "look": "photorealistic cinematic film still, vertical 9:16, 35mm film grain, soft natural light, shallow depth of field, muted color grade, no text, no logos, no watermark",
+  "characters": {
+    "SMITH": "a medieval blacksmith in his 30s, long tangled hair, thick beard, rough wool tunic, soot-stained hands",
+    "PROFESSOR": "a female history professor in her 50s, grey bob haircut, round glasses, long coat",
+    "PENDANT": "a small hand-forged iron pendant shaped like a horse, on a leather cord"
+  },
+  "hook": {
+    "say": "Bin yirmi altı yılında ormanda kaybolan bir demirci... gözlerini iki bin yirmi altıda açtı.",
+    "on_screen": "1026'DA KAYBOLDU. 2026'DA UYANDI."
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "say": "Bir gece, köyüne dönerken ormanda bembeyaz bir ışık onu yuttu.",
+      "visual": "SMITH walking through a dark medieval forest at night with a torch, a blinding white light engulfing him",
+      "est_seconds": 8.0,
+      "hold_seconds": 3
+    },
+    {
+      "n": 2,
+      "say": "Uyandığında gökyüzünde metal kuşlar uçuyordu. Sokaklarda atsız arabalar akıyordu. İnsanlar ellerindeki küçük cam parçalarıyla konuşuyordu.",
+      "visual": "SMITH waking on a modern city sidewalk, terrified, an airplane overhead, cars streaming past, people talking into smartphones",
+      "est_seconds": 10.3,
+      "hold_seconds": 3
+    },
+    {
+      "n": 3,
+      "say": "Elektriği büyü sandı. Asansörü bir tuzak. Hastaneyi bir şifa tapınağı.",
+      "visual": "SMITH flinching back from an opening elevator door, fluorescent light on his medieval clothes",
+      "est_seconds": 5.0
+    },
+    {
+      "n": 4,
+      "say": "İlk günlerini korku içinde geçirdi. Sonra bir tarih profesörü ona yardım etti. Dili öğrendi, kuralları, makineleri.",
+      "visual": "PROFESSOR and SMITH at a cluttered library table, she shows him a picture book, he now wears modern clothes but keeps his beard",
+      "est_seconds": 7.7
+    },
+    {
+      "n": 5,
+      "say": "Ama aklında tek bir şey vardı. Karısına ve çocuklarına geri dönmek.",
+      "visual": "SMITH alone at a window at night, holding a charcoal sketch of a woman and two children",
+      "est_seconds": 5.5
+    },
+    {
+      "n": 6,
+      "say": "Aylarca kaybolduğu ormanı aradı. Işığı, kapıyı, herhangi bir yolu.",
+      "visual": "SMITH searching a misty modern forest at dawn, touching tree bark, desperate",
+      "est_seconds": 7.6,
+      "hold_seconds": 3
+    },
+    {
+      "n": 7,
+      "say": "Bir gün profesör onu köyünün bulunduğu yere götürdü. Köyün yerinde artık cam kulelerden bir şehir vardı.",
+      "visual": "SMITH and PROFESSOR standing on a hill overlooking a city of glass towers where a village once stood",
+      "est_seconds": 11.7,
+      "hold_seconds": 4
+    },
+    {
+      "n": 8,
+      "say": "Bir müzede, kazılardan çıkan eşyaların arasında küçük, demir bir kolye gördü.",
+      "visual": "a quiet museum hall, glass display case with excavated medieval artifacts, SMITH stopping in front of it",
+      "est_seconds": 8.5,
+      "hold_seconds": 3
+    },
+    {
+      "n": 9,
+      "say": "O kolyeyi oğlu için, kendi elleriyle dövmüştü.",
+      "visual": "warm flashback: SMITH at an anvil hammering the PENDANT, then placing it around a little boy's neck, firelight",
+      "est_seconds": 7.7,
+      "hold_seconds": 4
+    },
+    {
+      "n": 10,
+      "say": "Titreyen elleriyle camekâna dokundu. Oğlum büyüdü mü?",
+      "visual": "close-up of SMITH's trembling hand on the glass, the rusted PENDANT behind it, his reflection in the glass",
+      "est_seconds": 7.7,
+      "hold_seconds": 4
+    },
+    {
+      "n": 11,
+      "say": "Profesör başını eğdi. Bilmiyoruz. Ama onun dünyasının üzerinden bin yıl geçti.",
+      "visual": "PROFESSOR lowering her head beside him, soft museum light",
+      "est_seconds": 8.5,
+      "hold_seconds": 3
+    },
+    {
+      "n": 12,
+      "say": "Adam uzun süre konuşmadı. Geri dönmenin bir yolu olup olmadığını kimse bilmiyordu.",
+      "visual": "SMITH sitting on a museum bench, staring at the case, people passing by blurred",
+      "est_seconds": 9.9,
+      "hold_seconds": 4
+    },
+    {
+      "n": 13,
+      "say": "Önünde iki yol vardı. Kalan ömrünü kaybolmuş bir kapıyı arayarak geçirmek... ya da bu yabancı çağda, yeniden yaşamayı öğrenmek.",
+      "visual": "SMITH at a crossroads at dusk: one path leads into a dark forest, the other toward the lit modern city",
+      "est_seconds": 14.0,
+      "hold_seconds": 5
+    }
+  ],
+  "final": {
+    "say": "Bir insan ait olduğu zamanı kaybederse, ait olduğu yeri yeniden bulabilir mi? Sen olsaydın, aramaya devam eder miydin?",
+    "on_screen": "Sen olsaydın, geri dönmenin yolunu aramaya devam eder miydin?"
+  },
+  "outro": {
+    "say": "İnsanlık Deneyi. Bir sonraki deneyde görüşmek üzere.",
+    "on_screen": "İNSANLIK DENEYİ #3 — ZAMAN VE AIDIYET"
+  },
+  "caption": "1026 Yılından Gelen Adam. İnsanlık Deneyi #3: Zaman ve aidiyet.\n\nSen olsaydın, geri dönmenin yolunu aramaya devam eder miydin?\nYorumlara yaz 👇",
+  "hashtags": [
+    "#insanlıkdeneyi",
+    "#felsefe",
+    "#bilimkurgu",
+    "#düşüncedeneyi",
+    "#kısahikaye",
+    "#shorts",
+    "#zamanyolculuğu",
+    "#tarih"
+  ],
+  "est_seconds": 132.2
+}

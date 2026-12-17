@@ -1,0 +1,107 @@
+{
+  "series": "İnsanlık Deneyi",
+  "episode": 7,
+  "slug": "olecegi_gunu_bilenler",
+  "title": "Öleceği Günü Bilen İnsanlar",
+  "theme": "Zamanın değeri",
+  "emotion": "Hüzün",
+  "language": "tr",
+  "aspect": "9:16",
+  "target": "60–90 sn",
+  "voice": "tr-TR-AhmetNeural",
+  "rate": "-8%",
+  "music": "soft piano and cello, intimate, almost silent in the final scene",
+  "look": "photorealistic cinematic film still, vertical 9:16, 35mm film grain, soft natural light, shallow depth of field, muted color grade, no text, no logos, no watermark",
+  "characters": {
+    "MAN": "a man in his 40s, warm brown eyes, knitted cardigan",
+    "WIFE": "his wife in her 40s, long dark hair",
+    "CHILD": "their 5-year-old son in pajamas",
+    "MOTHER": "his elderly mother with white hair and a shawl"
+  },
+  "hook": {
+    "say": "Bu dünyada herkes, doğduğu gün öleceği günü öğreniyordu.",
+    "on_screen": "DOĞDUĞUN GÜN, ÖLECEĞİN GÜNÜ ÖĞRENİYORSUN"
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "say": "Kimlik kartlarında doğum tarihinin yanında, ölüm tarihi yazıyordu.",
+      "visual": "close-up of an ID card showing a birth date and a death date side by side",
+      "est_seconds": 4.2
+    },
+    {
+      "n": 2,
+      "say": "Bankalar krediyi kalan ömre göre veriyordu. Şirketler çalışanlarını kalan yıllarına göre seçiyordu.",
+      "visual": "a bank clerk scanning an ID card, a screen showing remaining years in a countdown",
+      "est_seconds": 5.9
+    },
+    {
+      "n": 3,
+      "say": "Kimileri kısa ömürlü biriyle evlenmek istemiyordu. Kimileri yalnızca uzun yaşayacaklarla arkadaş oluyordu.",
+      "visual": "a couple on a date, the woman glancing at the man's ID card and pulling back her hand",
+      "est_seconds": 5.9
+    },
+    {
+      "n": 4,
+      "say": "Bir adamın ölümüne yalnızca yirmi dört saat kalmıştı.",
+      "visual": "MAN waking up at dawn, his ID card on the nightstand showing tomorrow's date",
+      "est_seconds": 4.2
+    },
+    {
+      "n": 5,
+      "say": "Bütün birikimini harcayabilirdi. En pahalı restorana gidebilir, son gününü büyük bir maceraya çevirebilirdi.",
+      "visual": "imagined montage: a luxury restaurant, a private jet, skydiving, all slightly dreamlike and out of focus",
+      "est_seconds": 6.4
+    },
+    {
+      "n": 6,
+      "say": "Hiçbirini yapmadı. Sabah annesini ziyaret etti. Öğlen çocukluk arkadaşıyla yürüdü.",
+      "visual": "MAN having tea with MOTHER in a small sunlit kitchen, then walking with an old friend along a river",
+      "est_seconds": 5.0
+    },
+    {
+      "n": 7,
+      "say": "Akşam karısıyla birlikte yemek yaptı. Çocuğunun saçlarını okşadı, ona bir masal okudu.",
+      "visual": "MAN reading a storybook to CHILD in bed, stroking his hair, warm lamp light",
+      "est_seconds": 5.9
+    },
+    {
+      "n": 8,
+      "say": "Gece, karısı ağlayarak sordu. Son gününde daha özel bir şey yapmak istemedin mi?",
+      "visual": "WIFE sitting on the edge of the bed in the dark, tears on her cheeks",
+      "est_seconds": 6.4
+    },
+    {
+      "n": 9,
+      "say": "Adam elini tuttu. Yıllarca özel bir gün yaşamayı bekledim. Meğer özlediğim şey, sıradan günlerimizmiş.",
+      "visual": "close-up of MAN holding WIFE's hand, calm and smiling",
+      "est_seconds": 6.8
+    },
+    {
+      "n": 10,
+      "say": "Son dakikalarını, ailesinin yanında geçirdi.",
+      "visual": "MAN, WIFE and CHILD asleep together on one bed, soft moonlight through the curtains",
+      "est_seconds": 2.8
+    }
+  ],
+  "final": {
+    "say": "Bugünün son günün olduğunu bilseydin, farklı bir hayat mı yaşardın... yoksa sahip olduğun hayatın değerini mi anlardın?",
+    "on_screen": "Bugün son günün olsaydı, ne yapardın?"
+  },
+  "outro": {
+    "say": "İnsanlık Deneyi. Bir sonraki deneyde görüşmek üzere.",
+    "on_screen": "İNSANLIK DENEYİ #7 — ZAMANIN DEĞERI"
+  },
+  "caption": "Öleceği Günü Bilen İnsanlar. İnsanlık Deneyi #7: Zamanın değeri.\n\nBugün son günün olsaydı, ne yapardın?\nYorumlara yaz 👇",
+  "hashtags": [
+    "#insanlıkdeneyi",
+    "#felsefe",
+    "#bilimkurgu",
+    "#düşüncedeneyi",
+    "#kısahikaye",
+    "#shorts",
+    "#hayat",
+    "#aile"
+  ],
+  "est_seconds": 70.6
+}

@@ -1,0 +1,105 @@
+{
+  "series": "İnsanlık Deneyi",
+  "episode": 5,
+  "slug": "kimsenin_olmedigi_dunya",
+  "title": "Kimsenin Ölmediği Dünya",
+  "theme": "Ölümsüzlük",
+  "emotion": "Anlamsızlık",
+  "language": "tr",
+  "aspect": "9:16",
+  "target": "60–90 sn",
+  "voice": "tr-TR-AhmetNeural",
+  "rate": "-8%",
+  "music": "sterile ambient pads, then a simple warm acoustic guitar with the dog",
+  "look": "photorealistic cinematic film still, vertical 9:16, 35mm film grain, soft natural light, shallow depth of field, muted color grade, no text, no logos, no watermark",
+  "characters": {
+    "MAN": "a man who looks 30 but is 700 years old, flawless skin, very old eyes, minimalist white clothing",
+    "DOG": "an old golden retriever with a grey muzzle"
+  },
+  "hook": {
+    "say": "İnsanlık ölümü yendi. Ve yavaş yavaş, yaşamayı unuttu.",
+    "on_screen": "İNSANLIK ÖLÜMÜ YENDİ"
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "say": "Bir gün bilim, yaşlanmayı durdurdu. Artık kimse yaşlılıktan ölmüyordu.",
+      "visual": "a crowded futuristic laboratory erupting in celebration, a glowing DNA helix on a screen",
+      "est_seconds": 4.6
+    },
+    {
+      "n": 2,
+      "say": "Hastalıklar silindi. İnsanlar yüzyıllarca genç kaldı. Bütün dünya kutlama yaptı.",
+      "visual": "fireworks over a city, crowds of young-looking people cheering in the streets",
+      "est_seconds": 5.0
+    },
+    {
+      "n": 3,
+      "say": "Ama zamanla doğumlar sınırlandı. İşler boşalmadı. Yöneticiler değişmedi. Servetler yüzyıllarca aynı ellerde kaldı.",
+      "visual": "the same young-faced executives in a boardroom, portraits on the wall show them unchanged across centuries",
+      "est_seconds": 6.4
+    },
+    {
+      "n": 4,
+      "say": "İnsanlar evliliklerini erteledi. Hayallerini erteledi. Önlerinde sonsuz zaman vardı.",
+      "visual": "people lying in a sterile park staring at screens, an empty playground in the background",
+      "est_seconds": 4.6
+    },
+    {
+      "n": 5,
+      "say": "Bir adam, yedi yüzüncü doğum gününde eski günlüklerini açtı.",
+      "visual": "MAN alone in a pristine white apartment opening a stack of old leather journals, a single candle on a cake",
+      "est_seconds": 4.6
+    },
+    {
+      "n": 6,
+      "say": "İlk yüzyılında dünyayı gezmek istemişti. Sonraki yüzyılda bir kitap yazacaktı. Bir başka yüzyılda, ailesine daha çok zaman ayıracaktı.",
+      "visual": "close-up of handwritten journal pages with faded plans and dates spanning centuries",
+      "est_seconds": 8.6
+    },
+    {
+      "n": 7,
+      "say": "Hiçbirini yapmamıştı. Hep sonraya bırakmıştı.",
+      "visual": "MAN closing the journal slowly, staring at nothing",
+      "est_seconds": 2.8
+    },
+    {
+      "n": 8,
+      "say": "Başını kaldırdı ve köpeğine baktı. Köpeği yaşlanmıştı. Onun ömrü hâlâ doğanın ömrüydü.",
+      "visual": "DOG lying by the window in warm sunlight, grey muzzle, tail wagging slowly",
+      "est_seconds": 5.9
+    },
+    {
+      "n": 9,
+      "say": "Ama her sabah kapıya aynı heyecanla koşuyor, gördüğü herkese seviniyor, her günü ilk günü gibi yaşıyordu.",
+      "visual": "DOG joyfully bounding through a sunny meadow, ears flying, pure happiness",
+      "est_seconds": 7.7
+    },
+    {
+      "n": 10,
+      "say": "Adam yedi yüz yıldır hayattaydı. Ama köpeği, ondan çok daha fazla yaşamış gibiydi.",
+      "visual": "MAN sitting on the floor beside DOG, hand on its head, golden light, quiet",
+      "est_seconds": 6.4
+    }
+  ],
+  "final": {
+    "say": "Ölümü ortadan kaldırdığımızda, hayatın değerini de kaldırmış olur muyuz? Sınırsız zamanın olsaydı, neyi ertelerdin?",
+    "on_screen": "Sınırsız zamanın olsaydı, neyi ertelerdin?"
+  },
+  "outro": {
+    "say": "İnsanlık Deneyi. Bir sonraki deneyde görüşmek üzere.",
+    "on_screen": "İNSANLIK DENEYİ #5 — ÖLÜMSÜZLÜK"
+  },
+  "caption": "Kimsenin Ölmediği Dünya. İnsanlık Deneyi #5: Ölümsüzlük.\n\nSınırsız zamanın olsaydı, neyi ertelerdin?\nYorumlara yaz 👇",
+  "hashtags": [
+    "#insanlıkdeneyi",
+    "#felsefe",
+    "#bilimkurgu",
+    "#düşüncedeneyi",
+    "#kısahikaye",
+    "#shorts",
+    "#ölümsüzlük",
+    "#zaman"
+  ],
+  "est_seconds": 72.3
+}

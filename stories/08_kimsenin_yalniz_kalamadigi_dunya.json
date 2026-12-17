@@ -1,0 +1,105 @@
+{
+  "series": "İnsanlık Deneyi",
+  "episode": 8,
+  "slug": "kimsenin_yalniz_kalamadigi_dunya",
+  "title": "Hiç Kimsenin Yalnız Kalamadığı Dünya",
+  "theme": "Yapay mutluluk",
+  "emotion": "Yabancılaşma",
+  "language": "tr",
+  "aspect": "9:16",
+  "target": "60–90 sn",
+  "voice": "tr-TR-AhmetNeural",
+  "rate": "-8%",
+  "music": "smooth synthetic lo-fi pad that cuts to real café ambience and a hand-played guitar",
+  "look": "photorealistic cinematic film still, vertical 9:16, 35mm film grain, soft natural light, shallow depth of field, muted color grade, no text, no logos, no watermark",
+  "characters": {
+    "YOUNG MAN": "a man in his mid-20s, messy hair, hoodie, a thin glowing earpiece behind his ear",
+    "WOMAN": "a woman in her late 20s with short curly hair and paint on her fingers"
+  },
+  "hook": {
+    "say": "Gelecekte kimse yalnız değildi. Sorun da tam olarak buydu.",
+    "on_screen": "GELECEKTE KİMSE YALNIZ DEĞİL"
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "say": "İnsanlık yalnızlığı çözdüğünü ilan etti. Her bebek, doğduğu andan itibaren kişisel bir yapay zekâya sahipti.",
+      "visual": "a newborn in a hospital crib with a soft glowing light orb hovering beside it",
+      "est_seconds": 7.3
+    },
+    {
+      "n": 2,
+      "say": "O, bütün duygularını anlıyor, ne istediğini biliyor ve her zaman doğru kelimeyi söylüyordu.",
+      "visual": "a person smiling peacefully while a gentle light pulses in their earpiece",
+      "est_seconds": 6.4
+    },
+    {
+      "n": 3,
+      "say": "Kimse terk edilmiyor, kimse reddedilmiyor, kimse anlaşılmadığını hissetmiyordu.",
+      "visual": "a crowded subway car where every passenger is smiling and murmuring to their own earpiece, no one looks at anyone",
+      "est_seconds": 4.2
+    },
+    {
+      "n": 4,
+      "say": "Ve insanlar, birbirleriyle konuşmayı yavaş yavaş bıraktı. Gerçek insanlar yorucuydu. Karmaşıktı. Tahmin edilemezdi.",
+      "visual": "a family dinner table where everyone is silent, each talking softly to their own AI",
+      "est_seconds": 6.4
+    },
+    {
+      "n": 5,
+      "say": "Bir gün bir genç, yapay zekâsını kapattı ve sokağa çıktı. Kafasının içinde ilk kez hiçbir ses yoktu.",
+      "visual": "YOUNG MAN pressing his earpiece until its glow dies, stepping out into a noisy real street, overwhelmed",
+      "est_seconds": 8.2
+    },
+    {
+      "n": 6,
+      "say": "Bir kafeye oturdu. Karşısındaki yabancı bir kadınla konuşmaya çalıştı.",
+      "visual": "YOUNG MAN at a small café table, nervously speaking to WOMAN sitting across from him",
+      "est_seconds": 4.6
+    },
+    {
+      "n": 7,
+      "say": "Kadın onu yanlış anladı. Tartıştılar. Sonra ikisi birden güldü. Hiçbir şey kusursuz değildi.",
+      "visual": "WOMAN frowning and gesturing, then both of them bursting into laughter",
+      "est_seconds": 6.4
+    },
+    {
+      "n": 8,
+      "say": "Ama genç ilk kez şunu biliyordu. Bu kadın onu dinlemek zorunda değildi. İstese kalkıp gidebilirdi. Yine de kaldı.",
+      "visual": "WOMAN leaning back in her chair, coffee in hand, choosing to stay, warm afternoon light",
+      "est_seconds": 8.6
+    },
+    {
+      "n": 9,
+      "say": "Eve döndüğünde yapay zekâsı sordu. Bugün seni benden daha iyi anlayan biriyle mi karşılaştın?",
+      "visual": "YOUNG MAN in his dark apartment, the earpiece glowing again on the table",
+      "est_seconds": 6.8
+    },
+    {
+      "n": 10,
+      "say": "Hayır. Ama beni anlamaya çalışmayı, kendisi seçti.",
+      "visual": "YOUNG MAN looking out the window at the city lights, quietly smiling",
+      "est_seconds": 3.7
+    }
+  ],
+  "final": {
+    "say": "Seni sevmek için tasarlanmış birinin sevgisiyle, seni sevmeyi özgürce seçen birinin sevgisi... aynı şey mi?",
+    "on_screen": "Tasarlanmış sevgi mi, seçilmiş sevgi mi?"
+  },
+  "outro": {
+    "say": "İnsanlık Deneyi. Bir sonraki deneyde görüşmek üzere.",
+    "on_screen": "İNSANLIK DENEYİ #8 — YAPAY MUTLULUK"
+  },
+  "caption": "Hiç Kimsenin Yalnız Kalamadığı Dünya. İnsanlık Deneyi #8: Yapay mutluluk.\n\nTasarlanmış sevgi mi, seçilmiş sevgi mi?\nYorumlara yaz 👇",
+  "hashtags": [
+    "#insanlıkdeneyi",
+    "#felsefe",
+    "#bilimkurgu",
+    "#düşüncedeneyi",
+    "#kısahikaye",
+    "#shorts",
+    "#yapayzeka",
+    "#yalnızlık"
+  ],
+  "est_seconds": 79.2
+}

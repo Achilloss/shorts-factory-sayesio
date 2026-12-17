@@ -1,0 +1,106 @@
+{
+  "series": "İnsanlık Deneyi",
+  "episode": 9,
+  "slug": "hafizasini_satan_adam",
+  "title": "Hafızasını Satan Adam",
+  "theme": "İnsan kimliği",
+  "emotion": "Pişmanlık",
+  "language": "tr",
+  "aspect": "9:16",
+  "target": "60–90 sn",
+  "voice": "tr-TR-AhmetNeural",
+  "rate": "-8%",
+  "music": "cold corporate ambient, memories in warm muffled piano that fades out",
+  "look": "photorealistic cinematic film still, vertical 9:16, 35mm film grain, soft natural light, shallow depth of field, muted color grade, no text, no logos, no watermark",
+  "characters": {
+    "MAN": "a man in his 40s, thin face, stubble, worn navy coat",
+    "CLERK": "a polished corporate clerk in a white suit with an emotionless smile",
+    "MOTHER": "an elderly woman with grey hair in a bun and a warm smile"
+  },
+  "hook": {
+    "say": "Anılarını satarak zengin oldu. Ama kimi sattığını hatırlamıyor.",
+    "on_screen": "ANILARINI SATTI. ZENGİN OLDU."
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "say": "Gelecekte insanlar anılarını satabiliyordu. İlk aşklar, tatiller, çocukluk yazları... başkalarına deneyim olarak satılıyordu.",
+      "visual": "a sleek memory store with glowing glass vials labeled as memories on white shelves",
+      "est_seconds": 6.4
+    },
+    {
+      "n": 2,
+      "say": "Satılan anı, sahibinin hafızasından tamamen siliniyordu.",
+      "visual": "a person reclining in a chair under a soft blue scanner light, a warm image dissolving into particles",
+      "est_seconds": 3.3
+    },
+    {
+      "n": 3,
+      "say": "Borç içindeki bir adam önce tatillerini sattı. Sonra okul yıllarını. Sonra çocukluk arkadaşlarıyla geçen yazları.",
+      "visual": "MAN signing documents across from CLERK, behind them warm beach and schoolyard images fading",
+      "est_seconds": 7.3
+    },
+    {
+      "n": 4,
+      "say": "Kazandığı parayla güzel bir ev aldı. Ama o evdeki bazı fotoğrafların neden orada olduğunu hatırlamıyordu.",
+      "visual": "MAN in a beautiful modern house, puzzled, looking at framed photos of strangers on a shelf",
+      "est_seconds": 7.3
+    },
+    {
+      "n": 5,
+      "say": "Bir gün şirkete tekrar gitti. Görevli ona en değerli anısını gösterdi. Annesiyle geçirdiği son gün.",
+      "visual": "CLERK holding up a glowing vial; inside, a warm image of MAN and MOTHER on a hospital bench smiling",
+      "est_seconds": 7.3
+    },
+    {
+      "n": 6,
+      "say": "Bütün borçlarını kapatmaya yetecek kadar değerliydi. Tereddüt etti. Sonra imzaladı.",
+      "visual": "close-up of MAN's hand hesitating over a contract, then signing",
+      "est_seconds": 5.0
+    },
+    {
+      "n": 7,
+      "say": "Ertesi sabah duvardaki bir kadın fotoğrafına baktı. Onu tanımıyordu.",
+      "visual": "MAN in morning light standing in front of a framed photo of MOTHER, blank expression",
+      "est_seconds": 4.6
+    },
+    {
+      "n": 8,
+      "say": "Ama nedenini bilmeden, ağlamaya başladı. Anı gitmişti. İzi ise kalmıştı.",
+      "visual": "close-up of MAN's face, tears falling while he looks confused",
+      "est_seconds": 5.0
+    },
+    {
+      "n": 9,
+      "say": "Şirkete koştu. Anımı geri istiyorum. Görevli başını salladı. Anılarınızın mülkiyeti artık size ait değil.",
+      "visual": "MAN pressing his hands on a glass counter, CLERK calmly shaking his head",
+      "est_seconds": 6.8
+    },
+    {
+      "n": 10,
+      "say": "Adam cebindeki paraya baktı. Artık zengindi. Ama bu paraya sahip olmak için kimden vazgeçtiğini bile hatırlamıyordu.",
+      "visual": "MAN alone on a cold city street at night, holding a thick envelope of money, rain beginning",
+      "est_seconds": 7.7
+    }
+  ],
+  "final": {
+    "say": "Bütün anıların elinden alınsaydı, geriye kalan kişi hâlâ sen olur muydun? Sen hangi anını asla satmazdın?",
+    "on_screen": "Hangi anını asla satmazdın?"
+  },
+  "outro": {
+    "say": "İnsanlık Deneyi. Bir sonraki deneyde görüşmek üzere.",
+    "on_screen": "İNSANLIK DENEYİ #9 — İNSAN KIMLIĞI"
+  },
+  "caption": "Hafızasını Satan Adam. İnsanlık Deneyi #9: İnsan kimliği.\n\nHangi anını asla satmazdın?\nYorumlara yaz 👇",
+  "hashtags": [
+    "#insanlıkdeneyi",
+    "#felsefe",
+    "#bilimkurgu",
+    "#düşüncedeneyi",
+    "#kısahikaye",
+    "#shorts",
+    "#hafıza",
+    "#kimlik"
+  ],
+  "est_seconds": 77.3
+}
