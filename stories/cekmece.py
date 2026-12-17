@@ -371,7 +371,7 @@ def s_outro(c, t, T, cue):
 # each part: (speaker, [(english voice, turkish caption), ...], pause). caption=False hides captions.
 SCENES = [
     dict(id="hook", parts=[("n", [("After my father died,", "Babam öldükten sonra,"), ("I opened the drawer he kept locked for thirty years.", "otuz yıl boyunca kilitli tuttuğu çekmeceyi açtım.")], 0.25)],
-         draw=s_hook, overlay=o_hook, cam=(720, 1050, 1.0, 1.12), tail=0.4, sfx=["boom"]),
+         draw=s_hook, overlay=o_hook, cam=(720, 1050, 1.0, 1.12), tail=0.4, sfx=[]),
     dict(id="rule", parts=[("n", [("As a child, I wasn't even allowed to touch it.", "Çocukken o çekmeceye dokunmak bile yasaktı."), ("He always wore the key around his neck.", "Anahtarı hep boynunda taşırdı.")], 0.3)],
          draw=s_rule, flash=True, cam=(540, 1000, 1.04, 1.0), tail=0.3, sfx=["whoosh"]),
     dict(id="silent", parts=[("n", [("My father was a man of few words.", "Babam az konuşan bir adamdı."), ("He never hugged me, and he never said I love you.", "Ne sarılırdı, ne de seni seviyorum derdi.")], 0.25)],

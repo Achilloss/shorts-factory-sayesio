@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Episode 1 in Pixar-style 3D: "The Drawer My Father Never Opened". window.renderAt(t), t in seconds (0..64).
+import {THREE, setup, mat, add, rbox, sph, cyl, cap, group, v3, E, R1, back, lerpV, canvasTex, redraw, writeOn,
+  drawingTex, sheet, makePerson, face, dust, timeline, fonts} from './lib.js';
+
+await fonts();
+const TL = await timeline('ep1_timeline.json');
+const SC = TL.SC, cue = TL.cue;
+const {renderer, scene, cam, composer, bokeh, grade} = setup();
+
+const P = {wall: 0xc9a57f, wall2: 0xb38a63, floor: 0x6b4128, wood: 0x6e3f22, woodDark: 0x4a2814, brass: 0xd9a441,
+  inner: 0x3a2214, sky: 0x87a9d6};
+// ------------------------------------------------------------------ room
+add(scene, rbox(9, 0.2, 9, 0.01), mat(P.floor, {rough: 0.6, coat: 0.3}), 0.5, -0.1, 1.5);
+for (let i = -6; i <= 9; i++) add(scene, new THREE.BoxGeometry(0.008, 0.005, 9), mat(P.woodDark), i * 0.32, 0.002, 1.5, false);
+add(scene, rbox(9, 4, 0.2, 0.01), mat(P.wall, {rough: 0.9}), 0.5, 2, -0.6);
+add(scene, rbox(9, 0.18, 0.06, 0.01), mat(P.wall2), 0.5, 0.09, -0.48);
+add(scene, rbox(0.2, 4, 9, 0.01), mat(P.wall2, {rough: 0.9}), -2.4, 2, 1.5);
+const winMat = mat(P.sky, {emissive: P.sky, ei: 1.6});
+add(scene, new THREE.BoxGeometry(0.02, 1.3, 1.1), winMat, -2.29, 1.7, 1.2, false);
+for (const [y, z, h, d] of [[1.7, 0.63, 1.42, 0.06], [1.7, 1.77, 1.42, 0.06], [2.38, 1.2, 0.06, 1.2], [1.02, 1.2, 0.08, 1.3], [1.7, 1.2, 1.3, 0.04], [1.7, 1.2, 0.04, 1.1]])
+  add(scene, rbox(0.08, h, d, 0.01), mat(0xf0e6d6), -2.27, y, z);
+// family photo + lamp on the dresser
+add(scene, rbox(0.32, 0.4, 0.03, 0.01), mat(0x3a2414), 0.95, 1.95, -0.48);
+const famTex = canvasTex(260, 340, g => { g.fillStyle = '#b9a27c'; g.fillRect(0, 0, 260, 340);
+  g.fillStyle = '#6b5236'; for (const [x, y, r] of [[90, 150, 34], [170, 160, 30], [130, 230, 22]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillRect(x - r, y + r - 4, 2 * r, 140); } });
+add(scene, new THREE.PlaneGeometry(0.26, 0.34), mat(0xffffff, {map: famTex}), 0.95, 1.95, -0.462);
+const lampShade = add(scene, cyl(0.1, 0.17, 0.2, 32, true), mat(0xf4dcae, {emissive: 0xffc070, ei: 0.7, side: THREE.DoubleSide}), 0.5, 1.6, -0.15);
+add(scene, cyl(0.015, 0.015, 0.3, 12), mat(P.brass, {metal: 0.8, rough: 0.3}), 0.5, 1.35, -0.15);
+add(scene, cyl(0.08, 0.09, 0.03, 24), mat(P.brass, {metal: 0.8, rough: 0.3}), 0.5, 1.215, -0.15);
+// rug, armchair, floor lamp (father's corner)
+add(scene, cyl(1.0, 1.0, 0.01, 48), mat(0x7a2f2a, {rough: 1, sheen: 0.8}), 1.6, 0.006, 0.95).scale.z = 0.7;
+const chair = group(scene, 1.75, 0, 0.5); chair.rotation.y = -0.6;
+const velvet = mat(0x8a2e2a, {rough: 0.9, sheen: 1});
+add(chair, rbox(0.75, 0.22, 0.7, 0.08), velvet, 0, 0.36, 0.02);
+add(chair, rbox(0.75, 0.75, 0.18, 0.08), velvet, 0, 0.8, -0.28);
+for (const s of [-1, 1]) add(chair, rbox(0.15, 0.32, 0.72, 0.07), velvet, s * 0.38, 0.55, 0.02);
+for (const [x, z] of [[-0.3, -0.28], [0.3, -0.28], [-0.3, 0.3], [0.3, 0.3]]) add(chair, cyl(0.03, 0.02, 0.25, 12), mat(P.woodDark), x, 0.12, z);
+add(scene, cyl(0.012, 0.012, 1.5, 12), mat(P.brass, {metal: 0.8, rough: 0.3}), 2.45, 0.75, 0.0);
+add(scene, cyl(0.13, 0.14, 0.03, 24), mat(P.brass, {metal: 0.8, rough: 0.3}), 2.45, 0.015, 0.0);
+add(scene, cyl(0.13, 0.22, 0.26, 32, true), mat(0xf4dcae, {emissive: 0xffc070, ei: 0.6, side: THREE.DoubleSide}), 2.45, 1.52, 0.0);
+// coat stand with dad's coat
+const stand = group(scene, -1.6, 0, -0.2);
+add(stand, cyl(0.025, 0.03, 1.85, 16), mat(P.woodDark, {coat: 0.5}), 0, 0.92, 0);
+add(stand, cyl(0.2, 0.24, 0.04, 24), mat(P.woodDark), 0, 0.02, 0);
+const coat = group(stand, 0, 0, 0.1);
+const coatM = mat(0x3a3f4a, {rough: 0.85, sheen: 0.6});
+add(coat, rbox(0.5, 0.14, 0.22, 0.06), coatM, 0, 1.6, 0);
+add(coat, cyl(0.2, 0.27, 0.85, 40), coatM, 0, 1.12, 0).scale.z = 0.6;
+add(coat, rbox(0.12, 0.13, 0.03, 0.02), mat(0x2f343e, {rough: 0.9}), 0.12, 0.95, 0.15);
+add(coat, rbox(0.12, 0.13, 0.03, 0.02), mat(0x2f343e, {rough: 0.9}), -0.12, 0.95, 0.15);
+const POCKET = () => coat.localToWorld(v3(0.12, 1.0, 0.16));
+
+// ------------------------------------------------------------------ dresser
+const DW = 1.3, DH = 1.2, DD = 0.65, FRONT = DD / 2, TY = 0.95;
+add(scene, rbox(DW, DH, DD, 0.03), mat(P.wood, {rough: 0.42, coat: 0.6}), 0, DH / 2, 0);
+add(scene, rbox(DW + 0.08, 0.05, DD + 0.08, 0.02), mat(P.woodDark, {rough: 0.35, coat: 0.7}), 0, DH + 0.025, 0);
+for (const x of [-DW / 2 + 0.07, DW / 2 - 0.07]) add(scene, rbox(0.08, 0.08, 0.08, 0.02), mat(P.woodDark), x, 0, FRONT - 0.05);
+for (const y of [0.25, 0.6]) {
+  add(scene, rbox(DW - 0.1, 0.3, 0.03, 0.012), mat(P.wood, {rough: 0.4, coat: 0.6}), 0, y, FRONT + 0.012);
+  for (const x of [-0.33, 0.33]) add(scene, rbox(0.14, 0.03, 0.04, 0.012), mat(P.brass, {metal: 0.9, rough: 0.3}), x, y, FRONT + 0.04);
+}
+const drawer = group(scene);
+add(drawer, rbox(DW - 0.1, 0.3, 0.03, 0.012), mat(P.wood, {rough: 0.4, coat: 0.6}), 0, TY, FRONT + 0.012);
+const innerM = mat(P.inner, {rough: 0.8});
+add(drawer, new THREE.BoxGeometry(DW - 0.16, 0.015, DD - 0.06), innerM, 0, TY - 0.12, FRONT - (DD - 0.06) / 2);
+for (const x of [-(DW - 0.17) / 2, (DW - 0.17) / 2]) add(drawer, new THREE.BoxGeometry(0.015, 0.22, DD - 0.06), innerM, x, TY - 0.02, FRONT - (DD - 0.06) / 2);
+add(drawer, new THREE.BoxGeometry(DW - 0.16, 0.22, 0.015), innerM, 0, TY - 0.02, FRONT - DD + 0.04);
+add(drawer, rbox(0.07, 0.1, 0.012, 0.004), mat(P.brass, {metal: 0.9, rough: 0.25}), 0, TY, FRONT + 0.03);
+for (const x of [-0.36, 0.36]) add(drawer, rbox(0.12, 0.03, 0.04, 0.012), mat(P.brass, {metal: 0.9, rough: 0.3}), x, TY, FRONT + 0.04);
+const keyM = mat(0xe6b84a, {metal: 0.95, rough: 0.22});
+function makeKey(parent) {
+  const k = group(parent);
+  add(k, cyl(0.006, 0.006, 0.07, 12).rotateX(Math.PI / 2), keyM, 0, 0, 0.035);
+  add(k, new THREE.TorusGeometry(0.022, 0.007, 12, 28), keyM, 0, 0, 0.085);
+  add(k, rbox(0.012, 0.02, 0.006, 0.002), keyM, 0, -0.012, 0.012);
+  return k;
+}
+const key = makeKey(drawer); key.position.set(0, TY, FRONT + 0.036);
+// drawings stack
+const papers = [];
+for (let i = 0; i < 7; i++) {
+  const g = group(drawer, (i % 3 - 1) * 0.03, TY - 0.11 + i * 0.006, FRONT - 0.33 + (i % 2) * 0.02);
+  g.rotation.set(-Math.PI / 2, 0, (i * 0.37 % 0.5) - 0.25);
+  add(g, new THREE.PlaneGeometry(0.4, 0.3), mat(0xbcb3a0, {map: drawingTex(i === 6 ? 0 : (i + 2) % 4, i + 1), rough: 0.95, side: THREE.DoubleSide}));
+  papers.push(g);
+}
+papers[6].rotation.z = 0.08;
+const glow = new THREE.PointLight(0xffc070, 0, 1.4, 1.5); drawer.add(glow);
+// the folded page at the very bottom
+const folded = group(drawer, 0.05, TY - 0.105, FRONT - 0.3);
+const pageM = mat(0xc4bcaa, {rough: 0.9, side: THREE.DoubleSide});
+add(folded, new THREE.PlaneGeometry(0.15, 0.2), pageM, -0.075, 0, 0).rotation.set(-Math.PI / 2, 0.12, 0);
+add(folded, new THREE.PlaneGeometry(0.15, 0.2), pageM, 0.072, 0.012, 0).rotation.set(-Math.PI / 2, -0.15, 0);
+const foldGlow = new THREE.PointLight(0xffd090, 0, 0.8, 1.5); folded.add(foldGlow); foldGlow.position.y = 0.2;
+
+// date backs + held drawing
+const backTex = (date, seed = 1) => canvasTex(400, 300, g => {
+  g.fillStyle = '#f3ecd8'; g.fillRect(0, 0, 400, 300);
+  g.globalAlpha = 0.18; g.fillStyle = '#8a7a5a'; for (let i = 0; i < 400; i++) g.fillRect((i * 97 + seed * 31) % 400, (i * 53) % 300, 2, 2); g.globalAlpha = 1;
+  g.font = '64px Caveat'; g.fillStyle = '#1f3f8f'; g.fillText(date, 40, 90);
+});
+const held = sheet(scene, 0.4, 0.3, drawingTex(3, 42), backTex('Sept 14, 1994'), 0xc8c0ac);
+const floorBacks = [];
+for (const [i, [x, z, r, d]] of [[-1.15, 0.75, 0.3, 'Jan 2, 1995'], [-0.95, 1.35, -0.4, 'Apr 21, 1995'], [0.05, 1.45, 0.25, 'Nov 7, 1996'],
+  [-1.45, 1.1, -0.1, 'Feb 5, 1995'], [0.35, 1.05, 0.6, 'May 30, 1995']].entries()) {
+  const g = group(scene, x, 0.004 + i * 0.001, z);
+  const m = add(g, new THREE.PlaneGeometry(0.4, 0.3), mat(0xffffff, {map: backTex(d, i + 3), rough: 0.9}), 0, 0, 0);
+  m.rotation.set(-Math.PI / 2, 0, r); floorBacks.push(g);
+}
+// note cards
+const NOTE = [{date: 'March 3, 1995', lines: ['She smiled', 'at me today.'], size: 92}, {date: 'June 19, 1996', lines: ['Her eyes lit up when she', 'showed me her report card.'], size: 70}];
+const noteTex = NOTE.map(() => canvasTex(640, 448, () => {}));
+function drawNote(i, prog, heart) {
+  redraw(noteTex[i], g => {
+    g.fillStyle = '#fbf6e8'; g.fillRect(0, 0, 640, 448);
+    g.strokeStyle = '#9cc0e6'; g.lineWidth = 2; for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(20, 150 + k * 70); g.lineTo(620, 150 + k * 70); g.stroke(); }
+    g.font = '50px Caveat'; g.fillStyle = '#6a6a72'; g.fillText(NOTE[i].date, 36, 80);
+    writeOn(g, NOTE[i].lines, 320, 225, NOTE[i].size, prog, '#1f3f8f', 1.0);
+    if (heart > 0) { g.globalAlpha = heart; g.fillStyle = '#d23a4a'; g.beginPath(); g.arc(560, 330, 18, 0, 7); g.arc(586, 330, 18, 0, 7);
+      g.moveTo(544, 338); g.lineTo(573, 372); g.lineTo(602, 338); g.fill(); g.globalAlpha = 1; }
+  });
+}
+const cards = [[-1.15, 0.95, 0.12], [-0.95, 1.5, -0.1]].map(([x, z, r], i) => {
+  const g = group(scene, x, 0.012, z);
+  add(g, new THREE.PlaneGeometry(0.5, 0.35), mat(0xffffff, {map: noteTex[i], rough: 0.9}), 0, 0, 0).rotation.set(-Math.PI / 2, 0, r);
+  return g;
+});
+// the letter (two halves hinged at the fold), lined paper with dad's writing
+const letterTex = canvasTex(600, 840, () => {});
+const LETTER = ['I never told her', 'I loved her.', 'Maybe she\'ll', 'find this.'];
+function drawLetter(prog, sign, wet) {
+  redraw(letterTex, g => {
+    g.fillStyle = '#f7f2e4'; g.fillRect(0, 0, 600, 840);
+    g.strokeStyle = '#a8c4e0'; g.lineWidth = 2; for (let k = 0; k < 11; k++) { g.beginPath(); g.moveTo(30, 120 + k * 64); g.lineTo(570, 120 + k * 64); g.stroke(); }
+    g.strokeStyle = '#d8d0bc'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 420); g.lineTo(600, 422); g.stroke();
+    g.save(); g.translate(300, 0); g.rotate(-0.02); g.translate(-300, 0);
+    writeOn(g, LETTER, 300, 230, 86, prog, '#1f3f8f', 1.25);
+    if (sign > 0) { g.globalAlpha = sign; g.font = '70px Caveat'; g.fillStyle = '#1f3f8f'; g.fillText('— Dad', 340, 700); g.globalAlpha = 1; }
+    g.restore();
+    if (wet > 0) { g.globalAlpha = 0.25 * wet; g.fillStyle = '#4a6fa0'; g.beginPath(); g.ellipse(170, 640, 34 * wet, 30 * wet, 0.3, 0, 7); g.fill(); g.globalAlpha = 1; }
+  });
+}
+const letter = group(scene);
+const half = (v0) => { const geo = new THREE.PlaneGeometry(0.3, 0.21); const uv = geo.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setY(i, v0 + uv.getY(i) * 0.5); return geo; };
+const letterBot = add(letter, half(0), mat(0xffffff, {map: letterTex, rough: 0.9, side: THREE.DoubleSide}), 0, -0.105, 0);
+const hinge = group(letter);
+const letterTop = add(hinge, half(0.5), mat(0xffffff, {map: letterTex, rough: 0.9, side: THREE.DoubleSide}), 0, 0.105, 0);
+const drop = add(scene, sph(0.007, 16, 12), mat(0xcfe8ff, {rough: 0.02, coat: 1, transparent: true, opacity: 0.8}), 0, 0, 0);
+// pinned drawing for the end
+const pinned = group(scene, -0.35, 1.8, -0.488);
+add(pinned, new THREE.PlaneGeometry(0.5, 0.375), mat(0xd8d0bc, {map: drawingTex(0, 99), rough: 0.9}), 0, 0, 0);
+add(pinned, sph(0.012, 16, 12), mat(0xd23a4a, {coat: 1}), 0, 0.16, 0.01);
+// imagination props
+const imag = group(scene);
+const money = group(imag, -0.24, 1.55, 0.25);
+for (let i = 0; i < 4; i++) { add(money, rbox(0.17, 0.035, 0.08, 0.005), mat(0x6fa36a, {rough: 0.7}), 0, i * 0.037, 0);
+  add(money, rbox(0.03, 0.037, 0.082, 0.004), mat(0xf0ead8), 0, i * 0.037, 0); }
+const env = group(imag, 0, 1.8, 0.25);
+add(env, rbox(0.22, 0.15, 0.012, 0.004), mat(0xefe4c8, {rough: 0.8}));
+add(env, cyl(0.025, 0.025, 0.01, 24).rotateX(Math.PI / 2), mat(0xb0222a, {coat: 1}), 0, 0.0, 0.01);
+const flap = add(env, new THREE.CircleGeometry(0.11, 3), mat(0xe6d9b8, {side: THREE.DoubleSide}), 0, 0.03, 0.007); flap.rotation.z = -Math.PI / 2; flap.scale.y = 0.95;
+const life = group(imag, 0.24, 1.55, 0.25);
+add(life, rbox(0.2, 0.25, 0.02, 0.006), mat(0x8a6a3a, {metal: 0.4, rough: 0.4}));
+const lifeTex = canvasTex(200, 250, g => { g.fillStyle = '#e8dcc0'; g.fillRect(0, 0, 200, 250); g.fillStyle = '#5a4a3a';
+  for (const [x, y, r] of [[60, 100, 22], [130, 95, 24], [98, 150, 16]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillRect(x - r, y + r - 3, 2 * r, 120); }
+  g.fillStyle = '#c8202a'; g.font = 'bold 120px Arial'; g.fillText('?', 70, 120); });
+add(life, new THREE.PlaneGeometry(0.16, 0.21), mat(0xffffff, {map: lifeTex}), 0, 0, 0.011);
+const imagSpot = new THREE.SpotLight(0xffe2b0, 0, 6, 0.55, 0.7, 1.2); imagSpot.position.set(0.2, 3.0, 1.8); imagSpot.target.position.set(0, 1.4, 0.2);
+scene.add(imagSpot, imagSpot.target);
+
+// ------------------------------------------------------------------ people
+const her = makePerson(scene, {pose: 'kneel', hairStyle: 'bob', top: 0xc98a3a});
+const HX = -0.5, HZ = 0.98, HROT = Math.atan2(0 - HX, FRONT + 0.05 - HZ);
+const herS = makePerson(scene, {pose: 'stand', hairStyle: 'bob', top: 0xc98a3a, blinkOff: 1.1});
+herS.root.position.set(-1.12, 0, 0.42); herS.root.rotation.y = Math.atan2(-1.6 + 1.12, -0.1 - 0.42);
+const DAD = {hairStyle: 'man', hair: 0x3a2a20, moustache: 0x3a2a20, top: 0x5a6a48, bottom: 0x4a4a52, collar: 0xe8e2d4, browW: 0.013, eye: 0x3a2a1a, nose: 1.2};
+const dad = makePerson(scene, Object.assign({pose: 'stand', s: 1.02}, DAD));
+dad.root.position.set(-0.9, 0, 0.92); dad.root.rotation.y = 0.95;
+const chain = add(dad.root, new THREE.TorusGeometry(0.11, 0.004, 8, 48), mat(0xd9b04a, {metal: 0.9, rough: 0.25}), 0, 1.44, 0.03);
+chain.rotation.x = Math.PI / 2 - 0.5; chain.scale.set(1, 1.5, 1);
+const dadKey = makeKey(dad.root); dadKey.position.set(0, 1.3, 0.17); dadKey.rotation.set(-Math.PI / 2 - 0.2, 0, 0); dadKey.scale.setScalar(2.0);
+const dadSit = makePerson(scene, Object.assign({pose: 'sit', glasses: true, blinkOff: 0.7}, DAD));
+dadSit.root.position.copy(chair.position).add(v3(-0.05, 0, 0.0)); dadSit.root.rotation.y = -0.6;
+const paperTex = canvasTex(512, 380, g => { g.fillStyle = '#e9e4d6'; g.fillRect(0, 0, 512, 380);
+  g.fillStyle = '#222'; g.font = 'bold 52px Georgia'; g.fillText('THE DAILY NEWS', 40, 62);
+  g.fillRect(30, 78, 452, 4); g.font = 'bold 26px Georgia'; g.fillText('Town council meets again', 40, 120);
+  g.fillStyle = '#555'; for (let c = 0; c < 3; c++) for (let l = 0; l < 14; l++) g.fillRect(36 + c * 152, 140 + l * 16, 136 - (l % 4) * 9, 7);
+  g.fillStyle = '#8a8a8a'; g.fillRect(340, 130, 140, 90); });
+const news = group(scene);
+add(news, new THREE.PlaneGeometry(0.62, 0.46), mat(0xffffff, {map: paperTex, rough: 0.95, side: THREE.DoubleSide}));
+const girl = makePerson(scene, {s: 0.6, headScale: 1.3, hairStyle: 'pigtails', hair: 0x7a3b12, top: 0xf0a8c0, dress: 0xd23a7a,
+  bottom: 0xf2c2a0, shoes: 0xb02a3a, eyeScale: 1.15, blinkOff: 2.0});
+const offer = sheet(scene, 0.3, 0.225, drawingTex(3, 7), backTex('', 9));
+
+// ------------------------------------------------------------------ lights
+const amb = new THREE.HemisphereLight(0xffe8d0, 0x3a2418, 0.45); scene.add(amb);
+const keyL = new THREE.SpotLight(0xffc68a, 14, 9, 0.8, 0.6, 1.2);
+keyL.position.set(1.6, 2.7, 2.4); keyL.target.position.set(-0.1, 0.9, 0.5);
+keyL.castShadow = true; keyL.shadow.mapSize.set(2048, 2048); keyL.shadow.bias = -0.0004; keyL.shadow.radius = 6;
+scene.add(keyL, keyL.target);
+const winL = new THREE.DirectionalLight(0x9ab8ff, 1.1); winL.position.set(-3, 2.4, 1.6); winL.target.position.set(0, 0.8, 0.4); scene.add(winL, winL.target);
+const rim = new THREE.SpotLight(0xffe0b0, 9, 7, 0.7, 0.8, 1.4); rim.position.set(-1.2, 2.3, 2.8); rim.target.position.set(-0.45, 1.2, 0.9); scene.add(rim, rim.target);
+const lampL = new THREE.PointLight(0xffb060, 2.2, 3, 1.6); lampL.position.set(0.5, 1.6, -0.1); scene.add(lampL);
+const floorLampL = new THREE.PointLight(0xffb060, 2.0, 3.5, 1.5); floorLampL.position.set(2.45, 1.45, 0.05); scene.add(floorLampL);
+const faceGlow = new THREE.PointLight(0xffc070, 0, 1.2, 1.6); scene.add(faceGlow);
+const keyGlint = new THREE.PointLight(0xffe0a0, 0, 0.5, 2); scene.add(keyGlint);
+const motes = dust(scene, 120);
+scene.fog = new THREE.Fog(0x1a110c, 4.5, 11);
+
+// ------------------------------------------------------------------ frame
+const S = id => SC[id].start, END = id => SC[id].start + SC[id].T;
+const inS = (t, id) => t >= S(id) && t < END(id);
+const T_TURN = cue('open', 'turned') + 0.05, T_OPEN = cue('open', 'out') - 0.05;
+const T_BACK = cue('dates', 'back'), T_FATHER = cue('bottom', 'father');
+const LET_W = SC.letter.words, LIDX = [0, 4, 7, 9];
+const L_START = LIDX.map(i => S('letter') + LET_W[i].t), L_END = [...L_START.slice(1), S('letter') + LET_W[LET_W.length - 1].e + 0.6];
+
+function shot(pos, tgt, fov, focusPt) {
+  cam.position.copy(pos); cam.up.set(0, 1, 0); cam.lookAt(tgt); cam.fov = fov; cam.updateProjectionMatrix();
+  bokeh.uniforms.focus.value = cam.position.distanceTo(focusPt || tgt);
+}
+
+window.renderAt = function (t) {
+  const id = TL.at(t).id, lt = t - S(id);
+  const flash = id === 'rule' || id === 'silent';
+  // defaults
+  for (const p of [her, herS, dad, dadSit, girl]) p.setVisible(false);
+  her.root.position.set(HX, 0, HZ); her.root.rotation.y = HROT;
+  her.head.visible = true; her.tear.visible = false;
+  held.visible = false; offer.visible = false; news.visible = false; letter.visible = false; drop.visible = false;
+  floorBacks.forEach(f => f.visible = false); cards.forEach(c => c.visible = false);
+  pinned.visible = id === 'outro'; imag.visible = id === 'expect';
+  papers.forEach(p => p.visible = true); folded.visible = false; foldGlow.intensity = 0;
+  key.visible = true; dadKey.visible = true; chain.visible = true;
+  glow.intensity = 0; faceGlow.intensity = 0; keyGlint.intensity = 0;
+  amb.intensity = 0.45; keyL.intensity = 14; winL.intensity = 1.1; rim.intensity = 9; lampL.intensity = 2.2; floorLampL.intensity = 2.0; imagSpot.intensity = 0;
+  lampShade.material.emissiveIntensity = 0.7;
+  grade.uniforms.sepia.value = flash ? 1 : 0;
+  grade.uniforms.cool.value = 0;
+  // drawer state
+  let open = 0;
+  if (t >= S('open')) open = id === 'open' ? R1(t, T_OPEN, 0.75) : 1;
+  if (id === 'rule' || id === 'silent') open = 0;
+  drawer.position.z = open * 0.42;
+  key.rotation.z = (t >= T_TURN || t >= END('open')) && !flash ? -Math.PI / 2 * R1(t, T_TURN, 0.28) : 0;
+  if (id === 'hook') key.visible = false;
+  if (t >= S('dates')) papers[6].visible = false;
+  // top drawing lift (open scene)
+  const top = papers[6];
+  const lift = id === 'open' ? R1(t, S('open') + 2.75 + 0.13, 0.9) : 0;
+  top.position.set(0.03 * -0, TY - 0.11 + 6 * 0.006 + lift * 0.2, FRONT - 0.33 + lift * 0.12);
+  top.rotation.x = -Math.PI / 2 + lift * 1.05;
+  scene.updateMatrixWorld(true);
+
+  let pos, tgt, fov = 38, fp = null;
+  if (id === 'hook') {
+    her.setVisible(true); her.restArms();
+    face(her, v3(0, 0.95, 0.4)); her.face({sad: 0.8, ly: -0.5}, t);
+    const k = E(lt / SC.hook.T);
+    keyGlint.position.set(0, TY, FRONT + 0.08); keyGlint.intensity = 0.25 + 0.2 * Math.sin(t * 3);
+    pos = lerpV(v3(1.7, 1.6, 3.4), v3(0.8, 1.3, 2.25), k); tgt = lerpV(v3(-0.3, 0.95, 0.6), v3(-0.2, 1.0, 0.55), k);
+    fp = v3(0, 0.95, 0.35);
+  } else if (id === 'rule') {
+    dad.setVisible(true); girl.setVisible(true);
+    girl.root.position.set(0.1, 0, 0.75);
+    const back_ = R1(lt, 1.5, 0.5);
+    girl.root.rotation.y = Math.PI + back_ * -2.0;
+    const kh = v3(0, TY + 0.02, FRONT + 0.06);
+    if (back_ < 0.5) girl.arm(1, lerpV(kh, girl.rest(1), back_ * 2), kh.clone().add(v3(0, 0, -0.3)));
+    else girl.arm(1, girl.rest(1));
+    girl.arm(0, girl.rest(-1));
+    face(girl, back_ > 0.3 ? dad.head.getWorldPosition(v3()) : kh);
+    girl.face({sad: back_, ly: back_ > 0.3 ? 0.5 : 0.3, lx: 0}, t);
+    // dad wags his finger
+    const wag = R1(lt, 0.45, 0.3) * (1 - R1(lt, 3.0, 0.4));
+    const shR = dad.shoulder(-1);
+    const toG = girl.head.getWorldPosition(v3()).sub(shR).normalize();
+    const wt = lerpV(dad.rest(-1), shR.clone().addScaledVector(toG, 0.55).add(v3(0, 0.08, 0)).add(v3(0.04 * Math.sin(lt * 16) * wag, 0, 0)), wag);
+    dad.arm(0, wt, wt.clone().add(v3(0, 0.3, 0)));
+    dad.arm(1, dad.rest(1));
+    face(dad, lt < 3.2 ? girl.head.getWorldPosition(v3()) : cam.position.clone());
+    dad.face({stern: 1, talk: wag > 0.5 && lt < 2.6 ? 0.6 : 0}, t);
+    if (lt < 3.2) {
+      const k = E(lt / 3.2);
+      pos = lerpV(v3(0.1, 1.4, 4.9), v3(0.0, 1.35, 4.4), k); tgt = v3(-0.4, 1.05, 0.8); fov = 40; fp = v3(-0.4, 1.2, 0.8);
+    } else {
+      const kp = dadKey.getWorldPosition(v3());
+      const k = E((lt - 3.2) / (SC.rule.T - 3.2));
+      const f = dad.fwd(), right = v3(-f.z, 0, f.x);
+      pos = kp.clone().addScaledVector(f, 1.45 - 0.3 * k).addScaledVector(right, 0.15).add(v3(0, 0.1, 0));
+      tgt = kp.clone().add(v3(0, 0.22, 0)); fov = 34; fp = kp;
+      keyGlint.position.copy(kp).addScaledVector(f, 0.1); keyGlint.intensity = 0.6 * R1(lt, 4.2, 0.4);
+    }
+  } else if (id === 'silent') {
+    dadSit.setVisible(true); girl.setVisible(true); news.visible = true;
+    const np = dadSit.local(0, 1.25, 0.45);
+    news.position.copy(np); news.rotation.set(0, dadSit.root.rotation.y, 0); news.rotateX(-0.12);
+    news.position.y += 0.008 * Math.sin(t * 1.3);
+    scene.updateMatrixWorld(true);
+    dadSit.arm(0, news.localToWorld(v3(0.29, -0.05, 0.02)), news.localToWorld(v3(0.29, 0.3, 0)));
+    dadSit.arm(1, news.localToWorld(v3(-0.29, -0.05, 0.02)), news.localToWorld(v3(-0.29, 0.3, 0)));
+    face(dadSit, news.position); dadSit.face({ly: -0.3}, t);
+    const walk = R1(lt, 0.0, 1.5);
+    const gp = lerpV(v3(0.55, 0, 2.0), v3(1.22, 0, 1.28), walk);
+    girl.root.position.copy(gp);
+    const toDad = dadSit.root.position.clone().sub(gp);
+    girl.root.rotation.y = Math.atan2(toDad.x, toDad.z);
+    girl.walk(lt * 9, walk < 1 ? 0.45 : 0);
+    const hug = cue('silent', 'hugged');
+    const down = R1(t, hug, 0.6);
+    offer.visible = true;
+    const op = girl.local(0, 1.05, 0.32).lerp(girl.local(0.12, 0.45, 0.18), down);
+    offer.position.copy(op); offer.rotation.set(0, girl.root.rotation.y + Math.PI, 0); offer.rotateX(0.15 + down * 1.2);
+    scene.updateMatrixWorld(true);
+    girl.arm(0, offer.localToWorld(v3(0.14, -0.03, 0)), offer.localToWorld(v3(0.14, 0.2, 0)));
+    girl.arm(1, down > 0.5 ? girl.rest(1) : offer.localToWorld(v3(-0.14, -0.03, 0)), offer.localToWorld(v3(-0.14, 0.2, 0)));
+    face(girl, down > 0.3 ? girl.local(0, 0.75, 1.2) : news.position);
+    girl.face({sad: down, smile: down > 0.1 ? 0 : 0.8, ly: 0.3}, t);
+    if (lt < 3.4) {
+      const k = E(lt / 3.4);
+      pos = lerpV(v3(3.1, 1.3, 2.85), v3(2.85, 1.25, 2.55), k); tgt = v3(1.5, 0.85, 0.95); fov = 40; fp = v3(1.4, 0.9, 1.1);
+    } else {
+      const hp = girl.head.getWorldPosition(v3());
+      const f = girl.fwd(), right = v3(-f.z, 0, f.x);
+      const k = E((lt - 3.4) / (SC.silent.T - 3.4));
+      const gf = girl.fwd(), perp = v3(gf.z, 0, -gf.x);
+      pos = hp.clone().addScaledVector(gf, 0.45 - 0.05 * k).addScaledVector(perp, 0.38).add(v3(0, -0.05, 0));
+      tgt = hp.clone().add(v3(0, -0.04, 0)); fov = 44; fp = hp;
+    }
+  } else if (id === 'key') {
+    herS.setVisible(true);
+    const pk = POCKET();
+    const kt = cue('key', 'key');
+    const reach = R1(t, kt - 1.1, 0.6), pull = R1(t, kt - 0.15, 0.7);
+    const up = pk.clone().add(v3(0.05, 0.25, 0.3));
+    const ht = lerpV(lerpV(herS.rest(1), pk.clone().add(v3(0, 0.03, 0.04)), reach), up, pull);
+    herS.arm(1, ht, ht.clone().add(v3(0, 0.3, -0.2)));
+    herS.arm(0, herS.rest(-1));
+    face(herS, pull > 0.4 ? up : pk); herS.face({sad: 0.6, ly: -0.3}, t);
+    // key on its chain
+    dadKey.visible = false; chain.visible = false;
+    const sw = 0.25 * Math.sin((t - kt) * 5) * Math.exp(-Math.max(t - kt, 0) * 0.8) * pull;
+    const kp = pull > 0 ? ht.clone().add(v3(Math.sin(sw) * 0.12, -0.13, 0)) : pk.clone().add(v3(0, -0.02, 0));
+    keyFree.visible = true; keyFree.position.copy(kp); keyFree.rotation.set(-Math.PI / 2 + 0.2, sw, 0);
+    for (let i = 0; i < links.length; i++) { const a = (i + 1) / (links.length + 1);
+      const top_ = pull > 0 ? ht.clone().add(v3(0, -0.02, 0)) : pk.clone().add(v3(0.03, 0.05, 0.02));
+      links[i].position.copy(lerpV(top_, kp.clone().add(v3(0, 0.03, 0)), a)); links[i].visible = true; }
+    keyGlint.position.copy(kp).add(v3(0.1, 0.05, 0.25)); keyGlint.intensity = 0.12 * pull;
+    const k = E(lt / SC.key.T);
+    pos = lerpV(v3(-1.62, 1.22, 0.95), v3(-1.58, 1.18, 0.78), k); tgt = pk.clone().add(v3(0.02, 0.14, 0.1));
+    fov = 40; fp = pull > 0.3 ? kp : pk;
+  } else if (id === 'expect') {
+    her.setVisible(true); her.restArms(); face(her, v3(0, 1.6, 0.3)); her.face({ly: 0.6, sad: 0.3}, t);
+    amb.intensity = 0.08; keyL.intensity = 2; winL.intensity = 0.2; rim.intensity = 2; lampL.intensity = 0; floorLampL.intensity = 0;
+    lampShade.material.emissiveIntensity = 0.05; imagSpot.intensity = 18;
+    grade.uniforms.cool.value = 0.5;
+    for (const [g, w] of [[money, 'money'], [env, 'secret'], [life, 'life']]) {
+      const ct = cue('expect', w); const p = back(t, ct - 0.05, 0.4);
+      g.scale.setScalar(Math.max(p, 0.0001)); g.visible = p > 0.001;
+      g.rotation.y = 0.35 * Math.sin(t * 1.4 + g.position.x * 4); g.position.y = (g === env ? 1.8 : 1.55) + 0.02 * Math.sin(t * 2 + g.position.x * 5);
+    }
+    const k = E(lt / SC.expect.T);
+    pos = lerpV(v3(0.15, 1.55, 3.0), v3(0.08, 1.5, 2.6), k); tgt = v3(0, 1.45, 0.3); fov = 38; fp = v3(0, 1.6, 0.25);
+  } else if (id === 'open') {
+    her.setVisible(true);
+    const keyW = key.getWorldPosition(v3()).add(v3(0, 0, 0.1));
+    let rt = keyW.clone();
+    if (lt > 2.35 + 0.13) { const pw = top.localToWorld(v3(0.16, 0, 0.01)); rt = lerpV(keyW, pw.add(v3(0, 0.03, 0.02)), R1(lt, 2.48, 0.4)); }
+    her.arm(0, rt, rt.clone().add(v3(0.2, -0.05, -0.6)));
+    const lt2 = lerpV(her.local(0.22, 0.62, 0.24), top.localToWorld(v3(-0.16, 0, 0.01)).add(v3(0, 0.03, 0.02)), R1(lt, 2.73, 0.5));
+    her.arm(1, lt2, lt2.clone().add(v3(0.3, -0.05, -0.6)));
+    const look = R1(lt, 1.83, 0.6);
+    her.head.rotation.set(0.18 + look * 0.22, -0.05 + 0.05 * Math.sin(t * 0.8), 0.04 * Math.sin(t * 0.6) + R1(lt, 4.13, 0.8) * 0.08);
+    her.face({sad: R1(lt, 3.5, 0.6), ly: -0.6 - look * 0.8}, t);
+    glow.position.set(0, TY + 0.32, FRONT - 0.2); glow.intensity = 0.1 * R1(t, T_OPEN + 0.2, 0.8);
+    faceGlow.position.copy(her.local(0, 1.05, 0.45)); faceGlow.intensity = 0.1 * R1(lt, 2.35, 1.0);
+    const B = 1.58, C = 4.1;
+    if (lt < B) { const k = E(lt / B);
+      pos = lerpV(v3(1.55, 1.32, 1.15), v3(1.3, 1.26, 1.08), k); tgt = lerpV(v3(-0.18, 0.98, 0.7), v3(-0.2, 1.02, 0.72), k); fov = 38; fp = v3(-0.3, 1.1, 0.8);
+    } else if (lt < C) { const k = E((lt - B) / (C - B));
+      pos = lerpV(v3(0.28, 1.95, 1.12), v3(0.12, 1.72, 0.92), k); tgt = lerpV(v3(0, 0.92, 0.42), v3(-0.02, 0.95, 0.5), k); fov = 40; fp = v3(0, 0.9 + lift * 0.1, 0.5);
+    } else { const k = E((lt - C) / (SC.open.T - C)); const pc = top.localToWorld(v3(0, 0, 0));
+      pos = lerpV(v3(-0.3, 1.78, 1.62), v3(-0.24, 1.66, 1.45), k); tgt = lerpV(pc.clone().add(v3(-0.05, 0.05, 0)), pc, k); fov = 34; fp = pc; }
+  } else if (id === 'dates') {
+    her.setVisible(true); held.visible = true;
+    her.root.position.set(HX - 0.1, 0, HZ + 0.4); scene.updateMatrixWorld(true);
+    const hp = her.local(0, 1.0, 0.42);
+    held.position.copy(hp);
+    const toC = v3(0.03, 1.66, 1.87).sub(hp);
+    held.rotation.set(0, Math.atan2(toC.x, toC.z) + Math.PI * R1(t, T_BACK, 0.6), 0);
+    held.rotateX(-0.35);
+    scene.updateMatrixWorld(true);
+    her.arm(0, held.localToWorld(v3(0.19, -0.04, 0)), held.localToWorld(v3(0.19, 0.3, 0)));
+    her.arm(1, held.localToWorld(v3(-0.19, -0.04, 0)), held.localToWorld(v3(-0.19, 0.3, 0)));
+    face(her, hp); her.face({ly: -0.8, sad: 0.4}, t);
+    floorBacks.forEach((f, i) => { const p = back(t, T_BACK + 0.9 + i * 0.25, 0.35); f.visible = p > 0.001; f.scale.setScalar(Math.max(p, 0.001)); });
+    glow.position.set(0, TY + 0.32, FRONT - 0.2); glow.intensity = 0.08;
+    const B = T_BACK - S('dates') + 0.85;
+    if (lt < B) { const k = E(lt / B);
+      pos = lerpV(v3(0.05, 1.72, 1.95), v3(0.0, 1.6, 1.8), k); tgt = hp; fov = 36; fp = hp;
+    } else { const k = E((lt - B) / (SC.dates.T - B));
+      pos = lerpV(v3(-0.25, 2.3, 2.55), v3(-0.35, 2.6, 2.75), k); tgt = v3(-0.5, 0.35, 1.0); fov = 42; fp = v3(-0.5, 0.4, 1.0); }
+  } else if (id === 'notes') {
+    her.setVisible(true); her.restArms(); face(her, v3(-1.0, 0, 1.2)); her.face({ly: -0.8, sad: 0.6}, t);
+    floorBacks.forEach(f => { f.visible = true; f.scale.setScalar(1); });
+    cards.forEach(c => c.visible = true);
+    const p1 = TL.part('notes', 1), p2 = TL.part('notes', 2);
+    drawNote(0, Math.min(Math.max((t - p1 + 0.2) / 1.0, 0), 2), R1(t, p1 + 1.6, 0.3));
+    drawNote(1, Math.min(Math.max((t - p2 + 0.2) / 1.2, 0), 2), 0);
+    glow.position.set(0, TY + 0.32, FRONT - 0.2); glow.intensity = 0.08;
+    const c1 = cards[0].position, c2 = cards[1].position;
+    const pan = R1(t, p2 - 0.7, 0.8);
+    const cc = lerpV(c1, c2, pan);
+    if (t < p1 - 0.6) { const k = E(lt / (p1 - 0.6 - S('notes')));
+      pos = lerpV(v3(-0.4, 1.9, 2.4), cc.clone().add(v3(0.05, 1.3, 0.55)), k); tgt = lerpV(v3(-0.8, 0.2, 1.1), cc, k); }
+    else { pos = cc.clone().add(v3(0.05, 1.12, 0.45)).add(v3(0, -0.04 * R1(t, p1, 3), 0)); tgt = cc.clone(); }
+    fov = 38; fp = cc;
+  } else if (id === 'bottom') {
+    her.setVisible(true);
+    papers.forEach(p => p.visible = false); folded.visible = true;
+    const reach = R1(t, T_FATHER - 0.9, 0.9), lift_ = R1(t, T_FATHER + 0.1, 1.0);
+    folded.position.y = TY - 0.105 + lift_ * 0.18; folded.rotation.x = lift_ * 0.6;
+    foldGlow.intensity = 0.05 + 0.02 * Math.sin(t * 2.4);
+    scene.updateMatrixWorld(true);
+    const fw = folded.getWorldPosition(v3());
+    her.arm(0, lerpV(her.rest(-1).add(v3(0.1, 0.3, -0.1)), fw.clone().add(v3(0.03, 0.03, 0.03)), reach), fw.clone().add(v3(0, -0.2, -0.3)));
+    her.arm(1, her.rest(1));
+    face(her, fw); her.face({ly: -1, sad: 0.5}, t);
+    glow.position.set(0, TY + 0.3, FRONT - 0.2); glow.intensity = 0.04;
+    const k = E(lt / SC.bottom.T);
+    pos = lerpV(v3(0.15, 2.0, 1.15), v3(0.08, 1.62, 0.95), k); tgt = lerpV(v3(0, 0.86, 0.48), fw, 0.5); fov = 40; fp = fw;
+  } else if (id === 'letter') {
+    her.setVisible(true); her.head.visible = false; letter.visible = true;
+    her.root.position.set(HX - 0.1, 0, HZ + 0.45); scene.updateMatrixWorld(true);
+    const lp = her.local(0.0, 1.13, 0.48);
+    letter.position.copy(lp); letter.rotation.set(0, HROT + Math.PI, 0); letter.rotateX(0.3);
+    letter.position.y += 0.004 * Math.sin(t * 7);
+    hinge.rotation.x = -Math.PI * 0.95 * (1 - R1(lt, 0.0, 0.7));
+    letterTop.position.set(0, 0.105, 0); hinge.position.set(0, 0, 0);
+    scene.updateMatrixWorld(true);
+    let prog = 0;
+    for (let i = 0; i < 4; i++) if (t >= L_START[i]) prog = i + Math.min((t - L_START[i]) / Math.max(L_END[i] - L_START[i], 0.3), 1);
+    const td = cue('letter', 'find') + 0.9;
+    drawLetter(prog, R1(t, L_END[3] - 0.3, 0.6), R1(t, td + 0.25, 0.3));
+    if (t > td - 0.3 && t < td + 0.25) { drop.visible = true;
+      const a = letter.localToWorld(v3(-0.07, -0.075, 0)); drop.position.copy(a).add(v3(0, 0.3 * (1 - R1(t, td - 0.3, 0.55)), 0)); }
+    her.arm(0, letter.localToWorld(v3(0.155, -0.12, 0)), letter.localToWorld(v3(0.155, 0.2, 0)));
+    her.arm(1, letter.localToWorld(v3(-0.155, -0.12, 0)), letter.localToWorld(v3(-0.155, 0.2, 0)));
+    const eye = her.head.getWorldPosition(v3()).add(v3(0, 0.05, 0)).addScaledVector(her.fwd(), -0.12);
+    shot(eye, letter.position, 52, letter.position);
+    pos = null;
+    faceGlow.position.copy(lp).add(v3(0, 0.3, 0.2)); faceGlow.intensity = 0.15;
+  } else if (id === 'found') {
+    her.setVisible(true);
+    her.root.position.set(-0.35, 0, 1.2); her.root.rotation.y = 0.3;
+    scene.updateMatrixWorld(true);
+    letter.visible = true; hinge.rotation.x = -Math.PI * 0.95;
+    const cp = her.local(0, 0.93, 0.2);
+    letter.position.copy(cp); letter.rotation.set(0, 0.3, 0); letter.rotateX(-0.25); letter.scale.setScalar(0.8);
+    scene.updateMatrixWorld(true);
+    her.arm(0, her.local(-0.06, 0.95, 0.22), her.local(0.2, 0.95, 0.1));
+    her.arm(1, her.local(0.06, 0.88, 0.22), her.local(-0.2, 0.9, 0.1));
+    const lv = cue('found', 'love');
+    const sm = R1(t, lv - 0.1, 0.4);
+    her.head.rotation.set(0.05, 0, 0.12 * Math.sin(t * 0.7) + 0.08);
+    her.face({close: 1 - sm * 0.55, sad: 0.9 - sm * 0.6, smile: sm, ly: -0.2}, t);
+    her.tear.visible = true; const kk = ((lt * 0.45) % 1); her.tear.position.set(-0.075, -0.035 - kk * 0.1, 0.2 * 0.92 - kk * 0.02);
+    faceGlow.position.copy(her.local(0, 1.4, 0.6)); faceGlow.intensity = 0.3;
+    const hp = her.head.getWorldPosition(v3());
+    const k = E(lt / SC.found.T);
+    pos = hp.clone().add(lerpV(v3(0.5, 0.0, 1.55), v3(0.38, -0.02, 1.15), k)); tgt = hp.clone().add(v3(0, -0.22, 0)); fov = 34; fp = hp;
+  } else if (id === 'outro') {
+    const k = E(lt / SC.outro.T);
+    pos = lerpV(v3(-0.32, 1.8, 0.45), v3(0.3, 1.5, 2.6), k); tgt = lerpV(v3(-0.35, 1.8, -0.48), v3(0.05, 1.35, -0.3), k); fov = 38;
+    fp = v3(-0.35, 1.8, -0.48);
+    grade.uniforms.fade.value = 0;
+  }
+  if (id !== 'letter') letter.scale.setScalar(id === 'found' ? 0.8 : 1);
+  if (id !== 'key') { keyFree.visible = false; links.forEach(l => l.visible = false); }
+  // dips to black around the flashback
+  const fd = (a) => Math.max(0, 1 - Math.abs(t - a) / 0.14);
+  grade.uniforms.fade.value = Math.max(fd(S('rule')), fd(S('key')), R1(t, 63.55, 0.45), 1 - R1(t, 0, 0.2));
+  if (pos) shot(pos, tgt, fov, fp || tgt);
+  motes.userData.update(t, [-1.6, 0.4, -0.2, 1.8, 2.3, 2.0]);
+  grade.uniforms.t.value = t;
+  composer.render();
+};
+// loose key + chain for the coat-pocket scene
+const keyFree = makeKey(scene); keyFree.scale.setScalar(1.3); keyFree.visible = false;
+const links = []; for (let i = 0; i < 9; i++) { const l = add(scene, sph(0.006, 10, 8), mat(0xd9b04a, {metal: 0.9, rough: 0.25}), 0, 0, 0); l.visible = false; links.push(l); }
+window.ready = true;
+</script></body></html>

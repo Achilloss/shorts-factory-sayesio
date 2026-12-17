@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Episode 2 in Pixar-style 3D: "The Old Man Who Ordered Two Coffees". window.renderAt(t), t in seconds (0..61.5).
+import {THREE, setup, mat, add, rbox, sph, cyl, cap, group, v3, E, R1, back, lerpV, canvasTex, redraw,
+  makePerson, face, dust, timeline, fonts} from './lib.js';
+
+await fonts();
+const TL = await timeline('ep2_timeline.json');
+const SC = TL.SC, cue = TL.cue;
+const {scene, cam, composer, bokeh, grade} = setup();
+scene.background = new THREE.Color(0x1b130e);
+
+// ------------------------------------------------------------------ café
+const tileTex = canvasTex(256, 256, g => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
+  g.fillStyle = (x + y) % 2 ? '#c9b89a' : '#5b4636'; g.fillRect(x * 64, y * 64, 64, 64); } });
+tileTex.wrapS = tileTex.wrapT = THREE.RepeatWrapping; tileTex.repeat.set(9, 9);
+add(scene, rbox(10, 0.2, 10, 0.01), mat(0xffffff, {map: tileTex, rough: 0.35, coat: 0.4}), 0.5, -0.1, 2.5);
+const WALL = mat(0xe8d6b8, {rough: 0.9}), WAIN = mat(0x4a6a5a, {rough: 0.7, coat: 0.3});
+// back wall with a big window (x -0.3..1.9, y 0.9..2.4)
+add(scene, rbox(4.5, 4, 0.2, 0.01), WALL, -2.55, 2, -0.6);
+add(scene, rbox(3.0, 4, 0.2, 0.01), WALL, 3.4, 2, -0.6);
+add(scene, rbox(2.2, 1.6, 0.2, 0.01), WALL, 0.8, 3.2, -0.6);
+add(scene, rbox(2.2, 0.9, 0.2, 0.01), WAIN, 0.8, 0.45, -0.6);
+add(scene, rbox(10, 0.9, 0.04, 0.01), WAIN, 0.5, 0.45, -0.48);
+add(scene, rbox(10, 0.05, 0.08, 0.01), mat(0x2f4a3e), 0.5, 0.92, -0.47);
+const FR = mat(0x2f2620, {rough: 0.4, coat: 0.5});
+for (const [x, y, w, h] of [[0.8, 0.92, 2.3, 0.08], [0.8, 2.4, 2.3, 0.08], [-0.32, 1.66, 0.08, 1.55], [1.92, 1.66, 0.08, 1.55], [0.8, 1.66, 0.05, 1.5], [0.8, 1.85, 2.2, 0.04]])
+  add(scene, rbox(w, h, 0.1, 0.01), FR, x, y, -0.5);
+add(scene, rbox(2.3, 0.04, 0.22, 0.01), FR, 0.8, 0.95, -0.42);
+// outside: sky + street buildings
+const skyTex = canvasTex(64, 256, g => {});
+function paintSky(rain) { redraw(skyTex, g => { const gr = g.createLinearGradient(0, 0, 0, 256);
+  if (rain) { gr.addColorStop(0, '#5d6874'); gr.addColorStop(1, '#8b939b'); } else { gr.addColorStop(0, '#f6c98a'); gr.addColorStop(1, '#fde7c4'); }
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 256); }); }
+paintSky(false);
+const skyM = mat(0xffffff, {map: skyTex, emissive: 0xffffff, ei: 0.0}); skyM.emissiveMap = skyTex; skyM.emissiveIntensity = 1.2;
+add(scene, new THREE.PlaneGeometry(14, 8), skyM, 0.8, 2.5, -4.5, false);
+const bldM = [mat(0x8a6a58), mat(0x6f7a84), mat(0x9a8468)];
+for (const [i, [x, h, z]] of [[-1.6, 3.2, -3.2], [-0.4, 2.4, -2.8], [0.9, 3.6, -3.4], [2.2, 2.7, -2.9], [3.3, 3.3, -3.3]].entries()) {
+  add(scene, new THREE.BoxGeometry(1.2, h, 0.6), bldM[i % 3], x, h / 2 - 0.2, z, false);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) add(scene, new THREE.PlaneGeometry(0.22, 0.3), mat(0xffe2a8, {emissive: 0xffd080, ei: 0.5}), x - 0.25 + c * 0.5, 0.7 + r * 0.7, z + 0.31, false);
+}
+// rain on the glass
+const rainTex = canvasTex(256, 512, g => { g.clearRect(0, 0, 256, 512); g.strokeStyle = 'rgba(220,235,255,0.55)'; g.lineWidth = 1.5;
+  for (let i = 0; i < 220; i++) { const x = Math.random() * 256, y = Math.random() * 512, l = 10 + Math.random() * 40; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 2, y + l); g.stroke(); }
+  g.fillStyle = 'rgba(220,235,255,0.5)'; for (let i = 0; i < 160; i++) { g.beginPath(); g.arc(Math.random() * 256, Math.random() * 512, 1 + Math.random() * 2.5, 0, 7); g.fill(); } });
+rainTex.wrapS = rainTex.wrapT = THREE.RepeatWrapping; rainTex.repeat.set(2, 1.4);
+const rainM = new THREE.MeshBasicMaterial({map: rainTex, transparent: true, depthWrite: false});
+const rainGlass = add(scene, new THREE.PlaneGeometry(2.2, 1.5), rainM, 0.8, 1.66, -0.47, false);
+// right wall with the door (z 0.55..1.55)
+add(scene, rbox(0.2, 4, 1.15, 0.01), WALL, 3.7, 2, -0.03);
+add(scene, rbox(0.2, 4, 3.5, 0.01), WALL, 3.7, 2, 3.3);
+add(scene, rbox(0.2, 1.85, 1.0, 0.01), WALL, 3.7, 3.08, 1.05);
+const doorOut = add(scene, new THREE.PlaneGeometry(1.0, 2.15), mat(0xffffff, {emissive: 0xffe7c0, ei: 1.0}), 3.85, 1.07, 1.05, false);
+doorOut.rotation.y = -Math.PI / 2;
+const doorPivot = group(scene, 3.62, 0, 0.55);
+const doorLeaf = add(doorPivot, rbox(0.06, 2.1, 0.98, 0.02), mat(0x5a3a26, {rough: 0.4, coat: 0.6}), 0, 1.05, 0.49);
+add(doorPivot, new THREE.PlaneGeometry(0.6, 0.8), mat(0xbfd6e8, {transparent: true, opacity: 0.5, rough: 0.05}), -0.035, 1.45, 0.49).rotation.y = -Math.PI / 2;
+add(doorPivot, sph(0.035, 16, 12), mat(0xd9a441, {metal: 0.9, rough: 0.25}), -0.07, 1.0, 0.88);
+const bell = group(scene, 3.52, 2.2, 1.0);
+add(bell, cyl(0.004, 0.004, 0.12, 8), mat(0x2a2a2a), 0, -0.06, 0);
+add(bell, new THREE.SphereGeometry(0.06, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), mat(0xd9a441, {metal: 0.9, rough: 0.2, side: THREE.DoubleSide}), 0, -0.13, 0);
+// clock
+const clockTex = canvasTex(256, 256, () => {});
+function drawClock(sec) { redraw(clockTex, g => {
+  g.fillStyle = '#f6f0e2'; g.beginPath(); g.arc(128, 128, 124, 0, 7); g.fill();
+  g.strokeStyle = '#2a2420'; g.lineWidth = 8; g.stroke();
+  g.fillStyle = '#2a2420'; g.font = 'bold 30px Georgia'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (let h = 1; h <= 12; h++) { const a = h / 12 * Math.PI * 2; g.fillText(String(h), 128 + 92 * Math.sin(a), 128 - 92 * Math.cos(a)); }
+  const hand = (a, l, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + l * Math.sin(a), 128 - l * Math.cos(a)); g.stroke(); };
+  hand((3 + 10 / 60) / 12 * Math.PI * 2, 55, 9, '#2a2420'); hand(10 / 60 * Math.PI * 2, 85, 6, '#2a2420'); hand(sec / 60 * Math.PI * 2, 92, 2.5, '#c0302a');
+  g.fillStyle = '#c0302a'; g.beginPath(); g.arc(128, 128, 7, 0, 7); g.fill(); }); }
+drawClock(0);
+const clock = group(scene, -0.95, 2.3, -0.48);
+add(clock, cyl(0.24, 0.24, 0.05, 48).rotateX(Math.PI / 2), mat(0x3a2a20, {coat: 0.6}), 0, 0, 0);
+add(clock, new THREE.CircleGeometry(0.21, 48), mat(0xffffff, {map: clockTex, rough: 0.4}), 0, 0, 0.027);
+// counter + espresso machine
+add(scene, rbox(1.6, 1.0, 0.55, 0.02), mat(0x6a4630, {rough: 0.5, coat: 0.5}), -1.75, 0.5, 1.15);
+add(scene, rbox(1.7, 0.05, 0.65, 0.015), mat(0x2a2220, {rough: 0.2, coat: 1}), -1.75, 1.02, 1.15);
+const espresso = group(scene, -2.15, 1.05, 1.1);
+add(espresso, rbox(0.45, 0.4, 0.35, 0.04), mat(0xc9c9cc, {metal: 0.9, rough: 0.2}), 0, 0.2, 0);
+add(espresso, rbox(0.47, 0.05, 0.37, 0.02), mat(0x8a2a22, {coat: 1}), 0, 0.42, 0);
+for (let i = 0; i < 3; i++) add(scene, cyl(0.04, 0.035, 0.07, 20), mat(0xf4f0e8, {coat: 0.8}), -1.45 + i * 0.1, 1.08, 1.25);
+// tables and chairs
+const WOOD = mat(0x6b4128, {rough: 0.4, coat: 0.6}), IRON = mat(0x2a2624, {metal: 0.6, rough: 0.4});
+function table(x, z) { const g = group(scene, x, 0, z);
+  add(g, cyl(0.38, 0.38, 0.04, 48), WOOD, 0, 0.74, 0); add(g, cyl(0.03, 0.03, 0.72, 12), IRON, 0, 0.36, 0); add(g, cyl(0.22, 0.25, 0.03, 32), IRON, 0, 0.015, 0); return g; }
+function chairAt(x, z, rot) { const g = group(scene, x, 0, z); g.rotation.y = rot;
+  add(g, rbox(0.42, 0.05, 0.42, 0.02), WOOD, 0, 0.46, 0);
+  add(g, rbox(0.42, 0.5, 0.04, 0.02), WOOD, 0, 0.75, -0.2);
+  for (const [a, b] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) add(g, cyl(0.015, 0.015, 0.46, 10), IRON, a, 0.23, b);
+  return g; }
+const TBL = v3(0.8, 0, 0.12);
+table(TBL.x, TBL.z);
+chairAt(0.22, 0.2, Math.PI / 2); chairAt(1.38, 0.06, -Math.PI / 2);
+table(-0.4, 2.3); chairAt(-0.95, 2.35, Math.PI / 2); chairAt(0.15, 2.25, -Math.PI / 2);
+table(2.4, 2.4); chairAt(1.85, 2.45, Math.PI / 2);
+add(scene, cyl(0.05, 0.04, 0.12, 20), mat(0x6aa36a), -0.05, 1.03, -0.42).visible = true;   // little plant pot
+add(scene, sph(0.08, 16, 12), mat(0x4f8a4a, {rough: 0.8}), -0.05, 1.14, -0.42);
+// pendant lamps
+for (const x of [0.8, -0.4, 2.4]) { add(scene, cyl(0.004, 0.004, 1.3, 6), mat(0x111111), x, 3.05, x === 0.8 ? 0.2 : 2.35);
+  add(scene, cyl(0.06, 0.2, 0.16, 32, true), mat(0x2f4a3e, {side: THREE.DoubleSide, coat: 0.5}), x, 2.35, x === 0.8 ? 0.2 : 2.35);
+  add(scene, sph(0.05, 16, 12), mat(0xfff2d0, {emissive: 0xffd89a, ei: 2}), x, 2.3, x === 0.8 ? 0.2 : 2.35); }
+
+// ------------------------------------------------------------------ cups, steam, photo, money
+const steamTex = canvasTex(64, 64, g => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+function cup(x, y, z) {
+  const g = group(scene, x, y, z);
+  add(g, cyl(0.075, 0.075, 0.008, 32), mat(0xf6f2ea, {coat: 0.8}), 0, 0.004, 0);
+  add(g, cyl(0.045, 0.036, 0.075, 32, true), mat(0xf6f2ea, {coat: 0.9, side: THREE.DoubleSide}), 0, 0.045, 0);
+  add(g, cyl(0.036, 0.036, 0.004, 24), mat(0xf6f2ea), 0, 0.01, 0);
+  add(g, cyl(0.042, 0.042, 0.002, 32), mat(0x3a1f12, {rough: 0.2, coat: 1}), 0, 0.07, 0);
+  add(g, new THREE.TorusGeometry(0.02, 0.006, 8, 20), mat(0xf6f2ea, {coat: 0.9}), 0.052, 0.048, 0);
+  const st = [];
+  for (let i = 0; i < 6; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: steamTex, transparent: true, depthWrite: false, opacity: 0}));
+    sp.scale.setScalar(0.06); g.add(sp); st.push(sp); }
+  g.userData.steam = (t, amt) => st.forEach((sp, i) => { const k = ((t * 0.45 + i / st.length) % 1);
+    sp.position.set(0.012 * Math.sin(t * 2 + i * 2) + k * 0.01, 0.09 + k * 0.22, 0.01 * Math.cos(t * 1.7 + i));
+    sp.scale.setScalar(0.04 + k * 0.08); sp.material.opacity = amt * 0.3 * Math.sin(Math.PI * k); });
+  return g;
+}
+const cupA = cup(0.55, 0.76, 0.2), cupB = cup(1.04, 0.76, 0.1);
+const cupC = cup(0.62, 0.76, 0.02), cupD = cup(0.98, 0.76, 0.24);   // the daughter's / the barista's pair
+const cupHeld = cup(0, 0, 0);
+const note = add(scene, rbox(0.12, 0.004, 0.06, 0.002), mat(0x7fa66a, {rough: 0.8}), 0.6, 0.762, 0.34);
+const photoTex = canvasTex(300, 220, g => { g.fillStyle = '#d6c09a'; g.fillRect(0, 0, 300, 220);
+  g.fillStyle = '#efe2c4'; g.fillRect(10, 10, 280, 200);
+  const gr = g.createLinearGradient(0, 0, 0, 200); gr.addColorStop(0, '#b09068'); gr.addColorStop(1, '#7a5c3c'); g.fillStyle = gr; g.fillRect(20, 20, 260, 150);
+  g.fillStyle = '#4a3624'; g.fillRect(110, 120, 80, 10); g.fillRect(146, 128, 8, 40);
+  for (const [x, hair] of [[80, 0], [220, 1]]) { g.beginPath(); g.arc(x, 85, 18, 0, 7); g.fill(); g.fillRect(x - 22, 100, 44, 70);
+    if (hair) { g.fillRect(x - 20, 80, 40, 40); } }
+  g.fillStyle = '#efe2c4'; g.fillRect(120, 108, 14, 12); g.fillRect(166, 108, 14, 12);
+  g.fillStyle = '#5a4630'; g.font = 'italic 26px Georgia'; g.fillText('1971', 225, 200); });
+const photo = group(scene);
+add(photo, new THREE.PlaneGeometry(0.26, 0.19), mat(0xe8dcc4, {map: photoTex, rough: 0.8, side: THREE.DoubleSide}));
+
+// ------------------------------------------------------------------ people
+const OLD = {hairStyle: 'bald', hair: 0xc8c4bc, moustache: 0xd0ccc4, brow: 0xd0ccc4, browW: 0.012, glasses: true, top: 0x9a7f5e,
+  bottom: 0x4a4a52, skin: 0xeab896, eye: 0x4a6a8a, collar: 0xe8e2d4, nose: 1.25};
+const oldWalk = makePerson(scene, Object.assign({pose: 'stand', coatLong: true, flatcap: 0x5a4a3a}, OLD));
+const oldSit = makePerson(scene, Object.assign({pose: 'sit', blinkOff: 0.6}, OLD));
+oldSit.root.position.set(0.22, 0, 0.2); oldSit.root.rotation.y = Math.PI / 2;
+const barista = makePerson(scene, {pose: 'stand', hairStyle: 'bob', hair: 0x2a1a14, top: 0xf0ebe0, apron: 0x2f5a4a, bottom: 0x2a2a30, blinkOff: 1.4, skin: 0xe9b48e});
+const DAU = {hairStyle: 'long', hair: 0x5a3420, top: 0xc8a04a, bottom: 0x3a3a48, eye: 0x4a6a8a, blinkOff: 2.2, skin: 0xf0c4a4};
+const dauStand = makePerson(scene, Object.assign({pose: 'stand', coatLong: true}, DAU));
+const dauSit = makePerson(scene, Object.assign({pose: 'sit'}, DAU));
+dauSit.root.position.set(0.22, 0, 0.2); dauSit.root.rotation.y = Math.PI / 2;
+// the mother, as a warm translucent memory, in the chair across
+const mom = makePerson(scene, {pose: 'sit', hairStyle: 'long', hair: 0x6a3a22, top: 0xd87a7a, bottom: 0x4a4a68, blinkOff: 0.9});
+mom.root.position.set(1.38, 0, 0.06); mom.root.rotation.y = -Math.PI / 2;
+const ghostMats = [];
+for (const p of mom.parts) p.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.5;
+  o.material.emissive = new THREE.Color(0xffd8a8); o.material.emissiveIntensity = 0.35; o.material.depthWrite = false; o.castShadow = false; ghostMats.push(o.material); } });
+const youngDad = makePerson(scene, {pose: 'sit', hairStyle: 'man', hair: 0x4a3020, top: 0x5a6a8a, bottom: 0x3a3a48, blinkOff: 0.3});
+youngDad.root.position.set(0.22, 0, 0.2); youngDad.root.rotation.y = Math.PI / 2;
+for (const p of youngDad.parts) p.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.5;
+  o.material.emissive = new THREE.Color(0xffd8a8); o.material.emissiveIntensity = 0.35; o.material.depthWrite = false; o.castShadow = false; ghostMats.push(o.material); } });
+const people = [oldWalk, oldSit, barista, dauStand, dauSit, mom, youngDad];
+
+// ------------------------------------------------------------------ lights
+const amb = new THREE.HemisphereLight(0xffeedd, 0x3a2a20, 0.55); scene.add(amb);
+const sun = new THREE.DirectionalLight(0xffd6a0, 2.2); sun.position.set(0.2, 3.2, -3.5); sun.target.position.set(0.8, 0.6, 1.0);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -3; sun.shadow.camera.right = 3; sun.shadow.camera.top = 3; sun.shadow.camera.bottom = -3; sun.shadow.bias = -0.0005;
+scene.add(sun, sun.target);
+const keyL = new THREE.SpotLight(0xffc68a, 12, 9, 0.8, 0.6, 1.2); keyL.position.set(1.8, 2.8, 2.8); keyL.target.position.set(0.6, 0.9, 0.3);
+keyL.castShadow = true; keyL.shadow.mapSize.set(2048, 2048); keyL.shadow.bias = -0.0004; keyL.shadow.radius = 6; scene.add(keyL, keyL.target);
+const pend = new THREE.PointLight(0xffc880, 1.6, 3, 1.5); pend.position.set(0.8, 2.2, 0.2); scene.add(pend);
+const fill = new THREE.PointLight(0xffd0a0, 1.2, 5, 1.5); fill.position.set(-1.2, 2.2, 2.0); scene.add(fill);
+const doorL = new THREE.PointLight(0xffd8b0, 0, 4, 1.5); doorL.position.set(2.9, 2.2, 1.5); scene.add(doorL);
+const ghostL = new THREE.PointLight(0xffd8a8, 0, 2, 1.5); ghostL.position.set(1.3, 1.3, 0.4); scene.add(ghostL);
+const motes = dust(scene, 110);
+scene.fog = new THREE.Fog(0x2a1d16, 6, 14);
+
+// ------------------------------------------------------------------ frame
+const S = id => SC[id].start, END = id => SC[id].start + SC[id].T;
+const RAINY = new Set(['empty', 'wait', 'door']);
+function shot(pos, tgt, fov, fp) { cam.position.copy(pos); cam.lookAt(tgt); cam.fov = fov; cam.updateProjectionMatrix();
+  bokeh.uniforms.focus.value = cam.position.distanceTo(fp || tgt); }
+let lastRain = null;
+function sitHands(P, cupG, sipK) {   // right hand on/at the cup, left hand on the table
+  const cw = cupG.localToWorld(v3(0.06, 0.05, 0));
+  const mouth = P.head.getWorldPosition(v3()).add(P.fwd().multiplyScalar(0.12)).add(v3(0, -0.12, 0));
+  const ht = lerpV(cw, mouth, sipK);
+  P.arm(0, ht, ht.clone().add(v3(0.2, 0, 0)));
+  P.arm(1, P.local(0.18, 0.82, 0.42), P.local(0.18, 0.8, 0.8));
+  return ht;
+}
+
+window.renderAt = function (t) {
+  const id = TL.at(t).id, lt = t - S(id);
+  people.forEach(p => p.setVisible(false));
+  for (const c of [cupA, cupB, cupC, cupD, cupHeld]) { c.visible = false; c.userData.steam(t, 0); }
+  note.visible = false; photo.visible = false;
+  const rain = RAINY.has(id);
+  if (rain !== lastRain) { paintSky(rain); lastRain = rain; }
+  rainGlass.visible = rain; rainTex.offset.y = -t * 0.35;
+  sun.intensity = rain ? 0.35 : 2.2; amb.intensity = rain ? 0.4 : 0.55; skyM.emissiveIntensity = rain ? 0.7 : 1.2;
+  grade.uniforms.cool.value = rain ? 0.55 : 0; grade.uniforms.sepia.value = id === 'ghost' ? 0.75 : 0;
+  doorL.intensity = id === 'door' ? 2.2 : (id === 'hook' ? 1.6 : 0); fill.intensity = rain ? 2.0 : 1.2; ghostL.intensity = 0; doorPivot.rotation.y = 0; bell.rotation.z = 0;
+  drawClock(Math.floor(t) % 60);
+  barista.root.position.set(-1.45, 0, 0.62); barista.root.rotation.y = 0.5;
+  let pos, tgt, fov = 40, fp = null;
+
+  if (id === 'hook') {
+    if (lt < 2.4) {
+      oldWalk.setVisible(true);
+      const op = R1(lt, 0.15, 0.6); doorPivot.rotation.y = -op * 1.3 * (1 - R1(lt, 1.5, 0.6));
+      bell.rotation.z = 0.3 * Math.sin(lt * 20) * Math.exp(-lt * 2) * op;
+      const k = R1(lt, 0.4, 2.0);
+      const p = lerpV(v3(3.45, 0, 1.05), v3(2.35, 0, 1.35), k);
+      oldWalk.root.position.copy(p); oldWalk.root.rotation.y = -Math.PI / 2 + 0.25;
+      oldWalk.walk(lt * 7, k > 0 && k < 1 ? 0.4 : 0);
+      oldWalk.arm(0, oldWalk.rest(-1).add(v3(0, 0, 0.06 * Math.sin(lt * 7)))); oldWalk.arm(1, oldWalk.rest(1).add(v3(0, 0, -0.06 * Math.sin(lt * 7))));
+      face(oldWalk, v3(0.8, 1.0, 0.1)); oldWalk.face({smile: 0.7}, t);
+      barista.setVisible(true); barista.restArms(); face(barista, p.clone().add(v3(0, 1.6, 0))); barista.face({smile: 0.7}, t);
+      pos = lerpV(v3(0.7, 1.5, 1.95), v3(0.95, 1.45, 1.85), E(lt / 2.4)); tgt = v3(3.0, 1.25, 1.15); fov = 44; fp = p.clone().add(v3(0, 1.5, 0));
+    } else if (lt < 3.95) {
+      oldSit.setVisible(true); cupA.visible = true; cupB.visible = true; cupA.userData.steam(t, 1); cupB.userData.steam(t, 1);
+      sitHands(oldSit, cupA, 0); face(oldSit, v3(1.35, 1.2, 0.1)); oldSit.face({smile: 0.8}, t);
+      const k = E((lt - 2.4) / 1.55);
+      pos = lerpV(v3(2.7, 1.65, 2.0), v3(2.4, 1.55, 1.7), k); tgt = v3(0.7, 0.95, 0.1); fov = 40; fp = v3(0.3, 1.2, 0.2);
+    } else {
+      const k = E((lt - 3.95) / (SC.hook.T - 3.95));
+      pos = lerpV(v3(-0.85, 2.15, 0.55), v3(-0.92, 2.25, 0.25), k); tgt = clock.position.clone(); fov = 40; fp = clock.position;
+    }
+  } else if (id === 'coffees') {
+    oldSit.setVisible(true); cupA.visible = true; cupB.visible = true;
+    const two = cue('coffees', 'two');
+    for (const c of [cupA, cupB]) { const p = back(t, two - 0.25, 0.35); c.scale.setScalar(Math.max(p, 0.001)); }
+    const drank = cue('coffees', 'drank'), other = cue('coffees', 'other');
+    const sip = R1(t, drank - 0.2, 0.45) * (1 - R1(t, drank + 0.75, 0.45));
+    cupA.userData.steam(t, 1); cupB.userData.steam(t, 1 - R1(t, other + 0.6, 1.4));
+    cupA.position.set(0.55, 0.76, 0.2);
+    if (sip > 0.02) { const m = oldSit.head.getWorldPosition(v3()).add(v3(0.12, -0.13, 0)); cupA.position.lerp(m, sip); }
+    scene.updateMatrixWorld(true);
+    sitHands(oldSit, cupA, 0);
+    face(oldSit, sip > 0.1 ? v3(0.9, 1.3, 0.2) : (t > other ? cupB.position.clone().add(v3(0, 0.2, 0)) : v3(1.35, 1.2, 0.1)));
+    oldSit.face({smile: 0.6, close: sip * 0.7, sad: t > other ? 0.3 : 0}, t);
+    if (t < other - 0.1) { const k = E(lt / (other - 0.1 - S('coffees')));
+      pos = lerpV(v3(2.35, 1.75, 1.05), v3(2.1, 1.6, 0.9), k); tgt = v3(0.7, 0.98, 0.12); fov = 46; fp = v3(0.3, 1.2, 0.2);
+    } else { const k = E((t - other + 0.1) / (END('coffees') - other + 0.1));
+      pos = lerpV(v3(1.35, 1.05, 0.75), v3(1.25, 0.98, 0.55), k); tgt = cupB.position.clone().add(v3(0, 0.08, 0)); fov = 36; fp = cupB.position; }
+  } else if (id === 'counter') {
+    oldSit.setVisible(true); barista.setVisible(true); cupA.visible = true; cupB.visible = true;
+    cupA.scale.setScalar(1); cupB.scale.setScalar(1); cupA.position.set(0.55, 0.76, 0.2);
+    cupA.userData.steam(t, 0.4); scene.updateMatrixWorld(true);
+    const talkA = cue('counter', "He'd") ?? (S('counter') + 1.7), tip = cue('counter', 'tip');
+    const talking = t > talkA - 0.1 && t < tip - 0.3 ? 1 : 0;
+    sitHands(oldSit, cupA, 0);
+    if (t > tip - 0.5) { const k = R1(t, tip - 0.5, 0.5); oldSit.arm(1, lerpV(oldSit.local(0.18, 0.82, 0.42), v3(0.62, 0.8, 0.33), k)); }
+    note.visible = t > tip;
+    face(oldSit, v3(1.38, 1.15, 0.06)); oldSit.face({smile: 0.6, talk: talking * 0.5, sad: 0.2}, t);
+    barista.restArms(); face(barista, oldSit.head.getWorldPosition(v3())); barista.face({sad: 0.3}, t);
+    if (t < talkA - 0.2) { const k = E(lt / (talkA - 0.2 - S('counter')));
+      pos = lerpV(v3(-2.3, 1.75, 1.7), v3(-2.1, 1.7, 1.55), k); tgt = v3(0.3, 1.05, 0.2); fov = 38; fp = v3(0.3, 1.2, 0.2);
+    } else { const k = E((t - talkA + 0.2) / (END('counter') - talkA + 0.2));
+      pos = lerpV(v3(1.7, 1.28, 0.95), v3(1.55, 1.25, 0.85), k); tgt = v3(0.32, 1.15, 0.2); fov = 40; fp = oldSit.head.getWorldPosition(v3()); }
+  } else if (id === 'empty') {
+    barista.setVisible(true); barista.restArms(); face(barista, v3(0.8, 0.9, 0.1)); barista.face({sad: 0.5}, t);
+    const ten = cue('empty', 'three');
+    if (t > ten - 0.2 && t < ten + 1.0) {
+      pos = v3(-0.92, 2.25, 0.3); tgt = clock.position.clone(); fov = 38; fp = clock.position;
+    } else { const k = E(lt / SC.empty.T);
+      pos = lerpV(v3(2.7, 1.65, 2.0), v3(2.3, 1.45, 1.5), k); tgt = v3(0.7, 1.0, 0.0); fov = 40; fp = v3(0.8, 0.8, 0.12); }
+  } else if (id === 'wait') {
+    barista.setVisible(true);
+    const made = cue('wait', 'made');
+    const k = R1(t, S('wait') + 0.1, made - S('wait') - 0.2);
+    const W0 = v3(-1.0, 0, 1.0), W1 = v3(-0.25, 0, -0.22), W2 = v3(0.8, 0, -0.27);
+    const bp = k < 0.5 ? lerpV(W0, W1, k * 2) : lerpV(W1, W2, k * 2 - 1);
+    barista.root.position.copy(bp); barista.root.rotation.y = k >= 1 ? 0.35 : (k < 0.5 ? Math.atan2(0.75, -1.22) : Math.PI / 2);
+    barista.walk(lt * 7, k > 0 && k < 1 ? 0.4 : 0);
+    const down = R1(t, made - 0.1, 0.4);
+    if (down < 1) { cupHeld.visible = true; const hp = barista.local(0, 1.05, 0.35).lerp(v3(0.8, 0.76, 0.12), down); cupHeld.position.copy(hp); cupHeld.userData.steam(t, 1); }
+    scene.updateMatrixWorld(true);
+    cupC.visible = down >= 1; cupD.visible = down >= 1; cupC.userData.steam(t, 1); cupD.userData.steam(t, 1);
+    const ch = cupHeld.visible ? cupHeld.localToWorld(v3(0.05, 0.04, 0)) : barista.rest(-1);
+    barista.arm(0, ch); barista.arm(1, cupHeld.visible ? cupHeld.localToWorld(v3(-0.05, 0.0, 0)) : barista.rest(1));
+    face(barista, down >= 1 ? v3(3.6, 1.6, 1.0) : v3(0.8, 0.8, 0.1)); barista.face({sad: 0.4}, t);
+    const kk = E(lt / SC.wait.T);
+    pos = lerpV(v3(2.75, 1.65, 2.15), v3(2.55, 1.6, 1.95), kk); tgt = v3(0.45, 1.1, 0.1); fov = 46; fp = bp.clone().add(v3(0, 1.4, 0));
+  } else if (id === 'door') {
+    cupC.visible = cupD.visible = true;
+    const bellT = cue('door', 'bell');
+    const op = R1(t, bellT - 0.15, 0.6);
+    doorPivot.rotation.y = -op * 1.3;
+    bell.rotation.z = 0.4 * Math.sin((t - bellT) * 22) * Math.exp(-Math.max(t - bellT, 0) * 2.5) * (t > bellT - 0.1 ? 1 : 0);
+    const wasnt = cue('door', 'young') ?? (S('door') + 4.3);
+    const enter = R1(t, bellT + 0.4, 2.2);
+    if (op > 0.2) {
+      dauStand.setVisible(true);
+      dauStand.root.position.copy(lerpV(v3(3.9, 0, 1.05), v3(2.75, 0, 1.15), enter)); dauStand.root.rotation.y = -Math.PI / 2 + 0.15;
+      dauStand.walk(t * 7, enter > 0 && enter < 1 ? 0.35 : 0); dauStand.restArms();
+      face(dauStand, v3(0.8, 1.0, 0.1)); dauStand.face({sad: 0.6, ly: 0.1}, t);
+    }
+    if (t < wasnt - 0.5) { const k = E(lt / (wasnt - 0.5 - S('door')));
+      pos = lerpV(v3(0.9, 1.55, 2.5), v3(1.1, 1.5, 2.35), k); tgt = v3(3.3, 1.3, 1.0); fov = 44; fp = v3(3.5, 1.2, 1.0);
+      if (t < bellT + 0.3 && t > bellT - 0.6) { tgt = lerpV(tgt, bell.position, 0.5); }
+    } else { const hp = dauStand.head.getWorldPosition(v3());
+      pos = hp.clone().add(v3(-1.6, -0.1, 0.75)); tgt = hp.clone().add(v3(0, -0.2, 0)); fov = 36; fp = hp; }
+  } else if (id === 'photo' || id === 'twist') {
+    dauSit.setVisible(true);
+    const talk = TL.talking(t, 'k');
+    if (id === 'photo') {
+      const ths = cue('photo', 'This');
+      photo.visible = true;
+      const pp = dauSit.local(0, 1.08, 0.4);
+      photo.position.copy(pp); photo.rotation.set(0, Math.PI / 2 + Math.PI, 0); photo.rotateY(Math.PI); photo.rotateX(-0.3);
+      scene.updateMatrixWorld(true);
+      dauSit.arm(0, photo.localToWorld(v3(0.12, -0.085, -0.01)), photo.localToWorld(v3(0.12, 0.3, -0.05)));
+      dauSit.arm(1, photo.localToWorld(v3(-0.12, -0.085, -0.01)), photo.localToWorld(v3(-0.12, 0.3, -0.05)));
+      face(dauSit, t < ths ? v3(2.2, 1.3, 1.6) : photo.position); dauSit.face({sad: 0.5, talk: talk * 0.6, smile: t > ths ? 0.0 : 0}, t);
+      if (t < ths - 0.2) { const k = E(lt / (ths - 0.2 - S('photo')));
+        pos = lerpV(v3(1.75, 1.3, 1.0), v3(1.55, 1.27, 0.88), k); tgt = v3(0.32, 1.15, 0.2); fov = 40; fp = dauSit.head.getWorldPosition(v3());
+      } else { const k = E((t - ths + 0.2) / (END('photo') - ths + 0.2));
+        pos = photo.position.clone().add(v3(0.62 - 0.12 * k, 0.14, 0.02)); tgt = photo.position; fov = 34; fp = photo.position; }
+    } else {
+      const so = cue('twist', 'So'), today = cue('twist', 'today');
+      photo.visible = true;
+      const ppos = v3(0.8, 0.86, 0.16);
+      photo.position.copy(ppos); photo.rotation.set(0, Math.PI / 2 + 0.2, 0); photo.rotateX(-0.25);
+      cupC.visible = cupD.visible = t > today - 0.2;
+      for (const c of [cupC, cupD]) { const p = back(t, today - 0.2, 0.35); c.scale.setScalar(Math.max(p, 0.001)); c.userData.steam(t, 1); }
+      dauSit.restArms(); dauSit.arm(0, dauSit.local(-0.15, 0.82, 0.45)); dauSit.arm(1, dauSit.local(0.15, 0.82, 0.45));
+      face(dauSit, t < so ? v3(2.2, 1.25, 1.6) : ppos); dauSit.face({sad: 1, talk: talk * 0.5, close: t < so ? 0.2 : 0.35}, t);
+      dauSit.tear.visible = t < so + 1.5; const kk = ((lt * 0.4) % 1); dauSit.tear.position.y = -0.035 - kk * 0.045;
+      if (t < so - 0.3) { const hp = dauSit.head.getWorldPosition(v3()); const k = E(lt / (so - 0.3 - S('twist')));
+        pos = hp.clone().add(lerpV(v3(1.25, -0.02, 1.0), v3(1.05, -0.04, 0.85), k)); tgt = hp.clone().add(v3(0, -0.04, 0)); fov = 34; fp = hp;
+      } else { const k = E((t - so + 0.3) / (END('twist') - so + 0.3));
+        pos = lerpV(v3(2.5, 1.6, 1.75), v3(2.2, 1.45, 1.4), k); tgt = v3(0.7, 0.95, 0.12); fov = 40; fp = v3(0.8, 0.85, 0.15); }
+    }
+  } else if (id === 'ghost') {
+    oldSit.setVisible(true); mom.setVisible(true); cupA.visible = cupB.visible = true; cupA.scale.setScalar(1); cupB.scale.setScalar(1);
+    cupA.position.set(0.55, 0.76, 0.2); cupA.userData.steam(t, 1); cupB.userData.steam(t, 1);
+    scene.updateMatrixWorld(true);
+    const a = R1(lt, 0.2, 1.2);
+    ghostMats.forEach(m => m.opacity = 0.5 * a); ghostL.intensity = 0.6 * a;
+    sitHands(oldSit, cupA, 0); face(oldSit, mom.head.getWorldPosition(v3())); oldSit.face({smile: 0.9, talk: lt > 2.5 ? 0.3 : 0}, t);
+    mom.arm(0, cupB.localToWorld(v3(0.06, 0.05, 0))); mom.arm(1, mom.local(0.18, 0.82, 0.42));
+    face(mom, oldSit.head.getWorldPosition(v3())); mom.face({smile: 0.9}, t);
+    const k = E(lt / SC.ghost.T);
+    pos = lerpV(v3(2.7, 1.65, 2.0), v3(2.35, 1.5, 1.6), k); tgt = v3(0.75, 1.0, 0.1); fov = 42; fp = v3(0.8, 1.1, 0.12);
+  } else if (id === 'end') {
+    barista.setVisible(true);
+    const pour = cue('end', 'pour');
+    const T = SC.end.T;
+    barista.root.position.set(0.8, 0, -0.27); barista.root.rotation.y = 0.35;
+    const down = R1(t, pour - 0.1, 0.5);
+    cupC.visible = cupD.visible = down > 0.01;
+    for (const c of [cupC, cupD]) { c.scale.setScalar(Math.max(back(t, pour - 0.1, 0.35), 0.001)); c.userData.steam(t, 1); }
+    photo.visible = true; photo.position.set(0.8, 0.86, 0.16); photo.rotation.set(0, Math.PI / 2 + 0.2, 0); photo.rotateX(-0.25);
+    scene.updateMatrixWorld(true);
+    barista.arm(0, lerpV(barista.local(-0.15, 1.0, 0.35), cupC.localToWorld(v3(0.05, 0.05, 0)), down * (1 - R1(t, pour + 1.0, 0.5))));
+    barista.arm(1, barista.rest(1));
+    face(barista, v3(0.8, 0.8, 0.1)); barista.face({smile: 0.8, sad: 0.2}, t);
+    // at the very end the two of them are back at their table, faint and warm
+    const g = R1(lt, T - 3.2, 1.6);
+    if (g > 0.01) { youngDad.setVisible(true); mom.setVisible(true); ghostMats.forEach(m => m.opacity = 0.42 * g); ghostL.intensity = 0.5 * g;
+      for (const P of [youngDad, mom]) { P.restArms(); P.arm(0, (P === mom ? cupD : cupC).localToWorld(v3(0.06, 0.05, 0))); P.face({smile: 0.9}, t); }
+      face(youngDad, mom.head.getWorldPosition(v3())); face(mom, youngDad.head.getWorldPosition(v3())); }
+    if (lt > T - 3.5) barista.setVisible(false);
+    const k = E(lt / T);
+    pos = lerpV(v3(2.6, 1.6, 1.75), v3(3.1, 1.9, 2.5), k); tgt = lerpV(v3(0.8, 1.0, 0.05), v3(0.75, 1.05, 0.05), k); fov = 42; fp = v3(0.8, 0.9, 0.12);
+  }
+  if (id !== 'coffees') { cupA.scale.setScalar(1); cupB.scale.setScalar(1); }
+  grade.uniforms.fade.value = Math.max(1 - R1(t, 0, 0.2), R1(t, 61.1, 0.4), Math.max(0, 1 - Math.abs(t - S('ghost')) / 0.14), Math.max(0, 1 - Math.abs(t - END('ghost')) / 0.14));
+  if (window.CAM) { pos = v3(...CAM[0]); tgt = v3(...CAM[1]); fov = CAM[2]; fp = tgt; }
+  shot(pos, tgt, fov, fp);
+  motes.userData.update(t, [-1.5, 0.4, -0.3, 2.8, 2.5, 2.5]);
+  grade.uniforms.t.value = t;
+  composer.render();
+};
+window.ready = true;
+</script></body></html>

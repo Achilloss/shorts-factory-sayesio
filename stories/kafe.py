@@ -366,7 +366,7 @@ def o_end(c, t, T, cue):
 SCENES = [
     dict(id="hook", parts=[("n", [("For two years, the same old man came into our café,", "İki yıl boyunca aynı yaşlı adam kafemize geldi,"),
                                   ("every day at exactly three ten.", "her gün tam 15:10'da.")], 0.25)],
-         draw=s_hook, overlay=o_hook, cam=(420, 1120, 1.15, 1.25), tail=0.3, sfx=["boom", "tick"]),
+         draw=s_hook, overlay=o_hook, cam=(420, 1120, 1.15, 1.25), tail=0.3, sfx=["tick"]),
     dict(id="coffees", parts=[("n", [("He always ordered two coffees.", "Hep iki kahve söylerdi."),
                                      ("He drank one. The other just sat there until it went cold.", "Birini içer, diğeri soğuyana kadar öylece dururdu.")], 0.2)],
          draw=s_coffees, cam=(780, 1080, 1.3, 1.45), tail=0.3, sfx=["clink@two", "clink@other"]),

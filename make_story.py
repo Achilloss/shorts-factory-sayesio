@@ -150,16 +150,15 @@ def music(total, quiet_spans, swell_t, prog=None):
     step = bar / 8
     t0, i = 0.15, 0
     rng = np.random.default_rng(5)
-    while t0 < total - 1.0:
+    # no closing chord or low bass hit near the end: the music simply thins out and fades (no gong-like ending)
+    while t0 < total - 4.5:
         root, tri = prog[i % 4]
-        if t0 > total - 2 * bar - 0.5:
-            root, tri = [(53, [53, 57, 60]), (48, [48, 52, 55])][min(int((t0 - (total - 2 * bar - 0.5)) // bar), 1)]
         quiet = any(a <= t0 < b for a, b in quiet_spans)
-        bass = piano_note(midi(root - 12), bar + 1.0, 0.32)
-        X._place(np.zeros((1, 2)), np.zeros(1), 0)
-        i0 = int(t0 * SR)
-        seg = out[i0:i0 + len(bass)]
-        seg += bass[:len(seg)]
+        if t0 < total - 2 * bar - 1.5:
+            bass = piano_note(midi(root - 12), bar + 1.0, 0.32)
+            i0 = int(t0 * SR)
+            seg = out[i0:i0 + len(bass)]
+            seg += bass[:len(seg)]
         pat = [tri[0], tri[1], tri[2], tri[1] + 12, tri[2] + 12, tri[1] + 12, tri[2], tri[1]]
         for k, nn in enumerate(pat):
             if quiet and k % 4:
