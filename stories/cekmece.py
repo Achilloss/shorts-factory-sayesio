@@ -7,7 +7,7 @@ from engine.stick import W, H, INK, BLUE_INK, RED, GOLD
 SLUG = "babamin_cekmecesi"
 TITLE = "Babamın Hiç Açmadığı Çekmece"
 NARR = dict(voice="tr-TR-EmelNeural", rate="+6%", pitch="+0Hz")
-DAD = dict(voice="tr-TR-AhmetNeural", rate="-10%", pitch="-6Hz", fx="memory")
+DAD = dict(voice="en-US-BrianMultilingualNeural", rate="-8%", pitch="-4Hz", fx="memory")
 TARGET = 64.0
 GROUND = 1330
 
