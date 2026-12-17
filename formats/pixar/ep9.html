@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Episode 9, "Grandpa's Letters". window.renderAt(t)
+import {THREE, setup, mat, add, rbox, sph, cyl, group, v3, E, R1, back, lerpV, canvasTex, makePerson, face, dust, timeline, fonts} from './lib.js';
+import {room, windowOn, table, chair, lamp, shelf, frameOnWall, envelope, mailbox, street, mug, WOOD, DARKWOOD} from './kit.js';
+
+await fonts();
+const TL = await timeline('ep9_timeline.json');
+const SC = TL.SC, cue = TL.cue;
+const {scene, cam, composer, bokeh, grade} = setup();
+const S = id => SC[id].start, END = id => SC[id].start + SC[id].T;
+const C = (id, w, d) => cue(id, w) ?? (S(id) + (d ?? 1));
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+// ------------------------------------------------------------------ outside (origin): snowy street, our mailbox
+const ST = street(scene, {zHouse: -3, x0: -9, x1: 9});
+const SNOW = mat(0xf4f6fa, {rough: 0.95});
+add(scene, rbox(30, 0.02, 3.4, 0.005), SNOW, 0, 0.03, -1.2);        // snow on the sidewalk, a path left clear
+add(scene, rbox(30, 0.02, 20, 0.005), SNOW, 0, -0.01, 12);
+add(scene, rbox(30, 0.03, 0.4, 0.01), SNOW, 0, 0.06, 0.65);
+const MB = mailbox(scene, 0.55, 0.35, Math.PI);
+const outL = new THREE.Group(); scene.add(outL);
+outL.add(new THREE.HemisphereLight(0xdde8ff, 0x9aa0b0, 1.0));
+const sunO = new THREE.DirectionalLight(0xffe2c0, 1.6); sunO.position.set(5, 4, 6); sunO.target.position.set(0, 0, 0); sunO.castShadow = true;
+sunO.shadow.mapSize.set(1024, 1024); for (const k of ['left', 'bottom']) sunO.shadow.camera[k] = -6; for (const k of ['right', 'top']) sunO.shadow.camera[k] = 6; outL.add(sunO, sunO.target);
+const sky = new THREE.MeshBasicMaterial({map: canvasTex(64, 256, c => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#9ab8d8'); g.addColorStop(1, '#f4e4d4'); c.fillStyle = g; c.fillRect(0, 0, 64, 256); }), side: THREE.BackSide});
+add(scene, new THREE.SphereGeometry(50, 24, 16), sky, 0, 0, 0, false);
+// snow on the roofs
+for (const h of ST.houses) add(h.g, rbox(h.w + 0.15, 0.12, 2.2, 0.04), SNOW, 0, 4.25 + (h.g.children[0].geometry.parameters.height - 4.2), -1);
+
+// ------------------------------------------------------------------ my kitchen (x 30)
+const KX = 30, K = group(scene, KX, 0, 0);
+room(K, {x0: -2.2, x1: 2.2, z0: -0.6, z1: 3.4, wall: 0xd8c8a8});
+const kwin = windowOn(K, -1.0, 1.6, 1.0, 1.1, -0.6); kwin.userData.setSky('#c8d8ea', '#f4f4f6', 0, (c, W, H) => { c.fillStyle = '#ffffff'; c.fillRect(0, H * 0.8, W, H * 0.2);
+  c.fillStyle = 'rgba(255,255,255,0.9)'; for (let i = 0; i < 60; i++) c.fillRect((i * 37) % W, (i * 71) % (H * 0.8), 2, 2); });
+const KT = table(K, 0.2, 0.7, {w: 1.1, d: 0.75});
+const kch = chair(K, 0.2, 1.3, Math.PI);
+lamp(K, 1.3, 0, 0.1, 1.55);
+shelf(K, 1.0, 1.85, -0.5, 1.0);
+mug(K, 0.65, 0.76, 0.5, 0xc8d8e8);
+const grandpaTex = canvasTex(200, 250, g => { g.fillStyle = '#e8dcc4'; g.fillRect(0, 0, 200, 250); g.fillStyle = '#d0a080'; g.beginPath(); g.arc(100, 105, 44, 0, 7); g.fill();
+  g.fillStyle = '#e8e4dc'; g.fillRect(70, 125, 60, 10); g.strokeStyle = '#3a3a3a'; g.lineWidth = 3; g.strokeRect(70, 90, 24, 16); g.strokeRect(106, 90, 24, 16);
+  g.fillStyle = '#7a5a4a'; g.fillRect(40, 160, 120, 90); g.fillStyle = '#5a3a2a'; g.font = '22px Caveat'; g.fillText('Grandpa', 64, 238); });
+frameOnWall(K, 0.1, 1.65, -0.58, 0.32, 0.4, grandpaTex);
+const kL = new THREE.Group(); scene.add(kL);
+kL.add(new THREE.HemisphereLight(0xfff0e0, 0x6a5a4a, 0.8));
+const kSun = new THREE.DirectionalLight(0xe8f0ff, 1.4); kSun.position.set(KX - 1.5, 2.5, -2); kSun.target.position.set(KX + 0.3, 0.7, 0.8); kL.add(kSun, kSun.target);
+const kFill = new THREE.PointLight(0xffd8a8, 1.4, 5, 1.5); kFill.position.set(KX + 1.0, 1.8, 1.6); kL.add(kFill);
+// envelopes stacking up on the table over the years
+const stack = [];
+for (let i = 0; i < 10; i++) { const e = envelope(K, 0.22, 0.14); e.rotation.set(-Math.PI / 2, 0, (i * 0.37) % 0.6 - 0.3);
+  e.position.set(-0.2 + (i % 2) * 0.03, 0.765 + i * 0.006, 0.55 + (i % 3) * 0.02); stack.push(e); }
+// the letter (one sheet, repainted per letter)
+const LTEX = document.createElement('canvas'); LTEX.width = 420; LTEX.height = 560;
+const letterTex = new THREE.CanvasTexture(LTEX); letterTex.colorSpace = THREE.SRGBColorSpace; letterTex.anisotropy = 8;
+let lastLetter = '';
+function paintLetter(lines, k = 1) {
+  const key = lines.join('|') + k.toFixed(2); if (key === lastLetter) return; lastLetter = key;
+  const c = LTEX.getContext('2d'); c.fillStyle = '#f6efe0'; c.fillRect(0, 0, 420, 560);
+  c.strokeStyle = 'rgba(140,120,90,0.25)'; for (let y = 90; y < 540; y += 52) { c.beginPath(); c.moveTo(24, y); c.lineTo(396, y); c.stroke(); }
+  c.fillStyle = '#2a3f8a'; c.font = '44px Caveat';
+  const total = lines.join('').length; let left = Math.floor(total * k);
+  lines.forEach((l, i) => { c.fillText(l.slice(0, Math.max(0, left)), 30, 82 + i * 52); left -= l.length; });
+  letterTex.needsUpdate = true;
+}
+const LETTER1 = ['Happy holidays, kiddo.', "Don't forget to call", 'your mother.', 'And eat something', 'green.', '', '          — Grandpa'];
+const LETTER_LAST = ['Dear kiddo,', 'This is the last one.', '', 'Now you write one,', 'kiddo.', '', '          — Grandpa'];
+const letter = add(scene, new THREE.PlaneGeometry(0.21, 0.28), mat(0xffffff, {map: letterTex, rough: 0.9, side: THREE.DoubleSide}), 0, 0, 0, false);
+const myPen = group(scene); add(myPen, cyl(0.006, 0.006, 0.14, 10), mat(0x1a2a5a, {coat: 0.8}), 0, 0, 0);
+const blankTex = canvasTex(420, 560, c => { c.fillStyle = '#fbf6ea'; c.fillRect(0, 0, 420, 560); c.strokeStyle = 'rgba(140,120,90,0.25)'; for (let y = 90; y < 540; y += 52) { c.beginPath(); c.moveTo(24, y); c.lineTo(396, y); c.stroke(); }
+  c.fillStyle = '#1a1a2a'; c.font = '44px Caveat'; c.fillText('Dear ...', 30, 82); });
+const myPaper = add(K, new THREE.PlaneGeometry(0.21, 0.28), mat(0xffffff, {map: blankTex, rough: 0.9}), 0.35, 0.766, 0.75, false); myPaper.rotation.x = -Math.PI / 2;
+
+// ------------------------------------------------------------------ grandpa's study, a memory (x 60)
+const GX = 60, G = group(scene, GX, 0, 0);
+room(G, {x0: -2.0, x1: 2.0, z0: -0.6, z1: 3.0, wall: 0x9a7a5a});
+const desk = table(G, -0.4, 1.75, {w: 1.0, d: 0.6, m: DARKWOOD()});
+chair(G, -0.4, 1.2, 0, DARKWOOD());
+const dlamp = lamp(G, -0.82, 0.74, 1.88, 0.5);
+shelf(G, 0.8, 1.9, -0.5, 1.0); shelf(G, 0.8, 1.5, -0.5, 1.0);
+const chessT = table(G, 0.9, 1.2, {w: 0.6, d: 0.6, h: 0.62, round: true});
+const boardTex = canvasTex(256, 256, c => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { c.fillStyle = (i + j) % 2 ? '#3a2a1a' : '#e8d8b8'; c.fillRect(i * 32, j * 32, 32, 32); } });
+const board = add(G, new THREE.PlaneGeometry(0.4, 0.4), mat(0xffffff, {map: boardTex, rough: 0.6}), 0.9, 0.645, 1.2, false); board.rotation.x = -Math.PI / 2;
+for (let i = 0; i < 10; i++) add(G, cyl(0.012, 0.016, 0.05, 10), mat(i % 2 ? 0x1a1a1a : 0xf4f0e8, {coat: 0.6}), 0.9 - 0.15 + (i * 0.073) % 0.3, 0.67, 1.2 - 0.15 + ((i * 0.131) % 0.3));
+chair(G, 0.9, 0.7, 0, DARKWOOD()); chair(G, 0.9, 1.7, Math.PI, DARKWOOD());
+const bundle = group(G, -0.62, 0.76, 1.72);
+for (let i = 0; i < 6; i++) { const e = envelope(bundle, 0.2, 0.13); e.rotation.x = -Math.PI / 2; e.position.y = i * 0.006; }
+add(bundle, rbox(0.012, 0.045, 0.15, 0.002), mat(0xc0392b), 0, 0.018, 0);
+const gL = new THREE.Group(); scene.add(gL);
+gL.add(new THREE.HemisphereLight(0xffe8c8, 0x4a3a2a, 0.6));
+const gLamp = new THREE.PointLight(0xffc880, 2.6, 4, 1.5); gLamp.position.set(GX - 0.75, 1.3, 1.6); gLamp.intensity = 1.6; gL.add(gLamp);
+const gFill = new THREE.PointLight(0xffe0b0, 1.2, 5, 1.5); gFill.position.set(GX + 0.6, 2.0, 2.4); gL.add(gFill);
+
+// ------------------------------------------------------------------ people
+const LOOK_ME = {hairStyle: 'man', hair: 0x4a3020, top: 0x5a7a5a, bottom: 0x3a3a4a, skin: 0xeab48e, blinkOff: 0.5};
+const meSt = makePerson(scene, LOOK_ME), meSit = makePerson(scene, Object.assign({pose: 'sit'}, LOOK_ME));
+const LOOK_GP = {pose: 'sit', hairStyle: 'bald', hair: 0xd8d4cc, moustache: 0xe0dcd4, glasses: true, top: 0x8a6a4a, bottom: 0x4a4a52, skin: 0xeab896, blinkOff: 1.2};
+const gp = makePerson(scene, LOOK_GP);
+const LOOK_MM = {hairStyle: 'bald', hair: 0xc8c4bc, flatcap: 0x2a3a6a, moustache: 0xc8c4bc, top: 0x3a5a8a, bottom: 0x2a3a5a, skin: 0x9a6a4a, eye: 0x2a1a10, blinkOff: 2.3};
+const mm = makePerson(scene, LOOK_MM), mmSit = makePerson(scene, Object.assign({pose: 'sit'}, LOOK_MM));
+const mbag = group(scene); add(mbag, rbox(0.34, 0.3, 0.12, 0.03), mat(0x6a4a2a, {rough: 0.6}), 0, 0, 0); add(mbag, rbox(0.35, 0.12, 0.125, 0.02), mat(0x5a3a22), 0, 0.1, 0);
+const handEnv = envelope(scene, 0.2, 0.13);
+const myMug = mug(scene, 0, 0, 0, 0xe8d8c8);
+const flakes = dust(scene, 160, 0xffffff, 0.02);
+
+function shot(pos, tgt, fov, fp) { cam.position.copy(pos); cam.lookAt(tgt); cam.fov = fov; cam.updateProjectionMatrix(); bokeh.uniforms.focus.value = cam.position.distanceTo(fp || tgt); }
+const head = P => P.head.getWorldPosition(v3());
+const MB_OPEN = () => MB.localToWorld(v3(0, 1.12, 0.26));
+
+window.renderAt = function (t) {
+  const id = TL.at(t).id, lt = t - S(id), T = SC[id].T;
+  const chessT0 = C('postman', 'play', 2.3) - 0.2;
+  const memDesk = id === 'letter', memChess = id === 'postman' && t >= chessT0;
+  const set = memDesk || memChess ? 'G' : ['first', 'years', 'end'].includes(id) ? 'K' : 'O';
+  outL.visible = set === 'O'; kL.visible = set === 'K'; gL.visible = set === 'G'; ST.night(0);
+  for (const P of [meSt, meSit, gp, mm, mmSit]) P.setVisible(false);
+  letter.visible = false; handEnv.visible = false; mbag.visible = false; myMug.visible = false; myPen.visible = false;
+  grade.uniforms.sepia.value = set === 'G' ? 0.6 : 0; grade.uniforms.cool.value = set === 'O' ? 0.12 : 0;
+  MB.userData.flag.rotation.x = 0;
+  let pos, tgt, fov = 40, fp;
+
+  if (set === 'O') {
+    meSt.setVisible(true);
+    if (id === 'hook') {      // walk to the mailbox through the snow, pull out a letter
+      const k = clamp(lt / 2.6, 0, 1);
+      meSt.root.position.set(lerpV(v3(-1.6, 0, -1.6), v3(0.15, 0, 0.0), E(k)).x, 0, lerpV(v3(-1.6, 0, -1.6), v3(0.15, 0, 0.0), E(k)).z);
+      meSt.root.rotation.y = k < 1 ? Math.atan2(1.75, 1.6) : Math.atan2(0.4, 0.35); meSt.walk(t * 7, k < 1 ? 0.4 : 0);
+      const reach = clamp((lt - 2.8) / 0.8, 0, 1), pull = clamp((lt - 3.7) / 1.0, 0, 1);
+      const inBox = MB_OPEN().add(v3(0, 0, -0.1)), out = meSt.local(0.1, 1.25, 0.35);
+      const hp = pull > 0 ? lerpV(inBox, out, E(pull)) : lerpV(meSt.rest(1), inBox, E(reach));
+      meSt.arm(1, hp); meSt.arm(0, meSt.rest(-1));
+      if (pull > 0) { handEnv.visible = true; handEnv.position.copy(hp).add(v3(0, 0.03, 0)); handEnv.lookAt(head(meSt)); }
+      face(meSt, pull > 0.5 ? handEnv.position : MB_OPEN()); meSt.face({sad: 0.3}, t);
+      if (lt < 2.4) { pos = v3(2.6, 1.5, 3.2); tgt = v3(-0.3, 1.0, -0.6); fov = 44; fp = head(meSt); }
+      else { pos = head(meSt).add(v3(0.9, -0.15, 1.5)); tgt = head(meSt).add(v3(0.05, -0.35, 0)); fov = 40; fp = head(meSt); }
+    } else if (id === 'wait') {   // early morning, waiting by the mailbox with a mug
+      meSt.root.position.set(-0.35, 0, 0.0); meSt.root.rotation.y = 0.9; meSt.walk(0, 0);
+      const mp = meSt.local(0.1, 1.12, 0.3); meSt.arm(1, mp.clone().add(v3(0.03, -0.04, 0))); meSt.arm(0, mp.clone().add(v3(-0.05, -0.05, 0.02)));
+      myMug.visible = true; myMug.position.copy(mp).add(v3(0, -0.06, 0));
+      face(meSt, v3(4, 1.4, 1.5)); meSt.face({}, t);
+      const k = E(lt / T); pos = lerpV(v3(1.9, 1.3, 2.6), v3(1.6, 1.35, 2.2), k); tgt = v3(0.1, 1.15, -0.1); fov = 42; fp = head(meSt);
+      grade.uniforms.cool.value = 0.3;
+    } else {   // postman (before the chess memory) and twist: the old mailman walks up and talks
+      mm.setVisible(true);
+      const arrive = id === 'postman' ? clamp(lt / 1.8, 0, 1) : 1;
+      mm.root.position.set(lerpV(v3(3.2, 0, 0.2), v3(1.05, 0, 0.0), E(arrive)).x, 0, 0.05); mm.root.rotation.y = arrive < 1 ? -Math.PI / 2 : -Math.PI / 2 + 0.4;
+      mm.walk(t * 6.5, arrive < 1 ? 0.38 : 0);
+      meSt.root.position.set(-0.2, 0, 0.05); meSt.root.rotation.y = Math.PI / 2 - 0.4; meSt.walk(0, 0);
+      mbag.visible = true; mbag.position.copy(mm.local(0.26, 0.85, 0.0)); mbag.rotation.y = mm.root.rotation.y;
+      mm.arm(1, mm.local(0.26, 1.0, 0.08)); mm.arm(0, mm.rest(-1));
+      face(meSt, head(mm)); face(mm, head(meSt));
+      meSt.face({sad: id === 'twist' ? 0.6 : 0.1, ly: 0}, t); mm.face({smile: id === 'twist' ? 0.5 : 0.2, sad: id === 'twist' ? 0.3 : 0, talk: TL.talking(t, 'p') * 0.6}, t);
+      meSt.arm(0, meSt.rest(-1)); meSt.arm(1, meSt.rest(1));
+      if (id === 'twist') {  // he pulls the last bundle of letters from the bag
+        const showT = C('twist', 'One', 6.6) - 0.6;
+        const k = E(clamp((t - showT) / 1.0, 0, 1));
+        if (k > 0) { const p = lerpV(mm.local(0.26, 0.95, 0.1), mm.local(0.12, 1.15, 0.45), k); mm.arm(1, p); handEnv.visible = true; handEnv.position.copy(p).add(v3(0, 0.03, 0)); handEnv.lookAt(head(meSt)); }
+        const q = (cue('twist', 'he', 1) ?? S('twist') + 4.4) - 0.2;
+        if (t < q) { pos = head(mm).add(v3(-1.0, -0.08, 1.3)); tgt = head(mm).add(v3(0, -0.22, 0)); fov = 38; fp = head(mm); }
+        else if (t < showT) { pos = head(meSt).add(v3(0.95, -0.06, 1.45)); tgt = head(meSt).add(v3(0, -0.22, 0)); fov = 38; fp = head(meSt); }
+        else { const m = lerpV(head(meSt), head(mm), 0.5); pos = m.clone().add(v3(0.2, -0.1, 2.6)); tgt = m.clone().add(v3(0, -0.35, 0)); fov = 40; fp = m; }
+      } else { pos = v3(-1.6, 1.45, 2.6); tgt = v3(0.6, 1.15, 0); fov = 42; fp = head(mm); }
+    }
+    shot(pos, tgt, fov, fp);
+  } else if (set === 'K') {
+    meSit.setVisible(true); meSit.root.position.set(KX + 0.2, 0.03, 1.25); meSit.root.rotation.y = Math.PI;
+    stack.forEach((e, i) => e.visible = id === 'first' ? i < 1 : id === 'years' ? i < 1 + Math.floor(9 * clamp(lt / (T * 0.85), 0, 1)) : true);
+    myPaper.visible = id === 'end';
+    if (id === 'first' || (id === 'end' && lt < T * 0.5)) {   // reading a letter
+      paintLetter(id === 'first' ? LETTER1 : LETTER_LAST, id === 'end' ? clamp((t - C('end', 'said', 2.4)) / 2.2, 0.45, 1) : 1);
+      letter.visible = true; const lp = meSit.local(0, 1.05, 0.42); letter.position.copy(lp); letter.lookAt(meSit.local(0, 1.45, 0.0));
+      meSit.arm(0, meSit.local(-0.1, 1.0, 0.42)); meSit.arm(1, meSit.local(0.1, 1.0, 0.42));
+      face(meSit, lp); meSit.face({sad: id === 'first' ? 0.5 : 0.3, smile: id === 'end' ? 0.3 : 0.15, ly: -0.3}, t);
+      const q = id === 'first' ? C('first', 'His', 2.7) : C('end', 'It', 2.3);
+      if (t < q) { pos = head(meSit).add(v3(0.9, 0.05, -1.4)); tgt = head(meSit).add(v3(0, -0.28, 0)); fov = 40; fp = head(meSit); }
+      else { pos = head(meSit).add(v3(0.55, 0.42, 0.02)); tgt = lp.clone().add(v3(0.03, 0, 0)); fov = 38; fp = lp; }
+    } else if (id === 'years') {
+      meSit.arm(0, meSit.local(-0.15, 0.82, 0.45)); meSit.arm(1, meSit.local(0.15, 0.82, 0.45)); face(meSit, K.localToWorld(v3(-0.2, 0.8, 0.55))); meSit.face({smile: 0.3}, t);
+      const k = E(lt / T); const c = K.localToWorld(v3(-0.2, 0.8, 0.55));
+      pos = lerpV(c.clone().add(v3(-0.6, 0.65, 0.6)), c.clone().add(v3(-1.0, 0.9, 1.5)), k); tgt = c.clone().add(v3(0.2, 0.25 * k, 0.15)); fov = 40; fp = c;
+    } else {   // end, second half: I write one
+      const wk = clamp((lt - T * 0.5) / (T * 0.4), 0, 1);
+      const pp = K.localToWorld(v3(0.35 - 0.06 + 0.12 * ((wk * 5) % 1), 0.79, 0.72 + 0.05 * Math.floor(wk * 5) / 5));
+      meSit.arm(1, pp.clone().add(v3(0, 0.02, 0.03))); meSit.arm(0, meSit.local(-0.15, 0.8, 0.5));
+      myPen.visible = true; myPen.position.copy(pp).add(v3(0, 0.05, 0.02)); myPen.rotation.set(-0.5, 0, 0.3);
+      face(meSit, pp); meSit.face({smile: 0.5, ly: -0.4}, t);
+      const k = E(clamp((lt - T * 0.5) / (T * 0.5), 0, 1)); const c = pp.clone().add(v3(0, 0.3, 0));
+      pos = lerpV(c.clone().add(v3(0.7, 0.4, -1.3)), v3(KX + 1.6, 1.9, -0.2), k); tgt = lerpV(c, head(meSit).add(v3(0, -0.4, 0)), k); fov = 42; fp = head(meSit);
+      grade.uniforms.sepia.value = 0.12;
+    }
+    shot(pos, tgt, fov, fp);
+  } else {
+    gp.setVisible(true);
+    if (memDesk) {    // grandpa at his desk, writing letters for the years to come
+      gp.root.position.set(GX - 0.4, 0.03, 1.15); gp.root.rotation.y = 0;
+      const wk = (t * 0.5) % 1; const pp = G.localToWorld(v3(-0.42 + 0.15 * wk, 0.77, 1.62));
+      gp.arm(1, pp.clone().add(v3(0, 0.02, 0.03))); gp.arm(0, G.localToWorld(v3(-0.62, 0.78, 1.58)));
+      myPen.visible = true; myPen.position.copy(pp).add(v3(0, 0.05, 0.02)); myPen.rotation.set(-0.5, 0, 0.3);
+      face(gp, pp); gp.face({smile: 0.5, ly: -0.4, talk: TL.talking(t, 'g') * 0.3}, t);
+      bundle.visible = true;
+      const q = C('letter', "Don't", 3.1) - 0.2;
+      if (t < q) { pos = head(gp).add(v3(0.8, 0.35, 1.6)); tgt = head(gp).add(v3(0, -0.4, 0.3)); fov = 40; fp = head(gp); }
+      else { const k = E((t - q) / (END('letter') - q)); pos = lerpV(head(gp).add(v3(0.35, 0.1, 1.3)), head(gp).add(v3(0.9, 0.35, 1.75)), k); tgt = head(gp).add(v3(0, -0.35, 0)); fov = 42; fp = head(gp); }
+    } else {          // chess with the mailman
+      mmSit.setVisible(true);
+      gp.root.position.set(GX + 0.9, 0.03, 0.75); gp.root.rotation.y = 0;
+      mmSit.root.position.set(GX + 0.9, 0.03, 1.65); mmSit.root.rotation.y = Math.PI;
+      const mv = Math.sin(t * 2) > 0; const piece = G.localToWorld(v3(0.95, 0.7, 1.2));
+      gp.arm(1, mv ? piece : gp.local(0.15, 0.68, 0.36)); gp.arm(0, gp.local(-0.15, 0.68, 0.36));
+      mmSit.arm(0, mmSit.local(-0.15, 0.68, 0.36)); mmSit.arm(1, mmSit.local(0.15, 0.68, 0.36));
+      face(gp, head(mmSit)); face(mmSit, head(gp)); gp.face({smile: 0.8}, t); mmSit.face({smile: 0.8}, t);
+      const m = G.localToWorld(v3(0.9, 1.0, 1.2)); pos = m.clone().add(v3(-2.4, 0.4, 0.3)); tgt = m; fov = 42; fp = m;
+    }
+    shot(pos, tgt, fov, fp);
+  }
+  grade.uniforms.fade.value = Math.max(1 - R1(t, 0, 0.25), R1(t, TL.total - 0.5, 0.45));
+  grade.uniforms.t.value = t;
+  flakes.visible = set === 'O'; flakes.userData.update(t, [-3, 0.1, -2.5, 3, 3.5, 3]);
+  composer.render();
+};
+window.ready = true;
+</script></body></html>

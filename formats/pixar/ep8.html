@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Episode 8, "The Man on the Bus". window.renderAt(t)
+import {THREE, setup, mat, add, rbox, sph, cyl, group, v3, E, R1, back, lerpV, canvasTex, makePerson, face, dust, timeline, fonts} from './lib.js';
+import {busInterior, street, METAL} from './kit.js';
+
+await fonts();
+const TL = await timeline('ep8_timeline.json');
+const SC = TL.SC, cue = TL.cue;
+const {scene, cam, composer, bokeh, grade} = setup();
+const S = id => SC[id].start, END = id => SC[id].start + SC[id].T;
+const C = (id, w, d) => cue(id, w) ?? (S(id) + (d ?? 1));
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+// ------------------------------------------------------------------ inside the bus (origin), dusk outside
+const BUS = busInterior(scene);
+const busLight = new THREE.Group(); scene.add(busLight);
+const bh = new THREE.HemisphereLight(0xfff0e0, 0x5a5050, 0.9); busLight.add(bh);
+for (const z of [-1.5, 0, 1.5]) { const L = new THREE.PointLight(0xfff0dc, 2.2, 5, 1.5); L.position.set(0, 2.15, z); busLight.add(L); }
+const win = new THREE.DirectionalLight(0xffc890, 1.2); win.position.set(-4, 2, 1); win.target.position.set(0, 1, 0); busLight.add(win, win.target);
+
+const LOOK_HER = {hairStyle: 'long', hair: 0x2a1a12, top: 0xd86a5a, bottom: 0x3a4a6a, skin: 0xeab48e, eye: 0x4a3020, blinkOff: 0.3};
+const herSit = makePerson(scene, Object.assign({pose: 'sit'}, LOOK_HER));
+herSit.root.position.set(-1.0, 0.04, 0.05);
+const thief = makePerson(scene, {pose: 'sit', hairStyle: 'man', hair: 0x6a5a3a, flatcap: 0x4a4a4a, top: 0x6a7a5a, bottom: 0x3a3a3a, skin: 0xdcae8a, blinkOff: 2.1});
+thief.root.position.set(-0.55, 0.04, -0.85);
+const LOOK_HIM = {hairStyle: 'man', hair: 0x1a1a1a, brow: 0x141414, browW: 0.013, top: 0x34343e, coatLong: true, bottom: 0x24242a, skin: 0xb88466, eye: 0x2a1a10, s: 1.07, blinkOff: 1.6};
+const him = makePerson(scene, LOOK_HIM);
+const bag = group(scene);
+add(bag, rbox(0.32, 0.24, 0.12, 0.03), mat(0x8a5a3a, {rough: 0.5, coat: 0.3}), 0, 0.12, 0);
+add(bag, new THREE.TorusGeometry(0.11, 0.012, 8, 24, Math.PI), mat(0x6a4028, {rough: 0.5}), 0, 0.24, 0);
+const wallet = group(scene); add(wallet, rbox(0.11, 0.08, 0.022, 0.01), mat(0xb0602a, {rough: 0.45, coat: 0.4}), 0, 0, 0);
+
+// ------------------------------------------------------------------ the street (x offset 40), evening
+const SX = 40, st = group(scene, SX, 0, 0);
+const ST = street(st, {zHouse: -3, x0: -27.5, x1: 8});
+const stLight = new THREE.Group(); scene.add(stLight);
+const sh = new THREE.HemisphereLight(0x8aa0d0, 0x2a2a3a, 0.55); stLight.add(sh);
+const moon = new THREE.DirectionalLight(0xb0c0f0, 0.7); moon.position.set(SX + 4, 6, 6); moon.target.position.set(SX - 5, 0, 0); stLight.add(moon, moon.target);
+const skyM = new THREE.MeshBasicMaterial({map: canvasTex(64, 256, c => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#1a2448'); g.addColorStop(0.7, '#5a5080'); g.addColorStop(1, '#d88a70'); c.fillStyle = g; c.fillRect(0, 0, 64, 256); }), side: THREE.BackSide, fog: false});
+add(scene, new THREE.SphereGeometry(60, 24, 16), skyM, SX, 0, 0, false);
+// the bus seen from outside
+const busX = group(st, 2, 0, 1.95);
+const BODY = mat(0xe0b040, {rough: 0.4, coat: 0.6});
+add(busX, rbox(9, 2.4, 2.5, 0.12), BODY, 0, 1.45, 0);
+add(busX, rbox(8.6, 0.75, 2.52, 0.05), mat(0x203040, {rough: 0.15, coat: 1, emissive: 0xffe0b0, ei: 0.35}), 0.2, 1.85, 0);
+const bdoor = add(busX, rbox(0.9, 1.95, 0.04, 0.02), mat(0x203040, {emissive: 0xffe8c0, ei: 0.8}), -3.0, 1.2, -1.26);
+for (const x of [-3.2, 3.0]) add(busX, cyl(0.42, 0.42, 2.56, 24).rotateX(Math.PI / 2), mat(0x1a1a1a, {rough: 0.8}), x, 0.42, 0);
+const herSt = makePerson(scene, LOOK_HER);
+const keys = group(scene);
+add(keys, new THREE.TorusGeometry(0.025, 0.005, 8, 20), METAL(), 0, 0, 0);
+for (const a of [0.4, -0.5]) { const k = add(keys, rbox(0.016, 0.06, 0.005, 0.002), mat(0xc8b070, {metal: 0.8, rough: 0.3}), Math.sin(a) * 0.04, -0.04, 0); k.rotation.z = a; }
+// the note he hands over
+const NOTE_TXT = ["The man behind you", "was taking your wallet", "from your bag.", "I was afraid he'd hurt", "you if I said anything.", "So I took it back."];
+const noteTex = canvasTex(400, 520, c => { c.fillStyle = '#f6f0e2'; c.fillRect(0, 0, 400, 520);
+  c.strokeStyle = 'rgba(120,150,200,0.35)'; c.lineWidth = 2; for (let y = 70; y < 520; y += 56) { c.beginPath(); c.moveTo(18, y); c.lineTo(382, y); c.stroke(); }
+  c.strokeStyle = 'rgba(0,0,0,0.08)'; c.beginPath(); c.moveTo(0, 260); c.lineTo(400, 260); c.stroke();
+  c.fillStyle = '#1f2a4a'; c.font = '40px Caveat'; NOTE_TXT.forEach((l, i) => c.fillText(l, 24, 62 + i * 56)); });
+const note = add(scene, new THREE.PlaneGeometry(0.2, 0.26), mat(0xffffff, {map: noteTex, rough: 0.9, side: THREE.DoubleSide}), 0, 0, 0, false);
+
+const dustM = dust(scene, 90, 0xfff0d0);
+
+function shot(pos, tgt, fov, fp) { cam.position.copy(pos); cam.lookAt(tgt); cam.fov = fov; cam.updateProjectionMatrix(); bokeh.uniforms.focus.value = cam.position.distanceTo(fp || tgt); }
+const head = P => P.head.getWorldPosition(v3());
+const lap = (P, s) => P.local(s * 0.12, 0.62, 0.36);
+
+// street choreography (local x along the sidewalk, walking toward -x)
+const tE = C('off', 'jumped', 3) - 0.1, tE2 = C('off', 'he', 4.6) + 0.1, tStop = S('note') + 0.4, V = 0.85;
+const herDist = V * (tStop - tE), hisStop = tE2 + (herDist - 1.25) / V;
+const tWalk = C('give', 'walked', 2.7);
+const herXL = t => -1 - V * clamp(t - tE, 0, tStop - tE);
+const hisXL = t => { let x = -1 - V * clamp(t - tE2, 0, hisStop - tE2); if (t > tWalk) x += 0.8 * (t - tWalk); return x; };
+const zL = (t, t0) => -0.1 + 0.6 * (1 - E(clamp((t - t0) / 1.2, 0, 1)));
+
+window.renderAt = function (t) {
+  const id = TL.at(t).id, lt = t - S(id), T = SC[id].T;
+  // which set: bus or street; the twist interleaves a bus flashback
+  const tw1 = C('twist', 'I', 3.9) - 0.15, tw2 = C('twist', 'So', 6.9) - 0.1, tw3 = C('twist', "It's", 8.9) - 0.15;
+  const flash = id === 'twist' && t >= S('twist') + 2.6 && t < tw3;
+  const onBus = id === 'hook' || id === 'stare' || (id === 'off' && t < C('off', 'At', 2) - 0.1) || flash;
+  busLight.visible = onBus; stLight.visible = !onBus; ST.night(onBus ? 0 : 1);
+  scene.fog = null;
+  herSit.setVisible(onBus); thief.setVisible(onBus); herSt.setVisible(!onBus);
+  BUS.update(onBus && !(id === 'off' && lt > 1.0) ? t : S('off') + 1.0);
+  let pos, tgt, fov = 40, fp;
+  note.visible = false; keys.visible = false; wallet.visible = false;
+  grade.uniforms.sepia.value = flash ? 0.55 : 0; grade.uniforms.cool.value = onBus ? 0 : 0.25;
+
+  if (onBus) {
+    // seated woman, the thief behind her, the big man standing at the pole
+    herSit.root.rotation.y = 0; thief.root.rotation.y = 0;
+    him.root.position.set(0.2, 0, 1.05); him.root.rotation.y = Math.PI - 0.15; him.walk(0, 0);
+    bag.position.set(-0.55, 0.5, 0.05); bag.rotation.set(0, 0.2, 0);
+    herSit.arm(0, lap(herSit, -1)); herSit.arm(1, bag.position.clone().add(v3(-0.08, 0.2, 0)));
+    him.arm(0, v3(0.3, 1.6, 1.35)); him.arm(1, him.rest(1));
+    thief.arm(0, lap(thief, -1)); thief.arm(1, lap(thief, 1));
+    face(thief, v3(-2, 1.3, 0)); thief.face({}, t);
+    face(him, head(thief)); him.face({stern: 0.8, lx: 0}, t);
+    const glance = Math.sin(t * 1.3) > 0.2;
+    face(herSit, glance ? head(him) : v3(-2, 1.1, 1.5)); herSit.face({sad: 0.5}, t);
+    if (flash) {
+      if (t < tw2) {   // the hand in the bag, the wallet coming out
+        const k = clamp((t - (S('twist') + 2.6)) / (tw2 - S('twist') - 2.6), 0, 1);
+        const inBag = bag.position.clone().add(v3(0.02, 0.2, -0.02)), out = thief.local(0.15, 0.7, 0.3);
+        const hp = k < 0.35 ? lerpV(lap(thief, 1), inBag, E(k / 0.35)) : lerpV(inBag, out, E((k - 0.35) / 0.65));
+        thief.arm(1, hp); wallet.visible = k > 0.35; wallet.position.copy(hp).add(v3(0, 0.03, 0.02)); wallet.rotation.set(0.3, 0, 0.2);
+        face(thief, inBag); thief.face({stern: 0.4}, t); face(herSit, v3(-2, 1.1, 1.5));
+        if (t < tw1) { const c = bag.position.clone().add(v3(0, 0.15, -0.1)); pos = c.clone().add(v3(0.55, 0.35, 0.55)); tgt = c; fov = 42; fp = c; }
+        else { pos = head(him).add(v3(-0.45, -0.12, -1.6)); tgt = head(him); fov = 34; fp = tgt; }
+      } else {          // he takes it back from the thief's pocket as the man stands to leave
+        const k = clamp((t - tw2) / (tw3 - tw2), 0, 1);
+        him.root.position.set(0.1, 0, -1.2); him.root.rotation.y = -1.1;
+        const pocket = thief.local(0.2, 0.68, 0.18);
+        const hp = lerpV(him.rest(1), pocket, Math.sin(Math.PI * Math.min(1, k * 1.4)));
+        him.arm(1, hp); him.arm(0, him.rest(-1)); face(him, pocket); face(thief, v3(2, 1.6, 0.5));
+        wallet.visible = true; wallet.position.copy(k < 0.35 ? pocket : hp).add(v3(0, 0.02, 0));
+        pos = v3(0.2, 1.3, 0.75); tgt = pocket.clone().add(v3(0.15, 0.3, 0)); fov = 44; fp = pocket;
+      }
+    } else if (id === 'hook') {
+      if (lt < 3.2) { const k = E(lt / 3.2); pos = lerpV(v3(0.85, 1.75, 3.6), v3(0.75, 1.65, 3.1), k); tgt = v3(-0.45, 1.05, 0.2); fov = 46; fp = head(herSit); }
+      else { pos = head(herSit).add(v3(1.05, -0.05, 1.6)); tgt = head(herSit).add(v3(0, -0.12, 0)); fov = 38; fp = head(herSit); face(herSit, head(him)); }
+    } else if (id === 'stare') {
+      const q = C('stare', 'He', 3.1) - 0.2;
+      if (t < q) { pos = head(herSit).add(v3(-0.15, 0.08, -0.55)); tgt = head(him).add(v3(0, -0.15, 0)); fov = 36; fp = head(him); face(herSit, head(him)); }
+      else { const k = E((t - q) / (END('stare') - q)); pos = lerpV(head(him).add(v3(-0.45, -0.12, -1.9)), head(him).add(v3(-0.35, -0.1, -1.55)), k); tgt = head(him).add(v3(0, -0.06, 0)); fov = 36; fp = head(him); }
+    } else {   // off: she has had enough
+      pos = head(herSit).add(v3(1.1, -0.05, 1.65)); tgt = head(herSit).add(v3(0, -0.1, 0)); fov = 38; fp = head(herSit); herSit.face({sad: 0.8}, t);
+      herSit.arm(1, bag.position.clone().add(v3(0, 0.25, 0)));
+    }
+    shot(pos, tgt, fov, fp);
+  } else {
+    // ---------------------------------------------------------------- the street
+    const L = (x, y, z) => v3(SX + x, y, z);
+    const bx = 2 + Math.max(0, t - (tE2 + 1.6)) ** 2 * 0.6; busX.position.x = bx; busX.visible = bx < 30;
+    bdoor.material.emissiveIntensity = 0.8;
+    const hx = herXL(t), hz = zL(t, tE), mx = hisXL(t), mz = zL(t, tE2);
+    const herMoving = t > tE && t < tStop, hisMoving = (t > tE2 && t < hisStop) || t > tWalk;
+    herSt.root.position.set(SX + hx, 0, hz);
+    const turn = E(clamp((t - tStop + 0.3) / 0.7, 0, 1));
+    herSt.root.rotation.y = -Math.PI / 2 + Math.PI * turn;
+    herSt.walk(t * 7.5, herMoving ? 0.45 : 0);
+    const himOut = t > tE2 - 0.3;
+    him.setVisible(himOut); him.root.position.set(SX + mx, 0, mz); him.root.rotation.y = t > tWalk ? Math.PI / 2 : -Math.PI / 2;
+    him.walk(t * 7, hisMoving ? 0.42 : 0);
+    // her bag on the shoulder; keys in the right hand while followed
+    const gripT = C('follow', 'gripped', 3.5);
+    bag.position.copy(herSt.local(-0.22, 0.85, 0.02)); bag.rotation.set(0, herSt.root.rotation.y + Math.PI / 2, 0);
+    herSt.arm(0, herSt.local(-0.2, 1.05, 0.12));
+    if (t > gripT - 0.3 && t < S('note') + 1.2) { const kp = herSt.local(0.14, 1.12, 0.3); herSt.arm(1, kp); keys.visible = true; keys.position.copy(kp).add(v3(0, -0.04, 0)); }
+    else herSt.arm(1, herSt.rest(1));
+    face(herSt, t > tStop - 0.3 ? head(him) : (id === 'follow' && Math.sin(t * 1.7) > 0.5 ? head(him) : herSt.local(0, 1.6, 2)));
+    herSt.face({sad: ['follow', 'off'].includes(id) ? 0.7 : id === 'end' ? 0.4 : 0.2, smile: id === 'end' ? 0.3 : 0, ly: id === 'end' ? 0.1 : 0}, t);
+    face(him, t > tWalk ? him.local(0, 1.7, 2) : head(herSt)); him.face({stern: id === 'twist' || id === 'give' ? 0.1 : 0.6, sad: id === 'twist' ? 0.3 : 0, talk: TL.talking(t, 'm') * 0.6}, t);
+    // the note: he holds it out, then she reads it; the wallet comes from his pocket
+    const offerT = C('note', 'held', 1.5), giveT = C('give', 'handed', 0.4);
+    const mid = herSt.local(0, 1.12, 0.55);
+    if (id === 'note' || id === 'twist' || id === 'give' || id === 'end') {
+      if (t < offerT + 1.2) { const k = E(clamp((t - offerT) / 1.0, 0, 1)); const p = lerpV(him.local(0.2, 1.0, 0.2), him.local(0.15, 1.3, 0.6), k);
+        if (t > offerT) { note.visible = true; note.position.copy(p).add(v3(0, 0.02, 0)); note.lookAt(herSt.local(0, 1.5, 0)); note.scale.setScalar(0.5); } him.arm(1, p); }
+      else { // she holds it in both hands
+        note.visible = !(id === 'give' && t > giveT + 1) && id !== 'end'; note.scale.setScalar(1);
+        note.position.copy(herSt.local(0, 1.22, 0.36)); note.lookAt(herSt.local(0, 1.6, 1.4));
+        if (note.visible) { herSt.arm(0, herSt.local(-0.1, 1.12, 0.34)); herSt.arm(1, herSt.local(0.1, 1.12, 0.34)); keys.visible = false; }
+        him.arm(1, him.rest(1));
+      }
+    }
+    if (id === 'twist' && t >= tw3) {   // "It's in my pocket"
+      const k = E(clamp((t - tw3 - 0.3) / 1.2, 0, 1)); const p = lerpV(him.local(0.24, 0.95, 0.08), him.local(0.14, 1.15, 0.45), k);
+      him.arm(1, p); wallet.visible = k > 0.05; wallet.position.copy(p).add(v3(0, 0.02, 0.02)); wallet.rotation.set(0, him.root.rotation.y, 0);
+    }
+    if (id === 'give') {
+      const k = E(clamp((t - giveT) / 1.2, 0, 1));
+      const hp = lerpV(him.local(0.14, 1.15, 0.45), herSt.local(0.12, 1.08, 0.38), Math.min(1, k * 1.0));
+      if (t < tWalk) { him.arm(1, t < giveT + 1.3 ? hp : him.rest(1)); }
+      wallet.visible = true;
+      if (t < giveT + 1.3) wallet.position.copy(hp).add(v3(0, 0.02, 0)); else { const wp = herSt.local(0.12, 1.05, 0.36); wallet.position.copy(wp); herSt.arm(1, wp.clone().add(v3(0, -0.02, 0))); }
+      if (t > giveT + 1.5 && t < tWalk) { const nod = Math.max(0, Math.sin((t - giveT - 1.5) * 4)) * 0.25 * (t < giveT + 2.3 ? 1 : 0); him.head.rotation.x += nod; }
+    }
+    if (id === 'end') { wallet.visible = true; const wp = herSt.local(0.08, 1.02, 0.3); wallet.position.copy(wp); herSt.arm(1, wp); herSt.arm(0, herSt.local(-0.05, 1.0, 0.28)); face(herSt, v3(SX + mx, 1.5, 0)); }
+
+    const hh = head(herSt), mh = head(him);
+    if (id === 'off') {
+      const k = E(clamp((t - (C('off', 'At', 2) - 0.1)) / 5, 0, 1));
+      pos = L(-5.2 + 0.4 * k, 1.45, 2.3); tgt = lerpV(L(-1, 1.2, 0.5), L(-2.2, 1.2, 0.1), k); fov = 44; fp = t > tE2 ? mh : hh;
+    } else if (id === 'follow') {
+      if (t < gripT - 0.3) { pos = hh.clone().add(v3(-2.0, -0.25, 1.0)); tgt = lerpV(hh, mh, 0.45).add(v3(0, -0.1, 0)); fov = 40; fp = hh; }
+      else { const kp = keys.position; pos = kp.clone().add(herSt.fwd().multiplyScalar(1.15)).add(v3(0, 0.25, 0.45)); tgt = kp.clone().add(v3(0, 0.28, 0)); fov = 38; fp = kp; }
+    } else if (id === 'note') {
+      if (t < offerT + 0.2) { const m = lerpV(hh, mh, 0.5); pos = m.clone().add(v3(-1.4, -0.1, 2.6)); tgt = m.clone().add(v3(0, -0.2, 0)); fov = 40; fp = m; }
+      else { pos = hh.clone().add(v3(-0.55, -0.05, 0.6)); tgt = lerpV(note.position, mh, 0.35); fov = 40; fp = mh; }
+    } else if (id === 'twist') {
+      if (t < S('twist') + 2.6) { const np = note.position; pos = np.clone().add(herSt.fwd().multiplyScalar(0.42)).add(v3(0, 0.08, 0)); tgt = np; fov = 38; fp = np; }
+      else { pos = hh.clone().add(v3(-0.75, 0.0, 0.85)); tgt = lerpV(mh, wallet.position, 0.4); fov = 38; fp = mh; }
+    } else if (id === 'give') {
+      if (t < tWalk - 0.2) { const m = lerpV(hh, mh, 0.5); pos = m.clone().add(v3(-1.4, -0.05, 2.5)); tgt = m.clone().add(v3(0, -0.2, 0)); fov = 42; fp = m; }
+      else { pos = hh.clone().add(v3(-0.9, 0.05, 0.6)); tgt = mh.clone().add(v3(0, -0.3, 0)); fov = 40; fp = mh; }
+    } else {   // end
+      const k = E(lt / T);
+      if (lt < T * 0.55) { pos = hh.clone().add(v3(1.6, -0.05, 1.2 - 0.2 * k)); tgt = hh.clone().add(v3(0, -0.12, 0)); fov = 38; fp = hh; }
+      else { const k2 = E((lt - T * 0.55) / (T * 0.45)); pos = lerpV(hh.clone().add(v3(1.4, 0.1, 1.2)), hh.clone().add(v3(3.4, 0.8, 3.6)), k2); tgt = hh.clone().add(v3(0, -0.5, 0)); fov = 42; fp = hh; }
+    }
+    shot(pos, tgt, fov, fp);
+  }
+  grade.uniforms.fade.value = Math.max(1 - R1(t, 0, 0.25), R1(t, TL.total - 0.5, 0.45));
+  grade.uniforms.t.value = t;
+  dustM.userData.update(t, onBus ? [-1.2, 0.4, -1.5, 1.2, 2.2, 2.0] : [SX - 12, 0.3, -1, SX + 2, 2.5, 2]);
+  composer.render();
+};
+window.ready = true;
+</script></body></html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Episode 10, "Do I Know You?". window.renderAt(t)
+import {THREE, setup, mat, add, rbox, sph, cyl, group, v3, E, R1, back, lerpV, canvasTex, makePerson, face, dust, timeline, fonts} from './lib.js';
+import {room, windowOn, armchair, chair, table, nightstand, door, shelf, frameOnWall, street, WOOD, DARKWOOD} from './kit.js';
+
+await fonts();
+const TL = await timeline('ep10_timeline.json');
+const SC = TL.SC, cue = TL.cue;
+const {scene, cam, composer, bokeh, grade} = setup();
+const S = id => SC[id].start, END = id => SC[id].start + SC[id].T;
+const C = (id, w, d, n = 0) => cue(id, w, n) ?? (S(id) + (d ?? 1));
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+// ------------------------------------------------------------------ her room at the care home (origin), four o'clock light
+room(scene, {x0: -2.4, x1: 2.4, z0: -0.6, z1: 3.4, wall: 0xe8dcc8, wainscot: 0xb8a890});
+const win = windowOn(scene, -1.0, 1.6, 1.1, 1.3, -0.6);
+win.userData.setSky('#f0c890', '#fde8c0', 0, (c, W, H) => { c.fillStyle = '#7a9a6a'; c.beginPath(); c.ellipse(W * 0.3, H, W * 0.5, H * 0.3, 0, 0, 7); c.fill(); c.fillStyle = '#6a8a5a'; c.beginPath(); c.ellipse(W * 0.9, H, W * 0.45, H * 0.22, 0, 0, 7); c.fill(); });
+const AC = armchair(scene, -0.9, 0.45, 0.5, 0xb08aa0);
+const ch = chair(scene, 0.15, 1.2, -2.12);
+const sideT = table(scene, -0.35, 0.95, {w: 0.5, d: 0.5, h: 0.55, round: true});
+const plate = group(scene, -0.35, 0.575, 0.95);
+add(plate, cyl(0.12, 0.1, 0.015, 32), mat(0xf4f0e8, {coat: 0.6}), 0, 0, 0);
+for (let i = 0; i < 5; i++) add(plate, cyl(0.035, 0.035, 0.012, 20), mat(0xc88a4a, {rough: 0.7}), Math.cos(i * 1.26) * 0.06, 0.014 + (i === 4 ? 0.012 : 0), Math.sin(i * 1.26) * 0.06);
+const NS = nightstand(scene, -1.9, 0.1, false);
+const photoTex = [canvasTex(200, 250, g => { g.fillStyle = '#f2e2c8'; g.fillRect(0, 0, 200, 250); g.fillStyle = '#e8a0a0'; g.fillRect(55, 150, 90, 50); g.fillStyle = '#fff'; g.fillRect(55, 145, 90, 8);
+    g.fillStyle = '#4a7ab0'; g.fillRect(98, 115, 5, 30); g.fillStyle = '#ffb040'; g.beginPath(); g.arc(100, 110, 6, 0, 7); g.fill(); g.fillStyle = '#f0c4a0'; g.beginPath(); g.arc(150, 80, 26, 0, 7); g.fill(); g.fillStyle = '#5a3a22'; g.fillRect(125, 52, 50, 16);
+    g.fillStyle = '#3a3a3a'; g.font = '26px Caveat'; g.fillText('5!', 20, 40); }),
+  canvasTex(200, 250, g => { g.fillStyle = '#e8d8c0'; g.fillRect(0, 0, 200, 250); g.fillStyle = '#6a4a2a'; g.beginPath(); g.arc(100, 80, 40, 0, 7); g.fill(); g.fillStyle = '#f0c4a4'; g.beginPath(); g.arc(100, 90, 32, 0, 7); g.fill();
+    g.fillStyle = '#d88a9a'; g.fillRect(55, 130, 90, 120); g.fillStyle = '#f8f0e8'; g.beginPath(); g.ellipse(100, 160, 28, 20, 0, 0, 7); g.fill(); g.fillStyle = '#f0c4a4'; g.beginPath(); g.arc(112, 152, 12, 0, 7); g.fill(); })];
+const photos = photoTex.map((tx, i) => { const g = group(scene, -2.0 + i * 0.2, 0.5, 0.05 + i * 0.05); g.rotation.set(-0.12, 0.5 - i * 0.2, 0);
+  add(g, rbox(0.15, 0.19, 0.015, 0.004), DARKWOOD(), 0, 0.095, 0); add(g, new THREE.PlaneGeometry(0.12, 0.16), mat(0xffffff, {map: tx, rough: 0.7}), 0, 0.095, 0.009, false); return g; });
+const clockTex = canvasTex(256, 256, c => { c.fillStyle = '#f8f4ec'; c.beginPath(); c.arc(128, 128, 120, 0, 7); c.fill(); c.strokeStyle = '#3a2a1a'; c.lineWidth = 10; c.stroke();
+  c.fillStyle = '#3a2a1a'; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; c.fillRect(128 + Math.sin(a) * 98 - 4, 128 - Math.cos(a) * 98 - 4, 8, 8); }
+  c.lineCap = 'round'; c.lineWidth = 10; c.beginPath(); c.moveTo(128, 128); c.lineTo(128 + Math.sin(Math.PI * 2 / 3) * 55, 128 - Math.cos(Math.PI * 2 / 3) * 55); c.stroke();
+  c.lineWidth = 6; c.beginPath(); c.moveTo(128, 128); c.lineTo(128, 40); c.stroke(); });
+const clock = add(scene, new THREE.CircleGeometry(0.2, 48), mat(0xffffff, {map: clockTex, rough: 0.6}), 0.45, 2.2, -0.575, false);
+const DR = door(scene, 1.6, -0.58, 0, 0x8a6a4a);
+shelf(scene, 0.45, 1.6, -0.5, 0.9);
+const flowersV = group(scene, 0.25, 1.615, -0.48); add(flowersV, cyl(0.04, 0.05, 0.14, 16), mat(0x8ab0c8, {coat: 0.8}), 0, 0.07, 0);
+for (let i = 0; i < 6; i++) add(flowersV, sph(0.03, 12, 10), mat([0xe87a8a, 0xf0c050, 0xf4f0f0][i % 3]), Math.cos(i) * 0.05, 0.2 + (i % 2) * 0.03, Math.sin(i) * 0.04);
+const backW = add(scene, new THREE.PlaneGeometry(4.8, 3.2), mat(0xe8dcc8, {rough: 0.9}), 0, 1.6, 3.38, false); backW.rotation.y = Math.PI;
+const sideW = add(scene, new THREE.PlaneGeometry(4.0, 3.2), mat(0xe2d6c0, {rough: 0.9}), 2.38, 1.6, 1.4, false); sideW.rotation.y = -Math.PI / 2;
+frameOnWall(scene, 0.6, 1.6, 3.36, 0.5, 0.4, canvasTex(250, 200, g => { g.fillStyle = '#9ab8c8'; g.fillRect(0, 0, 250, 200); g.fillStyle = '#7a9a6a'; g.fillRect(0, 120, 250, 80); g.fillStyle = '#f4e8a0'; g.beginPath(); g.arc(190, 50, 22, 0, 7); g.fill(); }), Math.PI);
+const roomL = new THREE.Group(); scene.add(roomL);
+roomL.add(new THREE.HemisphereLight(0xfff0dc, 0x7a6a5a, 0.8));
+const sun = new THREE.DirectionalLight(0xffcf90, 2.4); sun.position.set(-2.4, 3.0, -3.5); sun.target.position.set(0, 0.6, 1.2); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); for (const k of ['left', 'bottom']) sun.shadow.camera[k] = -4; for (const k of ['right', 'top']) sun.shadow.camera[k] = 4; roomL.add(sun, sun.target);
+const fill = new THREE.PointLight(0xffe4c4, 1.5, 6, 1.5); fill.position.set(0.8, 2.0, 2.4); roomL.add(fill); const sonFill = new THREE.PointLight(0xffe4c8, 1.1, 3, 1.5); sonFill.position.set(-0.45, 1.7, 0.85); roomL.add(sonFill);
+const motes = dust(scene, 110, 0xfff0d0);
+
+// ------------------------------------------------------------------ memory: a crosswalk, long ago (x 40)
+const SX = 40, st = group(scene, SX, 0, 0);
+const ST = street(st, {zHouse: -3, x0: -8, x1: 8});
+for (let z = 1.3; z < 6; z += 0.75) add(st, rbox(2.4, 0.012, 0.38, 0.004), mat(0xf4f4f0, {rough: 0.8}), 0, -0.01, z);
+const memL = new THREE.Group(); scene.add(memL);
+memL.add(new THREE.HemisphereLight(0xfff4e0, 0x8a8070, 1.0));
+const msun = new THREE.DirectionalLight(0xffe0b0, 2.0); msun.position.set(SX + 4, 5, 6); msun.target.position.set(SX, 0, 1); msun.castShadow = true; memL.add(msun, msun.target);
+const msky = new THREE.MeshBasicMaterial({map: canvasTex(64, 256, c => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#a8c8e8'); g.addColorStop(1, '#f4e8d0'); c.fillStyle = g; c.fillRect(0, 0, 64, 256); }), side: THREE.BackSide});
+const mskyM = add(scene, new THREE.SphereGeometry(14, 24, 16), msky, SX, 0, 0, false);
+
+// ------------------------------------------------------------------ people
+const mom = makePerson(scene, {pose: 'sit', hairStyle: 'bob', hair: 0xe8e4de, glasses: true, top: 0xc8a0b8, bottom: 0x6a5a6a, skin: 0xf0c8ac, eye: 0x6a8aaa, blinkOff: 0.8});
+mom.root.position.copy(AC.position).add(v3(0.04, 0.07, 0.07)); mom.root.rotation.y = 0.5;
+const LOOK_SON = {hairStyle: 'man', hair: 0x3a2a1a, top: 0x4a6a8a, bottom: 0x3a3a44, skin: 0xe9b48e, eye: 0x6a8aaa, blinkOff: 0.3};
+const sonSit = makePerson(scene, Object.assign({pose: 'sit'}, LOOK_SON)), sonSt = makePerson(scene, LOOK_SON);
+sonSit.root.position.set(0.15, 0.03, 1.2); sonSit.root.rotation.y = -2.12;
+const youngMom = makePerson(scene, {hairStyle: 'long', hair: 0x6a4a2a, top: 0xd88a9a, dress: 0xd88a9a, bottom: 0x6a5a6a, skin: 0xf0c8ac, eye: 0x6a8aaa, blinkOff: 1.1});
+const boy = makePerson(scene, {s: 0.6, headScale: 1.35, hairStyle: 'man', hair: 0x3a2a1a, top: 0xf0c040, bottom: 0x3a5a8a, skin: 0xf0c0a0, eye: 0x6a8aaa, blinkOff: 0.5});
+
+function shot(pos, tgt, fov, fp) { cam.position.copy(pos); cam.lookAt(tgt); cam.fov = fov; cam.updateProjectionMatrix(); bokeh.uniforms.focus.value = cam.position.distanceTo(fp || tgt); }
+const head = P => P.head.getWorldPosition(v3());
+const lap = (P, s) => P.local(s * 0.12, 0.62, 0.36);
+// standing spot next to her when he leaves; the door
+const STAND = v3(-0.3, 0, 1.05), DOORP = v3(1.6, 0, -0.25);
+
+window.renderAt = function (t) {
+  const id = TL.at(t).id, lt = t - S(id), T = SC[id].T;
+  const crossT = C('hands', 'like', 3.1) - 0.15;
+  const memory = id === 'hands' && t >= crossT;
+  roomL.visible = !memory; memL.visible = memory; mskyM.visible = memory; ST.night(0);
+  for (const P of [mom, sonSit, sonSt, youngMom, boy]) P.setVisible(false);
+  grade.uniforms.sepia.value = memory ? 0.55 : id === 'forget' ? 0.2 : 0; grade.uniforms.cool.value = 0;
+  DR.userData.open(0);
+  let pos, tgt, fov = 40, fp;
+
+  if (memory) {
+    youngMom.setVisible(true); boy.setVisible(true);
+    const k = clamp((t - crossT) / (END('hands') - crossT + 0.2), 0, 1), z = 0.3 + 2.4 * k;
+    youngMom.root.position.set(SX - 0.15, 0, z); youngMom.root.rotation.y = 0; youngMom.walk(t * 6, 0.38);
+    boy.root.position.set(SX + 0.35, 0, z + 0.05); boy.root.rotation.y = 0; boy.walk(t * 9, 0.5);
+    const hp = youngMom.local(0.3, 0.82, 0.08);
+    youngMom.arm(1, hp); boy.arm(0, hp.clone().add(v3(0.04, 0, 0))); youngMom.arm(0, youngMom.rest(-1)); boy.arm(1, boy.rest(1));
+    face(youngMom, head(boy)); face(boy, head(youngMom)); youngMom.face({smile: 0.8}, t); boy.face({smile: 1}, t);
+    const m = v3(SX + 0.1, 0.95, z);
+    pos = m.clone().add(v3(1.6, 0.35, 2.4)); tgt = m; fov = 42; fp = m;
+    shot(pos, tgt, fov, fp);
+  } else {
+    mom.setVisible(true);
+    const leaving = id === 'hands' || id === 'end' || (id === 'twist' && false);
+    const entering = id === 'visit' && t < C('visit', 'And', 2.7);
+    const sitting = !leaving && !entering;
+    sonSit.setVisible(sitting); sonSt.setVisible(!sitting);
+    const son = sitting ? sonSit : sonSt; sonFill.intensity = sitting ? 1.1 : 0.25;
+    mom.arm(0, lap(mom, -1)); mom.arm(1, lap(mom, 1));
+    sonSit.arm(0, lap(sonSit, -1)); sonSit.arm(1, lap(sonSit, 1));
+    const talkM = TL.talking(t, 'm');
+    let momLook = head(son), momF = {smile: 0.6, talk: talkM * 0.6};
+    if (entering) {   // he comes in at four; the door opens
+      const k = clamp((t - S('visit') - 1.0) / 1.8, 0, 1);
+      DR.userData.open(E(clamp((t - S('visit') - 0.3) / 0.8, 0, 1)) * (1 - R1(t, S('visit') + 2.4, 0.6)));
+      const p = lerpV(DOORP, STAND.clone().add(v3(0.45, 0, -0.1)), E(k));
+      sonSt.root.position.copy(p); sonSt.root.rotation.y = k < 1 ? Math.atan2(-1.6, 1.2) : -2.12; sonSt.walk(t * 7, k > 0 && k < 1 ? 0.4 : 0);
+      sonSt.arm(0, sonSt.rest(-1)); sonSt.arm(1, sonSt.rest(1));
+      face(sonSt, head(mom)); sonSt.face({smile: 0.5}, t); momF = {smile: 0.3, ly: 0.1};
+      if (t < S('visit') + 1.3) { const c = clock.position; pos = c.clone().add(v3(0.1, -0.15, 1.1)); tgt = c; fov = 38; fp = c; }
+      else { pos = v3(-1.2, 1.45, 2.9); tgt = v3(0.6, 1.1, 0.2); fov = 46; fp = head(sonSt); }
+    } else if (leaving) {
+      // he stands beside her to go; she holds his hand
+      const goT = id === 'end' ? S('end') + 0.2 : 1e9;
+      const k = clamp((t - goT) / 3.0, 0, 1);
+      const p = lerpV(STAND, DOORP.clone().add(v3(0, 0, 0.35)), E(k));
+      sonSt.root.position.copy(p); sonSt.root.rotation.y = k > 0 && k < 1 ? Math.atan2(1.9, -1.65) : k >= 1 ? -2.4 : -2.3;
+      sonSt.walk(t * 7, k > 0 && k < 1 ? 0.4 : 0);
+      const held = id === 'hands';
+      const hp = v3(-0.55, 0.95, 0.8);
+      if (held) { sonSt.arm(0, hp.clone().add(v3(0.03, 0.02, 0))); mom.arm(1, hp); }
+      else { sonSt.arm(0, sonSt.rest(-1)); if (k >= 1) { mom.arm(1, mom.local(0.25, 1.35, 0.35)); mom.P_wave = true; } }
+      sonSt.arm(1, sonSt.rest(1));
+      if (id === 'end' && k >= 1) { const w = Math.sin(t * 5) * 0.08; mom.arm(1, mom.local(0.25 + w, 1.4, 0.3)); }
+      face(sonSt, head(mom)); sonSt.face({smile: 0.4, sad: 0.4}, t); momF = {smile: 0.9};
+      if (held) {
+        const q = C('hands', 'she', 1.3) - 0.2;
+        if (t < q) { const m = lerpV(head(mom), head(sonSt), 0.5); pos = m.clone().add(v3(-0.3, -0.1, -1.3)); tgt = m.clone().add(v3(0, -0.3, 0)); fov = 46; fp = m; }
+        else { pos = hp.clone().add(v3(0.1, 0.3, -0.55)); tgt = hp; fov = 38; fp = hp; }
+      } else {
+        const e1 = S('end') + 4.2;
+        if (t < e1) { pos = v3(-1.5, 1.5, 2.6); tgt = lerpV(v3(-0.4, 1.1, 0.6), v3(0.8, 1.2, 0.2), E(clamp(lt / 4, 0, 1))); fov = 46; fp = head(sonSt); }
+        else if (t < e1 + 3.2) { pos = head(sonSt).add(v3(-0.55, -0.05, 1.4)); tgt = head(sonSt).add(v3(0, -0.2, 0)); fov = 38; fp = head(sonSt); }
+        else { const k2 = E(clamp((t - e1 - 3.2) / (END('end') - e1 - 3.2), 0, 1)); pos = lerpV(head(mom).add(v3(0.9, 0.0, 1.5)), v3(0.9, 1.9, 3.3), k2); tgt = lerpV(head(mom).add(v3(0, -0.2, 0)), v3(-0.6, 1.0, 0.2), k2); fov = 42; fp = head(mom); }
+      }
+    } else {
+      // sitting with her
+      face(sonSit, head(mom)); sonSit.face({smile: id === 'twist' ? 0.2 : 0.4, sad: id === 'twist' ? 0.6 : id === 'forget' ? 0.5 : 0.2}, t);
+      const hm = head(mom), hs = head(sonSit);
+      const mFront = (d = 1.6, dx = 0.0, dy = -0.1) => [hm.clone().add(v3(0.45 + dx, dy, 0.0)).add(mom.fwd().multiplyScalar(d)), hm.clone().add(v3(0, -0.22, 0)), 38, hm];
+      const sFront = () => { const f = sonSit.fwd(), pr = v3(-f.z, 0, f.x); return [hs.clone().addScaledVector(f, 0.82).addScaledVector(pr, -0.45).add(v3(0, 0.02, 0)), hs.clone().add(v3(0, -0.15, 0)), 44, hs]; };
+      const two = () => { const m = lerpV(hm, hs, 0.5); return [m.clone().add(v3(0.9, -0.05, 1.95)), m.clone().add(v3(0, -0.3, 0)), 42, m]; };
+      if (id === 'hook') {
+        if (lt < 4.2) { const k = E(lt / 4.2); [pos, tgt, fov, fp] = two(); pos.add(v3(0.3 * (1 - k), 0.25 * (1 - k), 0.35 * (1 - k))); }
+        else [pos, tgt, fov, fp] = mFront(1.45);
+        momF = {smile: 0.9, talk: talkM * 0.6};
+      } else if (id === 'visit') {
+        [pos, tgt, fov, fp] = two(); momF = {smile: 0.5};
+      } else if (id === 'name') {
+        const tellT = C('name', 'tell', 1.1);
+        if (t > tellT - 0.2 && t < tellT + 1.6) sonSit.arm(1, sonSit.local(0.02, 1.0, 0.12));
+        const q = C('name', 'What', 3.7) - 0.3;
+        [pos, tgt, fov, fp] = t < q ? sFront(1.5) : mFront(1.5);
+        momF = {smile: t < q ? 0.4 : 1.0, talk: t > q ? 0.25 * (0.5 + 0.5 * Math.sin(t * 13)) : 0};
+      } else if (id === 'forget') {
+        momLook = v3(-1.0, 1.4, -0.6); momF = {smile: 0, sad: 0.2, ly: 0.2};
+        const q = C('forget', 'The', 2.8) - 0.2;
+        if (t < q) { const c = photos[0].getWorldPosition(v3()).add(v3(0.1, 0.1, 0)); const k = E(clamp(lt / (q - S('forget')), 0, 1));
+          pos = c.clone().add(v3(0.25 + 0.15 * k, 0.12, 0.55)); tgt = c.clone().add(v3(0.12 * k, 0, 0)); fov = 36; fp = c; }
+        else { const k = E((t - q) / (END('forget') - q)); [pos, tgt, fov, fp] = mFront(1.7 - 0.25 * k, -0.2); }
+      } else if (id === 'remember') {
+        const offT = C('remember', 'Have', 2.6) - 0.3;
+        if (t > offT) { const k = E(clamp((t - offT) / 0.9, 0, 1)); const pp = lerpV(v3(-0.35, 0.6, 0.95), mom.local(0.15, 0.9, 0.55), k);
+          plate.position.copy(pp); mom.arm(1, pp.clone().add(v3(0, -0.01, 0))); }
+        else plate.position.set(-0.35, 0.575, 0.95);
+        momF = {smile: 0.7, talk: talkM * 0.6, sad: t > C('remember', 'you', 4.8, 1) ? 0.2 : 0};
+        const q = C('remember', 'thing', 1.8) + 0.3;
+        [pos, tgt, fov, fp] = t < q ? sFront(1.5) : mFront(1.55);
+      } else if (id === 'twist') {
+        const q = C('twist', 'And', 3.7) - 0.2;
+        momF = {smile: 1.0};
+        [pos, tgt, fov, fp] = t < q ? mFront(1.35 + 0.2 * (1 - E(lt / 3.5))) : sFront(1.35);
+      }
+    }
+    if (id !== 'remember') plate.position.set(-0.35, 0.575, 0.95);
+    face(mom, momLook); mom.face(momF, t);
+    shot(pos, tgt, fov, fp);
+  }
+  grade.uniforms.fade.value = Math.max(1 - R1(t, 0, 0.25), R1(t, TL.total - 0.5, 0.45));
+  grade.uniforms.t.value = t;
+  motes.userData.update(t, [-2, 0.4, -0.4, 1.8, 2.4, 2.6]);
+  composer.render();
+};
+window.ready = true;
+</script></body></html>
