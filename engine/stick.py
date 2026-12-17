@@ -502,7 +502,7 @@ def banknote(c, x, y, s, rot=0, key=0, alpha=1.0):
     c.save(); c.translate(x, y); c.rotate(math.radians(rot))
     wrect(c, -s, -s * 0.5, s * 2, s, w=5, fill=(0.6, 0.82, 0.6), key=(key, "b"), alpha=alpha)
     wcircle(c, 0, 0, s * 0.3, w=4, key=(key, "c"), alpha=alpha)
-    text(c, "₺", 0, s * 0.17, s * 0.5, font="Inter", col=INK, alpha=alpha)
+    text(c, "$", 0, s * 0.17, s * 0.5, font="Inter", col=INK, alpha=alpha)
     c.restore()
 
 

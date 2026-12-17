@@ -1,17 +1,17 @@
-"""Bölüm 1 — Babamın Hiç Açmadığı Çekmece (stick-figure story, Turkish, ~63 s)."""
+"""Episode 1 — The Drawer My Father Never Opened (stick-figure story, English, ~64 s)."""
 import math
 import cairo
 from engine import stick as S
 from engine.stick import W, H, INK, BLUE_INK, RED, GOLD
 
 SLUG = "babamin_cekmecesi"
-TITLE = "Babamın Hiç Açmadığı Çekmece"
+TITLE = "The Drawer My Father Never Opened"
 NARR = dict(voice="en-US-AvaNeural", rate="+4%", pitch="+0Hz")
 DAD = dict(voice="en-US-BrianMultilingualNeural", rate="-10%", pitch="-4Hz", fx="memory")
 TARGET = 64.0
 GROUND = 1330
 
-HASHTAGS = "#hikaye #duygusal #story #baba #babakız #anlatım #shorts #keşfet #çubukadam"
+HASHTAGS = "#story #emotional #father #dad #fatherdaughter #storytime #shorts #stickfigure"
 
 
 def ease(x):
@@ -96,13 +96,13 @@ def s_hook(c, t, T, cue):
 def o_hook(c, t, T, cue):
     a = pop(t, 0.05, 0.4)
     c.save(); c.translate(W / 2, 330); c.scale(a, a); c.translate(-W / 2, -330)
-    S.text(c, "30 YIL", W / 2, 300, 150, col=RED, outline=16, outline_col=(1, 0.98, 0.94))
-    S.text(c, "KİLİTLİ KALAN ÇEKMECE", W / 2, 400, 70, col=INK, outline=12, outline_col=(1, 0.98, 0.94))
+    S.text(c, "30 YEARS", W / 2, 300, 150, col=RED, outline=16, outline_col=(1, 0.98, 0.94))
+    S.text(c, "ONE LOCKED DRAWER", W / 2, 400, 70, col=INK, outline=12, outline_col=(1, 0.98, 0.94))
     c.restore()
 
 
 def s_rule(c, t, T, cue):
-    label(c, "yıllar önce...", t)
+    label(c, "years ago...", t)
     S.ground(c, GROUND)
     S.dresser(c, 790, GROUND, 330, 400, key="dr")
     turn = t > T * 0.55
@@ -113,7 +113,7 @@ def s_rule(c, t, T, cue):
     else:
         S.person(c, 590, GROUND - 155, 100, kind="girl", pose="sad", look=-1, face="sad", t=t, key="g")
     if t > 0.5:
-        S.text(c, "DOKUNMA!", 300, 690, 64, col=RED, alpha=ramp(t, 0.5, 0.25) * (1 - ramp(t, 2.6, 0.4)),
+        S.text(c, "DON'T TOUCH!", 300, 690, 60, col=RED, alpha=ramp(t, 0.5, 0.25) * (1 - ramp(t, 2.6, 0.4)),
                outline=10, outline_col=(1, 0.98, 0.94))
     if cue("key") is not None:          # circle the key on his neck
         k = ramp(t, cue("key"), 0.6)
@@ -123,7 +123,7 @@ def s_rule(c, t, T, cue):
 
 
 def s_silent(c, t, T, cue):
-    label(c, "yıllar önce...", t)
+    label(c, "years ago...", t)
     S.ground(c, GROUND)
     S.armchair(c, 330, GROUND, 230, key="ch")
     S.person(c, 320, GROUND - 95, 160, kind="father", pose="hold", face="neutral", look=1, sit="chair", t=t, key="dad")
@@ -239,11 +239,11 @@ def s_dates(c, t, T, cue):
     flip_t = cue("back") or T * 0.4
     f = math.cos(math.pi * ramp(t, flip_t, 0.6))
     S.child_drawing(c, 660, 800, 440, 330, kind="family", rot=-3 + 3 * ramp(t, flip_t, 0.6), key="big", flip=f,
-                    back=[("14 Eylül 1994", 60, BLUE_INK)])
+                    back=[("Sept 14, 1994", 60, BLUE_INK)])
     if f < 0:
         # extra dated backs pop in around
-        for i, (x, y, r, d) in enumerate(((330, 520, -10, "2 Ocak 1995"), (860, 470, 9, "21 Nisan 1995"),
-                                           (880, 1080, -6, "7 Kasım 1996"))):
+        for i, (x, y, r, d) in enumerate(((330, 520, -10, "Jan 2, 1995"), (860, 470, 9, "Apr 21, 1995"),
+                                           (880, 1080, -6, "Nov 7, 1996"))):
             p = pop(t, flip_t + 0.9 + i * 0.35, 0.3)
             if p > 0.02:
                 S.child_drawing(c, x, y, 230 * p, 160 * p, rot=r, key=("db", i), flip=-1,
@@ -258,9 +258,9 @@ def s_notes(c, t, T, cue, parts):
                 key=("grain", i))
     for i, (x, y, r) in enumerate(((240, 620, -12), (820, 600, 10), (200, 1300, 8), (880, 1320, -10))):
         S.child_drawing(c, x, y, 220, 160, rot=r, key=("sm", i), flip=-1,
-                        back=[(["5 Şubat 1995", "30 Mayıs 1995", "1 Ekim 1996", "12 Mart 1997"][i], 60, BLUE_INK)])
-    notes = [(parts[1], "3 Mart 1995", ["Bugün bana", "gülümsedi."], -4, 760),
-             (parts[2], "19 Haziran 1996", ["Karnesini gösterirken", "gözleri parladı."], 3, 1130)]
+                        back=[(["Feb 5, 1995", "May 30, 1995", "Oct 1, 1996", "Mar 12, 1997"][i], 60, BLUE_INK)])
+    notes = [(parts[1], "March 3, 1995", ["She smiled", "at me today."], -4, 760),
+             (parts[2], "June 19, 1996", ["Her eyes lit up when she", "showed me her report card."], 3, 1130)]
     for i, (t0, date, lines, rot, y) in enumerate(notes):
         if t0 is None or t < t0 - 0.35:
             continue
@@ -272,7 +272,7 @@ def s_notes(c, t, T, cue, parts):
             S.wline(c, [(-370, -60 + k * 70), (370, -60 + k * 70)], w=2, col=(0.6, 0.75, 0.9), key=("nl", i, k))
         S.text(c, date, -360, -95, 54, font="Caveat", col=(0.4, 0.4, 0.45), align="left")
         prog = min(max((t - t0) / 1.0, 0), 2)
-        handwrite(c, lines, 0, 15, 92, prog, lh=0.95)
+        handwrite(c, lines, 0, 15, 76 if i else 92, prog, lh=1.05)
         c.restore()
         if i == 0 and prog >= 1.5:
             S.heart(c, 860, 650, 30, key="nh", alpha=ramp(t, t0 + 1.4, 0.3))
@@ -316,11 +316,11 @@ def s_letter(c, t, T, cue, parts, words):
     for k in range(11):
         S.wline(c, [(-380, -380 + k * 82), (380, -380 + k * 82)], w=2, col=(0.65, 0.78, 0.9), key=("ll", k))
     c.restore()
-    lines = ["Ona sevdiğimi", "hiç söyleyemedim.", "Belki bunu bulur."]
+    lines = ["I never told her", "I loved her.", "Maybe she'll", "find this."]
     # line i starts with the voice: map each line to the spoken word that opens it
     starts = []
     wl = [w for w in words if w["part"] == 1]
-    idx = [0, 3, 7]
+    idx = [0, 4, 7, 9]
     for i in idx:
         starts.append(wl[i]["t"] if i < len(wl) else T)
     ends = starts[1:] + [wl[-1]["t"] + 0.6 if wl else T]
@@ -330,10 +330,10 @@ def s_letter(c, t, T, cue, parts, words):
             prog = i + min((t - a) / max(b - a, 0.3), 1.0)
     shake = 1.5 * math.sin(t * 23)
     c.save(); c.translate(shake * 0.5, 0)
-    handwrite(c, lines, 540, 760, 104, prog, lh=1.15)
+    handwrite(c, lines, 540, 700, 104, prog, lh=1.12)
     c.restore()
     if prog >= len(lines) - 0.05:
-        S.text(c, "— Baban", 760, 1250, 70, font="Caveat", col=BLUE_INK, alpha=ramp(t, ends[-1] - 0.3, 0.6))
+        S.text(c, "— Dad", 760, 1250, 70, font="Caveat", col=BLUE_INK, alpha=ramp(t, ends[-1] - 0.3, 0.6))
     # a teardrop lands on the paper at the end
     td = cue("find")
     if td is not None and t > td + 0.9:
@@ -362,8 +362,8 @@ def s_found(c, t, T, cue):
 def s_outro(c, t, T, cue):
     S.child_drawing(c, 540, 720, 560, 420, kind="family", rot=-2, key="end")
     a = ramp(t, 0.2, 0.6)
-    S.text(c, "Sevdiklerine,", W / 2, 1140, 110, font="Caveat", col=INK, alpha=a)
-    S.text(c, "geç olmadan söyle.", W / 2, 1260, 110, font="Caveat", col=RED, alpha=ramp(t, 0.9, 0.6))
+    S.text(c, "Tell the people you love,", W / 2, 1140, 92, font="Caveat", col=INK, alpha=a)
+    S.text(c, "before it's too late.", W / 2, 1250, 92, font="Caveat", col=RED, alpha=ramp(t, 0.9, 0.6))
     S.heart(c, W / 2, 1390, 34, alpha=ramp(t, 1.6, 0.4))
 
 
@@ -377,14 +377,14 @@ SCENES = [
     dict(id="silent", parts=[("n", [("My father was a man of few words.", "Babam az konuşan bir adamdı."), ("He never hugged me, and he never said I love you.", "Ne sarılırdı, ne de seni seviyorum derdi.")], 0.25)],
          draw=s_silent, flash=True, cam=(560, 1050, 1.0, 1.06), tail=0.4),
     dict(id="key", parts=[("n", [("After the funeral, I found the key in his coat pocket.", "Cenazeden sonra, anahtarı ceketinin cebinde buldum.")], 0.35)],
-         draw=s_key, cam=(560, 950, 1.0, 1.08), tail=0.3, sfx=["whoosh", "jingle@anahtarı"]),
+         draw=s_key, cam=(560, 950, 1.0, 1.08), tail=0.3, sfx=["whoosh", "jingle@key"]),
     dict(id="expect", parts=[("n", [("I expected money.", "İçinde para bekliyordum."), ("Maybe a secret. Maybe a whole other life.", "Belki bir sır, belki başka bir hayat.")], 0.25)],
-         draw=s_expect, cam=(540, 900, 1.0, 1.04), tail=0.3, sfx=["pop@para", "pop@sır", "pop@hayat"]),
+         draw=s_expect, cam=(540, 900, 1.0, 1.04), tail=0.3, sfx=["pop@money", "pop@secret", "pop@life"]),
     dict(id="open", parts=[("n", [("I turned the lock.", "Kilidi çevirdim."), ("And out came every drawing I made in primary school.", "Ve çekmeceden, ilkokulda yaptığım bütün resimler çıktı.")], 0.3)],
          draw=s_open, cam=(540, 950, 1.0, 1.0), tail=0.5,
-         sfx=["click@çevirdim", "drawer@çekmeceden", "papers@resimler"]),
+         sfx=["click@turned", "drawer@out", "papers@drawing"]),
     dict(id="dates", parts=[("n", [("He kept them all.", "Hepsini saklamış."), ("And on the back of each one, he wrote the date.", "Arkalarına tek tek, tarih yazmış.")], 0.2)],
-         draw=s_dates, cam=(600, 900, 1.0, 1.05), tail=0.4, sfx=["flip@arkalarına"]),
+         draw=s_dates, cam=(600, 900, 1.0, 1.05), tail=0.4, sfx=["flip@back"]),
     dict(id="notes", parts=[("n", [("On some of them, he left little notes.", "Bazılarına da küçük notlar düşmüş.")], 0.2),
                             ("d", [("She smiled at me today.", "Bugün bana gülümsedi.")], 0.35),
                             ("d", [("Her eyes lit up when she showed me her report card.", "Karnesini gösterirken, gözleri parladı.")], 0.4)],

@@ -89,7 +89,7 @@ def build(st):
                 seg = ws[min(k, len(ws) - 1):min(k + n, len(ws))] or ws[-1:]
                 if j == len(pairs) - 1:
                     seg = ws[min(k, len(ws) - 1):]
-                sc["caps"].append(dict(text=tr, t=cur + seg[0]["start"], end=cur + seg[-1]["end"], spk=spk))
+                sc["caps"].append(dict(en=en, text=tr, t=cur + seg[0]["start"], end=cur + seg[-1]["end"], spk=spk))
                 k += n
             sc["audio"].append((cur, a))
             cur += len(a) / SR
@@ -288,7 +288,7 @@ def caption_chunks(scenes):
         for cp in sc["caps"]:
             if cp["spk"] != "n":
                 continue
-            chunks.append(dict(text=cp["text"], t=cp["t"] + sc["start"], end=cp["end"] + sc["start"]))
+            chunks.append(dict(text=cp["en"], t=cp["t"] + sc["start"], end=cp["end"] + sc["start"]))
     for i, ch in enumerate(chunks):
         nxt = chunks[i + 1]["t"] if i + 1 < len(chunks) else ch["end"] + 0.7
         ch["chunk_end"] = min(ch["end"] + 0.7, nxt)
@@ -438,7 +438,7 @@ def main():
     srt(chunks, os.path.join(out, "captions.srt"))
     render(st, scenes, total, chunks, wav, os.path.join(out, "video.mp4"))
     with open(os.path.join(out, "description.txt"), "w") as fh:
-        fh.write(f"{st.TITLE}\n\nBabam öldükten sonra, 30 yıl kilitli tuttuğu çekmeceyi açtım...\n\n{st.HASHTAGS}\n")
+        fh.write(f"{st.TITLE}\n\nAfter my father died, I opened the drawer he kept locked for 30 years...\n\n{st.HASHTAGS}\n")
     print("done:", os.path.join(out, "video.mp4"))
 
 
