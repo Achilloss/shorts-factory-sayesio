@@ -51,3 +51,14 @@ Ayrıca `ffmpeg` gerekir. Gereken ağ adresleri: `commons.wikimedia.org`, `thumb
 
 Not: Wikimedia orijinal dosyaları botlara 429 ile kısıtlar. Kod bu yüzden standart boyutlu
 küçük resimleri (1280/1920/3840 px) ister ve istekleri aralıklı gönderir.
+
+## Çubuk adam hikâyeleri (Türkçe)
+
+```
+python make_story.py stories/cekmece.py          # tam video → out/<slug>/video.mp4
+python make_story.py stories/cekmece.py --stills # yalnızca kontrol kareleri (PNG)
+```
+
+Hikâye dosyası (`stories/*.py`) seslendirme parçalarını (`n` anlatıcı, `d` baba sesi), sahne
+çizim fonksiyonlarını ve ses efektlerini tanımlar. Çizim araçları `engine/stick.py` içindedir
+(titreşen el çizimi çizgiler, çubuk adam pozları, eşyalar). Müzik ve efektler numpy ile sentezlenir.
