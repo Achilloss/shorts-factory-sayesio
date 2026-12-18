@@ -1,9 +1,8 @@
 # JASON — Karakter Kitabı
 
-Görsel stil: Roblox havasında bloklu oyuncak figürler. Tasarım bize özgü; resmî Roblox varlığı, logosu,
-varsayılan yüzü ya da hazır avatarı kullanılmıyor. Her karakter `engine/blocky.py` içinde parametrelerle
-çiziliyor. Bu yüzden 30 bölümün her karesinde aynı görünüyor ve AI görsellerindeki bozuk el/yüz hataları
-oluşmuyor. Kollar ve kafa ayrı bloklar olduğu için yalan işareti (sol el sol kulağa) animasyonla oynatılabiliyor.
+Görsel stil: düz vektör, noir "motion comic". Roblox/3D/AI üretimi yok; her karakter
+`engine/draw.py` içinde parametrelerle çiziliyor. Bu yüzden karakter 30 bölümün her karesinde
+aynı görünüyor ve el/yüz bozulması gibi fiziksel hatalar oluşmuyor.
 
 - `cast_sheet.png`: 12 ana karakter
 - `jason_arc.png`: Jason'ın 30 bölümlük renk evrimi ve renk kataloğu
@@ -25,6 +24,11 @@ Kurallar:
 2. Aksan rengi (kravat, atkı, şerit) kimlik rengidir ve hiç değişmez.
 3. **Zümrüt yeşili rezervedir.** Sadece zarfın sahibinin yüzüğü ve turnikenin yeşil ışığı bu rengi kullanır.
    Final sahnesinde yüzük Jason'ın nabzına bastığında yeşil turnike sesi bu bağı kapatıyor.
+
+## Kadın karakterler
+Ruth, Elena, Nina ve Celeste kravat takmıyor. Nina blazerin altına mürdüm ipek bluz giyiyor. Elena ve
+Celeste'te açık yakalı bluz ve ince altın kolye var. Ruth'ta terzi metresi ve inci kolye var. Hepsinde
+eyeliner, kirpik, ruj ve küpe var. Tam boy plan gereken sahnelerde etek giyiyorlar.
 
 ## Jason'ın arkı
 - **I · Çöküş (1–10):** Ivory 98% → Ash 66%. Hayatı griye döner. Ses biraz hızlı ve tiz, heyecanlı.
@@ -49,7 +53,7 @@ Kurallar:
 | Frank Osei (ustabaşı) | Ivory 92 | pas turuncusu | en-NG Abeo, yavaş/pes | Sıcak, ağır, hiç kıpırdamayan adam |
 | Arthur Ward | Navy 25 | tütün kahvesi | en-ZA Luke, pes | Yaşlı dolandırıcı, kızından farklı tını |
 | DI Ellis (müfettiş) | Linen 85 | soğuk camgöbeği | en-NZ Mitchell | Ölçülü, İngiliz'e yakın |
-| Celeste Marlow (zarfın sahibi) | Steel Blue 45 | **ZÜMRÜT** | en-ZA Leah | Zarif, ağır. Bölüm 1'de sadece eli görünür |
+| Celeste Marlow (zarfın sahibi) | Steel Blue 45 | **ZÜMRÜT** | en-ZA Leah | Sarışın, zarif, ağır. Bölüm 1'de sadece eli görünür |
 
 Yan sesler: düğün organizatörü (Michelle), güvenlik amiri (KE Chilemba), muhabir (Emma), spiker
 (Jenny), banka görevlisi (IN Neerja), polis (CA Liam), 999 operatörü (NZ Molly), lisans denetçisi

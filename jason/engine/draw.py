@@ -127,6 +127,18 @@ def eye(ctx, x, y, iris, openness, lid_low, look, blink, female):
         ctx.rectangle(x - ew - 2, y - eh * 1.6, ew * 2 + 4, eh * 1.6 * lid_low * 1.4)
         ctx.fill()
     ctx.restore()
+    if female:  # winged liner + lashes
+        side = 1 if x > 0 else -1
+        set_c(ctx, (0.08, 0.05, 0.05))
+        ctx.set_line_width(4)
+        ctx.move_to(x + side * ew * 0.9, y - 2)
+        ctx.line_to(x + side * (ew + 10), y - 9)
+        ctx.stroke()
+        for k in (-0.5, 0.0, 0.5):
+            lx = x + k * ew
+            ctx.move_to(lx, y - eh * 1.15)
+            ctx.line_to(lx + side * 3, y - eh * 1.15 - 8)
+            ctx.stroke()
     # upper lash line
     ctx.set_line_width(6 if female else 4.5)
     set_c(ctx, (0.1, 0.07, 0.06))
@@ -456,17 +468,65 @@ def torso(ctx, base, accent, shirt, kind, skin, female):
             ctx.line_to(s * 118, 318)
             ctx.line_to(s * 26, 560)
             ctx.stroke()
-    elif kind == "blouse":
-        set_c(ctx, dark(skin, 0.05))
-        ctx.move_to(-70, 206)
-        ctx.curve_to(-50, 300, 50, 300, 70, 206)
+    elif kind == "suit_f":
+        # silk blouse in the accent colour, open V neckline, no tie
+        set_c(ctx, accent)
+        ctx.move_to(-78, 206)
+        ctx.line_to(78, 206)
+        ctx.line_to(30, 520)
+        ctx.line_to(-30, 520)
         ctx.close_path()
         ctx.fill()
-        set_c(ctx, accent)
-        ctx.set_line_width(10)
-        ctx.move_to(-sh + 80, 250)
-        ctx.curve_to(-90, 240, -80, 300, -10, 330)
+        set_c(ctx, dark(skin, 0.06))
+        ctx.move_to(-58, 204)
+        ctx.line_to(58, 204)
+        ctx.line_to(0, 330)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, (0.92, 0.86, 0.66))          # thin gold chain + pendant
+        ctx.set_line_width(3)
+        ctx.move_to(-44, 206)
+        ctx.curve_to(-30, 280, 30, 280, 44, 206)
         ctx.stroke()
+        ctx.arc(0, 272, 7, 0, 2 * math.pi)
+        ctx.fill()
+        for s_ in (-1, 1):                       # fitted blazer lapels
+            ctx.move_to(s_ * 78, 206)
+            ctx.line_to(s_ * 112, 236)
+            ctx.line_to(s_ * 88, 290)
+            ctx.line_to(s_ * 110, 306)
+            ctx.line_to(s_ * 30, 560)
+            ctx.line_to(s_ * 30, 520)
+            ctx.close_path()
+            set_c(ctx, jl)
+            ctx.fill()
+            ctx.set_line_width(3)
+            set_c(ctx, dark(jacket, 0.35))
+            ctx.move_to(s_ * 78, 206)
+            ctx.line_to(s_ * 112, 236)
+            ctx.line_to(s_ * 88, 290)
+            ctx.line_to(s_ * 110, 306)
+            ctx.line_to(s_ * 30, 560)
+            ctx.stroke()
+    elif kind == "blouse":
+        set_c(ctx, dark(skin, 0.05))
+        ctx.move_to(-92, 206)
+        ctx.curve_to(-66, 330, 66, 330, 92, 206)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, (0.92, 0.86, 0.66))
+        ctx.set_line_width(3)
+        ctx.move_to(-50, 206)
+        ctx.curve_to(-36, 290, 36, 290, 50, 206)
+        ctx.stroke()
+        ctx.arc(0, 282, 8, 0, 2 * math.pi)
+        ctx.fill()
+        if accent != rgb("#0F8A5F"):          # emerald stays reserved for the ring
+            set_c(ctx, accent)
+            ctx.set_line_width(12)
+            ctx.move_to(-sh + 60, 262)
+            ctx.curve_to(-sh + 120, 244, -110, 250, -92, 210)
+            ctx.stroke()
     elif kind == "cardigan":
         set_c(ctx, shirt)
         ctx.move_to(-70, 206)
@@ -544,7 +604,7 @@ def ep_part(ep):
 
 def outfit(cid):
     return {"ruth": "cardigan", "elena": "blouse", "celeste": "blouse", "frank": "workwear",
-            "leo": "hoodie", "nina": "suit", "victor": "suit", "mark": "suit", "jason": "suit",
+            "leo": "hoodie", "nina": "suit_f", "victor": "suit", "mark": "suit", "jason": "suit",
             "ben": "suit", "arthur": "suit", "ellis": "suit"}.get(cid, "suit")
 
 
@@ -585,7 +645,12 @@ def draw_character(ctx, cid, ep, x, y, s, st=None):
     ctx.save()
     ctx.translate(x, y)
     ctx.scale(s * (-1 if st.get("flip") else 1), s)
-    lip = mix(rgb(c["accent"]), skin, 0.25) if cid in ("nina", "elena") else mix((0.72, 0.38, 0.4), skin, 0.4)
+    if cid in ("nina", "elena"):
+        lip = mix(rgb(c["accent"]), skin, 0.2)
+    elif female:
+        lip = mix((0.78, 0.32, 0.38), skin, 0.25)
+    else:
+        lip = mix((0.72, 0.38, 0.4), skin, 0.4)
     hair_back(ctx, style, hc, face_w)
     torso(ctx, base, accent, shirt, outfit(cid), skin, female)
     if lk.get("pearls"):
