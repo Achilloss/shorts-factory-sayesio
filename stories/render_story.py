@@ -74,6 +74,22 @@ def music_bed(total, seed=3):
 
 
 # --------------------------------------------------------------- captions ---
+def restore_punct(words, text):
+    """Edge TTS word boundaries drop punctuation; take each word's spelling from the script."""
+    toks = text.split()
+    out, j = [], 0
+    norm = lambda x: "".join(ch for ch in x.lower() if ch.isalnum())
+    for w in words:
+        k = j
+        while k < len(toks) and norm(toks[k]) != norm(w["text"]):
+            k += 1
+        if k < len(toks):
+            out.append(dict(w, text=toks[k])); j = k + 1
+        else:
+            out.append(w)
+    return out
+
+
 def chunks(words, max_words=5, max_chars=30):
     cur = []
     for w in words:
@@ -143,13 +159,14 @@ def render_part(story, segs, part_no, n_parts, img_dir, out_dir, work):
     if n_parts > 1 and part_no < n_parts:
         lines.append({"img": lines[-1]["img"], "say": story["bridge_out"], "bridge": True})
     if n_parts > 1 and part_no > 1:
-        lines.insert(0, {"img": lines[0]["img"], "say": story["bridge_in"], "bridge": True})
+        lines.insert(0, {"img": story.get("bridge_in_img", lines[0]["img"]), "say": story["bridge_in"], "bridge": True})
 
     audio, caps, clips, t = [], [], [], 0.6
     lead = np.zeros(int(0.6 * SR), np.float32)
     audio.append(lead)
     for i, ln in enumerate(lines):
         a, words = tts.speak(ln["say"], voice, rate)
+        words = restore_punct(words, ln["say"])
         start = t
         if ln.get("final"):
             pre = np.zeros(int(1.0 * SR), np.float32); audio.append(pre); t += 1.0; start = t
