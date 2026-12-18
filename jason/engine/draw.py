@@ -1,0 +1,791 @@
+"""Vector character renderer (pycairo) - flat 'noir motion-comic' style.
+
+Every character is drawn from parameters in bible/characters.json, so a character looks
+identical in every shot of every episode. Clothing base colour comes from the morality
+catalog (goodness score of that episode); accent colour is the character's identity colour.
+
+Local coordinates: head centre (0,0); crown ~ -150, chin ~ +140, shoulders ~ +235.
+"""
+import json, math, os
+import cairo
+
+HERE = os.path.dirname(__file__)
+BIBLE = json.load(open(os.path.join(HERE, "..", "bible", "characters.json")))
+CHARS = BIBLE["characters"]
+SCALE = BIBLE["morality_catalog"]["scale"]
+
+
+# ------------------------------------------------------------------ colour
+def rgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def mix(a, b, t):
+    return tuple(a[i] * (1 - t) + b[i] * t for i in range(3))
+
+
+def dark(c, t):
+    return mix(c, (0, 0, 0), t)
+
+
+def light(c, t):
+    return mix(c, (1, 1, 1), t)
+
+
+def catalog(goodness):
+    for s in SCALE:
+        if goodness >= s["min"]:
+            return s
+    return SCALE[-1]
+
+
+def goodness(cid, ep):
+    c = CHARS[cid]
+    if "goodness_by_episode" in c:
+        g = c["goodness_by_episode"]
+        if isinstance(g, list):
+            return g[ep - 1]
+        return g.get(str(ep), g["default"])
+    return c.get("goodness", 50)
+
+
+def set_c(ctx, c, a=1.0):
+    ctx.set_source_rgba(c[0], c[1], c[2], a)
+
+
+# ------------------------------------------------------------------ expressions
+EXPR = {
+    #          brow_in brow_out eye_open mouth_curve mouth_w lid_low
+    "neutral": (0, 0, 1.0, 0.0, 1.0, 0.0),
+    "smile":   (-2, 2, 0.85, 0.7, 1.15, 0.1),
+    "grin":    (-3, 3, 0.75, 1.0, 1.3, 0.15),
+    "smirk":   (2, -3, 0.8, 0.35, 1.05, 0.25),
+    "sad":     (-12, 8, 0.85, -0.5, 0.9, 0.2),
+    "cry":     (-14, 10, 0.7, -0.7, 0.95, 0.3),
+    "angry":   (12, -6, 0.95, -0.4, 1.0, 0.15),
+    "shock":   (-14, -10, 1.25, -0.1, 0.8, 0.0),
+    "worry":   (-9, 4, 1.05, -0.25, 0.9, 0.05),
+    "cold":    (5, -2, 0.7, -0.05, 1.0, 0.35),
+    "tender":  (-6, 3, 0.85, 0.35, 1.0, 0.15),
+    "fear":    (-13, -4, 1.2, -0.35, 0.85, 0.0),
+}
+
+
+# ------------------------------------------------------------------ face pieces
+def head_path(ctx, w, jaw, chin):
+    ctx.new_path()
+    ctx.move_to(0, -150)
+    ctx.curve_to(w * 0.62, -152, w, -126, w, -78)
+    ctx.curve_to(w * 1.02, -30, w * 1.0, 10, w * 0.95, 38)
+    ctx.curve_to(w * 0.9 * jaw, 92, chin * w + 18, 138, 0, 142)
+    ctx.curve_to(-(chin * w + 18), 138, -w * 0.9 * jaw, 92, -w * 0.95, 38)
+    ctx.curve_to(-w * 1.0, 10, -w * 1.02, -30, -w, -78)
+    ctx.curve_to(-w, -126, -w * 0.62, -152, 0, -150)
+    ctx.close_path()
+
+
+FACES = {  # half width, jaw roundness, chin width factor
+    "oval": (104, 0.78, 0.18), "round": (112, 0.95, 0.30), "broad": (116, 0.95, 0.34),
+    "square": (110, 1.0, 0.36), "heart": (104, 0.66, 0.12), "heavy": (118, 1.05, 0.40),
+    "narrow": (96, 0.72, 0.16), "gaunt": (100, 0.70, 0.22),
+}
+
+
+def eye(ctx, x, y, iris, openness, lid_low, look, blink, female):
+    o = max(0.0, openness * (1 - blink))
+    ew, eh = 26, 13 * o
+    if eh < 1.2:  # closed lid
+        ctx.set_line_width(4.5)
+        set_c(ctx, (0.12, 0.08, 0.07))
+        ctx.move_to(x - ew, y + 2)
+        ctx.curve_to(x - ew / 2, y + 7, x + ew / 2, y + 7, x + ew, y + 2)
+        ctx.stroke()
+        return
+    ctx.save()
+    ctx.new_path()
+    ctx.move_to(x - ew, y)
+    ctx.curve_to(x - ew * 0.5, y - eh * 1.5, x + ew * 0.5, y - eh * 1.5, x + ew, y)
+    ctx.curve_to(x + ew * 0.5, y + eh * 1.1, x - ew * 0.5, y + eh * 1.1, x - ew, y)
+    ctx.close_path()
+    set_c(ctx, (0.96, 0.94, 0.92))
+    ctx.fill_preserve()
+    ctx.clip()
+    ix = x + look * 8
+    set_c(ctx, iris)
+    ctx.arc(ix, y - 1, 12, 0, 2 * math.pi)
+    ctx.fill()
+    set_c(ctx, (0.05, 0.04, 0.04))
+    ctx.arc(ix, y - 1, 5.5, 0, 2 * math.pi)
+    ctx.fill()
+    set_c(ctx, (1, 1, 1), 0.9)
+    ctx.arc(ix - 4, y - 5, 2.8, 0, 2 * math.pi)
+    ctx.fill()
+    # heavy lid (cold / sad)
+    if lid_low > 0:
+        set_c(ctx, (0.1, 0.07, 0.06), 0.55)
+        ctx.rectangle(x - ew - 2, y - eh * 1.6, ew * 2 + 4, eh * 1.6 * lid_low * 1.4)
+        ctx.fill()
+    ctx.restore()
+    # upper lash line
+    ctx.set_line_width(6 if female else 4.5)
+    set_c(ctx, (0.1, 0.07, 0.06))
+    ctx.move_to(x - ew - (5 if female else 0), y + (-3 if female else 0))
+    ctx.curve_to(x - ew * 0.5, y - eh * 1.5, x + ew * 0.5, y - eh * 1.5, x + ew, y)
+    ctx.stroke()
+
+
+def brow(ctx, x, y, side, b_in, b_out, col, thick):
+    ctx.set_line_width(thick)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    set_c(ctx, col)
+    xi, xo = x - side * 22, x + side * 26
+    ctx.move_to(xi, y + b_in * 0.6)
+    ctx.curve_to(xi + side * 14, y - 7 + b_in * 0.2, xo - side * 10, y - 8 + b_out * 0.3, xo, y + b_out * 0.6 + 2)
+    ctx.stroke()
+
+
+def mouth(ctx, y, curve, mw, open_, skin, female, lip):
+    w = 34 * mw
+    lipc = lip if female else dark(skin, 0.38)
+    if open_ > 0.06:
+        h = 4 + 26 * open_
+        ctx.new_path()
+        ctx.move_to(-w, y - curve * 6)
+        ctx.curve_to(-w * 0.5, y - 5, w * 0.5, y - 5, w, y - curve * 6)
+        ctx.curve_to(w * 0.6, y + h, -w * 0.6, y + h, -w, y - curve * 6)
+        ctx.close_path()
+        set_c(ctx, (0.2, 0.05, 0.06))
+        ctx.fill_preserve()
+        ctx.save()
+        ctx.clip()
+        set_c(ctx, (0.93, 0.9, 0.86))  # upper teeth
+        ctx.rectangle(-w * 0.7, y - 8, w * 1.4, 8 + h * 0.18)
+        ctx.fill()
+        set_c(ctx, (0.75, 0.3, 0.32))  # tongue
+        ctx.arc(0, y + h + 6, w * 0.5, 0, 2 * math.pi)
+        ctx.fill()
+        ctx.restore()
+        set_c(ctx, lipc)
+        ctx.set_line_width(5 if female else 3.5)
+        ctx.new_path()
+        ctx.move_to(-w, y - curve * 6)
+        ctx.curve_to(-w * 0.5, y - 5, w * 0.5, y - 5, w, y - curve * 6)
+        ctx.curve_to(w * 0.6, y + h, -w * 0.6, y + h, -w, y - curve * 6)
+        ctx.close_path()
+        ctx.stroke()
+    else:
+        ctx.set_line_width(7 if female else 5)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        set_c(ctx, lipc)
+        ctx.move_to(-w, y - curve * 9)
+        ctx.curve_to(-w * 0.4, y + curve * 7, w * 0.4, y + curve * 7, w, y - curve * 9)
+        ctx.stroke()
+        if female:
+            set_c(ctx, lip, 0.85)
+            ctx.move_to(-w * 0.55, y + 4)
+            ctx.curve_to(-w * 0.2, y + 13, w * 0.2, y + 13, w * 0.55, y + 4)
+            ctx.close_path()
+            ctx.fill()
+    # lower lip shadow
+    set_c(ctx, dark(skin, 0.25), 0.5)
+    ctx.arc(0, y + 20 + open_ * 20, 13, 0, math.pi)
+    ctx.fill()
+
+
+# ------------------------------------------------------------------ hair
+def hair_back(ctx, style, hc, w):
+    set_c(ctx, hc)
+    if style == "long_wavy":
+        ctx.new_path()
+        ctx.move_to(-w - 18, -80)
+        ctx.curve_to(-w - 60, 60, -w - 40, 230, -w - 70, 330)
+        ctx.curve_to(-w + 10, 360, w - 10, 360, w + 70, 330)
+        ctx.curve_to(w + 40, 230, w + 60, 60, w + 18, -80)
+        ctx.close_path()
+        ctx.fill()
+    elif style == "bob":
+        ctx.new_path()
+        ctx.move_to(-w - 22, -70)
+        ctx.curve_to(-w - 34, 30, -w - 28, 95, -w - 6, 120)
+        ctx.line_to(w + 6, 120)
+        ctx.curve_to(w + 28, 95, w + 34, 30, w + 22, -70)
+        ctx.close_path()
+        ctx.fill()
+    elif style == "sleek_bob":
+        ctx.new_path()
+        ctx.move_to(-w - 14, -70)
+        ctx.curve_to(-w - 22, 40, -w - 20, 105, -w - 2, 128)
+        ctx.line_to(w + 2, 128)
+        ctx.curve_to(w + 20, 105, w + 22, 40, w + 14, -70)
+        ctx.close_path()
+        ctx.fill()
+    elif style == "chignon":
+        ctx.arc(w * 0.55, -150, 46, 0, 2 * math.pi)
+        ctx.fill()
+
+
+def hair_front(ctx, style, hc, w, part):
+    hl = light(hc, 0.22)
+    set_c(ctx, hc)
+    ctx.new_path()
+    if style == "side_part":
+        ctx.move_to(-w - 4, -40)
+        ctx.curve_to(-w - 10, -150, -40, -196, 30, -184)
+        ctx.curve_to(90, -176, w + 14, -150, w + 4, -40)
+        ctx.curve_to(w - 8, -90, w - 30, -112, 40, -118)
+        ctx.curve_to(0, -112, -40, -120, -30, -104)   # parted fringe sweep
+        ctx.curve_to(-60, -112, -w + 6, -100, -w - 4, -40)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, hl, 0.5)
+        ctx.set_line_width(5)
+        ctx.move_to(-28, -170)
+        ctx.curve_to(10, -168, 60, -150, 80, -130)
+        ctx.stroke()
+    elif style == "slick_back":
+        ctx.move_to(-w - 2, -50)
+        ctx.curve_to(-w - 8, -160, -30, -192, 10, -190)
+        ctx.curve_to(70, -190, w + 10, -160, w + 2, -50)
+        ctx.curve_to(w - 6, -100, w - 20, -134, 0, -136)
+        ctx.curve_to(-w + 20, -134, -w + 6, -100, -w - 2, -50)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, hl, 0.45)
+        ctx.set_line_width(4)
+        for dx in (-40, 0, 40):
+            ctx.move_to(dx * 1.2, -140)
+            ctx.curve_to(dx, -170, dx * 0.5, -184, dx * 0.2, -188)
+            ctx.stroke()
+    elif style == "receding":
+        ctx.move_to(-w - 4, -30)
+        ctx.curve_to(-w - 8, -130, -w + 30, -170, -30, -172)
+        ctx.curve_to(-10, -150, 10, -150, 30, -172)
+        ctx.curve_to(w - 30, -170, w + 8, -130, w + 4, -30)
+        ctx.curve_to(w - 6, -80, w - 14, -116, w - 30, -128)
+        ctx.curve_to(10, -138, -10, -138, -w + 30, -128)
+        ctx.curve_to(-w + 14, -116, -w + 6, -80, -w - 4, -30)
+        ctx.close_path()
+        ctx.fill()
+    elif style == "swept":
+        ctx.move_to(-w - 4, -40)
+        ctx.curve_to(-w - 14, -160, -20, -210, 60, -196)
+        ctx.curve_to(130, -186, w + 22, -140, w + 4, -40)
+        ctx.curve_to(w - 4, -96, w - 20, -128, 60, -132)
+        ctx.curve_to(10, -140, -50, -130, -w + 10, -96)
+        ctx.curve_to(-w + 4, -80, -w, -60, -w - 4, -40)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, hl, 0.6)
+        ctx.set_line_width(6)
+        ctx.move_to(-40, -176)
+        ctx.curve_to(10, -192, 70, -186, 110, -150)
+        ctx.stroke()
+    elif style in ("bob", "sleek_bob"):
+        ctx.move_to(-w - 18, 40)
+        ctx.curve_to(-w - 26, -150, -40, -196, 10, -192)
+        ctx.curve_to(80, -190, w + 26, -150, w + 18, 40)
+        ctx.curve_to(w + 2, -40, w - 10, -96, 20, -110)
+        ctx.curve_to(-20, -104, -60, -110, -w + 12, -80)
+        ctx.curve_to(-w - 2, -40, -w - 6, 0, -w - 18, 40)
+        ctx.close_path()
+        ctx.fill()
+    elif style == "long_wavy":
+        ctx.move_to(-w - 22, 80)
+        ctx.curve_to(-w - 30, -150, -40, -200, 20, -194)
+        ctx.curve_to(90, -190, w + 30, -150, w + 22, 80)
+        ctx.curve_to(w + 4, -20, w - 10, -90, 30, -112)
+        ctx.curve_to(-10, -100, -50, -96, -w + 10, -70)
+        ctx.curve_to(-w - 4, -20, -w - 8, 30, -w - 22, 80)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, hl, 0.45)
+        ctx.set_line_width(5)
+        ctx.move_to(40, -176)
+        ctx.curve_to(90, -160, w + 10, -100, w + 6, -20)
+        ctx.stroke()
+    elif style == "beanie":
+        ctx.move_to(-w - 10, -60)
+        ctx.curve_to(-w - 14, -190, w + 14, -190, w + 10, -60)
+        ctx.close_path()
+        set_c(ctx, (0.17, 0.19, 0.2))
+        ctx.fill()
+        set_c(ctx, (0.22, 0.24, 0.25))
+        ctx.rectangle(-w - 14, -88, 2 * w + 28, 38)
+        ctx.fill()
+        set_c(ctx, hc)
+        ctx.rectangle(-w - 4, -50, 18, 50)
+        ctx.rectangle(w - 14, -50, 18, 50)
+        ctx.fill()
+    elif style == "flat_cap":
+        set_c(ctx, hc)
+        ctx.rectangle(-w - 2, -70, 16, 60)
+        ctx.rectangle(w - 14, -70, 16, 60)
+        ctx.fill()
+        cap = (0.33, 0.3, 0.26)
+        set_c(ctx, cap)
+        ctx.move_to(-w - 16, -66)
+        ctx.curve_to(-w - 10, -180, w + 30, -184, w + 40, -80)
+        ctx.curve_to(w + 70, -70, w + 50, -50, w - 10, -62)
+        ctx.line_to(-w - 16, -66)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, dark(cap, 0.3))
+        ctx.set_line_width(4)
+        ctx.move_to(-w - 6, -78)
+        ctx.curve_to(-20, -70, w - 20, -72, w + 50, -66)
+        ctx.stroke()
+    elif style == "thin_back":
+        ctx.move_to(-w - 2, -40)
+        ctx.curve_to(-w - 6, -120, -w + 10, -150, -w + 40, -150)
+        ctx.curve_to(-w + 20, -120, -w + 10, -80, -w + 6, -40)
+        ctx.close_path()
+        ctx.move_to(w + 2, -40)
+        ctx.curve_to(w + 6, -120, w - 10, -150, w - 40, -150)
+        ctx.curve_to(w - 20, -120, w - 10, -80, w - 6, -40)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, hc, 0.45)
+        ctx.set_line_width(4)
+        for dx in (-30, -10, 10, 30):
+            ctx.move_to(dx, -146)
+            ctx.curve_to(dx + 10, -152, dx + 20, -150, dx + 30, -140)
+            ctx.stroke()
+    elif style == "shaved":
+        set_c(ctx, hc, 0.55)
+        ctx.move_to(-w - 2, -50)
+        ctx.curve_to(-w - 4, -150, -30, -160, 0, -158)
+        ctx.curve_to(30, -160, w + 4, -150, w + 2, -50)
+        ctx.curve_to(w - 4, -100, w - 20, -130, 0, -134)
+        ctx.curve_to(-w + 20, -130, -w + 4, -100, -w - 2, -50)
+        ctx.close_path()
+        ctx.fill()
+    elif style == "chignon":
+        ctx.move_to(-w - 6, -20)
+        ctx.curve_to(-w - 16, -160, -30, -190, 10, -188)
+        ctx.curve_to(80, -186, w + 16, -150, w + 6, -20)
+        ctx.curve_to(w, -80, w - 16, -110, 30, -124)
+        ctx.curve_to(-10, -120, -50, -126, -w + 14, -100)
+        ctx.curve_to(-w + 2, -70, -w, -50, -w - 6, -20)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, hl, 0.5)
+        ctx.set_line_width(4)
+        ctx.move_to(-60, -164)
+        ctx.curve_to(-10, -180, 50, -174, 90, -140)
+        ctx.stroke()
+
+
+# ------------------------------------------------------------------ torso
+def torso(ctx, base, accent, shirt, kind, skin, female):
+    jacket = base
+    jl = light(jacket, 0.12)
+    # neck
+    set_c(ctx, dark(skin, 0.12))
+    ctx.rectangle(-46, 100, 92, 140)
+    ctx.fill()
+    set_c(ctx, dark(skin, 0.3), 0.6)  # neck shadow under chin
+    ctx.move_to(-46, 120)
+    ctx.curve_to(-20, 168, 20, 168, 46, 120)
+    ctx.line_to(46, 100)
+    ctx.line_to(-46, 100)
+    ctx.close_path()
+    ctx.fill()
+    # body
+    ctx.new_path()
+    sh = 250 if not female else 215
+    ctx.move_to(-sh - 40, 720)
+    ctx.curve_to(-sh - 34, 380, -sh, 268, -sh + 70, 248)
+    ctx.curve_to(-120, 226, -60, 214, -44, 206)
+    ctx.line_to(44, 206)
+    ctx.curve_to(60, 214, 120, 226, sh - 70, 248)
+    ctx.curve_to(sh, 268, sh + 34, 380, sh + 40, 720)
+    ctx.close_path()
+    set_c(ctx, jacket)
+    ctx.fill()
+    if kind == "suit":
+        # shirt V
+        set_c(ctx, shirt)
+        ctx.move_to(-62, 206)
+        ctx.line_to(62, 206)
+        ctx.line_to(22, 470)
+        ctx.line_to(-22, 470)
+        ctx.close_path()
+        ctx.fill()
+        # tie
+        set_c(ctx, accent)
+        ctx.move_to(-16, 222)
+        ctx.line_to(16, 222)
+        ctx.line_to(10, 250)
+        ctx.line_to(26, 470)
+        ctx.line_to(-26, 470)
+        ctx.line_to(-10, 250)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, dark(accent, 0.25))
+        ctx.move_to(-16, 222)
+        ctx.line_to(16, 222)
+        ctx.line_to(10, 250)
+        ctx.line_to(-10, 250)
+        ctx.close_path()
+        ctx.fill()
+        # collar points
+        set_c(ctx, light(shirt, 0.3))
+        for s in (-1, 1):
+            ctx.move_to(s * 14, 210)
+            ctx.line_to(s * 66, 206)
+            ctx.line_to(s * 40, 258)
+            ctx.close_path()
+            ctx.fill()
+        # lapels
+        for s in (-1, 1):
+            ctx.move_to(s * 66, 206)
+            ctx.line_to(s * 120, 232)
+            ctx.line_to(s * 92, 300)
+            ctx.line_to(s * 118, 318)
+            ctx.line_to(s * 26, 560)
+            ctx.line_to(s * 22, 470)
+            ctx.close_path()
+            set_c(ctx, jl)
+            ctx.fill()
+            ctx.set_line_width(3)
+            set_c(ctx, dark(jacket, 0.35))
+            ctx.move_to(s * 66, 206)
+            ctx.line_to(s * 120, 232)
+            ctx.line_to(s * 92, 300)
+            ctx.line_to(s * 118, 318)
+            ctx.line_to(s * 26, 560)
+            ctx.stroke()
+    elif kind == "blouse":
+        set_c(ctx, dark(skin, 0.05))
+        ctx.move_to(-70, 206)
+        ctx.curve_to(-50, 300, 50, 300, 70, 206)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, accent)
+        ctx.set_line_width(10)
+        ctx.move_to(-sh + 80, 250)
+        ctx.curve_to(-90, 240, -80, 300, -10, 330)
+        ctx.stroke()
+    elif kind == "cardigan":
+        set_c(ctx, shirt)
+        ctx.move_to(-70, 206)
+        ctx.curve_to(-50, 290, 50, 290, 70, 206)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, dark(jacket, 0.2))
+        ctx.set_line_width(5)
+        ctx.move_to(-40, 280)
+        ctx.line_to(-30, 720)
+        ctx.move_to(40, 280)
+        ctx.line_to(30, 720)
+        ctx.stroke()
+        # tape measure around neck (accent)
+        set_c(ctx, accent)
+        ctx.set_line_width(13)
+        ctx.move_to(-90, 214)
+        ctx.curve_to(-70, 300, -60, 420, -54, 600)
+        ctx.move_to(90, 214)
+        ctx.curve_to(70, 300, 64, 420, 58, 600)
+        ctx.stroke()
+    elif kind == "workwear":
+        set_c(ctx, shirt)
+        ctx.move_to(-56, 206)
+        ctx.line_to(56, 206)
+        ctx.line_to(0, 300)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, accent)  # hi-vis straps
+        for s in (-1, 1):
+            ctx.move_to(s * 110, 226)
+            ctx.line_to(s * 150, 230)
+            ctx.line_to(s * 110, 720)
+            ctx.line_to(s * 70, 720)
+            ctx.close_path()
+            ctx.fill()
+        set_c(ctx, (0.85, 0.85, 0.8), 0.8)
+        ctx.rectangle(-160, 460, 320, 18)
+        ctx.fill()
+    elif kind == "hoodie":
+        set_c(ctx, dark(jacket, 0.25))
+        ctx.move_to(-140, 220)
+        ctx.curve_to(-120, 330, 120, 330, 140, 220)
+        ctx.curve_to(80, 250, -80, 250, -140, 220)
+        ctx.fill()
+        set_c(ctx, (0.9, 0.9, 0.85))
+        ctx.set_line_width(5)
+        ctx.move_to(-30, 300)
+        ctx.line_to(-34, 420)
+        ctx.move_to(30, 300)
+        ctx.line_to(34, 420)
+        ctx.stroke()
+        # camera strap + tally light (accent)
+        set_c(ctx, (0.08, 0.08, 0.09))
+        ctx.set_line_width(14)
+        ctx.move_to(-160, 240)
+        ctx.line_to(120, 720)
+        ctx.stroke()
+        set_c(ctx, accent)
+        ctx.arc(150, 400, 11, 0, 2 * math.pi)
+        ctx.fill()
+    # shoulder shading (form)
+    set_c(ctx, (0, 0, 0), 0.18)
+    ctx.move_to(sh - 80, 250)
+    ctx.curve_to(sh, 268, sh + 34, 380, sh + 40, 720)
+    ctx.line_to(sh - 40, 720)
+    ctx.curve_to(sh - 50, 420, sh - 60, 300, sh - 80, 250)
+    ctx.fill()
+
+
+# ------------------------------------------------------------------ main
+def ep_part(ep):
+    return 1 if ep <= 10 else (2 if ep <= 20 else 3)
+
+
+def outfit(cid):
+    return {"ruth": "cardigan", "elena": "blouse", "celeste": "blouse", "frank": "workwear",
+            "leo": "hoodie", "nina": "suit", "victor": "suit", "mark": "suit", "jason": "suit",
+            "ben": "suit", "arthur": "suit", "ellis": "suit"}.get(cid, "suit")
+
+
+def draw_character(ctx, cid, ep, x, y, s, st=None):
+    """Draw character `cid` as they look in episode `ep`, head centre at (x,y), scale s.
+
+    st: expr, mouth(0-1), blink(0-1), look(-1..1), light_dir(-1|1), light_col, rim(0-1),
+        flip(bool), lie(0-1: left hand rises to left ear), tie_override(hex)
+    """
+    st = st or {}
+    c = CHARS[cid]
+    lk = c["look"]
+    female = cid in ("ruth", "elena", "nina", "celeste")
+    face_w, jaw, chin = FACES[lk["face"]]
+    skin = rgb(lk["skin"])
+    hc = rgb(lk["hair"])
+    iris = rgb(lk["eyes"])
+    accent = rgb(st.get("tie_override") or c["accent"])
+    g = goodness(cid, ep)
+    base = rgb(catalog(g)["hex"])
+    style = lk["hair_style"]
+    stubble = lk.get("stubble", False)
+    if cid == "jason":
+        part = ep_part(ep)
+        if part == 3:
+            style, stubble = "slick_back", True
+    shirt = light(base, 0.75) if g < 50 else (0.97, 0.97, 0.96)
+    if cid == "jason" and ep_part(ep) == 3:
+        shirt = (0.1, 0.11, 0.14)  # black shirt in the endgame
+    if cid in ("victor", "mark", "nina"):
+        shirt = (0.93, 0.93, 0.95)
+    e = EXPR[st.get("expr", "neutral")]
+    b_in, b_out, eo, mc, mw, lid = e
+    mo = st.get("mouth", 0.0)
+    ldir = st.get("light_dir", -1)
+    lcol = st.get("light_col", (0.75, 0.85, 1.0))
+
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s * (-1 if st.get("flip") else 1), s)
+    lip = mix(rgb(c["accent"]), skin, 0.25) if cid in ("nina", "elena") else mix((0.72, 0.38, 0.4), skin, 0.4)
+    hair_back(ctx, style, hc, face_w)
+    torso(ctx, base, accent, shirt, outfit(cid), skin, female)
+    if lk.get("pearls"):
+        set_c(ctx, (0.95, 0.93, 0.88))
+        for i in range(-6, 7):
+            a = i / 6.0
+            ctx.arc(a * 70, 214 + 26 * (1 - a * a), 7, 0, 2 * math.pi)
+            ctx.fill()
+    # ears
+    for sgn in (-1, 1):
+        set_c(ctx, dark(skin, 0.08))
+        ctx.save()
+        ctx.translate(sgn * (face_w - 2), 4)
+        ctx.scale(1, 1.7)
+        ctx.arc(0, 0, 20, 0, 2 * math.pi)
+        ctx.restore()
+        ctx.fill()
+        if lk.get("earrings"):
+            set_c(ctx, rgb(c["accent"]) if cid != "celeste" else (0.9, 0.86, 0.7))
+            ctx.arc(sgn * (face_w - 2), 46, 7, 0, 2 * math.pi)
+            ctx.fill()
+    # head
+    head_path(ctx, face_w, jaw, chin)
+    set_c(ctx, skin)
+    ctx.fill_preserve()
+    ctx.save()
+    ctx.clip()
+    # shadow side of face
+    sc = dark(skin, 0.3)
+    gr = cairo.LinearGradient(-ldir * 0, 0, -ldir * 60, 0)
+    gr.add_color_stop_rgba(0, sc[0], sc[1], sc[2], 0.0)
+    gr.add_color_stop_rgba(1, sc[0], sc[1], sc[2], 0.5)
+    ctx.set_source(gr)
+    ctx.move_to(-ldir * 10, -200)
+    ctx.curve_to(-ldir * 40, -40, -ldir * 30, 80, -ldir * 6, 200)
+    ctx.line_to(-ldir * 300, 200)
+    ctx.line_to(-ldir * 300, -200)
+    ctx.close_path()
+    ctx.fill()
+    # cheek warmth
+    set_c(ctx, (0.85, 0.4, 0.38), 0.12)
+    for sgn in (-1, 1):
+        ctx.arc(sgn * 58, 46, 26, 0, 2 * math.pi)
+        ctx.fill()
+    if stubble or lk.get("beard"):
+        bd = lk.get("beard")
+        set_c(ctx, mix(hc, skin, 0.35) if bd else (0.2, 0.15, 0.13), 0.62 if bd else 0.16)
+        ctx.move_to(-face_w, 20)
+        ctx.curve_to(-face_w * 0.8, 120 if lk.get("beard") else 100, -40, 168 if lk.get("beard") else 146, 0, 170 if lk.get("beard") else 146)
+        ctx.curve_to(40, 168 if lk.get("beard") else 146, face_w * 0.8, 120 if lk.get("beard") else 100, face_w, 20)
+        ctx.curve_to(face_w * 0.6, 70, 40, 62, 0, 64)
+        ctx.curve_to(-40, 62, -face_w * 0.6, 70, -face_w, 20)
+        ctx.close_path()
+        ctx.fill()
+    ctx.restore()
+    # rim light on lit edge
+    rim = st.get("rim", 0.6)
+    if rim > 0:
+        ctx.save()
+        head_path(ctx, face_w, jaw, chin)
+        ctx.clip()
+        head_path(ctx, face_w, jaw, chin)
+        ctx.translate(-ldir * 7, 0)
+        ctx.set_line_width(14)
+        set_c(ctx, lcol, rim * 0.55)
+        ctx.restore()
+        ctx.save()
+        head_path(ctx, face_w, jaw, chin)
+        ctx.clip()
+        ctx.translate(-ldir * 9, 0)
+        head_path(ctx, face_w, jaw, chin)
+        ctx.set_operator(cairo.OPERATOR_OVER)
+        ctx.restore()
+        ctx.save()
+        ctx.new_path()
+        head_path(ctx, face_w, jaw, chin)
+        ctx.set_line_width(7)
+        set_c(ctx, lcol, rim * 0.7)
+        ctx.clip_preserve()
+        ctx.stroke()
+        ctx.restore()
+    # face features
+    bcol = dark(hc, 0.25) if style not in ("shaved",) else (0.12, 0.09, 0.08)
+    if cid in ("ruth", "celeste", "victor", "arthur", "frank"):
+        bcol = mix(hc, (0.3, 0.28, 0.27), 0.5)
+    look = st.get("look", 0.0)
+    blink = st.get("blink", 0.0)
+    for sgn in (-1, 1):
+        brow(ctx, sgn * 44, -44, sgn, b_in, b_out, bcol, 9 if not female else 6)
+        eye(ctx, sgn * 44, -6, iris, eo, lid, look, blink, female)
+    # nose
+    ctx.set_line_width(4.5)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    set_c(ctx, dark(skin, 0.35))
+    ctx.move_to(ldir * 4, 0)
+    ctx.curve_to(-ldir * 6, 26, -ldir * 18, 44, -ldir * 6, 52)
+    ctx.stroke()
+    set_c(ctx, dark(skin, 0.4), 0.6)
+    ctx.arc(-12, 52, 4.5, 0, 2 * math.pi)
+    ctx.arc(12, 52, 4.5, 0, 2 * math.pi)
+    ctx.fill()
+    # moustache for bearded
+    if lk.get("beard"):
+        set_c(ctx, dark(hc, 0.05))
+        ctx.move_to(-40, 80)
+        ctx.curve_to(-30, 62, 30, 62, 40, 80)
+        ctx.curve_to(20, 72, -20, 72, -40, 80)
+        ctx.fill()
+    mouth(ctx, 86, mc, mw, mo, skin, female, lip)
+    if lk.get("glasses"):
+        ctx.set_line_width(4.5)
+        set_c(ctx, (0.12, 0.12, 0.14))
+        for sgn in (-1, 1):
+            ctx.rectangle(sgn * 44 - 32, -26, 64, 40)
+        ctx.move_to(-12, -14)
+        ctx.line_to(12, -14)
+        ctx.stroke()
+        set_c(ctx, (1, 1, 1), 0.12)
+        for sgn in (-1, 1):
+            ctx.move_to(sgn * 44 - 24, -22)
+            ctx.line_to(sgn * 44 - 4, -22)
+            ctx.line_to(sgn * 44 - 20, 10)
+            ctx.close_path()
+            ctx.fill()
+    hair_front(ctx, style, hc, face_w, 0)
+    # the tell: left hand up to left ear (character's left = viewer's right)
+    lie = st.get("lie", 0.0)
+    if lie > 0.01:
+        hy = 720 - (720 - 30) * lie
+        hx = face_w + 34
+        set_c(ctx, base)
+        ctx.set_line_width(70)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(hx + 140, 760)
+        ctx.line_to(hx + 40, hy + 120)
+        ctx.stroke()
+        set_c(ctx, skin)
+        ctx.save()
+        ctx.translate(hx + 12, hy)
+        ctx.rotate(-0.25)
+        ctx.scale(1, 1.35)
+        ctx.arc(0, 0, 34, 0, 2 * math.pi)
+        ctx.restore()
+        ctx.fill()
+        set_c(ctx, dark(skin, 0.3))
+        ctx.set_line_width(3)
+        for k in range(3):
+            ctx.move_to(hx - 6 + k * 10, hy - 30)
+            ctx.line_to(hx - 10 + k * 10, hy + 10)
+            ctx.stroke()
+    ctx.restore()
+
+
+def draw_hand_ring(ctx, x, y, s, ring=True, skin="#EFCDB4", sleeve="#4C6789", angle=0.0):
+    """Close-up of an elegant hand (the envelope owner's). Emerald ring = series motif."""
+    sk = rgb(skin)
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(angle)
+    ctx.scale(s, s)
+    set_c(ctx, rgb(sleeve))
+    ctx.rectangle(-170, 90, 200, 300)
+    ctx.fill()
+    set_c(ctx, sk)
+    ctx.move_to(-150, 120)
+    ctx.curve_to(-160, 20, -100, -30, -20, -30)
+    ctx.line_to(170, -40)
+    ctx.curve_to(195, -38, 195, -10, 170, -8)
+    ctx.line_to(60, 0)
+    ctx.line_to(180, 10)
+    ctx.curve_to(205, 12, 205, 42, 180, 44)
+    ctx.line_to(60, 40)
+    ctx.line_to(165, 56)
+    ctx.curve_to(188, 60, 186, 88, 162, 86)
+    ctx.line_to(40, 80)
+    ctx.curve_to(0, 120, -60, 140, -150, 120)
+    ctx.close_path()
+    ctx.fill()
+    set_c(ctx, dark(sk, 0.25))
+    ctx.set_line_width(3)
+    for yy in (2, 42, 80):
+        ctx.move_to(60, yy)
+        ctx.line_to(110, yy + 2)
+        ctx.stroke()
+    if ring:
+        em = rgb("#0F8A5F")
+        set_c(ctx, (0.85, 0.75, 0.45))
+        ctx.rectangle(92, -42, 14, 46)
+        ctx.fill()
+        set_c(ctx, em)
+        ctx.move_to(99, -66)
+        ctx.line_to(122, -46)
+        ctx.line_to(99, -26)
+        ctx.line_to(76, -46)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, light(em, 0.6), 0.9)
+        ctx.move_to(99, -60)
+        ctx.line_to(110, -48)
+        ctx.line_to(99, -44)
+        ctx.close_path()
+        ctx.fill()
+    ctx.restore()

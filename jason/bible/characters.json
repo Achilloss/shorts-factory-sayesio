@@ -1,0 +1,130 @@
+{
+  "series": "JASON",
+  "format": "1080x1920, 30 fps, English voice + English burned-in subtitles",
+  "morality_catalog": {
+    "_rule": "A character's clothing base colour is ALWAYS taken from this scale using their goodness score (0-100) for that episode. Accent colours are identity colours and never change. Emerald (#0F8A5F) is reserved: only the envelope owner's ring and the turnstile's green light may use it.",
+    "scale": [
+      {"min": 91, "name": "Ivory",      "hex": "#F2EDE3"},
+      {"min": 81, "name": "Linen",      "hex": "#DCD5C8"},
+      {"min": 71, "name": "Mist",       "hex": "#BCC1C6"},
+      {"min": 61, "name": "Ash",        "hex": "#959BA2"},
+      {"min": 51, "name": "Slate",      "hex": "#6B737D"},
+      {"min": 41, "name": "Steel Blue", "hex": "#4C6789"},
+      {"min": 31, "name": "Cobalt",     "hex": "#2B4A80"},
+      {"min": 21, "name": "Navy",       "hex": "#1C2B52"},
+      {"min": 11, "name": "Midnight",   "hex": "#141A2D"},
+      {"min": 1,  "name": "Ink",        "hex": "#0C0E14"},
+      {"min": 0,  "name": "Void",       "hex": "#030304"}
+    ]
+  },
+  "characters": {
+    "jason": {
+      "name": "Jason Hale", "age": 29,
+      "role": "Accounts specialist at Vale Holding. The most honest man in London - until he isn't.",
+      "accent": "#CDB891", "accent_name": "champagne (his wedding tie)",
+      "voice": {"id": "en-GB-OliverNeural", "parts": {"1": ["+4%", "+2Hz"], "2": ["+0%", "-2Hz"], "3": ["-6%", "-5Hz"]}},
+      "look": {"skin": "#E2B996", "hair": "#3B2A20", "hair_style": "side_part", "eyes": "#5A3A22", "face": "oval"},
+      "goodness_by_episode": [98,96,94,92,88,84,78,74,70,66, 60,57,54,52,48,46,44,40,38,35, 33,31,30,28,26,24,22,20,16,8],
+      "tell": "Touches his LEFT ear when he lies (like his late father)."
+    },
+    "ruth": {
+      "name": "Ruth Hale", "age": 61,
+      "role": "Jason and Ben's mother. Irish-born seamstress with a tiny tailoring shop.",
+      "accent": "#D9A441", "accent_name": "mustard (tailor's tape)",
+      "voice": {"id": "en-IE-EmilyNeural", "rate": "-8%", "pitch": "-6Hz"},
+      "look": {"skin": "#EBC6AA", "hair": "#B9B4AE", "hair_style": "bob", "eyes": "#4E6A7A", "face": "round", "glasses": true, "pearls": true},
+      "goodness": 95
+    },
+    "ben": {
+      "name": "Ben Hale", "age": 34,
+      "role": "Jason's older brother, raised in Cork. Event host. Sells his brother, piece by piece.",
+      "accent": "#6F7A3A", "accent_name": "olive",
+      "voice": {"id": "en-IE-ConnorNeural", "rate": "-2%", "pitch": "-3Hz"},
+      "look": {"skin": "#DFB28E", "hair": "#3B2A20", "hair_style": "receding", "eyes": "#5A3A22", "face": "broad", "stubble": true},
+      "goodness_by_episode": {"8": 45, "18": 34, "19": 30, "29": 38, "30": 45, "default": 72}
+    },
+    "mark": {
+      "name": "Mark Doyle", "age": 31,
+      "role": "Jason's best man and colleague. Charming, quick, rotten.",
+      "accent": "#7A1F2B", "accent_name": "oxblood",
+      "voice": {"id": "en-US-BrianNeural", "rate": "+6%", "pitch": "+0Hz"},
+      "look": {"skin": "#D9A57E", "hair": "#B8904E", "hair_style": "swept", "eyes": "#3E6A8A", "face": "square"},
+      "goodness": 12
+    },
+    "elena": {
+      "name": "Elena Ward", "age": 28,
+      "role": "Jason's fiancee. Plays everyone - including herself.",
+      "accent": "#C98B8B", "accent_name": "dusty rose",
+      "voice": {"id": "en-GB-HollieNeural", "rate": "-2%", "pitch": "+0Hz"},
+      "look": {"skin": "#D7A887", "hair": "#2A1B16", "hair_style": "long_wavy", "eyes": "#3B2A1F", "face": "heart", "earrings": true},
+      "goodness_by_episode": {"14": 50, "13": 42, "12": 40, "23": 25, "29": 22, "default": 30}
+    },
+    "victor": {
+      "name": "Victor Vale", "age": 58,
+      "role": "Owner of Vale Holding. Never raises his voice. Never needs to.",
+      "accent": "#B08D3C", "accent_name": "brass gold",
+      "voice": {"id": "en-US-ChristopherNeural", "rate": "-10%", "pitch": "-8Hz"},
+      "look": {"skin": "#E4BFA3", "hair": "#C9CCD0", "hair_style": "slick_back", "eyes": "#3A4048", "face": "heavy"},
+      "goodness": 4
+    },
+    "nina": {
+      "name": "Nina Shah", "age": 36,
+      "role": "Company lawyer and Jason's 'friend'. Protects whoever pays.",
+      "accent": "#6B2D5C", "accent_name": "plum",
+      "voice": {"id": "en-US-AriaNeural", "rate": "+2%", "pitch": "+0Hz"},
+      "look": {"skin": "#B98263", "hair": "#120D0C", "hair_style": "sleek_bob", "eyes": "#2A1A12", "face": "narrow"},
+      "goodness": 15
+    },
+    "leo": {
+      "name": "Leo Brandt", "age": 32,
+      "role": "Cameraman, old mate. Shoots whatever he's paid to shoot.",
+      "accent": "#E0402F", "accent_name": "tally-light red",
+      "voice": {"id": "en-AU-WilliamMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+      "look": {"skin": "#EEC3A5", "hair": "#A34E25", "hair_style": "beanie", "eyes": "#4C6B3C", "face": "oval", "beard": true},
+      "goodness_by_episode": {"18": 48, "default": 35}
+    },
+    "frank": {
+      "name": "Frank Osei", "age": 63,
+      "role": "Foreman of the 37 unpaid workers. The only man who never moves.",
+      "accent": "#B5562A", "accent_name": "rust orange",
+      "voice": {"id": "en-NG-AbeoNeural", "rate": "-8%", "pitch": "-6Hz"},
+      "look": {"skin": "#6B4430", "hair": "#8E8A86", "hair_style": "flat_cap", "eyes": "#2A1A12", "face": "broad", "beard": true, "glasses": true},
+      "goodness": 92
+    },
+    "arthur": {
+      "name": "Arthur Ward", "age": 62,
+      "role": "Elena's father. Officially dead. Very much alive.",
+      "accent": "#7A5A3A", "accent_name": "tobacco brown",
+      "voice": {"id": "en-ZA-LukeNeural", "rate": "-6%", "pitch": "-10Hz"},
+      "look": {"skin": "#E0B697", "hair": "#A9A39B", "hair_style": "thin_back", "eyes": "#3B2A1F", "face": "gaunt", "beard": true},
+      "goodness": 25
+    },
+    "ellis": {
+      "name": "DI Ellis", "age": 46,
+      "role": "Financial crimes investigator. Reads every line twice.",
+      "accent": "#3E8A8F", "accent_name": "cold teal (lanyard)",
+      "voice": {"id": "en-NZ-MitchellNeural", "rate": "-4%", "pitch": "-3Hz"},
+      "look": {"skin": "#8A5A3C", "hair": "#1A1412", "hair_style": "shaved", "eyes": "#2A1A12", "face": "square", "glasses": true},
+      "goodness": 85
+    },
+    "celeste": {
+      "name": "Celeste Marlow", "age": 55,
+      "role": "The woman whose envelope Jason returned in episode 1. Emerald ring. Plays the longest game.",
+      "accent": "#0F8A5F", "accent_name": "EMERALD (reserved)",
+      "voice": {"id": "en-ZA-LeahNeural", "rate": "-6%", "pitch": "-4Hz"},
+      "look": {"skin": "#EFCDB4", "hair": "#D9D6D2", "hair_style": "chignon", "eyes": "#3C5A4A", "face": "oval", "earrings": true},
+      "goodness": 45
+    }
+  },
+  "minor_voices": {
+    "planner":   {"name": "Wedding planner", "id": "en-US-MichelleNeural", "rate": "+4%", "pitch": "+0Hz"},
+    "guard":     {"name": "Security chief",  "id": "en-KE-ChilembaNeural", "rate": "-4%", "pitch": "-4Hz"},
+    "reporter":  {"name": "TV reporter",     "id": "en-US-EmmaNeural", "rate": "+6%", "pitch": "+0Hz"},
+    "anchor":    {"name": "News anchor",     "id": "en-US-JennyNeural", "rate": "+0%", "pitch": "+0Hz"},
+    "clerk":     {"name": "Bank clerk",      "id": "en-IN-NeerjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+    "officer":   {"name": "Police officer",  "id": "en-CA-LiamNeural", "rate": "-2%", "pitch": "-2Hz"},
+    "dispatch":  {"name": "999 operator",    "id": "en-NZ-MollyNeural", "rate": "+6%", "pitch": "+0Hz"},
+    "auditor":   {"name": "Licence auditor", "id": "en-SG-WayneNeural", "rate": "+0%", "pitch": "+0Hz"},
+    "malta":     {"name": "Maltese officer", "id": "en-PH-JamesNeural", "rate": "-4%", "pitch": "-2Hz"}
+  }
+}
