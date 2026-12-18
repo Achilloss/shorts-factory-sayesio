@@ -162,7 +162,7 @@ def overlays_generic(c, t, sc, tl):
         a = pop(t, 0.05, 0.4) * (1 - ramp(t, sc[0]["T"] - 0.35, 0.3))
         if a > 0.01:
             c.save(); c.translate(W / 2, 250); c.scale(a, a); c.translate(-W / 2, -250)
-            S.text(c, hk[0], W / 2, 195, 120, col=RED, outline=16, outline_col=CREAM)
+            S.text(c, hk[0], W / 2, 195, min(120, int(980 / (0.62 * max(1, len(hk[0]))))), col=RED, outline=16, outline_col=CREAM)
             S.text(c, hk[1], W / 2, 282, 58, col=INK, outline=12, outline_col=CREAM)
             c.restore()
     end = tl["total"]
