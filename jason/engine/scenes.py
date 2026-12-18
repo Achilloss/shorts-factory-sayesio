@@ -665,3 +665,22 @@ def loc_rain(loc):
 def floor_y(loc):
     background(loc)
     return FLOOR_Y.get(loc, 1300)
+
+
+_soft = {}
+
+
+def background_soft(loc, variant=""):
+    """Background with shallow depth of field (for character-focused shots)."""
+    key = (loc, variant)
+    if key not in _soft:
+        import numpy as np
+        from PIL import Image, ImageFilter
+        sf = background(loc, variant)
+        sf.flush()
+        a = np.ndarray((H, W, 4), np.uint8, buffer=sf.get_data()).copy()
+        im = Image.fromarray(a, "RGBA").filter(ImageFilter.GaussianBlur(7))
+        b = bytearray(np.asarray(im).tobytes())
+        out = cairo.ImageSurface.create_for_data(b, cairo.FORMAT_ARGB32, W, H)
+        _soft[key] = (out, b)
+    return _soft[key][0]

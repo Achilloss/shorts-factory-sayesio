@@ -7,7 +7,7 @@ import numpy as np
 import cairo
 
 sys.path.insert(0, os.path.dirname(__file__))
-import draw, scenes, inserts, script, timeline, sound, motion   # noqa: E402
+import draw, scenes, inserts, script, timeline, sound, motion, fx   # noqa: E402
 from draw import rgb, set_c, ep_part                     # noqa: E402
 from scenes import W, H, text, glow, rect, rrect         # noqa: E402
 
@@ -161,32 +161,78 @@ class Episode:
         return {m["id"]: (px[m["pos"]], 0.44) for m in cast}
 
     def build_actors(self):
+        """Blocking for every scene shot: who stands where, at what depth, and who walks in.
+
+        A single-character shot in a room where others are present becomes a depth-staged
+        frame: the speaker in the foreground, the listener further back, both in the scene."""
+        shots = self.tl["shots"]
+        scene_idx = [i for i, s in enumerate(shots) if s["kind"] == "scene"]
         prev = None
-        seen = set()
-        for k, s in enumerate(self.tl["shots"]):
-            if s["kind"] != "scene":
-                continue
-            s["solo"] = len(s.get("cast", [])) == 1
-            lay = self.layout(s)
+        seen, last_side, last_expr = set(), {}, {}
+        for n, k in enumerate(scene_idx):
+            s = shots[k]
+            nxt = shots[scene_idx[n + 1]] if n + 1 < len(scene_idx) else None
             new_loc = prev is None or prev["loc"] != s["loc"]
             if new_loc:
-                seen = set()
+                seen, last_side = set(), {}
             prev_ids = set(seen)
-            seen |= {m["id"] for m in s.get("cast", [])}
+            cast = s.get("cast", [])
+            cam = s.get("cam", "wide")
+            stage = []
+            s["dof"] = False
+            if cam == "cu" and cast:
+                X = cast[0]
+                around = set(seen) | ({m["id"] for m in nxt.get("cast", [])} if nxt and nxt["loc"] == s["loc"] else set())
+                around.discard(X["id"])
+                partner = None
+                if around:
+                    pref = [m["id"] for m in (prev.get("cast", []) if prev and not new_loc else [])] + \
+                           [m["id"] for m in (nxt.get("cast", []) if nxt and nxt["loc"] == s["loc"] else [])]
+                    partner = next((c_ for c_ in pref if c_ in around), sorted(around)[0])
+                s["dof"] = True
+                if partner:
+                    side = last_side.get(X["id"]) or (-last_side[partner] if partner in last_side else (-1 if n % 2 else 1))
+                    stage.append(dict(id=partner, x=540 - side * 270, sc=0.42, dy=-130, expr=last_expr.get(partner, "neutral"),
+                                      flags=[], pos="R" if side < 0 else "L", depth="back"))
+                    stage.append(dict(id=X["id"], x=540 + side * 190, sc=0.58, dy=25, expr=X["expr"], flags=X["flags"],
+                                      pos="L" if side < 0 else "R", depth="front"))
+                    last_side[X["id"]], last_side[partner] = side, -side
+                else:
+                    stage.append(dict(id=X["id"], x=540, sc=0.56, dy=0, expr=X["expr"], flags=X["flags"], pos="C", depth="front"))
+            else:
+                if cam == "two":
+                    px, sc = {"L": 290, "R": 790, "C": 540}, 0.5
+                else:
+                    px, sc = {"L": 200, "C": 540, "R": 880}, 0.44
+                for m in cast:
+                    stage.append(dict(id=m["id"], x=px[m["pos"]], sc=sc, dy=0, expr=m["expr"], flags=m["flags"],
+                                      pos=m["pos"], depth="mid"))
+                    last_side[m["id"]] = -1 if px[m["pos"]] < 540 else 1 if px[m["pos"]] > 540 else last_side.get(m["id"], -1)
+            s["stage"] = stage
+            s["solo"] = len(stage) == 1
             s["actors"] = {}
-            for i, m in enumerate(s.get("cast", [])):
-                cid = m["id"]
-                x, sc = lay[cid]
+            for st_ in stage:
+                cid = st_["id"]
                 enter = None
-                if new_loc:
-                    side = -1 if x < 540 else 1 if x > 540 else (-1 if k % 2 else 1)
-                    enter = x + side * 230 * sc / 0.5
-                elif cid not in prev_ids:
-                    enter = -160 if x <= 540 else W + 160
+                if st_["depth"] != "back":
+                    if new_loc:
+                        side = -1 if st_["x"] < 540 else 1 if st_["x"] > 540 else (-1 if k % 2 else 1)
+                        enter = st_["x"] + side * 230 * st_["sc"] / 0.5
+                    elif cid not in prev_ids:
+                        enter = -160 if st_["x"] <= 540 else W + 160
                 lk = draw.CHARS[cid]["look"]
-                s["actors"][cid] = motion.Actor(cid, x, sc, s, self.lines, m["expr"], enter,
+                s["actors"][cid] = motion.Actor(cid, st_["x"], st_["sc"], s, self.lines, st_["expr"], enter,
                                                 bool(lk.get("female")), cid == "elena" and s["loc"] == "bridal")
+            for m in cast:
+                last_expr[m["id"]] = m["expr"]
+            seen |= {m["id"] for m in cast}
             prev = s
+        # location changes -> short dip through black
+        self.dips = []
+        for n in range(1, len(scene_idx)):
+            a_, b_ = shots[scene_idx[n - 1]], shots[scene_idx[n]]
+            if a_["loc"] != b_["loc"] and scene_idx[n] == scene_idx[n - 1] + 1:
+                self.dips.append(b_["start"])
 
     # -------------------------------------------------------------- state
     def shot_at(self, t):
@@ -227,27 +273,34 @@ class Episode:
         lt = t - s["start"]
         dur = s["end"] - s["start"]
         p = lt / max(dur, 0.01)
-        z = 1.0 + (0.05 if s.get("push") else 0.02) * (p * p * (3 - 2 * p))
-        # punch-in on the first frames of each shot
-        z += 0.025 * max(0, 1 - lt / 0.25)
+        e_ = p * p * (3 - 2 * p)
+        z = 1.0 + (0.05 if s.get("push") else 0.02) * e_ + 0.025 * max(0, 1 - lt / 0.25)
         talk = self.talking(t)
         ex, lie = self.exprs(s, t)
-        cast = s.get("cast", [])
-        cam = s.get("cam", "wide")
-        # wide framing only: every character full-body, standing on the location's floor
+        stage = s["stage"]
         feet = min(1450, scenes.floor_y(s["loc"]) + 150)
         fy = feet - 600
-        c.save()
-        # slow lateral drift keeps long wide shots alive (direction alternates per shot)
-        dr = (1 if int(s["start"] * 10) % 2 else -1) * 26 * (p - 0.5) if dur > 4 else 0.0
-        c.translate(W / 2 + dr, fy)
-        c.scale(z * 1.03 if dur > 4 else z, z * 1.03 if dur > 4 else z)
-        c.translate(-W / 2, -fy)
-        c.set_source_surface(scenes.background(s["loc"], s.get("variant", "")), 0, 0)
-        c.paint()
+        dr = (1 if int(s["start"] * 10) % 2 else -1) * 30 * (p - 0.5) if dur > 4 else 0.0
         lcol = scenes.loc_light(s["loc"])
-        order = cast
-        for m in order:
+        # background plate: slower than the characters (parallax), soft focus on close staging
+        c.save()
+        zb = 1.04 + (z - 1.0) * 0.5
+        c.translate(W / 2 + dr * 0.4, fy)
+        c.scale(zb, zb)
+        c.translate(-W / 2, -fy)
+        bg = scenes.background_soft if s.get("dof") else scenes.background
+        c.set_source_surface(bg(s["loc"], s.get("variant", "")), 0, 0)
+        c.paint()
+        fx.draw(c, t, s["loc"], lcol, scenes.floor_y(s["loc"]))
+        c.restore()
+        # characters
+        c.save()
+        zc = z * (1.03 if dur > 4 else 1.0)
+        c.translate(W / 2 + dr, fy)
+        c.scale(zc, zc)
+        c.translate(-W / 2, -fy)
+        xs = {st_["id"]: s["actors"][st_["id"]].root(t)[0] for st_ in stage}
+        for m in stage:
             cid = m["id"]
             act = s["actors"][cid]
             sc = act.s
@@ -268,25 +321,37 @@ class Episode:
                     ph = max(ph, min(1, (t - e["start"] + 0.5) / 0.4, (e["end"] + 0.6 - t) / 0.4))
             x0, wd0, _ = act.root(t)
             look = 0.0
-            if cam == "two":
-                look = 0.55 if m["pos"] == "L" else -0.55
+            others = [o for o in xs if o != cid]
             if wd0:
                 look = 0.6 * wd0
-            elif talk and not speaking:
-                spk = [s["actors"][o].root(t)[0] for o in talk if o in s["actors"]]
-                if spk:
-                    look = max(-0.6, min(0.6, (spk[0] - x0) / 400))
-            x, pose = act.pose(t, env, speaking, L, ph, look, ex.get(cid, "neutral"))
+            else:
+                spk = [o for o in talk if o in xs and o != cid]
+                tgt = spk[0] if spk else (min(others, key=lambda o: abs(xs[o] - x0)) if others else None)
+                if tgt is not None:
+                    look = max(-0.6, min(0.6, (xs[tgt] - x0) / 380))
+                    if not spk and not speaking:
+                        look *= 0.7
+            x, pose = act.pose(t, env, speaking, L, ph, look, ex.get(cid, m["expr"]))
             look = pose.get("look", look)
-            y = feet - 1612 * sc
-            st = dict(expr=ex.get(cid, "neutral"), mouth=env * 0.55 if speaking else 0.0,
+            y = feet + m["dy"] - 1612 * sc
+            st = dict(expr=ex.get(cid, m["expr"]), mouth=env * 0.55 if speaking else 0.0,
                       blink=blink_at(t, sum(map(ord, cid)) % 97), look=look, light_dir=-1 if x > 540 else 1,
                       light_col=lcol, rim=0.65, full=True, pose=pose)
             if act.gown:
                 st["gown"] = True
             if "tie" in m["flags"]:
                 st["tie_override"] = draw.CHARS["jason"]["accent"]
-            draw.draw_character(c, cid, self.num, x, y, sc, st)
+            if m["depth"] == "back":
+                # further away: drawn through a little atmosphere
+                c.push_group()
+                draw.draw_character(c, cid, self.num, x, y, sc, st)
+                pat = c.pop_group()
+                c.set_source(pat)
+                c.paint()
+                c.set_source_rgba(lcol[0] * 0.35, lcol[1] * 0.35, lcol[2] * 0.4, 0.22)
+                c.mask(pat)
+            else:
+                draw.draw_character(c, cid, self.num, x, y, sc, st)
         c.restore()
         if scenes.loc_rain(s["loc"]):
             inserts.rain(c, t)
@@ -413,6 +478,11 @@ class Episode:
         c.set_operator(cairo.OPERATOR_SOFT_LIGHT)
         c.paint()
         c.set_operator(cairo.OPERATOR_OVER)
+        for d in self.dips:                          # location change: dip through black
+            if d - 0.12 <= t < d + 0.22:
+                k_ = (d - t) / 0.12 if t < d else 1 - (t - d) / 0.22
+                c.set_source_rgba(0, 0, 0, max(0.0, min(1.0, 1 - k_)) if t < d else max(0.0, min(1.0, k_)))
+                c.paint()
         col, k = self.flash(t)
         if col:
             set_c(c, col, 0.35 * k)
