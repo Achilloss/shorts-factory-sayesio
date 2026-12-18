@@ -76,14 +76,14 @@ def cast_sheet():
 
 
 def arc_sheet():
-    eps = [1, 5, 10, 13, 17, 20, 24, 27, 30]
+    eps = [1, 5, 10, 13, 15, 16, 22, 25, 30]
     W, H = 2400, 1500
     sf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
     c = cairo.Context(sf)
     c.set_source_rgb(*BG)
     c.paint()
     text(c, "JASON'S COLOUR ARC", 60, 110, 80, font="Anton", bold=False)
-    text(c, "I · Collapse: ivory → ash     II · Apprenticeship: slate → steel → cobalt     III · Reckoning: navy → midnight → ink",
+    text(c, "01-10 ivory → ash   ·   11-14 slate   ·   15 BLUE (one episode)   ·   16-24 navy   ·   25-30 BLACK",
          60, 170, 30, (0.7, 0.72, 0.78), bold=False)
     cw = (W - 120) / len(eps)
     for i, ep in enumerate(eps):

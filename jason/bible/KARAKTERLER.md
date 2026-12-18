@@ -31,10 +31,12 @@ Celeste'te açık yakalı bluz ve ince altın kolye var. Ruth'ta terzi metresi v
 eyeliner, kirpik, ruj ve küpe var. Tam boy plan gereken sahnelerde etek giyiyorlar.
 
 ## Jason'ın arkı
-- **I · Çöküş (1–10):** Ivory 98% → Ash 66%. Hayatı griye döner. Ses biraz hızlı ve tiz, heyecanlı.
-- **II · Çıraklık (11–20):** Slate 60% → Cobalt 35%. İlk yalan, sert dönüş başlar. Ses dengelenir.
-- **III · Hesaplaşma (21–30):** Navy 33% → Ink 8%. Saç geriye yatar, sakal gölgesi çıkar, gömlek siyahlaşır.
-  Ses yavaş ve pes.
+- **01–10 · Çöküş:** Ivory %98'den Ash %66'ya iner, hayatı griye döner. Sesi biraz hızlı ve tiz, heyecanlı.
+- **11–14:** Slate (arduvaz grisi). İlk yalanlar.
+- **15 · MAVİ (tek bölüm):** Kobalt %38. Yüzde kırk komisyon pazarlığıyla gelen sert dönüş.
+- **16–24 · LACİVERT:** Navy %30'dan %22'ye iner. 21. bölümden itibaren saçı geriye yatar, sakal gölgesi çıkar
+  ve gömleği siyahlaşır. Sesi yavaşlar ve pesleşir.
+- **25–30 · SİYAH (6 bölüm):** Ink %10'dan %3'e iner. Müfettişin karşısına oturduğu andan finale kadar.
 - Düğün kravatı (şampanya rengi) her bölümde boynunda kalıyor. Bölüm 1'de aynı kravatı Mark'ın boynunda görüyoruz.
 - Yalan söylerken sol eli sol kulağına gider. Bu, Ruth'un 17. bölümde ve kadının 30. bölümde yakaladığı işaret.
 
