@@ -136,6 +136,41 @@ def final_card_png(text, path):
     im.save(path)
 
 
+def _ass_t(x):
+    x = max(x, 0)
+    h, r = divmod(x, 3600); m, s = divmod(r, 60)
+    return f"{int(h)}:{int(m):02d}:{s:05.2f}"
+
+
+def write_karaoke(caps, path):
+    """Small karaoke captions: each word turns warm yellow the moment it is spoken."""
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: K,Inter ExtraBold,46,&H0032D2FF,&H00FFFFFF,&H00141414,&H64000000,0,0,0,0,100,100,0,0,1,3.2,1.5,2,80,80,290,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    rows = []
+    for s, e, _txt, ws in caps:
+        parts = []
+        for j, (t0, word) in enumerate(ws):
+            t1 = ws[j + 1][0] if j + 1 < len(ws) else e - 0.1
+            cs = max(1, int(round((t1 - t0) * 100)))
+            parts.append(f"{{\\k{cs}}}{word}")
+        lead = max(0, int(round((ws[0][0] - s) * 100)))
+        text = (f"{{\\k{lead}}}" if lead else "") + " ".join(parts)
+        rows.append(f"Dialogue: 0,{_ass_t(s)},{_ass_t(e)},K,,0,0,0,,{text}")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(head + "\n".join(rows) + "\n")
+
+
 def ts(x):
     h, r = divmod(x, 3600); m, s = divmod(r, 60)
     return f"{int(h):02d}:{int(m):02d}:{s:06.3f}".replace(".", ",")
@@ -158,7 +193,11 @@ def render_part(story, segs, part_no, n_parts, img_dir, out_dir, work):
     lines = list(segs)
     # bridge lines between parts
     if n_parts > 1 and part_no < n_parts:
-        lines.append({"img": lines[-1]["img"], "say": story["bridge_out"], "bridge": True})
+        outs = story["bridge_out"] if isinstance(story["bridge_out"], list) else [story["bridge_out"]]
+        for j, txt in enumerate(outs):
+            # slow, separate sentences so the hand-off to part two never feels rushed
+            lines.append({"img": lines[-1]["img"], "say": txt, "bridge": True,
+                          "pre": 0.7 if j == 0 else 0.0, "hold": 0.9 if j < len(outs) - 1 else 2.0})
     if n_parts > 1 and part_no > 1:
         lines.insert(0, {"img": story.get("bridge_in_img", lines[0]["img"]), "say": story["bridge_in"], "bridge": True})
 
@@ -171,11 +210,14 @@ def render_part(story, segs, part_no, n_parts, img_dir, out_dir, work):
         start = t
         if ln.get("final"):
             pre = np.zeros(int(1.0 * SR), np.float32); audio.append(pre); t += 1.0; start = t
+        elif ln.get("pre"):
+            audio.append(np.zeros(int(ln["pre"] * SR), np.float32)); t += ln["pre"]; start = t
         for c in chunks(words):
-            caps.append((start + c[0]["start"], start + c[-1]["end"] + 0.15, " ".join(w["text"] for w in c)))
+            caps.append((start + c[0]["start"], start + c[-1]["end"] + 0.15, " ".join(w["text"] for w in c),
+                         [(start + w["start"], w["text"]) for w in c]))
         audio.append(a)
         t += len(a) / SR
-        hold = 2.2 if ln.get("final") else GAP
+        hold = 2.2 if ln.get("final") else ln.get("hold", GAP)
         audio.append(np.zeros(int(hold * SR), np.float32)); t += hold
         clips.append((ln["img"], start if i else 0.0, t, ln.get("final", False)))
     total = t + 0.4
@@ -185,7 +227,7 @@ def render_part(story, segs, part_no, n_parts, img_dir, out_dir, work):
     # tidy caption overlaps
     for k in range(len(caps) - 1):
         if caps[k][1] > caps[k + 1][0]:
-            caps[k] = (caps[k][0], caps[k + 1][0] - 0.02, caps[k][2])
+            caps[k] = (caps[k][0], caps[k + 1][0] - 0.02, caps[k][2], caps[k][3])
 
     # merge consecutive identical images into one clip
     merged = []
@@ -261,16 +303,14 @@ def render_part(story, segs, part_no, n_parts, img_dir, out_dir, work):
             if c[0] >= q_start - 0.01:
                 final_caps.add(i_c)
         ov_inputs.append((fpng, q_start, total, (H - 520) // 2))
-    for i_c, (s, e, txt) in enumerate(caps):
-        if i_c in final_caps:
-            continue
-        p = os.path.join(work, f"c{part_no}_{i_c}.png"); caption_png(txt, p)
-        ov_inputs.append((p, s, e, H - 330))
+    ass = os.path.join(work, f"karaoke{part_no}.ass")
+    write_karaoke([c for i_c, c in enumerate(caps) if i_c not in final_caps], ass)
     for j, (p, s, e, y) in enumerate(ov_inputs):
         inputs += ["-i", p]
         lab = f"o{j}"
         fc.append(f"[{last}][{n_in + j}:v]overlay=0:{y}:enable='between(t,{s:.3f},{e:.3f})'[{lab}]")
         last = lab
+    fc.append(f"[{last}]ass={ass}:fontsdir=/usr/share/fonts/opentype/inter[subs]"); last = "subs"
 
     # audio mix
     mus = music_bed(total)
@@ -292,7 +332,7 @@ def render_part(story, segs, part_no, n_parts, img_dir, out_dir, work):
                     "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out], check=True)
     with open(out.replace(".mp4", ".srt"), "w") as f:
-        for k, (s, e, txt) in enumerate(caps, 1):
+        for k, (s, e, txt, _) in enumerate(caps, 1):
             f.write(f"{k}\n{ts(s)} --> {ts(e)}\n{txt}\n\n")
     print(f"  -> {out}  {total:.1f}s")
     return out, total

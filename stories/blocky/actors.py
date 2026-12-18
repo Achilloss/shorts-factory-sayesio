@@ -135,7 +135,7 @@ def _limb(boxes, pivot, Rw, roll, pitch, length, thick, top_col, bot_col, bot_le
 
 def character(who, pos, yaw=0.0, pose=None, expr=None, extra=None):
     """Returns (boxes, info). pos = feet position (standing) or seat surface (sitting)."""
-    sp = PEOPLE[who]
+    sp = PEOPLE[who] if isinstance(who, str) else who
     p = dict(arm_l=0.0, arm_r=0.0, roll_l=0.06, roll_r=0.06, leg_l=0.0, leg_r=0.0,
              head_yaw=0.0, head_pitch=0.0, sit=False, bob=0.0, lean=0.0)
     p.update(pose or {})
@@ -411,3 +411,99 @@ def held_paper(info, scene_list, size=(1.9, 1.4), tilt=0.55, fwd=1.3, up=0.0, ki
     scene_list.append(Quad([bl, br, tr, tl], tex=drawing_tex(kind)))
     # paper back (seen from the holder's side)
     scene_list.append(Quad([br, bl, tl, tr], (236, 230, 214)))
+
+
+# ------------------------------------------------------------ background life
+_SKINS = [(236, 190, 150), (224, 172, 128), (198, 146, 104), (160, 110, 76), (242, 204, 170), (120, 84, 60)]
+_CLOTH = [(200, 60, 60), (60, 110, 190), (240, 200, 60), (90, 160, 90), (150, 90, 170), (230, 130, 50),
+          (60, 60, 70), (220, 220, 225), (40, 140, 150), (170, 60, 100)]
+_HAIR = [(30, 24, 22), (90, 56, 36), (170, 120, 70), (210, 180, 120), (140, 140, 140), (60, 40, 30)]
+
+
+def extra_spec(seed):
+    r = np.random.default_rng(seed + 1000)
+    pick = lambda xs: tuple(int(v) for v in xs[r.integers(0, len(xs))])
+    shirt = pick(_CLOTH)
+    return dict(skin=pick(_SKINS), shirt=shirt, shirt_kind="", pants=pick(_CLOTH[6:] + [(40, 52, 96)]),
+                shoes=(40, 34, 30), hair=pick(_HAIR), hair_style=["short", "long", "curly", "short"][r.integers(0, 4)],
+                lashes=bool(r.integers(0, 2)), scale=float(r.uniform(0.92, 1.04)))
+
+
+def walker(seed, x, z_start, z_end, t, speed=1.3, yaw_fwd=None):
+    """An extra walking along z from z_start toward z_end, looping. Returns boxes and (x, z)."""
+    span = abs(z_end - z_start)
+    sgn = 1 if z_end > z_start else -1
+    rng = np.random.default_rng(seed)
+    ph0 = rng.uniform(0, span)
+    z = z_start + sgn * ((ph0 + speed * t) % span)
+    yaw = (0.0 if sgn > 0 else math.pi) if yaw_fwd is None else yaw_fwd
+    pose = walk_pose(t * speed * 3.4 + seed, 0.45)
+    b, _ = character(extra_spec(seed), (x, 0, z), yaw, pose,
+                     dict(mouth=["neutral", "smile", "flat"][seed % 3], eyes=blink(t, 3.3, seed * 0.37)))
+    return b, (x, z)
+
+
+def walker_x(seed, z, x_start, x_end, t, speed=1.2):
+    """An extra walking across the frame along x, looping."""
+    span = abs(x_end - x_start)
+    sgn = 1 if x_end > x_start else -1
+    rng = np.random.default_rng(seed)
+    x = x_start + sgn * ((rng.uniform(0, span) + speed * t) % span)
+    pose = walk_pose(t * speed * 3.4 + seed, 0.45)
+    b, _ = character(extra_spec(seed), (x, 0, z), sgn * math.pi / 2, pose,
+                     dict(mouth=["neutral", "smile", "flat"][seed % 3], eyes=blink(t, 3.3, seed * 0.37)))
+    return b, (x, z)
+
+
+_CAR_COLS = [(200, 50, 50), (50, 90, 180), (235, 235, 240), (40, 40, 46), (240, 190, 50), (80, 150, 90), (150, 150, 160)]
+
+
+def car(c, yaw, seed=0, lights=False):
+    r = np.random.default_rng(seed + 77)
+    col = tuple(int(v) for v in _CAR_COLS[r.integers(0, len(_CAR_COLS))])
+    R = rot_y(yaw)
+    c = np.asarray(c, float)
+    at = lambda v: c + R @ np.array(v, float)
+    out = [Box(at((0, 1.1, 0)), (2.6, 1.3, 5.2), col, R),
+           Box(at((0, 2.2, -0.3)), (2.3, 1.0, 2.8), col, R),
+           Box(at((0, 2.2, 1.12)), (2.1, 0.8, 0.06), (120, 170, 210), R),       # windscreen
+           Box(at((0, 2.2, -1.72)), (2.1, 0.8, 0.06), (120, 170, 210), R)]
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            out.append(Box(at((sx * 1.3, 0.5, sz * 1.65)), (0.4, 1.0, 1.0), (26, 26, 30), R))
+        out.append(Box(at((sx * 0.85, 1.25, 2.62)), (0.55, 0.32, 0.06), (255, 236, 180) if lights else (230, 230, 220),
+                       R, emissive=lights))
+        out.append(Box(at((sx * 0.85, 1.25, -2.62)), (0.55, 0.32, 0.06), (230, 40, 40), R, emissive=lights))
+    return out
+
+
+def traffic(scene, t, lanes, z0, z1, n=4, seed=0, lights=False, speed=7.0):
+    """Cars looping along z. lanes: list of (x, direction)."""
+    span = z1 - z0
+    for i in range(n):
+        lx, d = lanes[i % len(lanes)]
+        off = (i * span / n + seed * 13.0) % span
+        z = z0 + ((off + d * speed * t) % span)
+        scene.add(car((lx, 0, z), 0.0 if d > 0 else math.pi, seed=seed + i, lights=lights))
+        scene.shadow(lx, z, 1.6, 2.8, 0.4)
+        if lights:
+            scene.glows.append((np.array([lx, 1.25, z + d * 2.7]), 60, (255, 220, 160), 0.6))
+
+
+def birds(scene, t, n=6, seed=0, center=(0, 18, -30), spread=(30, 4, 10), speed=3.0, dark=False):
+    """A loose flock of small blocky birds drifting across the sky, wings flapping."""
+    r = np.random.default_rng(seed)
+    col = (30, 30, 36) if dark else (60, 56, 60)
+    cx, cy, cz = center
+    for i in range(n):
+        ox, oy, oz = r.uniform(-1, 1) * spread[0], r.uniform(-1, 1) * spread[1], r.uniform(-1, 1) * spread[2]
+        x = cx - spread[0] * 1.5 + ((ox + spread[0] * 1.5 + speed * t) % (spread[0] * 3))
+        y = cy + oy + 0.4 * math.sin(t * 1.3 + i)
+        z = cz + oz
+        flap = math.sin(t * 9 + i * 1.7) * 0.6
+        body = np.array([x, y, z])
+        scene.boxes.append(Box(body, (0.7, 0.25, 0.3), col))
+        for sgn in (-1, 1):
+            R = rot_z(sgn * flap)
+            wc = body + R @ np.array([sgn * 0.55, 0, 0])
+            scene.boxes.append(Box(wc, (0.8, 0.07, 0.35), col, R))

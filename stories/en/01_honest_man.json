@@ -67,7 +67,11 @@
     "s8": "MAN standing still on an empty blocky street at night under a streetlight, looking up at the stars, a faint peaceful smile, quiet reflective mood"
   },
   "part_break": 5,
-  "bridge_out": "He thought the day couldn't get any worse. But on his way home, someone was waiting for him. Part two.",
+  "bridge_out": [
+    "He thought the day couldn't get any worse.",
+    "But on his way home, someone was waiting for him. And that small moment would change how he saw honesty forever.",
+    "What happened next, you'll see in part two."
+  ],
   "bridge_in": "Part two. The man who had never told a lie had just lost his wife's trust, his best friend, and his job.",
   "bridge_in_img": "s4"
 }

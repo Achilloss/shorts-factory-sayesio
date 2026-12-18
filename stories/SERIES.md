@@ -67,7 +67,7 @@ Kontrol: `python stories/check.py` her bölümün kelime sayısını ve tahmini 
 `shots_ep1.py` (the animated shots of episode 1). Shots are wide or medium, the camera drifts slowly.
 
 ```
-python stories/render_story.py stories/en/01_honest_man.json none --parts 2 --blocky shots_ep1
+python stories/render_story.py stories/en/01_honest_man.json none --parts 1 --blocky shots_ep1
 ```
 
-About 5 minutes on 4 cores for both parts. Output: `out/story_honest_man/part1.mp4`, `part2.mp4`.
+About 7 minutes on 4 cores. Output: `out/story_honest_man/video.mp4` (karaoke captions, extras, traffic, birds).

@@ -124,6 +124,7 @@ def s2(t, dur):  # office meeting
     b, _ = A.character("MAN", (-3.9, 0, 1.6), math.radians(30), dict(head_yaw=0.15),
                        dict(mouth="neutral" if t < dur * 0.5 else "flat", eyes=A.blink(t, 3.8, 1.1)))
     s.add(b); s.shadow(-3.9, 1.6, 1.4, 0.9)
+    A.birds(s, t, n=5, seed=2, center=(0, 9.5, -22), spread=(14, 1.5, 3), speed=2.2)
     k = ease(t / dur)
     cam = Camera(lerp((-1.5, 9.0, 30), (1.5, 8.5, 27), k), (0, 4.2, -0.5), 40)
     return s, cam
@@ -159,6 +160,11 @@ def s3(t, dur):  # park bench at noon
                             eyes=A.blink(t, 3.0, 0.4)))
     s.add(b)
     s.shadow(0, 0.3, 3.4, 1.4, 0.5)
+    for i, (zz, x0, x1, sp) in enumerate([(-11, -14, 14, 1.2), (-13, 14, -14, 1.0), (-19, -16, 16, 1.1), (-10, 13, -13, 1.3),
+                                                (-16, 15, -15, 0.9), (-21, -15, 15, 1.2)]):
+        b, (wx, wz) = A.walker_x(30 + i, zz, x0, x1, t, sp)
+        s.add(b); s.shadow(wx, wz, 1.3, 0.8, 0.4)
+    A.birds(s, t, n=7, seed=3, center=(0, 17, -30), spread=(22, 3, 6), speed=2.6)
     k = ease(t / dur)
     cam = Camera(lerp((1.5, 7.0, 25), (-0.6, 6.6, 22), k), (0, 4.0, 0), 40)
     return s, cam
@@ -178,6 +184,12 @@ def s4(t, dur):  # walking home at dusk with a box
     box_c = info["torso"] + np.array([0, -0.35, 1.45])
     s.add(A.cardboard(box_c, rot_y(0)))
     s.shadow(0, z, 1.4, 1.0)
+    for i, (wx, a, bz, sp) in enumerate([(-3.0, -60, -10, 1.2), (2.6, -10, -60, 1.1), (-2.2, -48, -12, 1.4),
+                                          (3.0, -14, -55, 1.0), (-3.4, -15, -58, 1.3)]):
+        b, (px, pz) = A.walker(10 + i, wx, z + a, z + bz, t, sp)
+        s.add(b); s.shadow(px, pz, 1.3, 0.8, 0.4)
+    A.traffic(s, t, [(9.4, 1), (12.6, -1)], z - 95, z + 12, n=5, seed=4, speed=8.0)
+    A.birds(s, t, n=8, seed=4, center=(0, 22, z - 45), spread=(22, 3, 6), speed=2.4, dark=True)
     cam = Camera((-0.4, 7.4, z + 23), (0.2, 4.0, z), 40)
     return s, cam
 
@@ -211,6 +223,10 @@ def s5(t, dur):  # boy shows his drawing
     b, _ = A.character("MAN", (-2.4, 0, 1.2), math.radians(55), dict(head_pitch=0.28, arm_l=0.1, arm_r=0.1),
                        dict(mouth="neutral", brows="soft", eyes=A.blink(t, 3.6, 1.0)))
     s.add(b); s.shadow(-2.4, 1.2, 1.4, 0.9)
+    for i, (x0, x1, sp) in enumerate([(-11, 11, 1.0), (11, -11, 0.9), (-12, 12, 1.2)]):
+        b, (wx, wz) = A.walker_x(50 + i, -1.2, x0, x1, t, sp)
+        s.add(b); s.shadow(wx, wz, 1.3, 0.8, 0.4)
+    A.birds(s, t, n=5, seed=5, center=(0, 13.5, -10), spread=(16, 1.5, 3), speed=2.0, dark=True)
     k = ease(t / dur)
     cam = Camera(lerp((-1.0, 6.4, 24), (0.6, 6.0, 21), k), (0, 3.8, 0.5), 40)
     return s, cam
@@ -230,6 +246,10 @@ def s6(t, dur):  # the man looks at the drawing — medium shot, from a little w
     b, _ = A.character("BOY", (2.6, 0, 2.6), math.radians(-60), dict(arm_l=0.2, arm_r=0.2),
                        dict(mouth="smile", brows="raised", eyes=A.blink(t, 2.8)))
     s.add(b); s.shadow(2.6, 2.6, 1.0, 0.7)
+    for i, (x0, x1, sp) in enumerate([(-11, 11, 1.0), (11, -11, 0.9), (-12, 12, 1.2)]):
+        b, (wx, wz) = A.walker_x(50 + i, -1.2, x0, x1, t + 9.0, sp)
+        s.add(b); s.shadow(wx, wz, 1.3, 0.8, 0.4)
+    A.birds(s, t, n=5, seed=6, center=(0, 13.5, -10), spread=(16, 1.5, 3), speed=2.0, dark=True)
     k = ease(t / dur)
     cam = Camera(lerp((2.6, 8.0, 20), (1.8, 7.6, 18), k), (0.4, 3.8, 1.0), 40)
     return s, cam
@@ -251,6 +271,10 @@ def s7(t, dur):  # the boy runs off, the man smiles
     b, _ = A.character("MAN", (-2.0, 0, 4.0), math.radians(22), dict(head_yaw=0.35 + 0.2 * ease(t / dur)),
                        dict(mouth="smile", brows="soft", eyes=A.blink(t, 3.9, 0.4)))
     s.add(b); s.shadow(-2.0, 4.0, 1.4, 0.9)
+    for i, (wx, a, bz, sp) in enumerate([(-3.2, -55, -16, 1.1), (2.6, -16, -55, 1.0), (-2.6, -20, -50, 1.2)]):
+        b, (px, pz) = A.walker(70 + i, wx, a, bz, t, sp)
+        s.add(b); s.shadow(px, pz, 1.3, 0.8, 0.4)
+    A.traffic(s, t, [(6.6, 1), (10.6, -1)], -90, 22, n=4, seed=7, lights=True, speed=7.0)
     k = ease(t / dur)
     cam = Camera(lerp((0.5, 6.8, 23), (1.2, 7.2, 25), k), (0.0, 3.6, 0.0), 42)
     return s, cam
@@ -264,6 +288,10 @@ def s8(t, dur):  # alone under the streetlight, looking at the stars
     b, _ = A.character("MAN", (1.2, 0, 4.0), math.radians(-12), dict(head_pitch=-0.45 * look, arm_l=0.05, arm_r=0.05),
                        dict(mouth="smile", brows="soft", eyes=A.blink(t, 4.5, 1.5)))
     s.add(b); s.shadow(1.2, 4.0, 1.4, 0.9)
+    for i, (wx, a, bz, sp) in enumerate([(-3.2, -55, -14, 1.0), (2.8, -12, -50, 0.9)]):
+        b, (px, pz) = A.walker(80 + i, wx, a, bz, t, sp)
+        s.add(b); s.shadow(px, pz, 1.3, 0.8, 0.4)
+    A.traffic(s, t, [(6.6, 1), (10.6, -1)], -90, 24, n=3, seed=8, lights=True, speed=6.0)
     k = ease(t / dur)
     cam = Camera(lerp((-1.0, 5.6, 21), (-2.0, 7.2, 27), k), lerp((0.8, 4.0, 2), (0.6, 6.0, 0), k), 42)
     return s, cam
