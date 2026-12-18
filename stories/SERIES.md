@@ -59,3 +59,15 @@ Her `NN_*.json`:
 - `caption` ve `hashtags`: paylaşım metni.
 
 Kontrol: `python stories/check.py` her bölümün kelime sayısını ve tahmini süresini yazar.
+
+## Blocky 3D render (no paid image service)
+
+`stories/blocky/` is a tiny 3D renderer (PIL + numpy) for blocky toy-figure characters:
+`engine.py` (camera, boxes, light, shadows), `actors.py` (characters, faces, props),
+`shots_ep1.py` (the animated shots of episode 1). Shots are wide or medium, the camera drifts slowly.
+
+```
+python stories/render_story.py stories/en/01_honest_man.json none --parts 2 --blocky shots_ep1
+```
+
+About 5 minutes on 4 cores for both parts. Output: `out/story_honest_man/part1.mp4`, `part2.mp4`.

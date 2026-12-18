@@ -21,6 +21,7 @@ W, H, FPS, SR = 1080, 1920, 30, tts.SR
 GAP = 0.55          # breath after each line
 XF = 0.6            # cross-dissolve length
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+BLOCKY = None      # module name in stories/blocky that animates each shot, e.g. "shots_ep1"
 
 
 def font_path():
@@ -194,25 +195,38 @@ def render_part(story, segs, part_no, n_parts, img_dir, out_dir, work):
         else:
             merged.append((img, s, e, fin))
     # each clip starts XF earlier so dissolves overlap
-    vids = []
+    vids, jobs = [], []
+    seen = {}
     for k, (img, s, e, fin) in enumerate(merged):
-        src = None
-        for ext in (".png", ".jpg", ".jpeg", ".webp"):
-            p = os.path.join(img_dir, img + ext)
-            if os.path.exists(p):
-                src = p; break
-        jpg = os.path.join(work, f"p{part_no}_{k}.jpg")
-        prep_image(src, jpg)
         dur = (e - s) + (XF if k < len(merged) - 1 else 0.4)
-        nfr = int(dur * FPS) + 2
-        z0, z1 = (1.0, 1.08) if k % 2 == 0 else (1.08, 1.0)
-        vf = (f"scale={int(W*1.12)*2}:{int(H*1.12)*2},"
-              f"zoompan=z='{z0}+({z1}-{z0})*on/{nfr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-              f"d={nfr}:s={W}x{H}:fps={FPS},format=yuv420p")
         mp4 = os.path.join(work, f"p{part_no}_{k}.mp4")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", jpg, "-vf", vf, "-t", f"{dur:.3f}",
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", mp4], check=True)
+        if BLOCKY:
+            # a shot used twice continues where its first use stopped
+            off = seen.get(img, 0.0)
+            seen[img] = off + dur
+            jobs.append((BLOCKY, img, dur, mp4, off))
+        else:
+            src = None
+            for ext in (".png", ".jpg", ".jpeg", ".webp"):
+                p = os.path.join(img_dir, img + ext)
+                if os.path.exists(p):
+                    src = p; break
+            jpg = os.path.join(work, f"p{part_no}_{k}.jpg")
+            prep_image(src, jpg)
+            nfr = int(dur * FPS) + 2
+            z0, z1 = (1.0, 1.08) if k % 2 == 0 else (1.08, 1.0)
+            vf = (f"scale={int(W*1.12)*2}:{int(H*1.12)*2},"
+                  f"zoompan=z='{z0}+({z1}-{z0})*on/{nfr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+                  f"d={nfr}:s={W}x{H}:fps={FPS},format=yuv420p")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", jpg, "-vf", vf, "-t", f"{dur:.3f}",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", mp4], check=True)
         vids.append((mp4, dur, fin))
+    if jobs:
+        from multiprocessing import Pool
+        from stories.blocky.clip import render_clip
+        print(f"  rendering {len(jobs)} blocky shots ({sum(j[2] for j in jobs):.1f}s of animation)")
+        with Pool(min(4, os.cpu_count() or 1)) as pool:
+            pool.starmap(render_clip, sorted(jobs, key=lambda j: -j[2]))
 
     # chain dissolves
     inputs, fc, prev, off = [], [], "0:v", 0.0
@@ -289,7 +303,10 @@ def main():
     ap.add_argument("story"); ap.add_argument("images")
     ap.add_argument("--max-part", type=float, default=75.0)
     ap.add_argument("--parts", type=int, default=0, help="force number of parts")
+    ap.add_argument("--blocky", default=None, help="animate shots with stories/blocky/<module>.py instead of images")
     a = ap.parse_args()
+    global BLOCKY
+    BLOCKY = a.blocky
     story = json.load(open(a.story, encoding="utf-8"))
     segs = story["segments"]
     # estimate length to decide on parts
