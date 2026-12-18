@@ -389,7 +389,7 @@ def hair_front(ctx, style, hc, w, part):
 
 
 # ------------------------------------------------------------------ torso
-def torso(ctx, base, accent, shirt, kind, skin, female):
+def torso(ctx, base, accent, shirt, kind, skin, female, slim=False):
     jacket = base
     jl = light(jacket, 0.12)
     # neck
@@ -406,12 +406,20 @@ def torso(ctx, base, accent, shirt, kind, skin, female):
     # body
     ctx.new_path()
     sh = 250 if not female else 215
-    ctx.move_to(-sh - 40, 720)
-    ctx.curve_to(-sh - 34, 380, -sh, 268, -sh + 70, 248)
-    ctx.curve_to(-120, 226, -60, 214, -44, 206)
-    ctx.line_to(44, 206)
-    ctx.curve_to(60, 214, 120, 226, sh - 70, 248)
-    ctx.curve_to(sh, 268, sh + 34, 380, sh + 40, 720)
+    if slim:   # separate arms: shoulders, then a tapered waist
+        ctx.move_to(-sh + 50, 730)
+        ctx.curve_to(-sh + 30, 520, -sh + 6, 300, -sh + 60, 252)
+        ctx.curve_to(-120, 226, -60, 214, -44, 206)
+        ctx.line_to(44, 206)
+        ctx.curve_to(60, 214, 120, 226, sh - 60, 252)
+        ctx.curve_to(sh - 6, 300, sh - 30, 520, sh - 50, 730)
+    else:
+        ctx.move_to(-sh - 40, 720)
+        ctx.curve_to(-sh - 34, 380, -sh, 268, -sh + 70, 248)
+        ctx.curve_to(-120, 226, -60, 214, -44, 206)
+        ctx.line_to(44, 206)
+        ctx.curve_to(60, 214, 120, 226, sh - 70, 248)
+        ctx.curve_to(sh, 268, sh + 34, 380, sh + 40, 720)
     ctx.close_path()
     set_c(ctx, jacket)
     ctx.fill()
@@ -589,6 +597,8 @@ def torso(ctx, base, accent, shirt, kind, skin, female):
         ctx.arc(150, 400, 11, 0, 2 * math.pi)
         ctx.fill()
     # shoulder shading (form)
+    if slim:
+        return
     set_c(ctx, (0, 0, 0), 0.18)
     ctx.move_to(sh - 80, 250)
     ctx.curve_to(sh, 268, sh + 34, 380, sh + 40, 720)
@@ -658,8 +668,13 @@ def draw_character(ctx, cid, ep, x, y, s, st=None):
     else:
         lip = mix((0.72, 0.38, 0.4), skin, 0.4)
     full = st.get("full", False)
+    pose = st.get("pose") if full else None
     kind = outfit(cid)
     gown = st.get("gown", False)
+    if pose:
+        ctx.translate(0, 1612)
+        ctx.rotate(pose.get("lean", 0.0))
+        ctx.translate(0, -1612 + pose.get("bob", 0.0))
     if gown:                                   # wedding dress: ivory bodice, no blazer
         base, accent, kind = (0.97, 0.96, 0.93), (0.97, 0.96, 0.93), "blouse"
         set_c(ctx, (1, 1, 1), 0.35)            # veil behind the head
@@ -670,7 +685,11 @@ def draw_character(ctx, cid, ep, x, y, s, st=None):
         ctx.close_path()
         ctx.fill()
     sh = 250 if not female else 215
-    if full and gown:
+    if pose and gown:
+        draw_gown(ctx, pose)
+    elif pose:
+        draw_legs(ctx, base, skin, kind, female, pose)
+    elif full and gown:
         set_c(ctx, (0, 0, 0), 0.3)
         ctx.save()
         ctx.translate(0, 1612)
@@ -694,11 +713,22 @@ def draw_character(ctx, cid, ep, x, y, s, st=None):
             ctx.stroke()
     elif full:
         lower_body(ctx, base, skin, kind, female, cid)
+    ctx.save()
+    if pose:
+        _head_xf(ctx, pose)
     hair_back(ctx, style, hc, face_w)
+    ctx.restore()
     if full:
-        jacket_hem(ctx, base, skin, kind, female, sh, st.get("lie", 0.0), face_w)
-    torso(ctx, base, accent, shirt, kind, skin, female)
-    if full:
+        jacket_hem(ctx, base, skin, kind, female, sh, st.get("lie", 0.0), face_w, slim=bool(pose))
+    torso(ctx, base, accent, shirt, kind, skin, female, slim=bool(pose))
+    cuff = shirt if kind in ("suit", "suit_f") else dark(base, 0.2)
+    if pose:
+        hi = {sg: pose["hands"][sg][1] < 230 for sg in (-1, 1)}
+        for sg in (-1, 1):
+            if not hi[sg]:
+                draw_arm(ctx, sg, sh, (sg * pose["hands"][sg][0], pose["hands"][sg][1]), dark(base, 0.12), skin, cuff,
+                         pose.get("shoulder_dy", 0.0), sg in pose.get("phone", ()), sg in pose.get("open", ()))
+    elif full:
         arms(ctx, base, skin, sh, st.get("lie", 0.0))
     if lk.get("pearls"):
         set_c(ctx, (0.95, 0.93, 0.88))
@@ -706,6 +736,9 @@ def draw_character(ctx, cid, ep, x, y, s, st=None):
             a = i / 6.0
             ctx.arc(a * 70, 214 + 26 * (1 - a * a), 7, 0, 2 * math.pi)
             ctx.fill()
+    ctx.save()
+    if pose:
+        _head_xf(ctx, pose)
     # ears
     for sgn in (-1, 1):
         set_c(ctx, dark(skin, 0.08))
@@ -823,6 +856,14 @@ def draw_character(ctx, cid, ep, x, y, s, st=None):
             ctx.close_path()
             ctx.fill()
     hair_front(ctx, style, hc, face_w, 0)
+    ctx.restore()
+    if pose:
+        for sg in (-1, 1):
+            if hi[sg]:
+                draw_arm(ctx, sg, sh, (sg * pose["hands"][sg][0], pose["hands"][sg][1]), dark(base, 0.12), skin, cuff,
+                         pose.get("shoulder_dy", 0.0), sg in pose.get("phone", ()), sg in pose.get("open", ()))
+        ctx.restore()
+        return
     # the tell: left hand up to left ear (character's left = viewer's right)
     lie = st.get("lie", 0.0)
     if lie > 0.01:
@@ -980,17 +1021,18 @@ def lower_body(ctx, base, skin, kind, female, cid):
             ctx.fill()
 
 
-def jacket_hem(ctx, base, skin, kind, female, sh, lie, face_w):
+def jacket_hem(ctx, base, skin, kind, female, sh, lie, face_w, slim=False):
     """Continue the torso below the bust line and hang the arms (full-body shots)."""
     jacket = base
-    w0 = sh + 40
+    w0 = sh + 40 if not slim else sh - 48
     hem = 880 if not female else 840
     set_c(ctx, jacket)
     ctx.move_to(-w0, 700)
     ctx.line_to(w0, 700)
-    ctx.curve_to(w0 - 30, 780, 220, hem - 40, 210, hem)
-    ctx.line_to(-210, hem)
-    ctx.curve_to(-220, hem - 40, -w0 + 30, 780, -w0, 700)
+    hw = 210 if not slim else (196 if not female else 200)
+    ctx.curve_to(w0 - (30 if not slim else 0), 780, hw + 6, hem - 40, hw, hem)
+    ctx.line_to(-hw, hem)
+    ctx.curve_to(-hw - 6, hem - 40, -w0 + (30 if not slim else 0), 780, -w0, 700)
     ctx.close_path()
     ctx.fill()
     if kind in ("suit", "suit_f"):
@@ -1030,3 +1072,202 @@ def arms(ctx, base, skin, sh, lie):
         ctx.arc(0, 0, 40, 0, 2 * math.pi)
         ctx.restore()
         ctx.fill()
+
+
+# ------------------------------------------------------------------ articulated rig (animated wide shots)
+def ik(sx, sy, tx, ty, l1, l2, side, down=0.0):
+    """Two-bone IK. Returns (elbow, hand). The elbow bends toward `side` (x sign)."""
+    dx, dy = tx - sx, ty - sy
+    d = math.hypot(dx, dy)
+    d = max(abs(l1 - l2) + 1, min(l1 + l2 - 0.5, d))
+    a = math.atan2(dy, dx)
+    b = math.acos(max(-1, min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))))
+    best = None
+    for sg in (1, -1):
+        ex, ey = sx + l1 * math.cos(a + sg * b), sy + l1 * math.sin(a + sg * b)
+        score = ex * side + down * ey
+        if best is None or score > best[0]:
+            best = (score, ex, ey)
+    _, ex, ey = best
+    hx, hy = sx + (l1 + l2) * 0 + (ex - sx), 0
+    # hand = elbow + l2 along (target - elbow)
+    vx, vy = tx - ex, ty - ey
+    n = math.hypot(vx, vy) or 1
+    return (ex, ey), (ex + vx / n * l2, ey + vy / n * l2)
+
+
+def draw_arm(ctx, side, sh, target, sleeve, skin, cuff, shoulder_dy=0.0, phone=False, open_=False):
+    sx, sy = side * (sh - 30), 292 + shoulder_dy
+    (ex, ey), (hx, hy) = ik(sx, sy, target[0], target[1], 322, 306, side, 0.8)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    set_c(ctx, sleeve)
+    ctx.set_line_width(94)
+    ctx.move_to(sx, sy)
+    ctx.line_to(ex, ey)
+    ctx.stroke()
+    ctx.set_line_width(82)
+    ctx.move_to(ex, ey)
+    ctx.line_to(hx - (hx - ex) * 0.12, hy - (hy - ey) * 0.12)
+    ctx.stroke()
+    set_c(ctx, (0, 0, 0), 0.18)                      # elbow crease
+    ctx.arc(ex, ey, 18, 0, 2 * math.pi)
+    ctx.fill()
+    ang = math.atan2(hy - ey, hx - ex)
+    # cuff
+    set_c(ctx, cuff)
+    ctx.set_line_width(84)
+    ctx.set_line_cap(cairo.LINE_CAP_BUTT)
+    cx_, cy_ = hx - math.cos(ang) * 44, hy - math.sin(ang) * 44
+    ctx.move_to(cx_ - math.cos(ang) * 8, cy_ - math.sin(ang) * 8)
+    ctx.line_to(cx_ + math.cos(ang) * 6, cy_ + math.sin(ang) * 6)
+    ctx.stroke()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    # hand
+    ctx.save()
+    ctx.translate(hx, hy)
+    ctx.rotate(ang - math.pi / 2)
+    set_c(ctx, skin)
+    ctx.save()
+    ctx.scale(1, 1.25 if not open_ else 1.4)
+    ctx.arc(0, 4, 38, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.fill()
+    set_c(ctx, dark(skin, 0.12))                     # thumb
+    ctx.save()
+    ctx.translate(-side * 30, -6)
+    ctx.rotate(side * (0.9 if open_ else 0.4))
+    ctx.scale(1, 1.9)
+    ctx.arc(0, 0, 12, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.fill()
+    if open_:
+        set_c(ctx, dark(skin, 0.25), 0.7)
+        ctx.set_line_width(3)
+        for k in (-1, 0, 1):
+            ctx.move_to(k * 13, 30)
+            ctx.line_to(k * 15, 56)
+            ctx.stroke()
+    if phone:
+        set_c(ctx, (0.06, 0.06, 0.07))
+        ctx.rectangle(-26, -30, 52, 96)
+        ctx.fill()
+        set_c(ctx, (0.35, 0.5, 0.75), 0.8)
+        ctx.rectangle(-20, -24, 40, 80)
+        ctx.fill()
+    ctx.restore()
+
+
+def draw_legs(ctx, base, skin, kind, female, pose):
+    trous = dark(base, 0.18) if kind in ("suit", "suit_f") else (0.16, 0.18, 0.24)
+    if kind == "cardigan":
+        trous = (0.22, 0.2, 0.22)
+    shoe = (0.07, 0.07, 0.08)
+    wd = pose.get("walk_dir", 0)
+    feet = pose.get("feet", {})
+    set_c(ctx, (0, 0, 0), 0.32)
+    ctx.save()
+    ctx.translate(0, 1612)
+    ctx.scale(1, 0.16)
+    ctx.arc(0, 0, 260, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.fill()
+    skirt = female and kind != "workwear"
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    hipx = 70 if skirt else 92
+    order = (-1, 1) if wd <= 0 else (1, -1)
+    if wd:
+        order = sorted((-1, 1), key=lambda sg: feet.get(sg, (0, 1590))[1])   # lifted (swing) leg behind
+    for sg in order:
+        fx, fy = feet.get(sg, (sg * (hipx + 10), 1588))
+        hx, hy = sg * hipx, 905
+        bend = wd if wd else sg
+        (kx, ky), (ax, ay) = ik(hx, hy, fx, fy, 345, 330, bend)
+        if skirt:
+            leg = mix(skin, (0.12, 0.1, 0.1), 0.55) if kind == "suit_f" else dark(skin, 0.06)
+            set_c(ctx, leg)
+            ctx.set_line_width(74)
+            ctx.move_to(hx, hy)
+            ctx.line_to(kx, ky)
+            ctx.stroke()
+            ctx.set_line_width(56)
+            ctx.move_to(kx, ky)
+            ctx.line_to(ax, ay - 10)
+            ctx.stroke()
+            set_c(ctx, shoe)
+            ctx.save()
+            ctx.translate(ax + (wd * 18 if wd else sg * 6), ay + 8)
+            ctx.scale(1.5 if wd else 1.0, 0.55)
+            ctx.arc(0, 0, 34, 0, 2 * math.pi)
+            ctx.restore()
+            ctx.fill()
+            ctx.rectangle(ax - wd * 24 - 5, ay + 6, 10, 18)
+            ctx.fill()
+        else:
+            set_c(ctx, trous)
+            ctx.set_line_width(160)
+            ctx.move_to(hx, hy)
+            ctx.line_to(kx, ky)
+            ctx.stroke()
+            ctx.set_line_width(132)
+            ctx.move_to(kx, ky)
+            ctx.line_to(ax, ay - 30)
+            ctx.stroke()
+            set_c(ctx, shoe)
+            ctx.save()
+            ctx.translate(ax + (wd * 34 if wd else sg * 12), ay + 8)
+            ctx.scale(1.45 if wd else 1.05, 0.42)
+            ctx.arc(0, 0, 72, 0, 2 * math.pi)
+            ctx.restore()
+            ctx.fill()
+    if skirt:
+        long_ = kind == "cardigan"
+        hem = 1330 if long_ else 1190
+        sw = pose.get("hem_sway", 0.0)
+        set_c(ctx, trous if kind != "blouse" else dark(base, 0.1))
+        hw = 196 if long_ else 178
+        ctx.move_to(-205, 820)
+        ctx.line_to(205, 820)
+        ctx.line_to(hw + sw, hem)
+        ctx.line_to(-hw + sw, hem)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, (0, 0, 0), 0.25)
+        ctx.rectangle(-4 + sw * 0.6, hem - 120, 8, 120)
+        ctx.fill()
+    else:
+        set_c(ctx, trous)                                # pelvis
+        ctx.rectangle(-190, 850, 380, 110)
+        ctx.fill()
+
+
+def draw_gown(ctx, pose):
+    sw = pose.get("hem_sway", 0.0)
+    set_c(ctx, (0, 0, 0), 0.3)
+    ctx.save()
+    ctx.translate(sw * 0.5, 1612)
+    ctx.scale(1, 0.16)
+    ctx.arc(0, 0, 330, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.fill()
+    set_c(ctx, (0.95, 0.94, 0.9))
+    ctx.move_to(-190, 800)
+    ctx.line_to(190, 800)
+    ctx.curve_to(240, 1100, 300 + sw, 1450, 320 + sw, 1614)
+    ctx.line_to(-320 + sw, 1614)
+    ctx.curve_to(-300 + sw, 1450, -240, 1100, -190, 800)
+    ctx.close_path()
+    ctx.fill()
+    set_c(ctx, (0.8, 0.78, 0.74), 0.6)
+    ctx.set_line_width(3)
+    for k in (-2, -1, 0, 1, 2):
+        ctx.move_to(k * 50, 860)
+        ctx.line_to(k * 120 + sw, 1600)
+        ctx.stroke()
+
+
+def _head_xf(ctx, pose):
+    ctx.translate(pose.get("head_dx", 0.0), pose.get("head_dy", 0.0))
+    ctx.translate(0, 150)
+    ctx.rotate(pose.get("tilt", 0.0))
+    ctx.translate(0, -150)

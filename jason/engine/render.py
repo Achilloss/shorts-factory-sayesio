@@ -7,7 +7,7 @@ import numpy as np
 import cairo
 
 sys.path.insert(0, os.path.dirname(__file__))
-import draw, scenes, inserts, script, timeline, sound   # noqa: E402
+import draw, scenes, inserts, script, timeline, sound, motion   # noqa: E402
 from draw import rgb, set_c, ep_part                     # noqa: E402
 from scenes import W, H, text, glow, rect, rrect         # noqa: E402
 
@@ -145,6 +145,48 @@ class Episode:
             self.caps[i]["end"] = min(self.caps[i]["end"], self.caps[i + 1]["start"] - 0.01)
         self.vign = make_vignette()
         self.grain = make_grain(num)
+        self.build_actors()
+
+    # -------------------------------------------------------------- blocking
+    @staticmethod
+    def layout(s):
+        cam = s.get("cam", "wide")
+        cast = s.get("cast", [])
+        if cam == "cu":
+            return {m["id"]: (540, 0.56) for m in cast[:1]}
+        if cam == "two":
+            px = {"L": 290, "R": 790, "C": 540}
+            return {m["id"]: (px[m["pos"]], 0.5) for m in cast}
+        px = {"L": 200, "C": 540, "R": 880}
+        return {m["id"]: (px[m["pos"]], 0.44) for m in cast}
+
+    def build_actors(self):
+        prev = None
+        seen = set()
+        for k, s in enumerate(self.tl["shots"]):
+            if s["kind"] != "scene":
+                continue
+            s["solo"] = len(s.get("cast", [])) == 1
+            lay = self.layout(s)
+            new_loc = prev is None or prev["loc"] != s["loc"]
+            if new_loc:
+                seen = set()
+            prev_ids = set(seen)
+            seen |= {m["id"] for m in s.get("cast", [])}
+            s["actors"] = {}
+            for i, m in enumerate(s.get("cast", [])):
+                cid = m["id"]
+                x, sc = lay[cid]
+                enter = None
+                if new_loc:
+                    side = -1 if x < 540 else 1 if x > 540 else (-1 if k % 2 else 1)
+                    enter = x + side * 230 * sc / 0.5
+                elif cid not in prev_ids:
+                    enter = -160 if x <= 540 else W + 160
+                lk = draw.CHARS[cid]["look"]
+                s["actors"][cid] = motion.Actor(cid, x, sc, s, self.lines, m["expr"], enter,
+                                                bool(lk.get("female")), cid == "elena" and s["loc"] == "bridal")
+            prev = s
 
     # -------------------------------------------------------------- state
     def shot_at(self, t):
@@ -194,15 +236,6 @@ class Episode:
         cam = s.get("cam", "wide")
         # wide framing only: every character full-body, standing on the location's floor
         feet = min(1450, scenes.floor_y(s["loc"]) + 150)
-        if cam == "cu":
-            pos = {m["id"]: (540, 0.56) for m in cast[:1]}
-        elif cam == "two":
-            px = {"L": 290, "R": 790, "C": 540}
-            pos = {m["id"]: (px[m["pos"]], 0.5) for m in cast}
-        else:
-            px = {"L": 200, "C": 540, "R": 880}
-            pos = {m["id"]: (px[m["pos"]], 0.44) for m in cast}
-        slots = {cid: (x, feet - 1612 * sc, sc) for cid, (x, sc) in pos.items()}
         fy = feet - 600
         c.save()
         # slow lateral drift keeps long wide shots alive (direction alternates per shot)
@@ -213,33 +246,47 @@ class Episode:
         c.set_source_surface(scenes.background(s["loc"], s.get("variant", "")), 0, 0)
         c.paint()
         lcol = scenes.loc_light(s["loc"])
-        for m in cast:
+        order = cast
+        for m in order:
             cid = m["id"]
-            x, y, sc = slots[cid]
-            look = 0.0
-            if cam == "two":
-                look = 0.55 if m["pos"] == "L" else -0.55
-            breath = 0.0
-            st = dict(expr=ex.get(cid, "neutral"), mouth=talk.get(cid, 0.0) * (0.55 if cid in talk else 0),
-                      blink=blink_at(t, sum(map(ord, cid)) % 97), look=look, light_dir=-1 if x > 540 else 1,
-                      light_col=lcol, rim=0.65, full=True)
-            if cid == "elena" and s["loc"] == "bridal":
-                st["gown"] = True
-            if "tie" in m["flags"]:
-                st["tie_override"] = draw.CHARS["jason"]["accent"]
+            act = s["actors"][cid]
+            sc = act.s
+            speaking = cid in talk
+            env = talk.get(cid, 0.0)
+            # lie tell (shot flag or line flag): rise 0.45 s, lower after the line
             L = 0.0
             if "lie" in m["flags"]:
                 L = min(1, max(0, (lt - 0.3) / 0.45))
-            if cid in lie:
-                a0, a1 = lie[cid]
-                L = max(L, min(1, max(0, (t - a0 - 0.2) / 0.45)))
-            st["lie"] = L
-            c.save()
-            c.translate(x, y + 1612 * sc)
-            c.scale(1, 1 + 0.004 * math.sin(t * 1.6 + sum(map(ord, cid))))
-            c.translate(-x, -(y + 1612 * sc))
+            for e in act.lines:
+                if "lie" in e["flags"] and e["start"] - 0.2 <= t <= e["end"] + 1.0 and e["start"] < s["end"]:
+                    up = min(1, max(0, (t - e["start"] + 0.1) / 0.45))
+                    down = min(1, max(0, (e["end"] + 1.0 - t) / 0.45))
+                    L = max(L, min(up, down))
+            ph = 0.0
+            for e in act.lines:
+                if "phone" in e["flags"] and e["start"] - 0.5 <= t <= e["end"] + 0.6:
+                    ph = max(ph, min(1, (t - e["start"] + 0.5) / 0.4, (e["end"] + 0.6 - t) / 0.4))
+            x0, wd0, _ = act.root(t)
+            look = 0.0
+            if cam == "two":
+                look = 0.55 if m["pos"] == "L" else -0.55
+            if wd0:
+                look = 0.6 * wd0
+            elif talk and not speaking:
+                spk = [s["actors"][o].root(t)[0] for o in talk if o in s["actors"]]
+                if spk:
+                    look = max(-0.6, min(0.6, (spk[0] - x0) / 400))
+            x, pose = act.pose(t, env, speaking, L, ph, look, ex.get(cid, "neutral"))
+            look = pose.get("look", look)
+            y = feet - 1612 * sc
+            st = dict(expr=ex.get(cid, "neutral"), mouth=env * 0.55 if speaking else 0.0,
+                      blink=blink_at(t, sum(map(ord, cid)) % 97), look=look, light_dir=-1 if x > 540 else 1,
+                      light_col=lcol, rim=0.65, full=True, pose=pose)
+            if act.gown:
+                st["gown"] = True
+            if "tie" in m["flags"]:
+                st["tie_override"] = draw.CHARS["jason"]["accent"]
             draw.draw_character(c, cid, self.num, x, y, sc, st)
-            c.restore()
         c.restore()
         if scenes.loc_rain(s["loc"]):
             inserts.rain(c, t)
@@ -254,8 +301,12 @@ class Episode:
         level = max(talk.values()) if talk else 0.0
         st = dict(chars=chars, level=level)
         c.save()
-        z = 1 + 0.025 * max(0, 1 - lt / 0.25)
-        c.translate(W / 2, H / 2)
+        p = lt / max(dur, 0.01)
+        e_ = p * p * (3 - 2 * p)
+        z = 1 + 0.025 * max(0, 1 - lt / 0.25) + 0.07 * e_          # slow push-in over the insert
+        dx = (1 if int(s["start"] * 10) % 2 else -1) * 30 * (e_ - 0.5)
+        dy = 10 * math.sin(lt * 1.1)                                 # handheld float
+        c.translate(W / 2 + dx, H / 2 + dy)
         c.scale(z, z)
         c.translate(-W / 2, -H / 2)
         inserts.INSERTS[s["insert"]](c, s.get("args", {}), lt, dur, self.num, st)
