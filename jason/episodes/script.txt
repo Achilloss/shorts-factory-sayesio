@@ -1,0 +1,783 @@
+# Script format
+#   # NN | Title | target seconds
+#   == HOOK / RISE / DANGER / BLOW          (the four beats of every episode)
+#   @ location | id:POS=expr+flag, ... | cu|two|wide [push]      (a new shot)
+#   ! insert key=value key="long value"                          (a full-screen insert shot)
+#   ~ sfx [arg]           ~ beat 1.2  = silence of 1.2 s
+#   VO: text              Jason's inner voice
+#   who (expr) [flags]: text      flags: phone, rec, whisper, off, lie
+
+# 01 | The Best Man | 64
+== HOOK
+@ hall | planner:C=worry | cu
+planner (worry): Sorry, you're the groom, yeah? It's your best man. He won't come out of the bride's room.
+== RISE
+! ring envelope=1 caption="20 MINUTES EARLIER"
+VO: Twenty minutes earlier, a lady left an envelope in the back of my cab. Five grand. Took me three streets to catch her.
+@ street | jason:C=smile | cu
+jason (smile): Madam! Your envelope! It's all there, I counted it twice. Have a lovely day!
+VO: That's why I'm late. Jason Hale. Accounts, Vale Holding. Honest to a fault, my mum says. Like it's a bad thing.
+@ hall | jason:C=worry | cu push
+~ giggle
+VO: I knock. Nothing. Then, behind the frosted glass, two shadows. Kissing.
+! frosted pair=kiss
+~ door
+@ bridal | mark:L=shock+tie, elena:R=shock | two
+VO: Elena. And Mark. My best mate since uni. And round his neck... my wedding tie.
+== DANGER
+@ bridal | elena:C=fear | cu
+elena (fear): Mark, don't. Don't say a word.
+@ bridal | jason:C=sad | cu push
+~ beat 0.8
+jason (sad): How long?
+~ beat 1.0
+@ bridal | mark:L=smirk+tie, elena:R=worry | two
+mark (smirk): Mate. Listen. This isn't what it looks like. Let's just go outside and-
+== BLOW
+~ buzz
+! phone mode=call caller="VICTOR VALE" sub="speaker on"
+victor (cold) [phone]: Mark? Did you get the signature?
+@ bridal | jason:C=shock | cu push
+~ sting
+
+# 02 | Wet Ink | 67
+== HOOK
+! thumb
+VO: Look at my thumb. Blue ink. Still wet. Four hours later, still wet.
+== RISE
+@ office | mark:L=smile, jason:R=neutral | two
+VO: This morning, before the rehearsal, Mark dropped the port project payment list on my desk.
+mark (smile): Last page just says you received it. Sign and go, mate. You'll be late for your own wedding.
+jason (smile): I'll be late because I read it, Mark. That's the job.
+@ office | jason:C=neutral | cu
+VO: I read every line. I always read every line. That's why they gave me the final check.
+! doc title="PORT PROJECT - PAYMENT SCHEDULE" rows="Harbour Works Ltd|£2,400,000;Harbour Works Ltd|£3,100,000;Harbour Works Ltd|£2,500,000" total="£8,000,000" sig=1 stamp="NOT THE LIST I SIGNED"
+VO: Now it's back on my desk. My signature. On a completely different list. Eight million to a company I've never heard of.
+== DANGER
+@ lobby | jason:L=worry, guard:R=cold | two
+~ alarm
+VO: I fold it into my pocket. Then the security light comes on.
+guard (cold): Mr Hale. That paper stays in the building.
+jason (worry): It's my signature, Tony. It's got my name on it. I just want to show someone-
+guard (cold): On the desk. Now. Please don't make me ask twice.
+== BLOW
+~ ding
+! lift caption="MISSING: £8,000,000"
+VO: Floor nine. The screen in the lift. My face. And under it, eight million quid.
+~ sting
+
+# 03 | The Most Honest Man in London | 62
+== HOOK
+@ kitchen | ruth:C=smile | cu
+ruth (smile): My boy counts his change and hands it back. That's how I raised him. Look, there he is!
+== RISE
+! tv headline="CITY ACCOUNTANT WINS HONESTY AWARD" ticker="Jason Hale returned £40,000 found on a bus" tag="LAST YEAR"
+VO: Mum was showing the neighbours last year's award on telly again. Same minute, top floor...
+@ boardroom | victor:L=cold, jason:R=fear | two
+victor (cold): Sit down, Jason. Just one question. Who had final sign-off on the port payments?
+jason (fear): The final check was mine. But I never saw that list, Mr Vale, I swear I-
+victor (cold): That'll do. Thank you.
+== DANGER
+@ boardroom | victor:C=cold | cu
+VO: The press were already downstairs. Victor didn't need to lie. He just played them one sentence.
+! recorder label="BOARD MEETING 09:14"
+jason (fear) [rec]: The final check was mine.
+@ lobby | jason:C=fear | cu push
+~ red
+~ beat 0.4
+~ red
+~ beat 0.4
+~ red
+VO: My card. Three times. Three red lights.
+== BLOW
+@ kitchen | reporter:L=neutral, ruth:R=shock | two
+reporter (neutral): Mrs Hale? Channel Six. Quick question. Is this your address?
+! phone mode=web title="COMPANIES HOUSE" lines="HARBOUR WORKS LTD;Registered office:;14 Cable Street, London E1;(Ruth's Tailoring)"
+@ kitchen | ruth:C=shock | cu push
+~ beat 1.0
+~ sting
+
+# 04 | Four Walls | 69
+== HOOK
+@ shop | | wide
+VO: Mum's tailoring shop. Four walls, one sewing machine. Officially, the head office of an eight-million-pound company.
+== RISE
+@ shop | jason:C=sad | cu
+~ rip
+VO: In the rain, I peel the newspapers off her shutter.
+@ shop | nina:L=tender, jason:R=sad | two
+nina (tender): Jason. Look at me. The address change is a clerical error. Somebody typed the wrong postcode.
+jason (sad): Somebody typed my mum's postcode, Nina.
+nina (tender): And I'm going to fix it. I'll look after your mum. Promise.
+@ shop | ruth:C=tender | cu
+ruth (tender): Here, love. The old lease. Twenty-six years in this shop. Everything's in there.
+! doc title="LEASE - 14 CABLE STREET" rows="Tenant|Ruth Hale;Since|1998;Use|Tailoring only" sig=0
+nina (smile) [off]: Perfect. Leave it with me.
+== DANGER
+@ station | officer:L=neutral, nina:R=cold | two
+officer (neutral): The lease file, Ms Shah. Mrs Hale says she gave it to you.
+nina (cold): What file? I'm sorry. Jason, I didn't want to say it like this, but your mum's been forgetting things lately.
+@ station | jason:C=shock | cu
+~ beat 0.8
+== BLOW
+@ station | ruth:C=cold | cu push
+ruth (cold): Then I suppose I've forgotten this as well.
+! key tag="E. WARD - BOX 112"
+ruth (cold) [off]: Elena's safe deposit box. She left it with me months ago.
+~ sting
+
+# 05 | Honeymoon | 71
+== HOOK
+! tickets a="MS ELENA WARD" b="MR A. W"
+VO: Two plane tickets to Malta. One way. My name's on neither.
+== RISE
+! statement title="JOINT ACCOUNT - HALE & WARD" rows="Jan|J. Hale +£900;Feb|J. Hale +£900;Mar|J. Hale +£900;Apr|E. Ward -£2,700" total="£0.00"
+VO: Under them, our joint account. For the house. Every month, I paid in. Every single month. Balance: zero.
+@ bank | elena:C=worry | cu
+elena (worry): Jason. Put that down. I was going to tell you, I swear. I just needed the right moment.
+@ bank | jason:C=cry | cu push
+jason (cry): Yeah? Which instalment were you gonna tell me on? January? February?
+~ beat 0.6
+jason (cry): I'd have given it to you, Elena. All you had to do was ask.
+== DANGER
+@ bank | clerk:L=neutral, jason:R=shock | two
+clerk (neutral): I'm so sorry, sir. Access to this box was removed this morning. By the account holder.
+@ bank | elena:C=cold | cu
+VO: Elena takes the papers. All of them. She doesn't even look at me. I manage to keep one photo.
+== BLOW
+! photo scene=ribbon
+VO: Mark. Cutting the ribbon at the marina. The marina he swore to the whole board was never finished.
+~ sting
+
+# 06 | The Empty Pier | 63
+== HOOK
+@ pier | jason:C=worry | cu
+~ mud
+VO: The exact spot in the photo. Mud up to my ankles. No marina. No boats. Nothing.
+== RISE
+! photo scene=compare
+VO: Then I see it. The red lighthouse is on the wrong side. They staged the whole opening on a different pier.
+@ pier | jason:C=neutral | cu
+jason (neutral): Leo, it's Jason. You shot the marina opening, right? I need your raw footage. Everything you've got.
+leo (smile) [phone]: Raw footage? Yeah, course, mate. It's all on a drive somewhere. I'll bring it down tonight, yeah? Promise.
+== DANGER
+@ pier/night | | wide
+~ flood
+VO: Night. Eleven o'clock. The floodlights snap on.
+@ pier/night | leo:C=cold | cu push
+VO: Leo's there alright. Behind the camera. Waiting for me to climb the fence.
+leo (cold): That's it, mate. Over you go. And... rolling.
+== BLOW
+! tv headline="ACCUSED ACCOUNTANT CAUGHT AT CRIME SCENE" ticker="Hale filmed breaking into Vale marina site" smoke=1
+anchor (neutral): Caught on camera last night, returning to destroy the evidence.
+VO: In the corner of the screen, smoke. Over Mum's shop.
+~ sting
+
+# 07 | Ash | 73
+== HOOK
+@ street/fire | ruth:C=cry | cu
+~ siren
+VO: Mum, on the pavement, picking beads off a burnt wedding dress. One by one. It was a customer's.
+== RISE
+VO: Somebody pushed a lit torch through her letterbox at four in the morning.
+@ street/fire | jason:C=angry | cu
+VO: The whole street's out. And in the crowd, a lens I know.
+! lens
+jason (angry) [off]: Leo! You're filming this? Get that thing out of my mum's face!
+~ shove
+@ street/fire | officer:L=angry, jason:R=fear | two
+officer (angry): Oi! Hands off him! Hands behind your back. Now!
+jason (fear): That's my mum's shop! He set me up, he's the one you want!
+~ cuffs
+officer (cold): Yeah, they all say that.
+== DANGER
+@ street/fire | ruth:C=sad | cu push
+~ beat 0.8
+ruth (sad): Just once, Jason. Just once in your life you could've told a lie and got us out of this.
+~ doors
+VO: She gets in the ambulance. She doesn't look back.
+~ beat 0.8
+== BLOW
+@ interview | officer:C=cold | cu
+officer (cold): Right. You keep saying you're innocent. Let's have a listen, shall we?
+! recorder label="EVIDENCE 7A"
+jason (neutral) [rec]: I took the money.
+@ interview | jason:C=shock | cu push
+~ sting
+
+# 08 | Two Seconds | 66
+== HOOK
+@ interview | jason:C=angry | cu
+jason (angry): "I took the money... to get it back to its owner!" That's the full sentence! Play the rest!
+== RISE
+VO: I know that speech by heart. Award night. Leo cut two seconds and turned me into a thief.
+@ interview | jason:C=worry | cu
+jason (worry): The man who hosted that night was my brother. Ben. He records everything. He'll have the original.
+ben (smile) [phone]: The original? Yeah, I've got it, little brother. Course I have. I'll bring it in. Don't you worry.
+== DANGER
+@ station | ben:C=neutral | cu
+VO: Ben comes in to give a statement. Through the glass, I watch Victor's driver slip him an envelope.
+! envelope mode=pass
+@ interview | ben:C=worry | cu
+ben (worry): The recording? Yeah, about that. Sorry, Jase. Hard drive died. It got wiped.
+jason (angry) [off]: Wiped. Just like that.
+== BLOW
+! envelope mode=bill
+VO: He leaves the envelope on the table. Inside, Mum's hospital bill. Paid.
+@ interview | ben:C=sad | cu push
+ben (sad) [whisper]: Could you have paid it?
+~ sting
+
+# 09 | The Last Guest | 75
+== HOOK
+@ banquet | jason:C=sad | wide
+VO: Our wedding day. I couldn't afford to cancel the venue. So they set a table for one.
+== RISE
+@ banquet | jason:C=sad | cu
+~ pour
+VO: Cold soup. Two glasses. I keep filling both. Don't ask me why.
+@ banquet | elena:C=worry | cu
+elena (worry): Hi. I've come to bring the dress back. I didn't know you'd actually be here.
+@ banquet | jason:L=sad, elena:R=sad | two
+jason (sad): Sit down. Please. Five minutes. You owe me five minutes.
+jason (sad): Did you ever love me?
+~ beat 1.0
+elena (sad): At the start? Yes. At the start, I was trying to protect you from Mark. You've no idea what he's like.
+== DANGER
+! bagphone
+VO: Her phone's in her bag. Screen dark. Little red dot. Recording.
+@ banquet | jason:C=cold | cu push
+jason (cold): So which sentence do they want from me, Elena? Just tell me. I'll say it.
+@ banquet | elena:C=fear | cu
+elena (fear): Jason, please, it's not like that...
+~ beat 0.6
+== BLOW
+@ banquet | elena:C=cry | cu push
+elena (cry) [whisper]: Say you gave them your mum's address. Or tomorrow, they take her too.
+~ sting
+
+# 10 | Yes | 68
+== HOOK
+@ registry | jason:C=sad | cu
+~ mic
+jason (sad): Yes. I gave them the address.
+== RISE
+VO: Because it's true. Months ago, Nina asked for staff addresses. For the Christmas hampers. I gave her Mum's. I wanted her to get the nice biscuits.
+@ street | officer:L=neutral, ruth:R=sad | two
+VO: Next morning, they take Mum in again. Second time in a week.
+@ street | jason:C=sad | cu
+VO: My stuff's on the doorstep. Landlord doesn't want "that sort of attention". In the rain, the felt peels off the back of my award plaque.
+! usb
+VO: A memory stick. Taped inside. From award night.
+== DANGER
+! laptop title="AWARD NIGHT - FULL RECORDING" who=mark
+VO: The whole speech, start to finish. And backstage, Mark. His mic still live.
+@ street | jason:C=neutral | cu
+~ dial
+dispatch (neutral) [phone]: Emergency. Which service do you require?
+== BLOW
+mark (smirk) [rec]: Victor thinks he's left all the money with me.
+@ street | jason:C=smirk | cu push
+~ hangup
+VO: I hang up. And for the first time in weeks, I smile.
+~ sting
+
+# 11 | The First Lie | 62
+== HOOK
+@ laundry | jason:C=cold | cu
+jason (cold) [lie]: Mark. It's me. Elena told me everything last night.
+== RISE
+~ washer
+VO: Coin laundry, two in the morning. My only suit, going round and round. First lie of my life. Didn't even hurt.
+mark (fear) [phone]: Jason? Mate. It's late. What are you on about? Everything... like what? Which part?
+@ laundry | jason:C=cold | cu push
+VO: I don't answer. I wait for the machine to stop. Let him sweat.
+~ washer_stop
+jason (smirk): The part you're most scared of, Mark.
+mark (angry) [phone]: She's lying. Whatever she said, she's lying to you.
+== DANGER
+! video who=mark,elena
+VO: He flips to video. Elena's right there. In his kitchen. In his shirt.
+mark (angry) [phone]: Go on, then. She's right here. Say it to her face.
+elena (fear) [phone]: Jason, I didn't tell him anything. Mark, I swear to God I didn't.
+== BLOW
+@ laundry | jason:C=cold | cu push
+jason (cold): Elena. Want me to tell him who the second ticket was for?
+~ sting
+
+# 12 | One Way | 65
+== HOOK
+! video who=elena
+elena (shock) [phone]: ...My dad.
+== RISE
+@ laundry | jason:C=cold | cu
+VO: I never could read the man's name on that second ticket. But Mark's face told me I'd hit a nerve.
+VO: Elena's father. Arthur Ward. On paper, director of the missing company.
+@ flat | mark:C=fear | cu
+~ zip
+mark (fear): Her dad? What director? You never said a word about your dad! Where's my passport? Elena! Where's the bloody passport?
+== DANGER
+@ balcony | elena:C=cold | cu
+~ door
+VO: She walks out onto his balcony. Closes the door behind her. Just me and her now.
+elena (cold) [phone]: How do you know about my dad, Jason? Nobody knows about my dad.
+@ laundry | jason:C=worry | cu push
+VO: In the dryer glass, I catch my old face. The scared one. I don't let her hear it.
+== BLOW
+elena (cold) [phone]: Answer me, Jason. Who told you?
+@ laundry | jason:C=cold | cu
+jason (cold) [lie]: Nobody told me. Your dad hired me.
+~ beat 1.0
+@ balcony | elena:C=sad | cu push
+elena (sad) [phone]: Then you know he's dead.
+~ sting
+
+# 13 | A Dead Man's Job Offer | 70
+== HOOK
+@ laundry | jason:C=cold | cu
+jason (cold) [lie]: I know. The day he died, he paid me six months up front.
+== RISE
+VO: Don't give her time to think. Liars give you time. I'm learning.
+jason (neutral): So what did he leave unfinished, Elena? What was he scared of?
+@ balcony | elena:C=sad | cu
+elena (sad) [phone]: He bought the tickets before he died. I'm flying alone now. I'm handing his ledger to his auditor in Malta. That's all. That's all it ever was.
+== DANGER
+~ door
+@ flat | mark:C=cold | cu
+VO: The balcony door slides open. Mark takes the phone right out of her hand.
+mark (cold): Go on, then, expert. If he hired you, tell me the auditor's name.
+! photo scene=banner
+VO: The photo. The ribbon. Behind it, the sponsor's banner. Bell Audit.
+@ laundry | jason:C=cold | cu push
+jason (cold): Bell. Bell Audit.
+== BLOW
+@ flat | mark:C=smile | cu
+VO: Mark relaxes. Laughs, even. Behind him, Elena types. Quietly.
+~ buzz
+! phone mode=msg from="ELENA" text="Bell shut down a year ago. Come alone tomorrow."
+~ sting
+
+# 14 | The Bride's Share | 74
+== HOOK
+@ cafe | elena:C=tender | cu
+VO: Two coffees. And a lie detector.
+! toy
+== RISE
+VO: The electric toy we used to play with as kids. Hand on the plate. Lie, and it buzzes.
+elena (tender): Remember this? You always cheated. Go on, then. Watch. I still love you.
+~ toybuzz
+~ laugh
+@ cafe | jason:L=smile, elena:R=smile | two
+VO: First time we've laughed together in months. For a second, it feels like before.
+elena (worry): I'm serious now. Get me out with the ledger, Jason. Me too. Mark's going to kill someone, and it won't be him.
+== DANGER
+@ cafe | jason:C=tender | cu push
+VO: My turn. Hand on the plate.
+jason (tender): I'm not leaving you behind.
+~ beat 1.3
+VO: Silence. No buzz.
+@ cafe | elena:C=tender | cu
+elena (tender): Okay. Locker key. Liverpool Street. Don't open it till I text.
+! key tag="LEFT LUGGAGE - 37"
+~ bell
+@ cafe | mark:C=cold | cu
+VO: The door goes. Behind her, Mark walks in.
+== BLOW
+! bin
+VO: On my way out the back, I drop two tiny batteries in the bin.
+~ sting
+
+# 15 | In Trust | 61
+== HOOK
+! locker
+VO: No money in the locker. Thirty-seven ID photos.
+== RISE
+VO: Welders, cleaners, crane drivers. On the back of each one, unpaid wages. And a signature.
+! doc title="PAYMENT SCHEDULE - ORIGINAL" rows="37 workers|wages owed;Total|£8,000,000" sig=1 stamp="SAME INK SMUDGE"
+VO: The last envelope. The real payment list. And the ink smudge on my signature is identical to the fake. They photocopied me.
+~ steps
+VO: Down the corridor, Mark's shoes. I know those shoes. I was with him when he bought them.
+== DANGER
+@ lockers | mark:C=angry | cu
+~ kick
+VO: I leave the locker open. Empty. He kicks the door so hard it bends.
+@ lockers | frank:C=cold | cu push
+VO: On the bench opposite, an old man in a flat cap stands up.
+frank (cold): That ledger's ours, son. Thirty-seven families. Every name in there.
+== BLOW
+@ lockers | jason:L=neutral, frank:R=neutral | two
+jason (neutral): I know. I'll get your money back. All of it.
+~ ding
+! phone mode=msg from="ME -> FRANK" text="My commission: 40%." out=1
+~ sting
+
+# 16 | Forty | 67
+== HOOK
+@ workers | frank:C=smile | cu
+frank (smile): Son, we thought they'd sacked you too. Sit down. Sugar? You look like you need sugar.
+== RISE
+VO: Frank doesn't put thirty-seven powers of attorney in front of me. Just one cup of tea. And one form.
+@ workers | jason:L=smile, frank:R=neutral | two
+frank (neutral): So what's this one, then? Before I sign for everybody.
+jason (smile) [lie]: Just a formality. Last page just says you received it.
+VO: Mark's line. Out of my pocket, into my mouth. It came out so easy.
+~ paper
+@ workers | frank:C=cold | cu
+VO: Frank puts his glasses on. Takes his time.
+== DANGER
+frank (cold): "The agent shall retain forty percent." Forty percent. Of our wages. Our own wages.
+@ workers | jason:C=cold | cu push
+VO: I don't run. I don't blush. I just change the price.
+jason (cold): Fine. Make it zero. In exchange, give me whatever you filmed on opening day.
+== BLOW
+! cctv who=leo,ruth label="FRANK - OPENING DAY - HANDHELD"
+VO: Frank's old camcorder. In frame, Leo, filming the fake pier... and taking orders from my mum.
+~ sting
+
+# 17 | My Mother's Voice | 72
+== HOOK
+! cctv who=leo,ruth label="FRANK - OPENING DAY - HANDHELD"
+ruth (neutral) [rec]: Bit to the left, son. Bit more. Don't let them see the banner.
+== RISE
+@ kitchen | ruth:L=neutral, jason:R=neutral | two
+VO: Mum's kitchen. I pause the video. She just keeps stirring her tea.
+jason (cold): You knew Leo. You were there. Mum, you were there.
+! banner
+VO: She puts a folded banner on the table. A protest banner. She sewed it for the workers. Thirty-seven names.
+@ kitchen | ruth:C=neutral | cu
+ruth (neutral): They hadn't been paid in a year, love. Security would've ripped that down in a minute. So I told Leo to keep it out of shot.
+== DANGER
+! cctv who=nina,victor label="FRANK - OPENING DAY - 14:22"
+VO: She fast-forwards. Nina, handing Victor a page from Mum's lease file.
+nina (smile) [rec]: Don't worry. We'll take this to the police together.
+@ kitchen | jason:C=cold | cu push
+VO: I pop the memory card out. Into my palm.
+== BLOW
+@ kitchen | jason:C=neutral+lie | cu
+jason (neutral) [lie]: Card's broken, Mum. Shame.
+@ kitchen | ruth:C=cold | cu push
+ruth (cold): You touch your left ear when you lie. Just like your father did.
+~ sting
+
+# 18 | Blind Spot | 69
+== HOOK
+@ mirror | jason:C=sad+lie | cu
+jason (sad) [lie]: Mum's dead.
+== RISE
+VO: Bathroom mirror. I say it again. And again. Until my eyes actually fill up.
+@ edit | leo:L=shock, jason:R=cry+lie | two
+jason (cry) [lie]: Mum's dead, Leo. Heart. Last night.
+leo (shock): Oh, mate. Oh, Jase. Come here. I'm so sorry.
+VO: Leo switches the camera off. Hugs me. He actually hugs me.
+jason (cry) [whisper]: Her last wish... was to hear my voice cleared. That's all she wanted.
+== DANGER
+@ edit | leo:C=sad | cu
+VO: Leo opens the original file. Then my phone rings.
+~ ring
+! phone mode=call caller="MUM" sub="incoming call"
+@ edit | jason:C=cold | cu push
+VO: I don't even flinch. I hold the phone out to him.
+jason (cold): Answer it. I'm curious who's calling now, too.
+== BLOW
+@ edit | leo:C=cold | cu push
+leo (cold): Nice. Real nice. I'll tell you how I cut the audio. But the order came from your brother.
+~ sting
+
+# 19 | Family Discount | 64
+== HOOK
+! waves
+jason (cold) [off]: Two recordings, Ben. Which one did they pay you for?
+== RISE
+@ suite | ben:C=sad | cu
+ben (sad): The hospital money wasn't the first time, Jase. Your debts. Your mates. The letters you wrote Elena. I sold the lot.
+ben (sad): They wanted to know everything about you. And you're... easy to know. You never hide anything.
+@ suite | jason:C=cold | cu
+jason (cold): How much was I worth?
+ben (sad): Not as much as you'd think.
+ben (angry): Don't look at me like that. Mum needed that money, and you were too busy being honest to notice.
+== DANGER
+! recbutton
+VO: Under the desk, Ben presses record. Old habits.
+@ suite | jason:C=smirk | cu push
+VO: I see it. I let him. I just turn his phone a little closer to me.
+jason (cold): Good. Now I'll give you something more expensive to sell.
+== BLOW
+! phone mode=voice to="VICTOR VALE"
+jason (cold) [rec]: Victor. I know who took the eight million. I'll be at the board meeting tomorrow.
+~ sting
+
+# 20 | Payday | 71
+== HOOK
+@ lobby/green | jason:C=cold | cu
+~ green
+VO: My old turnstile. Green light. First time in months.
+== RISE
+@ boardroom | victor:L=cold, jason:R=cold | two
+VO: Victor's hired me back. Consultant. Six figures. To keep me quiet.
+victor (cold): Generous, I think. Considering.
+~ rip
+jason (cold): Keep your salary, Victor. Sell me this instead.
+! doc title="VALE MARINA LTD - DISPOSAL FILE" rows="Assets|1 pier (condemned);Debt|£11,200,000;Offers|none in 4 years" sig=0
+jason (cold) [off]: Your marina. Eleven million in debt. The one nobody'll touch. I'll give you a pound for it.
+victor (smirk) [off]: A pound.
+== DANGER
+@ boardroom | nina:C=smirk | cu
+nina (smirk): The demolition order comes through tomorrow, Jason. You'd own a hole in the river. You do know that?
+@ boardroom | jason:C=cold | cu push
+jason (cold): I know.
+! coin
+== BLOW
+@ boardroom | victor:C=cold | cu
+~ pen
+VO: Victor signs. Doesn't even read it.
+@ boardroom | nina:C=smirk | cu push
+VO: When I leave, Nina opens the blinds. Down below, the demolition machines start up.
+~ engine
+~ sting
+
+# 21 | One Pound | 66
+== HOOK
+@ pier/demolition | | wide
+~ crash
+VO: The first bucket splits the pier in two. And I clap.
+~ clap
+== RISE
+@ pier/demolition | frank:L=angry, jason:R=cold | two
+frank (angry): Are you mad? Our money was in there! The whole company's going in the river!
+jason (cold): Read the old contract, Frank. Clause nine.
+! doc title="VALE MARINA LTD - 2006 LEASE" rows="Clause 9|If the pier is demolished,;the 20-year right of use of;Eastgate Shipyard passes;to the marina company" sig=0
+VO: Pier comes down, the old shipyard across the water belongs to the marina company. Twenty years. Victor forgot. I didn't. And I own the marina company.
+== DANGER
+@ pier/demolition | frank:C=neutral | cu
+frank (neutral): "...Provided thirty-seven licensed workers are present on day one." Day one is today, son.
+jason (cold): Then call them. Call every one of them.
+frank (neutral): Half my lads are on nights in Kent. Two hours away, son. You've got ten minutes.
+! clock time="23:50"
+VO: Ten to midnight. At the shipyard gate, one man. Just Frank.
+== BLOW
+@ shipyard | frank:C=cold | cu push
+frank (cold): You wanted forty percent off us. Now we want ours.
+~ sting
+
+# 22 | The Thirty-Seventh Man | 73
+== HOOK
+! counter n=36 time="23:58:30"
+VO: Ninety seconds to midnight. The counter's stuck on thirty-six.
+== RISE
+@ shipyard | jason:L=cold, frank:R=neutral | two
+jason (cold): Forty percent of the company goes to the workers' co-op. In writing. Done.
+frank (neutral): Shake on it.
+~ gate
+VO: Frank opens the gate. The last worker steps out of the dark.
+@ shipyard | arthur:C=smirk | cu push
+VO: Grey beard. Tobacco coat. Elena's dead father. Arthur Ward.
+@ shipyard | jason:C=shock+lie | cu
+VO: My hand goes to my ear before I can stop it.
+@ shipyard | arthur:C=smirk | cu
+arthur (smirk): Easy, son. My daughter described you very well.
+== DANGER
+@ shipyard | auditor:C=neutral | cu
+~ red
+auditor (neutral): Arthur Ward. Licence card... invalid. Sorry, mate.
+! card
+VO: Arthur flips the card. Presses the cracked code flat with his thumb. Like he's done it a hundred times.
+~ green
+auditor (neutral): Valid. Thirty-seven. You're in.
+== BLOW
+@ shipyard | arthur:C=cold | cu push
+arthur (cold): Right. Now let me tell you why my daughter needed a dead father.
+~ sting
+
+# 23 | Funeral Rehearsal | 68
+== HOOK
+@ yardoffice | arthur:C=sad | cu
+arthur (sad): "My dad's dead."
+~ laugh
+arthur (grin): Ha! She does it better than me. Proper tears and everything.
+== RISE
+arthur (smirk): The night she got her phone back off Mark, she tested your bluff. You didn't blink. She liked that.
+jason (cold) [off]: And Mark?
+arthur (grin): Mark? Mark's a wallet with legs, son. She's been playing grown men since she was twelve.
+! phone mode=msg from="ELENA -> DAD" text="He swallowed it. He'll win the shipyard back for us."
+@ yardoffice | arthur:C=cold | cu
+arthur (cold): Victor took this yard off me twelve years ago. Took my house with it. My family wants it back. That's all this ever was.
+== DANGER
+! doc title="SHARE TRANSFER - J. HALE TO A. WARD" rows="Shares|all;Price|£1" sig=0
+arthur (cold) [off]: Sign your shares over to me. One pound. Seems fair, you paid one. Or the press gets the cafe.
+! cctv who=jason label="CAFE - HIDDEN CAMERA" batteries=1
+== BLOW
+VO: I watch myself pulling the batteries out of that toy. And in the mirror behind me...
+! cctv who=mark,elena label="CAFE - HIDDEN CAMERA - ZOOM" money=1
+VO: Mark and Elena. Counting money. Together.
+~ sting
+
+# 24 | The Wedding Film | 75
+== HOOK
+@ banquet | jason:C=cold | cu
+jason (cold): Leo. This time, don't cut a single frame.
+leo (neutral) [off]: Not one frame, mate. Promise. A real one this time.
+== RISE
+@ banquet | ruth:L=neutral, frank:C=neutral, leo:R=neutral | wide
+VO: Same venue. Same tables. I finish the wedding I never had. Every old friend, invited. Even the ones who sold me.
+! cctv who=mark,elena label="CAFE - SECURITY CAMERA" money=1
+VO: On the white tablecloths, the cafe's security footage. Mark, handing Elena an envelope.
+mark (smirk) [rec]: You got Jason's signature. Victor pays the rest. Like we said.
+== DANGER
+@ banquet | arthur:C=angry | cu
+~ unplug
+VO: Arthur yanks the plug. Darkness.
+! black
+jason (cold) [off]: Phones out, everyone. Check your messages.
+~ buzzes
+! phone mode=video title="video received - 47 phones"
+VO: The video's on every phone in the room. All of it. Including the bit where I pull the batteries.
+== BLOW
+@ banquet | reporter:C=neutral | cu push
+reporter (neutral): Mr Hale. Then why is the eight million sitting in your company right now?
+~ sting
+
+# 25 | Handover | 63
+== HOOK
+! statement title="EASTGATE HOLDINGS - ACCOUNT 2" rows="Incoming|£8,000,000.00" total="FROZEN" frozen=1
+~ alarm
+VO: Eight million on my screen. One second later, frozen.
+== RISE
+@ office | nina:C=smirk | cu
+nina (smirk): Your company's second account, Jason. Dormant for months. The money came back this morning. Isn't that lovely?
+! statement title="TRANSFER DETAILS" rows="From|Mark Doyle;Reference|Held in trust on;  |Jason's instructions" total="£8,000,000.00"
+nina (smirk) [off]: From Mark. "Held in trust, on Jason's instructions." Your instructions.
+jason (cold) [off]: I know where it came from, Nina. I'm the one who asked for it.
+VO: Mark did exactly what I told him to. Almost.
+== DANGER
+@ office | ellis:L=cold, jason:R=cold | two
+ellis (cold): Step away from the desk, Ms Shah. Mr Hale. D.I. Ellis, financial crimes. I'll need your phone, please. Unlocked.
+~ beat 0.8
+! phone mode=msg from="ME -> MARK" text="When the pier's down, put the money back." out=1
+ellis (cold) [off]: "When the pier's down, put the money back." Sender, Jason Hale.
+== BLOW
+@ office | ellis:C=cold | cu push
+ellis (cold): Funny. They told me I'd be questioning the most honest man in London.
+~ sting
+
+# 26 | Hear It All | 70
+== HOOK
+@ interview | jason:C=cold | cu
+jason (cold): I wrote that message. And I'd write it again.
+== RISE
+jason (cold): But you've only read half. Play the voice note I sent Mark ten minutes before it.
+! phone mode=voice to="MARK"
+jason (cold) [rec]: Mark. I know you took the workers' money. While that pier's standing, Victor can empty the account any time he likes.
+VO: The text was just the second half. Get the money out of Victor's reach. Then put it back.
+@ interview | ellis:C=neutral | cu
+ellis (neutral): Fine. Then why hide that the money had come back? Why not tell us that morning?
+== DANGER
+@ interview | jason:C=cold | cu push
+~ beat 1.0
+jason (cold): Because I wanted to see what Mark would write in the reference.
+~ click
+@ interview | ellis:C=cold | cu
+VO: Ellis switches the recorder off. Leans in.
+ellis (cold): Off the record. Is that also why you told people your mother was dead?
+== BLOW
+! frosted pair=ruth
+VO: Behind the frosted glass, Mum. Holding my award memory stick.
+~ sting
+
+# 27 | The Witness | 67
+== HOOK
+@ interview | ruth:C=cold | cu
+ruth (cold): Inspector. Don't trust a single word my son says.
+== RISE
+! laptop title="AWARD NIGHT - BACKSTAGE MIC" who=mark
+mark (smirk) [rec]: Victor thinks he's left all the money with me. Nina's already pulled half of it.
+VO: The rest of Mark's sentence. Then him laughing about the swapped files. Who did it, when, how much. All of it.
+@ interview | jason:C=smile | cu
+VO: I smile at Mum. She saved me. She's always saved me.
+== DANGER
+@ interview | ruth:C=sad | cu
+VO: She doesn't smile back. She doesn't even look at me. She hands over a second recording.
+! recorder label="FRANK'S PHONE - TEA"
+jason (smile) [rec]: Just a formality. Last page just says you received it.
+frank (cold) [rec]: Forty percent. Of our wages.
+@ interview | ruth:C=sad | cu
+ruth (sad): I raised an honest boy, Inspector. I'd like him back.
+== BLOW
+@ interview | ellis:C=cold | cu push
+ellis (cold): In the first one, you're the victim, Mr Hale. In the second one... call your lawyer.
+~ sting
+
+# 28 | The Last Friend | 74
+== HOOK
+@ interview | frank:C=neutral | cu
+~ door
+VO: Frank walks into the interview room. For the first time in my life, I feel my knees shake.
+== RISE
+frank (neutral): He offered us a commission deal. I never signed it. And the shares went to the workers anyway.
+frank (cold): He tried to con me, Inspector. It didn't work. That's my statement.
+@ station | jason:L=sad, frank:R=cold | two
+VO: In the corridor, I go to hug him. He steps back.
+frank (sad): I only told them the truth, son. You used to do that too.
+== DANGER
+@ court | victor:L=cold, nina:C=cold, mark:R=fear | wide
+~ gavel
+VO: Months go by. The original lists and the bank records close every file on me. The eight million goes back to the people it belonged to.
+VO: Victor, Nina and Mark in the dock. My chair, empty.
+== BLOW
+! offer
+VO: Outside court, Elena throws a purchase offer in my face. Somebody wants my shipyard.
+@ street | elena:C=cold | cu push
+elena (cold): Sell it, and I publish the real recording from that night.
+~ sting
+
+# 29 | The Wedding Table | 72
+== HOOK
+@ banquet | elena:C=cold | cu
+elena (cold): You think there's no worse angle on the night I cheated on you?
+== RISE
+! cctv who=mark,elena label="BRIDAL SUITE - BEHIND THE GLASS" kiss=1
+VO: Behind the frosted glass, Mark checks the door. Gives a signal. Then they kiss.
+elena (cold) [off]: You were meant to see us. Lose your head. Storm the office, grab the papers, get caught. That was the plan.
+@ banquet | elena:C=smirk | cu push
+elena (cold): Mark practised his face for a week. Your face, Jason. The shocked one.
+elena (smirk) [whisper]: But what'll really scare you is the date.
+== DANGER
+! cctv who=mark,elena label="BRIDAL SUITE - BEHIND THE GLASS" date="14/12/2025" kiss=1
+VO: Six months before the wedding. They rehearsed it. Like a play.
+VO: And in the glass, behind them. My reflection.
+@ banquet | elena:C=cold | cu
+elena (cold): So. Did you know? All six months? Every time you kissed me?
+== BLOW
+@ banquet | jason:C=cold | cu
+~ pen
+jason (cold): I wasn't there that day.
+! cctv who=ben label="BRIDAL SUITE - BEHIND THE GLASS" date="14/12/2025" camera=1
+VO: The man in the reflection turns round. Ben. Holding a second camera.
+~ sting
+
+# 30 | Honeymoon | 75
+== HOOK
+@ yacht | malta:C=neutral | cu
+~ waves
+malta (neutral): Mr Hale? Sorry to disturb you, sir. London's on the phone for you.
+== RISE
+@ yacht | jason:C=cold | cu
+ellis (neutral) [phone]: Ben's second camera also caught Elena swapping your signature page. It's done, Mr Hale. Your last statement's done.
+! statement title="EASTGATE SHIPYARD - SALE" rows="After debts|£20,000,000;Workers' co-op 40%|£8,000,000;J. Hale 60%|£12,000,000" total="SETTLED"
+VO: Valletta. Twenty million after debts. Eight to the workers, twelve to me. And the yacht's called Honeymoon.
+== DANGER
+! video who=ben
+ben (smile) [phone]: I handed the footage in the day you said, Jase. To the hour. So when are you sending my share?
+@ terrace | jason:C=smirk | cu push
+jason (smirk): What share, Ben? That envelope was for Mum's hospital bill. Remember?
+~ block
+VO: Blocked. Breakfast for two.
+== BLOW
+! ring envelope=0
+@ terrace | celeste:C=tender | cu push
+VO: She sits down. The woman from the cab. The envelope. Day one.
+celeste (tender): When I bought the shipyard, I gave my partner one guarantee. This man has never told a lie in his life.
+@ terrace | jason:C=cold+lie | cu
+! wrist
+~ green
+celeste (smile) [off]: Relax. I lied to my partner too.
+~ end

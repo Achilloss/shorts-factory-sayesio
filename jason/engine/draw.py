@@ -603,6 +603,12 @@ def ep_part(ep):
 
 
 def outfit(cid):
+    if cid in ("planner", "reporter", "anchor", "dispatch"):
+        return "suit_f"
+    if cid == "clerk":
+        return "blouse"
+    if cid in ("officer", "auditor"):
+        return "workwear"
     return {"ruth": "cardigan", "elena": "blouse", "celeste": "blouse", "frank": "workwear",
             "leo": "hoodie", "nina": "suit_f", "victor": "suit", "mark": "suit", "jason": "suit",
             "ben": "suit", "arthur": "suit", "ellis": "suit"}.get(cid, "suit")
@@ -617,7 +623,7 @@ def draw_character(ctx, cid, ep, x, y, s, st=None):
     st = st or {}
     c = CHARS[cid]
     lk = c["look"]
-    female = cid in ("ruth", "elena", "nina", "celeste")
+    female = bool(lk.get("female"))
     face_w, jaw, chin = FACES[lk["face"]]
     skin = rgb(lk["skin"])
     hc = rgb(lk["hair"])
@@ -651,8 +657,49 @@ def draw_character(ctx, cid, ep, x, y, s, st=None):
         lip = mix((0.78, 0.32, 0.38), skin, 0.25)
     else:
         lip = mix((0.72, 0.38, 0.4), skin, 0.4)
+    full = st.get("full", False)
+    kind = outfit(cid)
+    gown = st.get("gown", False)
+    if gown:                                   # wedding dress: ivory bodice, no blazer
+        base, accent, kind = (0.97, 0.96, 0.93), (0.97, 0.96, 0.93), "blouse"
+        set_c(ctx, (1, 1, 1), 0.35)            # veil behind the head
+        ctx.move_to(-60, -190)
+        ctx.curve_to(-260, 0, -300, 500, -330, 1000)
+        ctx.line_to(330, 1000)
+        ctx.curve_to(300, 500, 260, 0, 60, -190)
+        ctx.close_path()
+        ctx.fill()
+    sh = 250 if not female else 215
+    if full and gown:
+        set_c(ctx, (0, 0, 0), 0.3)
+        ctx.save()
+        ctx.translate(0, 1612)
+        ctx.scale(1, 0.16)
+        ctx.arc(0, 0, 330, 0, 2 * math.pi)
+        ctx.restore()
+        ctx.fill()
+        set_c(ctx, (0.95, 0.94, 0.9))
+        ctx.move_to(-190, 800)
+        ctx.line_to(190, 800)
+        ctx.curve_to(240, 1100, 300, 1450, 320, 1614)
+        ctx.line_to(-320, 1614)
+        ctx.curve_to(-300, 1450, -240, 1100, -190, 800)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, (0.8, 0.78, 0.74), 0.6)
+        ctx.set_line_width(3)
+        for k in (-2, -1, 0, 1, 2):
+            ctx.move_to(k * 50, 860)
+            ctx.line_to(k * 120, 1600)
+            ctx.stroke()
+    elif full:
+        lower_body(ctx, base, skin, kind, female, cid)
     hair_back(ctx, style, hc, face_w)
-    torso(ctx, base, accent, shirt, outfit(cid), skin, female)
+    if full:
+        jacket_hem(ctx, base, skin, kind, female, sh, st.get("lie", 0.0), face_w)
+    torso(ctx, base, accent, shirt, kind, skin, female)
+    if full:
+        arms(ctx, base, skin, sh, st.get("lie", 0.0))
     if lk.get("pearls"):
         set_c(ctx, (0.95, 0.93, 0.88))
         for i in range(-6, 7):
@@ -781,15 +828,23 @@ def draw_character(ctx, cid, ep, x, y, s, st=None):
     if lie > 0.01:
         hy = 720 - (720 - 30) * lie
         hx = face_w + 34
-        set_c(ctx, base)
-        ctx.set_line_width(70)
+        set_c(ctx, base if not full else dark(base, 0.12))
+        ctx.set_line_width(70 if not full else 92)
         ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-        ctx.move_to(hx + 140, 760)
-        ctx.line_to(hx + 40, hy + 120)
+        if full:
+            hy = 920 - (920 - 30) * lie
+            ex_, ey_ = sh + 40 + 30 * lie, 620 - 150 * lie
+            ctx.move_to(sh - 10, 300)
+            ctx.line_to(ex_, ey_)
+            ctx.line_to(hx + 40 + (sh - hx) * (1 - lie), hy + 90)
+        else:
+            ctx.move_to(hx + 140, 760)
+            ctx.line_to(hx + 40, hy + 120)
         ctx.stroke()
         set_c(ctx, skin)
         ctx.save()
-        ctx.translate(hx + 12, hy)
+        hxx = hx + 12 if not full else hx + 12 + (sh + 4 - hx) * (1 - lie)
+        ctx.translate(hxx, hy)
         ctx.rotate(-0.25)
         ctx.scale(1, 1.35)
         ctx.arc(0, 0, 34, 0, 2 * math.pi)
@@ -854,3 +909,124 @@ def draw_hand_ring(ctx, x, y, s, ring=True, skin="#EFCDB4", sleeve="#4C6789", an
         ctx.close_path()
         ctx.fill()
     ctx.restore()
+
+
+# ------------------------------------------------------------------ full body (wide shots)
+def lower_body(ctx, base, skin, kind, female, cid):
+    """Legs, skirt/trousers and shoes for full-body shots (figure units, head centre = 0)."""
+    trous = dark(base, 0.18) if kind in ("suit", "suit_f") else (0.16, 0.18, 0.24)
+    if kind == "cardigan":
+        trous = (0.22, 0.2, 0.22)
+    shoe = (0.07, 0.07, 0.08)
+    # ground shadow
+    set_c(ctx, (0, 0, 0), 0.32)
+    ctx.save()
+    ctx.translate(0, 1612)
+    ctx.scale(1, 0.16)
+    ctx.arc(0, 0, 260, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.fill()
+    if female and kind != "workwear":
+        long_ = kind == "cardigan"
+        hem = 1330 if long_ else 1190
+        leg = mix(skin, (0.12, 0.1, 0.1), 0.55) if kind == "suit_f" else dark(skin, 0.06)
+        for sg in (-1, 1):
+            set_c(ctx, leg)
+            ctx.move_to(sg * 30, 1100)
+            ctx.line_to(sg * 128, 1100)
+            ctx.line_to(sg * 104, 1560)
+            ctx.line_to(sg * 56, 1560)
+            ctx.close_path()
+            ctx.fill()
+            set_c(ctx, shoe)                     # low heels
+            ctx.move_to(sg * 50, 1556)
+            ctx.line_to(sg * 112, 1556)
+            ctx.curve_to(sg * 130, 1580, sg * 126, 1600, sg * 106, 1604)
+            ctx.line_to(sg * 54, 1604)
+            ctx.close_path()
+            ctx.fill()
+            ctx.rectangle(sg * 60 - 6, 1600, 12, 14)
+            ctx.fill()
+        set_c(ctx, trous if kind != "blouse" else dark(base, 0.1))
+        ctx.move_to(-205, 820)
+        ctx.line_to(205, 820)
+        ctx.line_to(196 if long_ else 178, hem)
+        ctx.line_to(-196 if long_ else -178, hem)
+        ctx.close_path()
+        ctx.fill()
+        set_c(ctx, (0, 0, 0), 0.25)
+        ctx.rectangle(-4, hem - 120, 8, 120)     # back slit
+        ctx.fill()
+    else:
+        for sg in (-1, 1):
+            set_c(ctx, trous)
+            ctx.move_to(sg * 6, 860)
+            ctx.line_to(sg * 196, 860)
+            ctx.line_to(sg * 160, 1570)
+            ctx.line_to(sg * 44, 1570)
+            ctx.close_path()
+            ctx.fill()
+            set_c(ctx, dark(trous, 0.35), 0.7)    # crease
+            ctx.set_line_width(4)
+            ctx.move_to(sg * 104, 900)
+            ctx.line_to(sg * 102, 1560)
+            ctx.stroke()
+            set_c(ctx, shoe)
+            ctx.move_to(sg * 36, 1560)
+            ctx.line_to(sg * 168, 1560)
+            ctx.curve_to(sg * 196, 1572, sg * 200, 1606, sg * 176, 1610)
+            ctx.line_to(sg * 36, 1610)
+            ctx.close_path()
+            ctx.fill()
+
+
+def jacket_hem(ctx, base, skin, kind, female, sh, lie, face_w):
+    """Continue the torso below the bust line and hang the arms (full-body shots)."""
+    jacket = base
+    w0 = sh + 40
+    hem = 880 if not female else 840
+    set_c(ctx, jacket)
+    ctx.move_to(-w0, 700)
+    ctx.line_to(w0, 700)
+    ctx.curve_to(w0 - 30, 780, 220, hem - 40, 210, hem)
+    ctx.line_to(-210, hem)
+    ctx.curve_to(-220, hem - 40, -w0 + 30, 780, -w0, 700)
+    ctx.close_path()
+    ctx.fill()
+    if kind in ("suit", "suit_f"):
+        set_c(ctx, dark(jacket, 0.35))
+        ctx.set_line_width(3)
+        ctx.move_to(0, 560)
+        ctx.line_to(0, hem)
+        ctx.stroke()
+        set_c(ctx, dark(jacket, 0.4))
+        for yy in (620, 720):
+            ctx.arc(14, yy, 7, 0, 2 * math.pi)
+            ctx.fill()
+    elif kind == "workwear":
+        set_c(ctx, (0.85, 0.85, 0.8), 0.8)
+        ctx.rectangle(-200, 760, 400, 18)
+        ctx.fill()
+
+
+def arms(ctx, base, skin, sh, lie):
+    sides = [-1] if lie > 0.01 else [-1, 1]
+    for sg in sides:
+        set_c(ctx, dark(base, 0.12))
+        ctx.set_line_width(92)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(sg * (sh - 10), 300)
+        ctx.curve_to(sg * (sh + 30), 520, sg * (sh + 34), 700, sg * (sh + 18), 860)
+        ctx.stroke()
+        set_c(ctx, (0, 0, 0), 0.2)
+        ctx.set_line_width(4)
+        ctx.move_to(sg * (sh - 30), 420)
+        ctx.curve_to(sg * (sh - 14), 600, sg * (sh - 12), 760, sg * (sh - 22), 860)
+        ctx.stroke()
+        set_c(ctx, skin)
+        ctx.save()
+        ctx.translate(sg * (sh + 16), 920)
+        ctx.scale(1, 1.3)
+        ctx.arc(0, 0, 40, 0, 2 * math.pi)
+        ctx.restore()
+        ctx.fill()

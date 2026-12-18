@@ -145,7 +145,8 @@
         "face": "round",
         "glasses": true,
         "pearls": true,
-        "earrings": true
+        "earrings": true,
+        "female": true
       },
       "goodness": 95
     },
@@ -214,7 +215,8 @@
         "hair_style": "long_wavy",
         "eyes": "#3B2A1F",
         "face": "heart",
-        "earrings": true
+        "earrings": true,
+        "female": true
       },
       "goodness_by_episode": {
         "14": 50,
@@ -262,7 +264,8 @@
         "hair_style": "sleek_bob",
         "eyes": "#2A1A12",
         "face": "narrow",
-        "earrings": true
+        "earrings": true,
+        "female": true
       },
       "goodness": 15
     },
@@ -371,65 +374,207 @@
         "hair_style": "chignon",
         "eyes": "#3C6A5A",
         "face": "oval",
-        "earrings": true
+        "earrings": true,
+        "female": true
       },
       "goodness": 45
-    }
-  },
-  "minor_voices": {
+    },
     "planner": {
       "name": "Wedding planner",
-      "id": "en-US-MichelleNeural",
-      "rate": "+4%",
-      "pitch": "+0Hz"
+      "age": 40,
+      "role": "extra",
+      "accent": "#B784A7",
+      "accent_name": "lilac",
+      "goodness": 80,
+      "female": true,
+      "voice": {
+        "id": "en-US-MichelleNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "look": {
+        "skin": "#F0C9AE",
+        "hair": "#B4532A",
+        "hair_style": "bob",
+        "eyes": "#3E6A8A",
+        "face": "round",
+        "earrings": true,
+        "female": true
+      }
     },
     "guard": {
       "name": "Security chief",
-      "id": "en-KE-ChilembaNeural",
-      "rate": "-4%",
-      "pitch": "-4Hz"
+      "age": 50,
+      "role": "extra",
+      "accent": "#2E3440",
+      "accent_name": "black",
+      "goodness": 62,
+      "voice": {
+        "id": "en-KE-ChilembaNeural",
+        "rate": "-4%",
+        "pitch": "-4Hz"
+      },
+      "look": {
+        "skin": "#5E3B2A",
+        "hair": "#1A1412",
+        "hair_style": "shaved",
+        "eyes": "#2A1A12",
+        "face": "heavy"
+      }
     },
     "reporter": {
       "name": "TV reporter",
-      "id": "en-US-EmmaNeural",
-      "rate": "+6%",
-      "pitch": "+0Hz"
+      "age": 33,
+      "role": "extra",
+      "accent": "#C0392B",
+      "accent_name": "red",
+      "goodness": 58,
+      "female": true,
+      "voice": {
+        "id": "en-US-EmmaNeural",
+        "rate": "+6%",
+        "pitch": "+0Hz"
+      },
+      "look": {
+        "skin": "#E6B99A",
+        "hair": "#4A2C1E",
+        "hair_style": "sleek_bob",
+        "eyes": "#3B2A1F",
+        "face": "heart",
+        "earrings": true,
+        "female": true
+      }
     },
     "anchor": {
       "name": "News anchor",
-      "id": "en-US-JennyNeural",
-      "rate": "+0%",
-      "pitch": "+0Hz"
+      "age": 45,
+      "role": "extra",
+      "accent": "#1F4E79",
+      "accent_name": "news blue",
+      "goodness": 70,
+      "female": true,
+      "voice": {
+        "id": "en-US-JennyNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      },
+      "look": {
+        "skin": "#D9A98A",
+        "hair": "#6B4A32",
+        "hair_style": "long_wavy",
+        "eyes": "#3B2A1F",
+        "face": "oval",
+        "earrings": true,
+        "female": true
+      }
     },
     "clerk": {
       "name": "Bank clerk",
-      "id": "en-IN-NeerjaNeural",
-      "rate": "+0%",
-      "pitch": "+0Hz"
+      "age": 30,
+      "role": "extra",
+      "accent": "#2E6F95",
+      "accent_name": "bank blue",
+      "goodness": 75,
+      "female": true,
+      "voice": {
+        "id": "en-IN-NeerjaNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      },
+      "look": {
+        "skin": "#B98263",
+        "hair": "#120D0C",
+        "hair_style": "chignon",
+        "eyes": "#2A1A12",
+        "face": "oval",
+        "earrings": true,
+        "female": true
+      }
     },
     "officer": {
       "name": "Police officer",
-      "id": "en-CA-LiamNeural",
-      "rate": "-2%",
-      "pitch": "-2Hz"
+      "age": 41,
+      "role": "extra",
+      "accent": "#C8D400",
+      "accent_name": "hi-vis",
+      "goodness": 72,
+      "voice": {
+        "id": "en-CA-LiamNeural",
+        "rate": "-2%",
+        "pitch": "-2Hz"
+      },
+      "look": {
+        "skin": "#EBC2A4",
+        "hair": "#5A4636",
+        "hair_style": "side_part",
+        "eyes": "#4E6A7A",
+        "face": "square",
+        "police": true
+      }
     },
     "dispatch": {
       "name": "999 operator",
-      "id": "en-NZ-MollyNeural",
-      "rate": "+6%",
-      "pitch": "+0Hz"
+      "age": 30,
+      "role": "extra",
+      "accent": "#888888",
+      "accent_name": "grey",
+      "goodness": 80,
+      "female": true,
+      "voice": {
+        "id": "en-NZ-MollyNeural",
+        "rate": "+6%",
+        "pitch": "+0Hz"
+      },
+      "look": {
+        "skin": "#E6B99A",
+        "hair": "#4A2C1E",
+        "hair_style": "bob",
+        "eyes": "#3B2A1F",
+        "face": "oval",
+        "female": true
+      }
     },
     "auditor": {
       "name": "Licence auditor",
-      "id": "en-SG-WayneNeural",
-      "rate": "+0%",
-      "pitch": "+0Hz"
+      "age": 38,
+      "role": "extra",
+      "accent": "#E4B400",
+      "accent_name": "hi-vis yellow",
+      "goodness": 70,
+      "voice": {
+        "id": "en-SG-WayneNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      },
+      "look": {
+        "skin": "#E3B98C",
+        "hair": "#141010",
+        "hair_style": "side_part",
+        "eyes": "#2A1A12",
+        "face": "oval",
+        "glasses": true
+      }
     },
     "malta": {
       "name": "Maltese officer",
-      "id": "en-PH-JamesNeural",
-      "rate": "-4%",
-      "pitch": "-2Hz"
+      "age": 44,
+      "role": "extra",
+      "accent": "#F2F2F2",
+      "accent_name": "white",
+      "goodness": 74,
+      "voice": {
+        "id": "en-PH-JamesNeural",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "look": {
+        "skin": "#C98F62",
+        "hair": "#1A1412",
+        "hair_style": "shaved",
+        "eyes": "#2A1A12",
+        "face": "broad",
+        "beard": true
+      }
     }
   }
 }
