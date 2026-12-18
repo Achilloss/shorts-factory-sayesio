@@ -14,6 +14,9 @@ BLEND = 0.32           # seconds to move between poses
 def POSES(sh):
     return {
         "rest": (sh - 4, 905),
+        "explain_lo": (sh - 40, 700),
+        "palm_lo": (sh + 40, 770),
+        "chop_lo": (sh - 20, 660),
         "pocket": (sh - 50, 880),
         "hip": (sh + 70, 790),
         "clasp": (-10, 800),
@@ -34,7 +37,7 @@ def POSES(sh):
     }
 
 
-OPEN = {"palms", "shrug", "raise", "explain", "explain_hi", "head"}
+OPEN = {"palm_lo", "palms", "shrug", "raise", "explain", "explain_hi", "head"}
 
 TALK = {
     "neutral": [("explain", "rest"), ("rest", "explain"), ("palms", "palms"), ("explain_hi", "pocket"),
@@ -69,29 +72,25 @@ def seeded(*k):
 
 # ------------------------------------------------------------------ planning
 def plan_gestures(line, expr, part_idle):
-    """Key poses for one spoken line: [(t, (poseL, poseR), shrug)]."""
+    """Natural talking: most lines keep the hands where they are. Only some longer lines get ONE
+    small, low gesture with a single hand (waist height), then the hand goes back."""
     d = line["end"] - line["start"]
     r = seeded(line["text"], line["start"])
-    pool = TALK.get(expr, TALK["neutral"])
-    keys = []
-    t = line["start"] + 0.08
-    first = True
-    while t < line["end"] - 0.35:
-        if first and line["text"].rstrip().endswith("?") and expr not in ("angry", "cry", "sad"):
-            g, shrug = ("shrug", "shrug"), True
-        elif first and line["text"].rstrip().endswith("!") and expr in ("angry", "shock", "grin", "smile"):
-            g, shrug = (("raise", "rest") if r.random() < 0.5 else ("rest", "raise")), False
-        else:
-            g, shrug = r.choice(pool), False
-            if r.random() < 0.5:
-                g = (g[1], g[0])
-        keys.append((t, g, shrug))
-        first = False
-        t += r.uniform(1.1, 1.9)
-    if not keys:
-        keys.append((line["start"], r.choice(pool), False))
-    keys.append((line["end"] + 0.15, part_idle, False))
-    return keys
+    if d < 2.2:
+        return []
+    chance = {"angry": 0.45, "cry": 0.4, "sad": 0.35, "worry": 0.35}.get(expr, 0.38)
+    if r.random() > chance:
+        return []
+    g = {"angry": "chop_lo", "cry": "chest", "sad": "chest", "worry": "chest"}.get(
+        expr, r.choice(["explain_lo", "explain_lo", "palm_lo"]))
+    side = r.choice((0, 1))
+    pose = list(part_idle)
+    if pose[side] in ("cross", "clasp"):            # free the hand naturally
+        pose = ["rest", "rest"] if pose[0] == "cross" else list(part_idle)
+    pose[side] = g
+    t0 = line["start"] + r.uniform(0.3, 0.7)
+    t1 = min(line["end"] - 0.1, t0 + r.uniform(1.3, 2.0))
+    return [(t0, tuple(pose), False), (t1, part_idle, False)]
 
 
 class Actor:
@@ -121,16 +120,16 @@ class Actor:
         elif idle_expr in ("cold", "angry"):
             pool = [("cross", "cross"), ("pocket", "pocket"), ("hip", "rest")]
         elif idle_expr in ("sad", "cry", "worry", "fear"):
-            pool = [("clasp", "clasp"), ("chest", "rest"), ("rest", "rest"), ("face", "rest")]
+            pool = [("clasp", "clasp"), ("chest", "rest"), ("rest", "rest")]
         elif female:
             pool = [("clasp", "clasp"), ("rest", "hip"), ("rest", "rest"), ("cross", "cross")]
         else:
             pool = [("pocket", "pocket"), ("rest", "pocket"), ("cross", "cross"), ("rest", "rest"), ("hip", "rest")]
-        tt = shot["start"] + r.uniform(1.2, 2.6)
+        tt = shot["start"] + r.uniform(2.5, 4.5)
         while tt < shot["end"] - 0.8:
             if not any(a - 0.4 <= tt <= b for a, b in busy):
                 self.keys.append((tt, r.choice(pool), False))
-            tt += r.uniform(2.4, 4.2)
+            tt += r.uniform(5.0, 8.0)
         self.glances = [(shot["start"] + r.uniform(0.5, 1.0) + i * r.uniform(2.5, 4.0), r.uniform(-0.5, 0.5))
                         for i in range(int((shot["end"] - shot["start"]) / 2.5) + 1)]
         self.keys.sort(key=lambda k: k[0])
@@ -216,9 +215,9 @@ class Actor:
         # speech beats: hands lift on stressed syllables, head nods
         if talking:
             for sg in (-1, 1):
-                if names[sg] not in ("rest", "pocket", "cross", "clasp", "hip", "ear"):
+                if names[sg] in ("explain_lo", "palm_lo", "chop_lo"):
                     hx, hy = hands[sg]
-                    hands[sg] = (hx + 18 * env * sg * 0, hy - 70 * env)
+                    hands[sg] = (hx, hy - 14 * env)
         # idle micro motion
         br = math.sin(t * 1.7 + seed)
         for sg in (-1, 1):
