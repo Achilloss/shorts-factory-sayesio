@@ -3,6 +3,7 @@ import os, sys
 import cairo
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "engine"))
 import draw  # noqa: E402
+import blocky  # noqa: E402
 
 OUT = os.path.dirname(__file__)
 BG = (0.07, 0.075, 0.09)
@@ -43,7 +44,7 @@ def cast_sheet():
         c.clip()
         c.set_source_rgb(0.15, 0.165, 0.2)
         c.paint()
-        draw.draw_character(c, cid, 1 if cid != "celeste" else 30, x0 + cw / 2, y0 + 300, 0.92, {"expr": "neutral"})
+        blocky.draw_character(c, cid, 1 if cid != "celeste" else 30, x0 + cw / 2 - 6, y0 + 175, 0.72, {"expr": ["smile","tender","neutral","grin","smirk","cold","neutral","neutral","smile","smirk","neutral","tender"][i]})
         c.restore()
         y = y0 + 820
         text(c, ch_["name"].upper(), x0 + 8, y, 40, font="Oswald", bold=False)
@@ -95,8 +96,8 @@ def arc_sheet():
         c.clip()
         c.set_source_rgb(0.15, 0.165, 0.2)
         c.paint()
-        expr = ["smile", "worry", "sad", "cold", "neutral", "smirk", "cold", "cold", "smirk"][i]
-        draw.draw_character(c, "jason", ep, x0 + cw / 2, 560, 0.82, {"expr": expr})
+        expr = ["smile", "worry", "sad", "cold", "worry", "smirk", "cold", "cold", "smirk"][i]
+        blocky.draw_character(c, "jason", ep, x0 + cw / 2 - 6, 480, 0.54, {"expr": expr, "lie": 1.0 if ep == 17 else 0.0})
         c.restore()
         c.set_source_rgb(*draw.rgb(cat["hex"]))
         c.rectangle(x0 + 4, 1190, cw - 8, 110)

@@ -1,8 +1,9 @@
 # JASON — Karakter Kitabı
 
-Görsel stil: düz vektör, noir "motion comic". Roblox/3D/AI üretimi yok; her karakter
-`engine/draw.py` içinde parametrelerle çiziliyor. Bu yüzden karakter 30 bölümün her karesinde
-aynı görünüyor ve el/yüz bozulması gibi fiziksel hatalar oluşmuyor.
+Görsel stil: Roblox havasında bloklu oyuncak figürler. Tasarım bize özgü; resmî Roblox varlığı, logosu,
+varsayılan yüzü ya da hazır avatarı kullanılmıyor. Her karakter `engine/blocky.py` içinde parametrelerle
+çiziliyor. Bu yüzden 30 bölümün her karesinde aynı görünüyor ve AI görsellerindeki bozuk el/yüz hataları
+oluşmuyor. Kollar ve kafa ayrı bloklar olduğu için yalan işareti (sol el sol kulağa) animasyonla oynatılabiliyor.
 
 - `cast_sheet.png`: 12 ana karakter
 - `jason_arc.png`: Jason'ın 30 bölümlük renk evrimi ve renk kataloğu
