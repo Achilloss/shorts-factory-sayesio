@@ -1,0 +1,72 @@
+{
+  "series": "The Human Experiment",
+  "episode": 1,
+  "slug": "honest_man",
+  "title": "The Most Honest Man in the World",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-4%",
+  "style": "blocky 3D game avatar style: characters with cube-shaped heads, simple painted-on faces, blocky cylindrical arms and legs, smooth glossy plastic toy look, bright low-poly world made of simple blocks, soft warm cinematic lighting, gentle depth of field, vertical 9:16 composition, no text, no logos, no watermark",
+  "characters": {
+    "MAN": "a blocky avatar man with a short black hair block, a small dark beard decal, grey sweater, dark blue pants, tired kind eyes",
+    "WIFE": "a blocky avatar woman with shoulder-length brown hair, a soft green dress",
+    "BOSS": "a blocky avatar man in a black suit and red tie with slicked grey hair",
+    "FRIEND": "a blocky avatar man with curly orange hair and a yellow hoodie",
+    "BOY": "a small blocky avatar boy in a worn brown jacket and blue cap"
+  },
+  "segments": [
+    {
+      "img": "s4",
+      "say": "There was once a man who had never told a single lie. Not one. And in just one day, he lost almost everything."
+    },
+    {
+      "img": "s1",
+      "say": "That morning, his wife looked at him over breakfast and asked, do you still love me? He didn't even hesitate. I love you. Just not the way I used to."
+    },
+    {
+      "img": "s2",
+      "say": "At work, his boss asked what he thought of the new project. Honestly? It's bad. Everyone in this room knows it. They're just afraid to tell you."
+    },
+    {
+      "img": "s3",
+      "say": "At lunch, his best friend asked if he should chase his dream. I'd never tell you to give up. But we both know you haven't really tried."
+    },
+    {
+      "img": "s4",
+      "say": "By the evening, his wife was hurt, his friend had walked away, and his boss had fired him."
+    },
+    {
+      "img": "s5",
+      "say": "On his way home, a little boy selling drawings on the sidewalk stopped him. Mister, do you think I could be a great painter one day?"
+    },
+    {
+      "img": "s6",
+      "say": "The man looked at the drawing. It wasn't good. And for a long moment, he didn't say anything."
+    },
+    {
+      "img": "s7",
+      "say": "Then he smiled. You're going to draw much better pictures than this one. The boy grinned, and ran off down the street."
+    },
+    {
+      "img": "s8",
+      "say": "And for the first time in his life, the man understood something. Being honest doesn't mean saying every thought you have."
+    },
+    {
+      "img": "s8",
+      "say": "Telling the truth is honesty. But is choosing which truth to tell part of it too? What would you have said to that boy?",
+      "final": true
+    }
+  ],
+  "images": {
+    "s1": "MAN and WIFE sitting at a small blocky kitchen table in soft morning light, two coffee mugs, the WIFE's smile fading as she looks at him, cozy home interior",
+    "s2": "MAN standing calmly in a blocky glass-walled office meeting room, BOSS frozen mid-gesture at a presentation screen, several blocky coworkers looking down at the table",
+    "s3": "MAN and FRIEND sitting on a park bench at noon in a blocky park with trees, FRIEND turning his face away, hurt",
+    "s4": "MAN walking alone down a blocky city sidewalk at dusk carrying a cardboard box of office things, orange sunset sky, long shadows, lonely mood",
+    "s5": "BOY standing on a sidewalk under a warm streetlight in the evening, eagerly holding up a messy crayon drawing of a house and a sun toward MAN, a few other drawings taped to a wall behind him",
+    "s6": "close-up of MAN's face looking down at the crayon drawing in his hands, thoughtful hesitant expression, warm streetlight glow, night",
+    "s7": "BOY running away happily down a blocky street at night clutching his drawing, MAN standing behind watching him go with a gentle smile",
+    "s8": "MAN standing still on an empty blocky street at night under a streetlight, looking up at the stars, a faint peaceful smile, quiet reflective mood"
+  },
+  "part_break": 5,
+  "bridge_out": "He thought the day couldn't get any worse. But on his way home, someone was waiting for him. Part two.",
+  "bridge_in": "Part two. The man who had never told a lie had just lost his wife's trust, his best friend, and his job."
+}
