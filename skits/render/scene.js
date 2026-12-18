@@ -313,26 +313,28 @@ function wrapWords(words, size, maxW) {
   return { rows, sp };
 }
 
+const CAP_Y = 1560;
 function drawOverlay(t) {
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   // title
   ctx.textAlign = 'center';
-  strokeText(TL.episode.title, W / 2, 190, 96, '#ffffff', 16);
   ctx.textAlign = 'left';
 
   const { l, i } = lineAt(t);
   // speaker name tags (pop) for introductions
   const tagLine = l.tag ? l : (TL.lines[i - 1] && TL.lines[i - 1].tag === l.who ? TL.lines[i - 1] : null);
+  const nRows = l.text ? wrapWords(l.text.split(/\s+/).map(x => ({ t: x.toUpperCase() })), 52, 860).rows.length : 1;
+  const tagY = CAP_Y - (nRows - 1) * 58 - 85;
   if (tagLine) {
     const c = TL.episode.cast[tagLine.tag];
     const k = backOut((t - tagLine.start) / 0.3);
-    ctx.save(); ctx.translate(W / 2, 1000); ctx.scale(k, k); ctx.rotate(-0.04);
-    ctx.font = '88px Anton';
-    const tw = ctx.measureText(c.name).width + 80;
-    ctx.fillStyle = '#000'; roundRect(-tw / 2 + 8, -62 + 10, tw, 124, 26); ctx.fill();
-    ctx.fillStyle = c.shirt; roundRect(-tw / 2, -62, tw, 124, 26); ctx.fill();
-    ctx.lineWidth = 8; ctx.strokeStyle = '#000'; ctx.stroke();
-    ctx.textAlign = 'center'; strokeText(c.name, 0, 4, 88, '#fff', 12);
+    ctx.save(); ctx.translate(W / 2, tagY); ctx.scale(k, k); ctx.rotate(-0.04);
+    ctx.font = '50px Anton';
+    const tw = ctx.measureText(c.name).width + 44;
+    ctx.fillStyle = '#000'; roundRect(-tw / 2 + 5, -36 + 6, tw, 72, 16); ctx.fill();
+    ctx.fillStyle = c.shirt; roundRect(-tw / 2, -36, tw, 72, 16); ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = '#000'; ctx.stroke();
+    ctx.textAlign = 'center'; strokeText(c.name, 0, 3, 50, '#fff', 7);
     ctx.restore();
   }
   // captions
@@ -346,10 +348,10 @@ function drawOverlay(t) {
         return { t: tok.toUpperCase(), s: sw.start, e: sw.end };
       });
     } else words = shownTokens.map(tok => ({ t: tok.toUpperCase(), s: l.start, e: l.end }));
-    const size = 96;
-    const { rows, sp } = wrapWords(words, size, 900);
+    const size = 52;
+    const { rows, sp } = wrapWords(words, size, 860);
     const lh = size * 1.12;
-    let y = 1330 - (rows.length - 1) * lh / 2;
+    let y = CAP_Y - (rows.length - 1) * lh;
     const pop = backOut((t - l.start) / 0.18);
     for (const r of rows) {
       const rw = r.reduce((a, b) => a + b.w, 0) + sp * (r.length - 1);
@@ -359,10 +361,10 @@ function drawOverlay(t) {
         const said = t >= wd.s - 0.02;
         ctx.save();
         ctx.translate(x + wd.w / 2, y);
-        const sc = (active ? 1.1 : 1) * (0.85 + 0.15 * pop);
+        const sc = (active ? 1.05 : 1) * (0.85 + 0.15 * pop);
         ctx.scale(sc, sc);
         ctx.textAlign = 'center';
-        strokeText(wd.t, 0, 0, size, active ? '#ffe14d' : said ? '#ffffff' : 'rgba(255,255,255,0.85)', 16);
+        strokeText(wd.t, 0, 0, size, active ? '#ffe14d' : said ? '#ffffff' : 'rgba(255,255,255,0.85)', 9);
         ctx.restore();
         x += wd.w + sp;
       }
