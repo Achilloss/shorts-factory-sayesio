@@ -17,8 +17,7 @@ os.makedirs(TEX_DIR, exist_ok=True)
 # colours are sRGB 0-255; every character has its own palette so nobody can be mixed up
 CAST = {
     "MAN": dict(label="The honest man", skin=(232, 186, 148), top=(112, 116, 124), top_kind="sweater",
-                legs=(38, 50, 92), shoes=(70, 48, 34), hair=(34, 27, 24), hair_style="short",
-                beard=(58, 42, 34)),
+                legs=(38, 50, 92), shoes=(70, 48, 34), hair=(34, 27, 24), hair_style="short"),
     "WIFE": dict(label="His wife", skin=(238, 198, 162), top=(120, 162, 124), top_kind="dress",
                  legs=(120, 162, 124), shoes=(150, 104, 74), hair=(118, 64, 38), hair_style="long",
                  lashes=True, skirt=True),
