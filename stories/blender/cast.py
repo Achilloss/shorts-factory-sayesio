@@ -33,6 +33,13 @@ CAST = {
                        glasses=True),
     "COWORKER_2": dict(label="Coworker", skin=(190, 140, 104), top=(156, 124, 178), top_kind="blouse",
                        legs=(64, 64, 74), shoes=(30, 30, 30), hair=(36, 28, 26), hair_style="long", lashes=True),
+    # passers-by: muted colours that never match the main cast
+    "PASSER_1": dict(label="Passer-by", skin=(214, 168, 128), top=(150, 46, 44), top_kind="blouse",
+                     legs=(40, 40, 46), shoes=(30, 24, 22), hair=(70, 44, 30), hair_style="long", lashes=True),
+    "PASSER_2": dict(label="Passer-by", skin=(176, 126, 92), top=(62, 84, 62), top_kind="jacket",
+                     legs=(96, 88, 74), shoes=(50, 40, 32), hair=(28, 24, 22), hair_style="short"),
+    "PASSER_3": dict(label="Passer-by", skin=(236, 196, 164), top=(156, 120, 82), top_kind="sweater",
+                     legs=(80, 72, 62), shoes=(40, 32, 28), hair=(208, 206, 200), hair_style="slick"),
 }
 
 

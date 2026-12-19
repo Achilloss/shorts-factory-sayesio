@@ -143,11 +143,15 @@ def shot_s4(total):
     bx = W.box("box", (2.6, 1.8, 1.9), (0, -1.55, 0.95), W.mat_cardboard(), 0.08, parent=man["torso"])
     W.box("box_lid", (2.62, 1.82, 0.1), (0, -1.55, 1.92), W.mat_cardboard(), 0.02, parent=man["torso"])
     car = W.car("car1", (40, 60, 92), lights=True)
+    # passers-by: a woman on the far sidewalk walking the other way (away from camera), and an older man
+    # far ahead on this sidewalk, also walking away. Both keep walking for the whole shot.
+    p1 = cast.build("PASSER_1", expr=dict(mouth="neutral"))
+    p2 = cast.build("PASSER_3", expr=dict(mouth="neutral"))
     speed = 3.6
     start_y = 150.0
     end_y = start_y - speed * total
     cam = W.camera((8, 0, 0), (12, 10, 4), lens=30, fstop=5.6)
-    W.freeze_static([man["root"], car])
+    W.freeze_static([man["root"], car, p1["root"], p2["root"]])
 
     def update(t):
         y = start_y - speed * t
@@ -165,6 +169,8 @@ def shot_s4(total):
         cyc = start_y + 260 - 22.0 * max(0.0, t - 1.0)
         car.location = (-4.5, cyc, -0.5)
         car.rotation_euler = (0, 0, -math.pi / 2)
+        anim.walk_path(p1, [(-15.5, start_y + 30), (-15.5, start_y + 600)], 3.2, t, -1.0)
+        anim.walk_path(p2, [(19.0, start_y + 46), (19.0, start_y + 600)], 2.6, t, -2.0)
     return update
 
 
@@ -299,8 +305,10 @@ def shot_s1(total):
     chair(4.4, 0.6, yaw_to(-1, -0.75), "chair_w")
     man = cast.build("MAN", expr=dict(mouth="neutral"))
     wife = cast.build("WIFE", expr=dict(mouth="smile", brows="soft"))
+    neighbour = cast.build("PASSER_2", expr=dict(mouth="neutral"))
+    W.box("lane", (200, 8, 0.3), (0, 42, -0.3), W.mat_paving((160, 156, 148), 0.6))
     cam = W.camera((0, -22, 6), (0, 2, 4.5), lens=30, fstop=4.0)
-    W.freeze_static([man["root"], wife["root"]])
+    W.freeze_static([man["root"], wife["root"], neighbour["root"]])
     st = {}
 
     def update(t):
@@ -322,6 +330,8 @@ def shot_s1(total):
                                   (0.66 * total, dict(mouth="frown", brows="sad"))], st)
         expr_at(man, "MAN", t, [(0, dict(mouth="neutral")), (0.55 * total, dict(mouth="flat"))], st)
         W.aim(cam, (lerp(-0.8, 0.6, u), lerp(-22, -18.5, smooth(u)), lerp(5.8, 5.4, u)), (0, 1.8, 4.6))
+        # neighbour strolls along the lane behind the fence, left to right, once
+        anim.walk_path(neighbour, [(-60, 42), (80, 42)], 3.0, t, 0.0 - (60 - 22) / 3.0)
     return update
 
 
@@ -433,9 +443,11 @@ def shot_s3(total):
     W.box("hedge", (300, 6, 5), (0, 130, 2.5), W.mat_leaves((50, 86, 36)))
     man = cast.build("MAN", expr=dict(mouth="neutral"))
     fr = cast.build("FRIEND", expr=dict(mouth="smile", brows="raised"))
+    walker = cast.build("PASSER_1", expr=dict(mouth="neutral"))
+    W.box("path2", (300, 5.0, 0.2), (0, 28, 0.02), W.mat_paving((176, 170, 158), 0.7))
     bird, wl, wr = W.bird("bird")
     cam = W.camera((0, -22, 5.4), (0, 0, 4.6), lens=32, fstop=5.6)
-    W.freeze_static([man["root"], fr["root"], bird, bench])
+    W.freeze_static([man["root"], fr["root"], bird, bench, walker["root"]])
     st = {}
 
     def update(t):
@@ -467,6 +479,8 @@ def shot_s3(total):
         wl.rotation_euler = (f, 0, 0)
         wr.rotation_euler = (-f, 0, 0)
         W.aim(cam, (lerp(-1.6, 1.6, u), lerp(-23, -20, smooth(u)), 5.6), (0, 0, 5.0))
+        # a woman walks along the far path, right to left, entering and leaving the frame on her own
+        anim.walk_path(walker, [(22, 28), (-80, 28)], 3.8, t, 0.0)
     return update
 
 
