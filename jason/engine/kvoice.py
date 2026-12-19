@@ -68,6 +68,16 @@ def _voice(blend):
     return sum(k.get_voice_style(v) * w for v, w in blend.items())
 
 
+# spoken spellings for names the model reads oddly (captions keep the real spelling)
+SAY = {r"\bElena\b": "Eleyna"}
+
+
+def _say(t):
+    for k, v in SAY.items():
+        t = re.sub(k, v, t)
+    return t
+
+
 def _weight(w):
     core = re.sub(r"[^A-Za-z0-9']", "", w)
     return 1.0 + len(re.findall(r"[aeiouy]+", core.lower())) * 1.2 + len(core) * 0.12
@@ -85,7 +95,7 @@ def synth(who, text, flags, ep=1):
     sents = [p.strip() for p in re.findall(r"[^.!?]+[.!?]*", text) if p.strip()]
     out, words, t = [], [], 0.0
     for si, snt in enumerate(sents):
-        a, sr = _model().create(snt, voice=style, speed=speed, lang=lang)
+        a, sr = _model().create(_say(snt), voice=style, speed=speed, lang=lang)
         a = np.asarray(a, dtype=np.float32)
         nz = np.where(np.abs(a) > 0.008)[0]
         if len(nz):

@@ -74,7 +74,7 @@ def speak(who, text, ep, flags):
     import kvoice
     if kvoice.available(who, ep):                       # open-source Kokoro voice for this episode
         cfg = kvoice.cast(who, ep)
-        key = hashlib.md5(f"kokoro4|{cfg}|{sorted(f for f in flags if f in ('vo', 'whisper'))}|{text}".encode()).hexdigest()
+        key = hashlib.md5(f"kokoro5|{cfg}|{sorted(f for f in flags if f in ('vo', 'whisper'))}|{text}".encode()).hexdigest()
         mp3, js = os.path.join(CACHE, key + ".wav"), os.path.join(CACHE, key + ".json")
         if not (os.path.exists(mp3) and os.path.exists(js)):
             import soundfile as sf

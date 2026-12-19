@@ -582,7 +582,7 @@ auditor (neutral): Arthur Ward. Licence card... invalid. Sorry, mate.
 ! card
 VO: Arthur flips the card. Presses the cracked code flat with his thumb. Like he's done it a hundred times.
 ~ green
-auditor (neutral): Valid. Thirty-seven. You're in.
+auditor (neutral): Valid. Thirty-seven. You're in, sir.
 == BLOW
 @ shipyard | arthur:C=cold | cu push
 arthur (cold): Right. Now let me tell you why my daughter needed a dead father.
@@ -803,7 +803,7 @@ VO: Victor died inside. Nina sells villas. Arthur died again, properly. Ellis wr
 ! fates rows="frank|FRANK OSEI|Eastgate's new dock carries his name|0;celeste|CELESTE MARLOW|Died 2044. Left me one thing|1"
 VO: Frank got a dock with his name on it. Celeste left me one thing.
 @ garden | ruth:L=smile, ben:R=smile | two
-ruth (smile): Ben, your brother's home. Kettle on.
+ruth (smile): Ben, your brother's home. Put the kettle on.
 ben (smile): Twenty years late, Jase. With interest.
 @ garden | jason:C=smile | cu
 jason (smile): Mum stitched me a new tie. Same colour. No wedding.
