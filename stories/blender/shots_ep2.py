@@ -40,8 +40,9 @@ BULLY_KICK_POS = (7.4, 11.0)
 BULLY_POS = (9.6, 11.5)       # where he stands, fuming, after the kick
 VENDOR_POS = (2.0, 7.6)       # beside the cart before the kick
 VENDOR_BACK = (0.5, 9.4)      # where he staggers back to
-VENDOR_KNEEL = (1.6, 2.2)     # gathering fruit from p3 on
+VENDOR_KNEEL = (13.4, 0.6)    # gathering fruit from p3 on (east of the girl, clear of every face)
 GIRL_TALK = (-1.6, -1.6)      # where she stands to talk to her father
+VKYAW = yaw_to(-0.3, -1)
 WATCHERS = [("PASSER_1", (-13.0, 13.0)), ("PASSER_3", (15.5, 2.5))]
 
 
@@ -424,11 +425,14 @@ def shot_f2(total):
         expr_at(me, "DAD_YOUNG", t, [(0, dict(mouth="flat", brows="sad")),
                                      (0.66 * total, dict(mouth="smile", brows="soft"))], st)
         # the two friends, side by side, walk away down the sidewalk to the left, laughing together
-        anim.walk_path(fa, [(-1.5, -3.5), (-120, -3.5)], 3.4, t, 0.0)
-        anim.walk_path(fb, [(-1.5, -7.6), (-120, -7.6)], 3.4, t, 0.0)
+        anim.walk_path(fa, [(-0.5, -3.5), (-120, -3.5)], 2.3, t, 0.12 * total)
+        anim.walk_path(fb, [(-0.5, -7.6), (-120, -7.6)], 2.3, t, 0.12 * total)
+        if t < 0.12 * total:
+            for r in (fa, fb):
+                r["root"].rotation_euler = (0, 0, yaw_to(1, 0.3))
         fa["head"].rotation_euler = (0, 0, -0.5 if 0.25 < u < 0.4 else 0.25)
         fb["head"].rotation_euler = (0, 0, -0.25)
-        W.aim(cam, (lerp(5.0, 2.0, u), lerp(-25, -21, smooth(u)), 5.6), (lerp(1.0, -1.0, u), 0, 4.4))
+        W.aim(cam, (lerp(5.0, 1.0, u), lerp(-25, -22, smooth(u)), 5.6), (lerp(1.0, -3.0, smooth(u)), -1.5, 4.4))
     return update
 
 
@@ -467,7 +471,7 @@ def folders(name, x, y, z, n, rot=0.0, parent=None):
 def shot_f3(total):
     """Late night at the office: everyone has gone home. His boss drops another stack of files on his desk."""
     W.sky(0, 0, strength=0.5, sun=False, night=True, stars=False)
-    bpy.context.scene.view_settings.exposure = 0.0
+    bpy.context.scene.view_settings.exposure = 0.9
     W.box("floor", (60, 50, 1.0), (0, -6, -0.5), W.mat_fabric_soft((84, 88, 96)))
     wallm = W.mat_plaster((200, 204, 208))
     W.box("wall_l", (1.0, 46, 11), (-26, -6, 5.5), wallm)
@@ -508,27 +512,28 @@ def shot_f3(total):
     W.cyl("lamp_base", 0.5, 0.15, (3.4, 2.6, 3.62), W.mat_metal((30, 30, 32)), 16)
     W.cyl("lamp_arm", 0.08, 2.6, (3.4, 2.6, 4.9), W.mat_metal((30, 30, 32)), 8)
     W.cyl("lamp_head", 0.55, 0.5, (3.0, 2.2, 6.1), W.mat_metal((30, 30, 32)), 16, rot=(0.5, 0, 0.6))
-    W.spot((3.0, 2.1, 5.8), (math.radians(20), 0, math.radians(40)), 260, (1.0, 0.8, 0.55), 90, 0.8, 0.4)
+    W.spot((3.0, 2.1, 5.8), (math.radians(20), 0, math.radians(40)), 600, (1.0, 0.8, 0.55), 90, 0.8, 0.4)
     W.point((-2.6, 1.0, 5.8), 40, (0.7, 0.82, 1.0), 1.2)
-    folders("stack_a", -3.2, 0.2, 3.55, 7, 0.1)
-    folders("stack_b", 3.3, 0.6, 3.55, 5, -0.15)
+    folders("stack_a", -3.4, 0.5, 3.55, 4, 0.1)
+    folders("stack_b", 3.4, 0.9, 3.55, 3, -0.15)
     W.cyl("mug", 0.42, 0.95, (2.2, 2.9, 4.02), cast.mat_plastic((200, 60, 50), rough=0.2, coat=0.6), 24)
     # one ceiling light still on, far side; a soft fill so faces read
     W.box("panel", (6, 3, 0.1), (14, 4, 10.95), W.mat_emit((255, 250, 240), 4.0))
     W.area((14, 4, 10.6), (0, 0, 0), 900, 6, (1.0, 0.97, 0.92))
-    W.area((-6, -22, 8), (math.radians(78), 0, math.radians(-15)), 700, 12, (0.85, 0.9, 1.0))
+    W.area((-6, -22, 8), (math.radians(78), 0, math.radians(-15)), 1600, 12, (0.85, 0.9, 1.0))
+    W.area((10, -10, 9), (math.radians(60), 0, math.radians(40)), 700, 8, (1.0, 0.85, 0.65))
     chair(0, 4.6, math.pi, "his_chair")
     dad = cast.build("DAD", expr=dict(mouth="smile", brows="soft"))
     boss = cast.build("MANAGER", expr=dict(mouth="flat", brows="neutral"))
     stack = bpy.data.objects.new("new_stack", None)
     bpy.context.scene.collection.objects.link(stack)
-    folders("new", 0, 0, 0, 6, 0.0, parent=stack)
-    cam = W.camera((-3, -20, 6), (0.5, 2.5, 4.6), lens=32, fstop=4.0)
+    folders("new", 0, 0, 0, 4, 0.0, parent=stack)
+    cam = W.camera((-3, -20, 7), (0.5, 2.5, 4.6), lens=32, fstop=4.0)
     W.freeze_static([dad["root"], boss["root"], stack])
     st = {}
     t_arrive = 0.24 * total
     t_drop = t_arrive + 0.9
-    rest = (1.0, 0.6, 3.55)
+    rest = (3.4, 0.9, 3.55 + 3 * 0.19)
 
     def update(t):
         u = t / max(total, 0.1)
@@ -568,7 +573,7 @@ def shot_f3(total):
             c = getattr(update, "carry", rest)
             stack.location = (lerp(c[0], rest[0], k), lerp(c[1], rest[1], k), lerp(c[2], rest[2], k))
             stack.rotation_euler = (0, 0, lerp(stack.rotation_euler.z, 0.08, k))
-        W.aim(cam, (lerp(-3.4, -1.6, u), lerp(-20, -17, smooth(u)), lerp(6.2, 5.6, u)), (0.6, 2.0, 4.8))
+        W.aim(cam, (lerp(-3.4, -1.6, u), lerp(-20, -17, smooth(u)), lerp(7.4, 6.8, u)), (0.6, 2.4, 5.0))
     return update
 
 
@@ -658,7 +663,7 @@ def shot_p2(total):
     cart, objs, dad, girl, vendor, bully, ws = _park_common(
         dad_expr=dict(mouth="flat", brows="neutral"), girl_expr=dict(mouth="open", brows="sad"),
         vendor_expr=dict(mouth="open", brows="sad"), bully_expr=dict(mouth="open", brows="angry"))
-    cam = W.camera((0, -32, 7), (0, 5, 4), lens=26, fstop=7.0)
+    cam = W.camera((0, -25, 6), (0, 5, 4), lens=30, fstop=7.0)
     W.freeze_static([dad["root"], girl["root"], vendor["root"], bully["root"], cart] + [w["root"] for w in ws] + objs)
 
     def update(t):
@@ -680,7 +685,7 @@ def shot_p2(total):
         vendor["arm_r"].rotation_euler = (-1.0, 0, -0.2)
         for w in ws:
             w["head"].rotation_euler = (0, 0, 0.05 * math.sin(t * 0.4))
-        W.aim(cam, (lerp(-1.5, 1.0, u), lerp(-32, -28, smooth(u)), lerp(7.2, 6.6, u)), (0, 4.0, 4.0))
+        W.aim(cam, (lerp(-1.5, 0.5, u), lerp(-25, -21.5, smooth(u)), lerp(6.2, 5.6, u)), (-0.8, 4.5, 4.2))
     return update
 
 
@@ -746,8 +751,10 @@ def shot_p3(total):
             h = girl_hand_pos(girl)
             o.location = (h.x, h.y, h.z - 0.05)
         # vendor walks over and kneels to gather what he can
-        anim.walk_path(vendor, [VENDOR_BACK, VENDOR_KNEEL], 2.6, t, 0.3 * total, face_end=yaw_to(0.6, -1))
-        if t > 0.3 * total + math.dist(VENDOR_BACK, VENDOR_KNEEL) / 2.6:
+        vroute = [VENDOR_BACK, (2.8, 2.0), VENDOR_KNEEL]
+        vlen = math.dist(vroute[0], vroute[1]) + math.dist(vroute[1], vroute[2])
+        anim.walk_path(vendor, vroute, 3.2, t, 0.12 * total, face_end=VKYAW)
+        if t > 0.12 * total + vlen / 3.2:
             kneel_pose(vendor, t, 0.5 + 0.3 * math.sin(t * 1.3))
         anim.place(bully, BULLY_POS[0], BULLY_POS[1], yaw_to(-1, -0.6))
         angry_stand(bully, t)
@@ -810,7 +817,7 @@ def _p_after(total, cam_from, cam_to, cam_look, lens, dad_expr, girl_expr, plan_
             say(dad, t, a * total, b * total, 0.6)
         expr_at(dad, "DAD", t, [(p * total, e) for p, e in plan_dad], st)
         expr_at(girl, "GIRL", t, [(p * total, e) for p, e in plan_girl], st)
-        anim.place(vendor, VENDOR_KNEEL[0], VENDOR_KNEEL[1], yaw_to(0.6, -1))
+        anim.place(vendor, VENDOR_KNEEL[0], VENDOR_KNEEL[1], VKYAW)
         kneel_pose(vendor, t, 0.5 + 0.3 * math.sin(t * 1.3))
         anim.place(bully, BULLY_POS[0], BULLY_POS[1], yaw_to(-1, -0.6))
         angry_stand(bully, t)
@@ -879,7 +886,7 @@ def shot_p6(total):
         _girl_stand_hold(girl, t)
         h = girl_hand_pos(girl)
         objs[pi_].location = (h.x, h.y, h.z - 0.05)
-        anim.place(vendor, VENDOR_KNEEL[0], VENDOR_KNEEL[1], yaw_to(0.6, -1) if t < t_there else yaw_to(1, 1))
+        anim.place(vendor, VENDOR_KNEEL[0], VENDOR_KNEEL[1], VKYAW if t < t_there else yaw_to(-0.4, 1))
         kneel_pose(vendor, t, 0.4)
         vendor["head"].rotation_euler = (0.0 if t > t_there else 0.35, 0, 0)
         # the bully faces him, then backs off a step when the others join in
@@ -895,8 +902,9 @@ def shot_p6(total):
         place_watchers(ws, t, smooth((t - t_there - 0.2) / 1.2))
         # camera: wide, follows him across, then holds the stand-off
         dx = dad["root"].location.x
-        W.aim(cam, (lerp(-6, 4.0, smooth(u)), lerp(-18, -12, smooth(u)), lerp(6.0, 5.4, u)),
-              (lerp(-4.0, max(dx, 1.0) + 2.0, smooth((t - t_walk) / (t_there - t_walk + 0.01))), lerp(4.0, 10.0, smooth(u)), 4.5))
+        k = smooth((t - t_walk) / (t_there - t_walk + 0.01))
+        W.aim(cam, (lerp(-6, 4.0, smooth(u)), lerp(-18, -11, smooth(u)), lerp(6.0, 7.6, smooth(u))),
+              (lerp(-4.0, 7.6, k), lerp(2.0, 11.2, k), lerp(4.5, 5.2, k)))
     return update
 
 
