@@ -21,6 +21,8 @@ W, H, FPS, SR = 1080, 1920, 30, tts.SR
 GAP = 0.55          # breath after each line
 XF = 0.6            # cross-dissolve length
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+BLENDER_RES, BLENDER_SAMPLES = 540, 10
+BLENDER = None    # module in stories/blender (realistic Cycles renders), e.g. "shots_ep1"
 BLOCKY = None      # module name in stories/blocky that animates each shot, e.g. "shots_ep1"
 
 
@@ -242,7 +244,11 @@ def render_part(story, segs, part_no, n_parts, img_dir, out_dir, work):
     for k, (img, s, e, fin) in enumerate(merged):
         dur = (e - s) + (XF if k < len(merged) - 1 else 0.4)
         mp4 = os.path.join(work, f"p{part_no}_{k}.mp4")
-        if BLOCKY:
+        if BLENDER:
+            off = seen.get(img, 0.0)
+            seen[img] = off + dur
+            jobs.append((BLENDER, img, dur, mp4, off))
+        elif BLOCKY:
             # a shot used twice continues where its first use stopped
             off = seen.get(img, 0.0)
             seen[img] = off + dur
@@ -263,7 +269,24 @@ def render_part(story, segs, part_no, n_parts, img_dir, out_dir, work):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", jpg, "-vf", vf, "-t", f"{dur:.3f}",
                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", mp4], check=True)
         vids.append((mp4, dur, fin))
-    if jobs:
+    if jobs and BLENDER:
+        totals = {}
+        for j in jobs:
+            totals[j[1]] = totals.get(j[1], 0.0) + j[2]
+        print(f"  rendering {len(jobs)} Blender shots ({sum(j[2] for j in jobs):.1f}s of animation)")
+        env = dict(os.environ, EGL_PLATFORM="surfaceless")
+        script = os.path.join(ROOT, "stories", "blender", "render_shot.py")
+        for mod, img, dur, mp4, off in jobs:
+            # finished clips are kept between runs (same shot, length and offset)
+            key = f"{mod}_{img}_{dur:.3f}_{off:.3f}_{BLENDER_RES}_{BLENDER_SAMPLES}"
+            done = mp4 + ".key"
+            if os.path.exists(mp4) and os.path.exists(done) and open(done).read() == key:
+                print(f"    {img}: cached"); continue
+            subprocess.run([sys.executable, script, mod, img, f"{dur:.3f}", mp4, "--offset", f"{off:.3f}",
+                            "--total", f"{totals[img]:.3f}", "--res", str(BLENDER_RES),
+                            "--samples", str(BLENDER_SAMPLES), "--fps", str(FPS)], check=True, env=env)
+            open(done, "w").write(key)
+    elif jobs:
         from multiprocessing import Pool
         from stories.blocky.clip import render_clip
         print(f"  rendering {len(jobs)} blocky shots ({sum(j[2] for j in jobs):.1f}s of animation)")
@@ -344,9 +367,16 @@ def main():
     ap.add_argument("--max-part", type=float, default=75.0)
     ap.add_argument("--parts", type=int, default=0, help="force number of parts")
     ap.add_argument("--blocky", default=None, help="animate shots with stories/blocky/<module>.py instead of images")
+    ap.add_argument("--blender", default=None, help="render shots with stories/blender/<module>.py (Cycles)")
+    ap.add_argument("--res", type=int, default=540, help="Blender render width before upscaling to 1080")
+    ap.add_argument("--samples", type=int, default=10)
     a = ap.parse_args()
-    global BLOCKY
+    global BLOCKY, BLENDER, FPS, BLENDER_RES, BLENDER_SAMPLES
     BLOCKY = a.blocky
+    BLENDER = a.blender
+    BLENDER_RES, BLENDER_SAMPLES = a.res, a.samples
+    if BLENDER:
+        FPS = 24
     story = json.load(open(a.story, encoding="utf-8"))
     segs = story["segments"]
     # estimate length to decide on parts
