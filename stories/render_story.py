@@ -76,6 +76,15 @@ def music_bed(total, seed=3):
     return (out * fade).astype(np.float32)
 
 
+def say_line(story, ln):
+    """Voice one script line. Kokoro stories give every speaker their own voice ("parts")."""
+    if story.get("tts") == "kokoro":
+        from engine import kokoro_tts
+        parts = ln.get("parts") or [{"who": "NARRATOR", "text": ln["say"]}]
+        return kokoro_tts.speak_parts(parts)
+    return tts.speak(ln["say"], story["voice"], story.get("rate", "+0%"))
+
+
 # --------------------------------------------------------------- captions ---
 def restore_punct(words, text):
     """Edge TTS word boundaries drop punctuation; take each word's spelling from the script."""
@@ -207,7 +216,7 @@ def render_part(story, segs, part_no, n_parts, img_dir, out_dir, work):
     lead = np.zeros(int(0.6 * SR), np.float32)
     audio.append(lead)
     for i, ln in enumerate(lines):
-        a, words = tts.speak(ln["say"], voice, rate)
+        a, words = say_line(story, ln)
         words = restore_punct(words, ln["say"])
         start = t
         if ln.get("final"):
@@ -380,7 +389,7 @@ def main():
     story = json.load(open(a.story, encoding="utf-8"))
     segs = story["segments"]
     # estimate length to decide on parts
-    est = 0.6 + sum(len(tts.speak(s["say"], story["voice"], story.get("rate", "+0%"))[0]) / SR + GAP for s in segs) + 3
+    est = 0.6 + sum(len(say_line(story, s)[0]) / SR + GAP for s in segs) + 3
     n = a.parts or (1 if est <= a.max_part else 2)
     print(f"estimated {est:.1f}s -> {n} part(s)")
     work = os.path.join(ROOT, "cache", "story_" + story["slug"]); os.makedirs(work, exist_ok=True)

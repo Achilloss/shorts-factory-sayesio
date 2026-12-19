@@ -322,13 +322,13 @@ def shot_s1(total):
             r["arm_r"].rotation_euler = (-1.0, 0, -0.05)
             r["head"].rotation_euler = (0, 0, 0)
         # she looks at him; he looks at her
-        wife["head"].rotation_euler = (0.04 if u < 0.62 else 0.22, 0, -0.18)
+        wife["head"].rotation_euler = (0.04 if u < 0.82 else 0.22, 0, -0.18)
         man["head"].rotation_euler = (0.02, 0, 0.16)
-        say(wife, t, 0.12 * total, 0.42 * total)
-        say(man, t, 0.55 * total, 0.95 * total, 0.7)
+        say(wife, t, 0.38 * total, 0.52 * total)
+        say(man, t, 0.75 * total, 0.96 * total, 0.7)
         expr_at(wife, "WIFE", t, [(0, dict(mouth="smile", brows="soft")),
-                                  (0.66 * total, dict(mouth="frown", brows="sad"))], st)
-        expr_at(man, "MAN", t, [(0, dict(mouth="neutral")), (0.55 * total, dict(mouth="flat"))], st)
+                                  (0.84 * total, dict(mouth="frown", brows="sad"))], st)
+        expr_at(man, "MAN", t, [(0, dict(mouth="neutral")), (0.75 * total, dict(mouth="flat"))], st)
         W.aim(cam, (lerp(-0.8, 0.6, u), lerp(-22, -18.5, smooth(u)), lerp(5.8, 5.4, u)), (0, 1.8, 4.6))
         # neighbour strolls along the lane behind the fence, left to right, once
         anim.walk_path(neighbour, [(-60, 42), (80, 42)], 3.0, t, 0.0 - (60 - 22) / 3.0)
@@ -411,17 +411,17 @@ def shot_s2(total):
             anim.sit_pose(r, 1.95, t + k)
             r["arm_l"].rotation_euler = (-1.1, 0, 0.05)
             r["arm_r"].rotation_euler = (-1.1, 0, -0.05)
-            r["head"].rotation_euler = (lerp(0.1, 0.42, smooth((u - 0.5) * 4)), 0, 0)
+            r["head"].rotation_euler = (lerp(0.1, 0.42, smooth((u - 0.55) * 4)), 0, 0)
         # boss gestures at the slide, then freezes mid-gesture when the man answers
-        g = 0.0 if u > 0.45 else math.sin(t * 2.2) * 0.25
+        g = 0.0 if u > 0.5 else math.sin(t * 2.2) * 0.25
         boss["arm_r"].rotation_euler = (-1.5 + g, 0, -0.5)
-        boss["head"].rotation_euler = (0, 0, -0.25 if u < 0.4 else 0.35)
+        boss["head"].rotation_euler = (0, 0, -0.25 if u < 0.22 else 0.35)
         man["head"].rotation_euler = (0, 0, -0.3)
         man["arm_r"].rotation_euler = (-0.15, 0, -0.05)
-        say(boss, t, 0.05 * total, 0.3 * total)
-        say(man, t, 0.4 * total, 0.95 * total, 0.6)
-        expr_at(boss, "BOSS", t, [(0, dict(mouth="smile")), (0.5 * total, dict(mouth="open", brows="raised")),
-                                  (0.72 * total, dict(mouth="flat", brows="angry"))], st)
+        say(boss, t, 0.24 * total, 0.47 * total)
+        say(man, t, 0.5 * total, 0.97 * total, 0.6)
+        expr_at(boss, "BOSS", t, [(0, dict(mouth="smile")), (0.56 * total, dict(mouth="open", brows="raised")),
+                                  (0.76 * total, dict(mouth="flat", brows="angry"))], st)
         W.aim(cam, (lerp(-1.2, 1.2, u), lerp(-24, -21, smooth(u)), 6.6), (0, 3, 4.8))
     return update
 
@@ -460,15 +460,15 @@ def shot_s3(total):
             r["arm_l"].rotation_euler = (-0.35, 0, 0.05)
             r["arm_r"].rotation_euler = (-0.35, 0, -0.05)
         man["head"].rotation_euler = (0, 0, 0.35)
-        if u < 0.68:
+        if u < 0.86:
             fr["head"].rotation_euler = (0, 0, -0.38)
         else:
-            k = smooth((u - 0.68) / 0.12)
+            k = smooth((u - 0.86) / 0.1)
             fr["head"].rotation_euler = (lerp(0, 0.16, k), 0, lerp(-0.38, 0.55, k))
-        say(fr, t, 0.08 * total, 0.35 * total)
-        say(man, t, 0.42 * total, 0.88 * total, 0.6)
+        say(fr, t, 0.28 * total, 0.5 * total)
+        say(man, t, 0.56 * total, 0.95 * total, 0.6)
         expr_at(fr, "FRIEND", t, [(0, dict(mouth="smile", brows="raised")),
-                                  (0.68 * total, dict(mouth="frown", brows="sad"))], st)
+                                  (0.86 * total, dict(mouth="frown", brows="sad"))], st)
         # one bird: enters right, exits left, well above the heads (z 26 -> 30)
         bt = t - 0.15 * total
         bx = 40 - 11.0 * bt
@@ -535,7 +535,7 @@ def shot_s5(total):
         lift = smooth((u - 0.3) / 0.15)
         boy["arm_r"].rotation_euler = (lerp(-0.3, -1.45, lift), 0, -0.25 * lift)
         boy["arm_l"].rotation_euler = (lerp(-0.3, -1.45, lift), 0, 0.25 * lift)
-        say(boy, t, 0.45 * total, 0.95 * total, 1.2)
+        say(boy, t, 0.6 * total, 0.95 * total, 1.2)
         hp = anim.hand_world(boy, "arm_r")
         hl = anim.hand_world(boy, "arm_l")
         mid = (hp + hl) / 2
@@ -583,13 +583,13 @@ def shot_s7(total):
     cam = W.camera((2, 22, 5.5), (15, 46, 4.5), lens=36, fstop=4.0)
     W.freeze_static([boy["root"], man["root"], pl])
     st = {}
-    run_t = 0.52 * total
+    run_t = 0.72 * total
 
     def update(t):
         u = t / max(total, 0.1)
         anim.place(man, 15.2, 47.6, yaw_to(-0.2, -1))
         anim.stand_pose(man, t)
-        say(man, t, 0.03 * total, 0.42 * total, 0.6)
+        say(man, t, 0.22 * total, 0.55 * total, 0.6)
         # boy: hands the drawing back... it stays with him; he runs along the sidewalk toward -Y
         path = [(17.2, 50.5), (15.8, 42.0), (13.4, 0.0)]
         moving = anim.walk_path(boy, path, 9.0, t, run_t, run=True)
@@ -599,7 +599,7 @@ def shot_s7(total):
         boy["arm_r"].rotation_euler = (-1.3, 0, -0.1) if not moving else boy["arm_r"].rotation_euler
         hp = anim.hand_world(boy, "arm_r")
         place_paper(pl, (hp.x, hp.y, hp.z + 0.4), boy["root"].rotation_euler.z + math.pi, 0.2)
-        expr_at(boy, "BOY", t, [(0, dict(mouth="open", brows="raised")), (0.42 * total, dict(mouth="big_smile", brows="raised"))], st)
+        expr_at(boy, "BOY", t, [(0, dict(mouth="open", brows="raised")), (0.62 * total, dict(mouth="big_smile", brows="raised"))], st)
         # the man follows the boy with his eyes
         bx, by = boy["root"].location.x, boy["root"].location.y
         look = math.atan2(bx - 15.2, -(by - 47.6)) - man["root"].rotation_euler.z

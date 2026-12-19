@@ -16,44 +16,144 @@
   "segments": [
     {
       "img": "s4",
-      "say": "There was once a man who had never told a single lie. Not one. And in just one day, he lost almost everything."
+      "say": "There was once a man who had never told a single lie. Not one. And in just one day, he lost almost everything.",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "There was once a man who had never told a single lie. Not one. And in just one day, he lost almost everything."
+        }
+      ]
     },
     {
       "img": "s1",
-      "say": "That morning, his wife looked at him over breakfast and asked, do you still love me? He didn't even hesitate. I love you. Just not the way I used to."
+      "say": "That morning, his wife looked at him over breakfast and asked, Do you still love me? He didn't even hesitate. I love you. Just not the way I used to.",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "That morning, his wife looked at him over breakfast and asked,"
+        },
+        {
+          "who": "WIFE",
+          "text": "Do you still love me?"
+        },
+        {
+          "who": "NARRATOR",
+          "text": "He didn't even hesitate."
+        },
+        {
+          "who": "MAN",
+          "text": "I love you. Just not the way I used to."
+        }
+      ]
     },
     {
       "img": "s2",
-      "say": "At work, his boss asked what he thought of the new project. Honestly? It's bad. Everyone in this room knows it. They're just afraid to tell you."
+      "say": "At work, his boss turned to him. So, what do you think of the new project? Honestly? It's bad. Everyone in this room knows it. They're just afraid to tell you.",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "At work, his boss turned to him."
+        },
+        {
+          "who": "BOSS",
+          "text": "So, what do you think of the new project?"
+        },
+        {
+          "who": "MAN",
+          "text": "Honestly? It's bad. Everyone in this room knows it. They're just afraid to tell you."
+        }
+      ]
     },
     {
       "img": "s3",
-      "say": "At lunch, his best friend asked if he should chase his dream. I'd never tell you to give up. But we both know you haven't really tried."
+      "say": "At lunch, his best friend leaned in. Should I finally chase my dream? I'd never tell you to give up. But we both know you haven't really tried.",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "At lunch, his best friend leaned in."
+        },
+        {
+          "who": "FRIEND",
+          "text": "Should I finally chase my dream?"
+        },
+        {
+          "who": "MAN",
+          "text": "I'd never tell you to give up. But we both know you haven't really tried."
+        }
+      ]
     },
     {
       "img": "s4",
-      "say": "By the evening, his wife was hurt, his friend had walked away, and his boss had fired him."
+      "say": "By the evening, his wife was hurt, his friend had walked away, and his boss had fired him.",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "By the evening, his wife was hurt, his friend had walked away, and his boss had fired him."
+        }
+      ]
     },
     {
       "img": "s5",
-      "say": "On his way home, a little boy selling drawings on the sidewalk stopped him. Mister, do you think I could be a great painter one day?"
+      "say": "On his way home, a little boy selling drawings on the sidewalk stopped him. Mister, do you think I could be a great painter one day?",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "On his way home, a little boy selling drawings on the sidewalk stopped him."
+        },
+        {
+          "who": "BOY",
+          "text": "Mister, do you think I could be a great painter one day?"
+        }
+      ]
     },
     {
       "img": "s6",
-      "say": "The man looked at the drawing. It wasn't good. And for a long moment, he didn't say anything."
+      "say": "The man looked at the drawing. It wasn't good. And for a long moment, he didn't say anything.",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "The man looked at the drawing. It wasn't good. And for a long moment, he didn't say anything."
+        }
+      ]
     },
     {
       "img": "s7",
-      "say": "Then he smiled. You're going to draw much better pictures than this one. The boy grinned, and ran off down the street."
+      "say": "Then he smiled. You're going to draw much better pictures than this one. The boy grinned, and ran off down the street.",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "Then he smiled."
+        },
+        {
+          "who": "MAN",
+          "text": "You're going to draw much better pictures than this one."
+        },
+        {
+          "who": "NARRATOR",
+          "text": "The boy grinned, and ran off down the street."
+        }
+      ]
     },
     {
       "img": "s8",
-      "say": "And for the first time in his life, the man understood something. Being honest doesn't mean saying every thought you have."
+      "say": "And for the first time in his life, the man understood something. Being honest doesn't mean saying every thought you have.",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "And for the first time in his life, the man understood something. Being honest doesn't mean saying every thought you have."
+        }
+      ]
     },
     {
       "img": "s8",
       "say": "Telling the truth is honesty. But is choosing which truth to tell part of it too? What would you have said to that boy?",
-      "final": true
+      "final": true,
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "Telling the truth is honesty. But is choosing which truth to tell part of it too? What would you have said to that boy?"
+        }
+      ]
     }
   ],
   "images": {
@@ -73,5 +173,14 @@
     "What happened next, you'll see in part two."
   ],
   "bridge_in": "Part two. The man who had never told a lie had just lost his wife's trust, his best friend, and his job.",
-  "bridge_in_img": "s4"
+  "bridge_in_img": "s4",
+  "tts": "kokoro",
+  "voices": {
+    "NARRATOR": "blend",
+    "MAN": "blend",
+    "WIFE": "blend",
+    "BOSS": "blend",
+    "FRIEND": "blend",
+    "BOY": "blend"
+  }
 }
