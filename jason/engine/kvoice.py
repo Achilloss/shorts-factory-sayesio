@@ -69,7 +69,7 @@ def _voice(blend):
 
 
 # spoken spellings for names the model reads oddly (captions keep the real spelling)
-SAY = {r"\bElena\b": "Eleyna"}
+SAY = {r"\bElena\b": "Elaina"}
 
 
 def _say(t):
