@@ -18,7 +18,7 @@ def _hz(s):
 
 
 # newer, more natural Edge voices (edge-tts 7.4), tried episode by episode: who -> (voice, rate, pitch)
-EDGE_V2_EPISODES = {1}
+EDGE_V2_EPISODES = set()   # ep01 went back to Kokoro
 EDGE_V2 = {
     "jason":   ("en-GB-RyanNeural", "+2%", "+0Hz"),
     "elena":   ("en-GB-SoniaNeural", "-2%", "+0Hz"),
@@ -73,12 +73,12 @@ def speak(who, text, ep, flags):
     """-> (mono float32 @48k, words[{text,start,end}])"""
     import kvoice
     if kvoice.available(who, ep):                       # open-source Kokoro voice for this episode
-        cfg = kvoice.CAST[who]
+        cfg = kvoice.cast(who, ep)
         key = hashlib.md5(f"kokoro4|{cfg}|{sorted(f for f in flags if f in ('vo', 'whisper'))}|{text}".encode()).hexdigest()
         mp3, js = os.path.join(CACHE, key + ".wav"), os.path.join(CACHE, key + ".json")
         if not (os.path.exists(mp3) and os.path.exists(js)):
             import soundfile as sf
-            a_, words_ = kvoice.synth(who, text, flags)
+            a_, words_ = kvoice.synth(who, text, flags, ep)
             sf.write(mp3, a_, kvoice.KSR)
             json.dump(words_, open(js, "w"))
     else:

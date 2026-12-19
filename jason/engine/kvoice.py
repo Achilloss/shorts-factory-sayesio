@@ -8,16 +8,45 @@ import numpy as np
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "cache", "kokoro")
 KSR = 24000
-EPISODES = set()      # Kokoro test for ep01 done; ep01 now uses the newer Edge voices                 # episodes voiced with Kokoro
+EPISODES = set(range(1, 32))   # every episode is voiced with Kokoro
 
 # character -> (voice blend, speed, language). Blends give each character a timbre of their own.
 CAST = {
-    "jason":   ({"bm_fable": 0.7, "bm_george": 0.3}, 1.04, "en-gb"),
-    "elena":   ({"bf_emma": 0.8, "bf_isabella": 0.2}, 1.0, "en-gb"),
-    "mark":    ({"am_puck": 0.6, "am_michael": 0.4}, 1.08, "en-us"),
-    "victor":  ({"am_michael": 0.5, "am_onyx": 0.5}, 0.86, "en-us"),
-    "planner": ({"af_heart": 1.0}, 1.08, "en-us"),
+    "jason":    ({"bm_fable": 0.7, "bm_george": 0.3}, 1.04, "en-gb"),      # part 1; see JASON_ARC
+    "ruth":     ({"bf_alice": 0.6, "bf_lily": 0.4}, 0.92, "en-gb"),
+    "ben":      ({"bm_lewis": 0.7, "bm_daniel": 0.3}, 1.0, "en-gb"),
+    "mark":     ({"am_puck": 0.6, "am_michael": 0.4}, 1.08, "en-us"),
+    "elena":    ({"bf_emma": 0.8, "bf_isabella": 0.2}, 1.0, "en-gb"),
+    "victor":   ({"am_michael": 0.5, "am_onyx": 0.5}, 0.86, "en-us"),
+    "nina":     ({"af_bella": 0.7, "af_sarah": 0.3}, 1.04, "en-us"),
+    "leo":      ({"am_liam": 0.7, "am_eric": 0.3}, 1.0, "en-us"),
+    "frank":    ({"am_fenrir": 0.6, "am_onyx": 0.4}, 0.88, "en-us"),
+    "arthur":   ({"bm_daniel": 0.5, "am_onyx": 0.5}, 0.9, "en-gb"),
+    "ellis":    ({"bm_daniel": 0.6, "am_eric": 0.4}, 0.97, "en-gb"),
+    "celeste":  ({"bf_isabella": 0.6, "af_kore": 0.4}, 0.94, "en-gb"),
+    "planner":  ({"af_heart": 1.0}, 1.08, "en-us"),
+    "guard":    ({"am_echo": 0.7, "am_fenrir": 0.3}, 0.96, "en-us"),
+    "reporter": ({"af_nova": 0.7, "af_sky": 0.3}, 1.06, "en-us"),
+    "anchor":   ({"af_sarah": 0.7, "af_alloy": 0.3}, 1.0, "en-us"),
+    "clerk":    ({"af_jessica": 0.7, "af_river": 0.3}, 1.0, "en-us"),
+    "officer":  ({"am_eric": 0.7, "am_echo": 0.3}, 1.0, "en-us"),
+    "dispatch": ({"af_river": 0.6, "af_aoede": 0.4}, 1.06, "en-us"),
+    "auditor":  ({"am_liam": 0.5, "am_echo": 0.5}, 0.98, "en-us"),
+    "malta":    ({"am_adam": 0.5, "am_eric": 0.5}, 0.96, "en-us"),
+    "cabbie":   ({"bm_lewis": 0.4, "bm_fable": 0.3, "am_liam": 0.3}, 1.06, "en-gb"),
 }
+# Jason's voice darkens and slows with his arc: lighter and quick at first, low and slow at the end
+JASON_ARC = {1: ({"bm_fable": 0.7, "bm_george": 0.3}, 1.04), 2: ({"bm_fable": 0.55, "bm_george": 0.45}, 1.0),
+             3: ({"bm_fable": 0.35, "bm_george": 0.65}, 0.94), 4: ({"bm_fable": 0.3, "bm_george": 0.7}, 0.97)}
+
+
+def cast(who, ep):
+    if who == "jason":
+        from draw import ep_part
+        b, sp = JASON_ARC[4 if ep >= 31 else ep_part(ep)]
+        return b, sp, "en-gb"
+    return CAST[who]
+
 
 _k = None
 
@@ -44,9 +73,9 @@ def _weight(w):
     return 1.0 + len(re.findall(r"[aeiouy]+", core.lower())) * 1.2 + len(core) * 0.12
 
 
-def synth(who, text, flags):
+def synth(who, text, flags, ep=1):
     """-> (mono float32 @24k, words[{text,start,end}])"""
-    blend, speed, lang = CAST[who]
+    blend, speed, lang = cast(who, ep)
     if "whisper" in flags:
         speed *= 0.94
     if "vo" in flags:
