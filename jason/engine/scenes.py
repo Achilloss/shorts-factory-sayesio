@@ -498,17 +498,6 @@ def L_banquet(c, v):
         c.fill()
         rect(c, x - 150, y, 300, 120, (0.88, 0.86, 0.82))
     floor(c, 1250, (0.35, 0.22, 0.16))
-    set_c(c, (0.97, 0.96, 0.93))
-    c.save()
-    c.translate(540, 1420)
-    c.scale(1, 0.28)
-    c.arc(0, 0, 420, 0, 2 * math.pi)
-    c.restore()
-    c.fill()
-    rect(c, 120, 1420, 840, 500, (0.93, 0.92, 0.88))
-    for x in (380, 700):
-        glow(c, x, 1300, 70, (1, 0.8, 0.4), 0.8)
-        rect(c, x - 6, 1310, 12, 70, (0.97, 0.95, 0.9))
     if dark_:
         rect(c, 0, 0, W, H, (0, 0, 0), 0.75)
 
@@ -684,3 +673,47 @@ def background_soft(loc, variant=""):
         out = cairo.ImageSurface.create_for_data(b, cairo.FORMAT_ARGB32, W, H)
         _soft[key] = (out, b)
     return _soft[key][0]
+
+
+# ------------------------------------------------------------------ foreground layers (drawn in front of characters)
+def F_banquet(c, v):
+    """The reserved table, nearest the camera: characters stand behind it."""
+    set_c(c, (0, 0, 0), 0.25)
+    c.save()
+    c.translate(540, 1440)
+    c.scale(1, 0.3)
+    c.arc(0, 0, 440, 0, 2 * math.pi)
+    c.restore()
+    c.fill()
+    set_c(c, (0.97, 0.96, 0.93))
+    c.save()
+    c.translate(540, 1500)
+    c.scale(1, 0.28)
+    c.arc(0, 0, 420, 0, 2 * math.pi)
+    c.restore()
+    c.fill()
+    rect(c, 120, 1500, 840, 420, (0.93, 0.92, 0.88))
+    set_c(c, (0.8, 0.78, 0.74), 0.5)
+    for k in range(9):
+        c.rectangle(150 + k * 95, 1530, 3, 390)
+        c.fill()
+    for x in (380, 700):
+        glow(c, x, 1380, 70, (1, 0.8, 0.4), 0.8)
+        rect(c, x - 6, 1390, 12, 70, (0.97, 0.95, 0.9))
+    if v == "dark":
+        rect(c, 0, 1300, W, H - 1300, (0, 0, 0), 0.75)
+
+
+FG = {"banquet": F_banquet}
+_fg = {}
+
+
+def foreground(loc, variant=""):
+    if loc not in FG:
+        return None
+    key = (loc, variant)
+    if key not in _fg:
+        sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        FG[loc](cairo.Context(sf), variant)
+        _fg[key] = sf
+    return _fg[key]

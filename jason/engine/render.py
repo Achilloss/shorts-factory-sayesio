@@ -352,6 +352,10 @@ class Episode:
                 c.mask(pat)
             else:
                 draw.draw_character(c, cid, self.num, x, y, sc, st)
+        fg = scenes.foreground(s["loc"], s.get("variant", ""))
+        if fg is not None:
+            c.set_source_surface(fg, 0, 0)
+            c.paint()
         c.restore()
         if scenes.loc_rain(s["loc"]):
             inserts.rain(c, t)
