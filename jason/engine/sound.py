@@ -154,7 +154,7 @@ def s_mic():
 
 
 def s_dial():
-    out = np.zeros(int(1.2 * SR))
+    out = np.zeros(int(1.3 * SR))
     pairs = [(697, 1209), (852, 1336), (941, 1336)]
     for k, (a, b) in enumerate(pairs):
         t = T(0.12)
