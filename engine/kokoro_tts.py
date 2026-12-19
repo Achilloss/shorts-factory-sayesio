@@ -26,8 +26,8 @@ KSR = 24000
 
 # who -> (blend {stock voice: weight}, speed, pitch factor, language)
 VOICES = {
-    # calm, warm storyteller: deep and unhurried
-    "NARRATOR": ({"am_fenrir": 0.55, "am_onyx": 0.45}, 0.94, 1.0, "en-us"),
+    # warm British storyteller, unhurried
+    "NARRATOR": ({"bm_lewis": 0.55, "bm_fable": 0.45}, 0.95, 1.0, "en-gb"),
     # the honest man: soft-spoken, a little tired
     "MAN": ({"am_puck": 0.6, "am_liam": 0.4}, 0.95, 0.98, "en-us"),
     # his wife: gentle, clear
