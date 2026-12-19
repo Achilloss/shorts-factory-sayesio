@@ -26,23 +26,45 @@ KSR = 24000
 
 # who -> (blend {stock voice: weight}, speed, pitch factor, language)
 VOICES = {
-    # warm British storyteller, unhurried
-    "NARRATOR": ({"bm_lewis": 0.55, "bm_fable": 0.45}, 0.95, 1.0, "en-gb"),
-    # the honest man: soft-spoken, a little tired
-    "MAN": ({"am_puck": 0.6, "am_liam": 0.4}, 0.95, 0.98, "en-us"),
-    # his wife: gentle, clear
-    "WIFE": ({"af_aoede": 0.6, "af_kore": 0.4}, 0.96, 1.0, "en-us"),
-    # the boss: crisp British, a bit clipped
-    "BOSS": ({"bm_george": 0.65, "bm_daniel": 0.35}, 1.0, 1.0, "en-gb"),
-    # best friend: brighter, quicker
-    "FRIEND": ({"am_eric": 0.5, "am_echo": 0.5}, 1.03, 1.02, "en-us"),
-    # the boy: light voice lifted in pitch
-    "BOY": ({"af_sky": 0.5, "af_nova": 0.5}, 1.02, 1.16, "en-us"),
+    # energetic, curious storyteller (young, warm, forward - like a Shorts creator)
+    "NARRATOR": ({"am_fenrir": 0.55, "am_puck": 0.45}, 1.04, 1.02, "en-us"),
+    # the honest man: natural, down-to-earth
+    "MAN": ({"am_michael": 0.6, "am_liam": 0.4}, 0.98, 0.99, "en-us"),
+    # his wife: warm, reassuring
+    "WIFE": ({"af_heart": 0.5, "af_sarah": 0.5}, 0.98, 1.0, "en-us"),
+    # the boss: firm, confident, a little brash
+    "BOSS": ({"am_adam": 0.55, "am_onyx": 0.45}, 1.03, 0.98, "en-us"),
+    # best friend: relaxed optimist
+    "FRIEND": ({"am_echo": 0.6, "am_eric": 0.4}, 1.02, 1.02, "en-us"),
+    # the boy: bright and quick, lifted in pitch
+    "BOY": ({"af_nova": 0.55, "af_bella": 0.45}, 1.06, 1.17, "en-us"),
 }
 
-# gentle voice polish: remove rumble, a little presence, light compression
+# delivery tags written in the script, e.g. "[excited] Not one!" - not spoken, they change
+# tempo, pitch and level of the sentences that follow so the read is not flat
+EMO = {
+    "neutral": (1.0, 1.0, 0.0),
+    "excited": (1.09, 1.05, 2.5),
+    "curious": (0.97, 1.03, 0.5),
+    "tense": (0.95, 0.98, 0.5),
+    "soft": (0.93, 0.99, -3.0),
+    "warm": (0.97, 1.0, 0.0),
+    "sad": (0.91, 0.97, -2.0),
+    "hopeful": (1.03, 1.04, 1.0),
+}
+TAG = re.compile(r"\[([a-z]+)\]\s*")
+
+# voice polish: remove rumble, presence lift, compression; the narrator gets a fuller, louder chain
 POLISH = ("highpass=f=70,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3500:t=q:w=1.2:g=2.5,"
           "acompressor=threshold=-22dB:ratio=2.5:attack=8:release=150:makeup=2")
+POLISH_NARR = ("highpass=f=70,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3000:t=q:w=1.2:g=3.5,"
+               "equalizer=f=9000:t=h:w=1:g=1.5,"
+               "acompressor=threshold=-26dB:ratio=3.5:attack=5:release=120:makeup=5")
+
+
+def clean(text):
+    return TAG.sub("", text).strip()
+
 
 _K = None
 
@@ -69,16 +91,44 @@ def _ff(a, sr_in, extra=""):
     return np.frombuffer(p.stdout, np.float32).copy()
 
 
+def _sentences(text):
+    """Split into (emotion, sentence) keeping each [tag] until the next one."""
+    out, emo = [], "neutral"
+    for piece in re.split(r"(\[[a-z]+\])", text):
+        m = re.fullmatch(r"\[([a-z]+)\]", piece.strip())
+        if m:
+            emo = m.group(1) if m.group(1) in EMO else "neutral"
+            continue
+        for sen in re.findall(r"[^.!?]+(?:\.\.\.|[.!?]+)?", piece):
+            if sen.strip():
+                out.append((emo, sen.strip()))
+    return out
+
+
 def synth(who, text):
     blend, speed, pitch, lang = VOICES[who]
-    key = hashlib.md5(json.dumps([who, VOICES[who], text]).encode()).hexdigest()
+    key = hashlib.md5(json.dumps([who, VOICES[who], EMO, POLISH_NARR, text]).encode()).hexdigest()
     path = os.path.join(CACHE, key + ".f32")
     if os.path.exists(path):
         return np.fromfile(path, np.float32)
-    a, sr = _kokoro().create(text, voice=_style(blend), speed=speed / pitch, lang=lang,
-                             sentence_pause=0.32, clause_pause=0.12)
-    # pitch > 1: synthesize slower, then play back faster -> higher voice at the intended tempo
-    a = _ff(np.asarray(a, np.float32), int(round(sr * pitch)), POLISH)
+    style = _style(blend)
+    chain = POLISH_NARR if who == "NARRATOR" else POLISH
+    pieces = []
+    sents = _sentences(text)
+    for i, (emo, sen) in enumerate(sents):
+        es, ep, eg = EMO[emo]
+        # small natural drift in pitch from sentence to sentence breaks the monotone
+        drift = (1.0, 1.012, 0.992, 1.006)[i % 4]
+        pf = pitch * ep * drift
+        a, sr = _kokoro().create(sen, voice=style, speed=speed * es / pf, lang=lang,
+                                 sentence_pause=0.0, clause_pause=0.12)
+        # pitch > 1: synthesize slower, then play back faster -> higher voice at the intended tempo
+        a = _ff(np.asarray(a, np.float32), int(round(sr * pf)), chain + f",volume={eg:.1f}dB")
+        pieces.append(a)
+        if i < len(sents) - 1:
+            pause = 0.42 if sen.endswith("...") else (0.24 if emo == "excited" else 0.3)
+            pieces.append(np.zeros(int(pause * SR), np.float32))
+    a = np.concatenate(pieces)
     a.tofile(path)
     return a
 
@@ -170,7 +220,7 @@ def speak_parts(parts, gap=0.38):
     out, words, t = [], [], 0.0
     for i, p in enumerate(parts):
         a = synth(p["who"], p["text"])
-        for w in align(a, p["text"]):
+        for w in align(a, clean(p["text"])):
             words.append(dict(w, start=w["start"] + t, end=w["end"] + t, who=p["who"]))
         out.append(a)
         t += len(a) / SR

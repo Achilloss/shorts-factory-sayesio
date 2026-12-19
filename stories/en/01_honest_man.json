@@ -16,11 +16,11 @@
   "segments": [
     {
       "img": "s4",
-      "say": "There was once a man who had never told a single lie. Not one. And in just one day, he lost almost everything.",
+      "say": "There was once a man who had never told a single lie. Not one! And in just one day... he lost almost everything.",
       "parts": [
         {
           "who": "NARRATOR",
-          "text": "There was once a man who had never told a single lie. Not one. And in just one day, he lost almost everything."
+          "text": "[curious] There was once a man who had never told a single lie. [excited] Not one! [tense] And in just one day... [excited] he lost almost everything."
         }
       ]
     },
@@ -30,19 +30,19 @@
       "parts": [
         {
           "who": "NARRATOR",
-          "text": "That morning, his wife looked at him over breakfast and asked,"
+          "text": "[curious] That morning, his wife looked at him over breakfast and asked,"
         },
         {
           "who": "WIFE",
-          "text": "Do you still love me?"
+          "text": "[soft] Do you still love me?"
         },
         {
           "who": "NARRATOR",
-          "text": "He didn't even hesitate."
+          "text": "[excited] He didn't even hesitate."
         },
         {
           "who": "MAN",
-          "text": "I love you. Just not the way I used to."
+          "text": "[warm] I love you. [sad] Just not the way I used to."
         }
       ]
     },
@@ -52,15 +52,15 @@
       "parts": [
         {
           "who": "NARRATOR",
-          "text": "At work, his boss turned to him."
+          "text": "[curious] At work, his boss turned to him."
         },
         {
           "who": "BOSS",
-          "text": "So, what do you think of the new project?"
+          "text": "[excited] So, what do you think of the new project?"
         },
         {
           "who": "MAN",
-          "text": "Honestly? It's bad. Everyone in this room knows it. They're just afraid to tell you."
+          "text": "[neutral] Honestly? It's bad. Everyone in this room knows it. [tense] They're just afraid to tell you."
         }
       ]
     },
@@ -70,25 +70,25 @@
       "parts": [
         {
           "who": "NARRATOR",
-          "text": "At lunch, his best friend leaned in."
+          "text": "[curious] At lunch, his best friend leaned in."
         },
         {
           "who": "FRIEND",
-          "text": "Should I finally chase my dream?"
+          "text": "[hopeful] Should I finally chase my dream?"
         },
         {
           "who": "MAN",
-          "text": "I'd never tell you to give up. But we both know you haven't really tried."
+          "text": "[warm] I'd never tell you to give up. [tense] But we both know you haven't really tried."
         }
       ]
     },
     {
       "img": "s4",
-      "say": "By the evening, his wife was hurt, his friend had walked away, and his boss had fired him.",
+      "say": "By the evening, his wife was hurt, his friend had walked away, and his boss had fired him!",
       "parts": [
         {
           "who": "NARRATOR",
-          "text": "By the evening, his wife was hurt, his friend had walked away, and his boss had fired him."
+          "text": "[excited] By the evening, his wife was hurt, his friend had walked away, and his boss had fired him!"
         }
       ]
     },
@@ -98,39 +98,39 @@
       "parts": [
         {
           "who": "NARRATOR",
-          "text": "On his way home, a little boy selling drawings on the sidewalk stopped him."
+          "text": "[curious] On his way home, a little boy selling drawings on the sidewalk stopped him."
         },
         {
           "who": "BOY",
-          "text": "Mister, do you think I could be a great painter one day?"
+          "text": "[excited] Mister, do you think I could be a great painter one day?"
         }
       ]
     },
     {
       "img": "s6",
-      "say": "The man looked at the drawing. It wasn't good. And for a long moment, he didn't say anything.",
+      "say": "The man looked at the drawing. It wasn't good. And for a long moment... he didn't say anything.",
       "parts": [
         {
           "who": "NARRATOR",
-          "text": "The man looked at the drawing. It wasn't good. And for a long moment, he didn't say anything."
+          "text": "[tense] The man looked at the drawing. It wasn't good. [curious] And for a long moment... he didn't say anything."
         }
       ]
     },
     {
       "img": "s7",
-      "say": "Then he smiled. You're going to draw much better pictures than this one. The boy grinned, and ran off down the street.",
+      "say": "Then he smiled. You're going to draw much better pictures than this one. The boy grinned, and ran off down the street!",
       "parts": [
         {
           "who": "NARRATOR",
-          "text": "Then he smiled."
+          "text": "[excited] Then he smiled."
         },
         {
           "who": "MAN",
-          "text": "You're going to draw much better pictures than this one."
+          "text": "[warm] You're going to draw much better pictures than this one."
         },
         {
           "who": "NARRATOR",
-          "text": "The boy grinned, and ran off down the street."
+          "text": "[excited] The boy grinned, and ran off down the street!"
         }
       ]
     },
@@ -140,7 +140,7 @@
       "parts": [
         {
           "who": "NARRATOR",
-          "text": "And for the first time in his life, the man understood something. Being honest doesn't mean saying every thought you have."
+          "text": "[curious] And for the first time in his life, the man understood something. [warm] Being honest doesn't mean saying every thought you have."
         }
       ]
     },
@@ -151,7 +151,7 @@
       "parts": [
         {
           "who": "NARRATOR",
-          "text": "Telling the truth is honesty. But is choosing which truth to tell part of it too? What would you have said to that boy?"
+          "text": "[curious] Telling the truth is honesty. But is choosing which truth to tell part of it too? [excited] What would you have said to that boy?"
         }
       ]
     }
