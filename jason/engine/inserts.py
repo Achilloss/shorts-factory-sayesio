@@ -594,6 +594,11 @@ def I_cctv(c, a, t, d, ep, st):
         kw = {}
         if a.get("camera") == "1":
             kw["look"] = 0.0
+        if "BRIDAL" in a.get("label", ""):          # wedding-day footage: match ep01's bridal suite
+            if cid == "elena":
+                kw["gown"] = True
+            elif cid == "mark":
+                kw["tie_override"] = draw.CHARS["jason"]["accent"]
         char(c, cid, 10, x, 880, 0.95, st, st.get("chars"), expr="smirk" if cid in ("mark", "elena") else "neutral", **kw)
     if a.get("money") == "1":
         for i in range(5):
