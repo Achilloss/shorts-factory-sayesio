@@ -19,11 +19,17 @@ os.makedirs(os.path.dirname(out), exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 order = ["MAN", "WIFE", "BOSS", "FRIEND", "BOY", "COWORKER_1", "COWORKER_2"]
-gap = 4.4
+if "--ep2" in sys.argv:
+    order = ["DAD", "GIRL", "VENDOR", "BULLY", "MANAGER", "DAD_YOUNG", "DAD_KID", "KID_A", "KID_B"]
+gap = 4.4 if len(order) <= 7 else 5.0
 xs = [(i - (len(order) - 1) / 2) * gap for i in range(len(order))]
 expr = {"MAN": dict(mouth="neutral"), "WIFE": dict(mouth="smile"), "BOSS": dict(mouth="flat", brows="angry"),
         "FRIEND": dict(mouth="smile"), "BOY": dict(mouth="big_smile", brows="raised"),
-        "COWORKER_1": dict(mouth="neutral"), "COWORKER_2": dict(mouth="smile")}
+        "COWORKER_1": dict(mouth="neutral"), "COWORKER_2": dict(mouth="smile"),
+        "DAD": dict(mouth="smile", brows="soft"), "GIRL": dict(mouth="smile", brows="raised"),
+        "VENDOR": dict(mouth="neutral", brows="soft"), "BULLY": dict(mouth="frown", brows="angry"),
+        "MANAGER": dict(mouth="flat"), "DAD_YOUNG": dict(mouth="smile", brows="soft"),
+        "DAD_KID": dict(mouth="smile"), "KID_A": dict(mouth="big_smile"), "KID_B": dict(mouth="big_smile")}
 for who, x in zip(order, xs):
     rig = cast.build(who, (x, 0, 0), 0.0, expr[who])
     rig["arm_l"].rotation_euler = (0, -0.06, 0)
@@ -53,7 +59,7 @@ w.node_tree.nodes["Background"].inputs[1].default_value = 0.35
 
 bpy.ops.object.camera_add(location=(0, -44, 5.4), rotation=(math.radians(89), 0, 0))
 cam = bpy.context.object
-cam.data.lens = 46
+cam.data.lens = 46 if len(order) <= 7 else 36
 sc.camera = cam
 sc.render.engine = "CYCLES"
 sc.cycles.device = "CPU"
@@ -68,10 +74,10 @@ bpy.ops.render.render(write_still=True)
 # labels
 im = Image.open(out).convert("RGB")
 d = ImageDraw.Draw(im)
-f1 = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", 34)
+f1 = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", 34 if len(order) <= 7 else 27)
 f2 = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Medium.otf", 22)
 W = im.width
-fov_w = 44 * 36 / 46  # visible width at distance 36 for a 36 mm sensor
+fov_w = 44 * 36 / cam.data.lens  # visible width at distance 36 for a 36 mm sensor
 for who, x in zip(order, xs):
     px = W / 2 + x / fov_w * W
     sp = cast.CAST[who]

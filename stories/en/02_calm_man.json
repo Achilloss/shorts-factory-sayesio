@@ -1,0 +1,155 @@
+{
+  "series": "The Human Experiment",
+  "episode": 2,
+  "slug": "calm_man",
+  "title": "The Man Who Never Got Angry",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-4%",
+  "tts": "kokoro",
+  "characters": {
+    "DAD": "a calm 45-year-old man, receding hairline, beige coat",
+    "GIRL": "his 7-year-old daughter, braided hair, yellow raincoat",
+    "VENDOR": "an elderly fruit seller with a white mustache and a flat cap",
+    "BULLY": "a broad-shouldered man in a black leather jacket"
+  },
+  "segments": [
+    {
+      "img": "h1",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] For forty-five years, this man never got angry. [excited] Not even once! [tense] And everyone thought that was a virtue."
+        }
+      ],
+      "say": "For forty-five years, this man never got angry. Not even once! And everyone thought that was a virtue."
+    },
+    {
+      "img": "f1",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] When he was a boy, the other kids broke his toys. [soft] He just smiled."
+        }
+      ],
+      "say": "When he was a boy, the other kids broke his toys. He just smiled."
+    },
+    {
+      "img": "f2",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] As a young man, his best friends betrayed him. [soft] He forgave them."
+        }
+      ],
+      "say": "As a young man, his best friends betrayed him. He forgave them."
+    },
+    {
+      "img": "f3",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[tense] For years, his boss buried him in work and took the credit. [curious] He never said a word. [excited] People called him the calmest man in the world!"
+        }
+      ],
+      "say": "For years, his boss buried him in work and took the credit. He never said a word. People called him the calmest man in the world!"
+    },
+    {
+      "img": "p1",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] Then one afternoon, walking through the park with his little daughter... [excited] he saw a man kick over an old fruit seller's cart!"
+        }
+      ],
+      "say": "Then one afternoon, walking through the park with his little daughter... he saw a man kick over an old fruit seller's cart!"
+    },
+    {
+      "img": "p2",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[tense] Everyone watched. Nobody moved. [sad] And neither did he."
+        }
+      ],
+      "say": "Everyone watched. Nobody moved. And neither did he."
+    },
+    {
+      "img": "p3",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] But his daughter let go of his hand. [excited] She ran over, and started picking up the fruit!"
+        }
+      ],
+      "say": "But his daughter let go of his hand. She ran over, and started picking up the fruit!"
+    },
+    {
+      "img": "p4",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] Then she turned to her father."
+        },
+        {
+          "who": "GIRL",
+          "text": "[curious] Dad... why didn't you do anything?"
+        },
+        {
+          "who": "DAD",
+          "text": "[soft] Because getting angry never solves anything, sweetheart."
+        }
+      ],
+      "say": "Then she turned to her father. Dad... why didn't you do anything? Because getting angry never solves anything, sweetheart."
+    },
+    {
+      "img": "p5",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[tense] She looked him right in the eye."
+        },
+        {
+          "who": "GIRL",
+          "text": "[soft] Then what does doing nothing solve?"
+        }
+      ],
+      "say": "She looked him right in the eye. Then what does doing nothing solve?"
+    },
+    {
+      "img": "p6",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[tense] For the first time, he felt something burning in his chest. [excited] He walked over... and stood right in front of that man!"
+        }
+      ],
+      "say": "For the first time, he felt something burning in his chest. He walked over... and stood right in front of that man!"
+    },
+    {
+      "img": "p7",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[warm] That day, for the first time in his life, he got angry. [hopeful] And for the first time... he truly felt brave."
+        }
+      ],
+      "say": "That day, for the first time in his life, he got angry. And for the first time... he truly felt brave."
+    },
+    {
+      "img": "p7",
+      "final": true,
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] Maybe anger isn't always bad. Sometimes it's your conscience refusing to stay silent. [excited] If you were in that park, would you have moved?"
+        }
+      ],
+      "say": "Maybe anger isn't always bad. Sometimes it's your conscience refusing to stay silent. If you were in that park, would you have moved?"
+    }
+  ],
+  "voices": {
+    "NARRATOR": "blend",
+    "DAD": "blend",
+    "GIRL": "blend"
+  }
+}

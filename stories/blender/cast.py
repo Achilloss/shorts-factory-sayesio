@@ -40,6 +40,35 @@ CAST = {
                      legs=(96, 88, 74), shoes=(50, 40, 32), hair=(28, 24, 22), hair_style="short"),
     "PASSER_3": dict(label="Passer-by", skin=(236, 196, 164), top=(156, 120, 82), top_kind="sweater",
                      legs=(80, 72, 62), shoes=(40, 32, 28), hair=(208, 206, 200), hair_style="slick"),
+    # ------------------------------------------------ episode 2: the man who never got angry
+    "DAD": dict(label="The calm man", skin=(226, 182, 144), top=(196, 172, 130), top_kind="coat",
+                legs=(70, 62, 54), shoes=(56, 40, 30), hair=(92, 76, 64), hair_style="receding"),
+    "DAD_KID": dict(label="Him as a boy", skin=(232, 188, 150), top=(84, 140, 112), top_kind="stripes",
+                    legs=(70, 90, 140), shoes=(200, 200, 204), hair=(92, 70, 52), hair_style="short",
+                    blush=True, scale=0.62, head_scale=1.22),
+    "DAD_YOUNG": dict(label="Him at 18", skin=(230, 186, 148), top=(58, 72, 104), top_kind="sweater",
+                      legs=(52, 56, 64), shoes=(220, 220, 222), hair=(92, 70, 52), hair_style="short"),
+    "GIRL": dict(label="His daughter", skin=(238, 196, 160), top=(244, 196, 40), top_kind="raincoat",
+                 legs=(60, 82, 130), shoes=(196, 52, 60), hair=(112, 74, 44), hair_style="braids",
+                 lashes=True, blush=True, scale=0.66, head_scale=1.22, ties=(196, 52, 60)),
+    "VENDOR": dict(label="The fruit seller", skin=(214, 168, 130), top=(120, 92, 66), top_kind="vest",
+                   legs=(72, 70, 66), shoes=(40, 32, 26), hair=(226, 224, 218), hair_style="flatcap",
+                   cap=(92, 88, 80), mustache=(236, 234, 228), brow_col=(226, 224, 218)),
+    "BULLY": dict(label="The bully", skin=(220, 172, 134), top=(28, 26, 26), top_kind="leather",
+                  legs=(56, 66, 86), shoes=(24, 22, 22), hair=(40, 32, 28), hair_style="buzz", broad=1.16),
+    "MANAGER": dict(label="His old boss", skin=(224, 180, 140), top=(40, 50, 78), top_kind="suit",
+                    legs=(40, 50, 78), shoes=(18, 18, 20), hair=(30, 26, 24), hair_style="slick", glasses=True,
+                    tie=(70, 110, 170)),
+    "KID_A": dict(label="Schoolyard kid", skin=(240, 200, 166), top=(206, 64, 52), top_kind="shirt",
+                  legs=(60, 60, 70), shoes=(30, 30, 30), hair=(214, 168, 72), hair_style="short",
+                  scale=0.64, head_scale=1.22),
+    "KID_B": dict(label="Schoolyard kid", skin=(186, 136, 100), top=(64, 108, 196), top_kind="hoodie",
+                  legs=(44, 42, 46), shoes=(236, 236, 236), hair=(30, 24, 22), hair_style="curly",
+                  scale=0.66, head_scale=1.22),
+    "EXFRIEND_A": dict(label="Old friend", skin=(236, 194, 158), top=(160, 60, 70), top_kind="jacket",
+                       legs=(40, 46, 70), shoes=(30, 30, 30), hair=(180, 120, 60), hair_style="slick"),
+    "EXFRIEND_B": dict(label="Old friend", skin=(200, 150, 112), top=(220, 220, 214), top_kind="hoodie",
+                       legs=(46, 50, 46), shoes=(190, 60, 50), hair=(36, 28, 24), hair_style="curly"),
 }
 
 
@@ -89,6 +118,15 @@ def face_png(who, mouth="neutral", brows="neutral", eyes="open"):
         a = bl.getchannel("A").point(lambda v: int(v * 0.92))
         bl.putalpha(a)
         im.alpha_composite(bl)
+    if sp.get("mustache"):
+        ml = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        md = ImageDraw.Draw(ml)
+        mcol = sp["mustache"] + (255,)
+        md.rounded_rectangle([90 * k, 160 * k, 166 * k, 180 * k], int(10 * k), fill=mcol)
+        md.ellipse([82 * k, 166 * k, 104 * k, 186 * k], fill=mcol)
+        md.ellipse([152 * k, 166 * k, 174 * k, 186 * k], fill=mcol)
+        ml = ml.filter(ImageFilter.GaussianBlur(0.8 * k))
+        im.alpha_composite(ml)
     ey = 104
     for cx in (78, 178):
         if eyes in ("closed", "happy"):
@@ -106,7 +144,7 @@ def face_png(who, mouth="neutral", brows="neutral", eyes="open"):
                 d.line([(cx - 24) * k, (ey - 18) * k, (cx + 24) * k, (ey - 22) * k], fill=dark, width=int(5 * k))
     # brows: (outer dy, inner dy)
     br = {"neutral": (0, 0), "sad": (6, -10), "angry": (-8, 10), "raised": (-10, -10), "soft": (2, -4)}[brows]
-    bcol = (sp.get("beard") or sp["hair"]) + (255,)
+    bcol = (sp.get("brow_col") or sp.get("beard") or sp["hair"]) + (255,)
     for cx, sgn in ((78, 1), (178, -1)):
         d.line([((cx - 24 * sgn) * k, (62 + br[0]) * k), ((cx + 24 * sgn) * k, (62 + br[1]) * k)],
                fill=bcol, width=int(11 * k))
@@ -117,7 +155,7 @@ def face_png(who, mouth="neutral", brows="neutral", eyes="open"):
         d.line([(108 * k, ey * k), (148 * k, ey * k)], fill=(30, 30, 34, 255), width=int(6 * k))
     # small nose shadow
     d.rounded_rectangle([120 * k, 136 * k, 136 * k, 150 * k], int(6 * k), fill=(0, 0, 0, 34))
-    my = 196
+    my = 196 if not sp.get("mustache") else 204
     mc = (92, 36, 34, 255)
     if mouth == "smile":
         d.arc([96 * k, (my - 34) * k, 160 * k, (my + 10) * k], 20, 160, fill=mc, width=int(8 * k))
@@ -157,7 +195,7 @@ def top_png(who):
         d.polygon([(42 * k, 0), (86 * k, 0), (64 * k, 20 * k)], fill=dk)
     elif kind == "suit":
         d.polygon([(38 * k, 0), (90 * k, 0), (64 * k, 66 * k)], fill=(244, 244, 244, 255))
-        d.polygon([(58 * k, 4 * k), (70 * k, 4 * k), (68 * k, 60 * k), (64 * k, 72 * k), (60 * k, 60 * k)], fill=(190, 28, 34, 255))
+        d.polygon([(58 * k, 4 * k), (70 * k, 4 * k), (68 * k, 60 * k), (64 * k, 72 * k), (60 * k, 60 * k)], fill=sp.get("tie", (190, 28, 34)) + (255,))
         d.line([(38 * k, 0), (64 * k, 70 * k), (90 * k, 0)], fill=dk, width=int(3 * k))
         for y in (82, 100):
             d.ellipse([62 * k, y * k, 67 * k, (y + 5) * k], fill=(20, 20, 20, 255))
@@ -179,6 +217,44 @@ def top_png(who):
         d.line([(64 * k, 16 * k), (64 * k, S)], fill=dk, width=int(2 * k))
         for y in (40, 70, 100):
             d.ellipse([61 * k, y * k, 67 * k, (y + 6) * k], fill=(250, 250, 250, 255))
+    elif kind == "coat":
+        # long overcoat: lapels, a dark scarf line, two button rows and pockets
+        lap = tuple(int(c * 0.86) for c in base) + (255,)
+        d.polygon([(30 * k, 0), (64 * k, 58 * k), (52 * k, 0)], fill=lap)
+        d.polygon([(98 * k, 0), (64 * k, 58 * k), (76 * k, 0)], fill=lap)
+        d.polygon([(52 * k, 0), (76 * k, 0), (64 * k, 40 * k)], fill=(232, 226, 214, 255))
+        for y in (66, 86, 106):
+            for x in (54, 74):
+                d.ellipse([(x - 3) * k, y * k, (x + 3) * k, (y + 6) * k], fill=(70, 54, 40, 255))
+        for x in (14, 90):
+            d.line([(x * k, 92 * k), ((x + 24) * k, 92 * k)], fill=dk, width=int(3 * k))
+    elif kind == "raincoat":
+        d.line([(64 * k, 0), (64 * k, S)], fill=dk, width=int(3 * k))
+        for y in (30, 58, 86, 112):
+            d.ellipse([58 * k, y * k, 70 * k, (y + 10) * k], fill=(250, 250, 246, 255))
+        for x in (10, 86):
+            d.rectangle([x * k, 72 * k, (x + 30) * k, 80 * k], fill=dk)
+        d.polygon([(40 * k, 0), (64 * k, 18 * k), (88 * k, 0)], fill=dk)
+    elif kind == "leather":
+        hi = tuple(min(255, int(c * 1.9 + 20)) for c in base) + (255,)
+        d.line([(66 * k, 0), (60 * k, S)], fill=(150, 150, 154, 255), width=int(3 * k))
+        d.polygon([(30 * k, 0), (60 * k, 40 * k), (50 * k, 0)], fill=hi)
+        d.polygon([(98 * k, 0), (70 * k, 40 * k), (80 * k, 0)], fill=hi)
+        d.polygon([(50 * k, 0), (80 * k, 0), (66 * k, 22 * k)], fill=(120, 120, 124, 255))
+        d.line([(18 * k, 70 * k), (40 * k, 58 * k)], fill=(150, 150, 154, 255), width=int(2 * k))
+        d.line([(110 * k, 70 * k), (88 * k, 58 * k)], fill=(150, 150, 154, 255), width=int(2 * k))
+        d.rectangle([0, 118 * k, S, S], fill=hi)
+    elif kind == "vest":
+        # cream shirt with a brown knitted vest and a canvas apron
+        d.polygon([(30 * k, 0), (98 * k, 0), (64 * k, 40 * k)], fill=(232, 222, 200, 255))
+        d.rectangle([24 * k, 48 * k, 104 * k, S], fill=(206, 196, 170, 255))
+        d.line([(24 * k, 48 * k), (10 * k, 0)], fill=(180, 170, 146, 255), width=int(3 * k))
+        d.line([(104 * k, 48 * k), (118 * k, 0)], fill=(180, 170, 146, 255), width=int(3 * k))
+        d.rectangle([44 * k, 78 * k, 84 * k, 100 * k], outline=(170, 160, 136, 255), width=int(3 * k))
+    elif kind == "stripes":
+        for y in range(0, 128, 16):
+            d.rectangle([0, y * k, S, (y + 7) * k], fill=(236, 232, 214, 255))
+        d.ellipse([46 * k, -12 * k, 82 * k, 14 * k], fill=CAST[who]["skin"] + (255,))
     elif kind == "blouse":
         d.ellipse([44 * k, -16 * k, 84 * k, 18 * k], fill=CAST[who]["skin"] + (255,))
     return _save(im, name)
@@ -281,14 +357,15 @@ def build(who, loc=(0, 0, 0), yaw=0.0, expr=None):
     sp = CAST[who]
     sc = sp.get("scale", 1.0)
     hs = sp.get("head_scale", 1.0)
+    bw = sp.get("broad", 1.0)
     e = dict(mouth="neutral", brows="neutral", eyes="open")
     e.update(expr or {})
     root = empty(f"{who}_root", loc)
     root.rotation_euler = (0, 0, yaw)
     hip = empty(f"{who}_hip", (0, 0, 2.0 * sc), root)
     torso = empty(f"{who}_torso", (0, 0, 0), hip)
-    block(f"{who}_body", (2.0 * sc, 1.0 * sc, 2.0 * sc), (0, 0, 1.0 * sc), mat_fabric(sp["top"]), torso, 0.08 * sc)
-    decal(f"{who}_print", 1.92 * sc, 1.92 * sc, (0, -0.505 * sc, 1.0 * sc), top_png(who), torso)
+    block(f"{who}_body", (2.0 * sc * bw, 1.0 * sc * bw, 2.0 * sc), (0, 0, 1.0 * sc), mat_fabric(sp["top"]), torso, 0.08 * sc)
+    decal(f"{who}_print", 1.92 * sc * bw, 1.92 * sc, (0, -0.505 * sc * bw, 1.0 * sc), top_png(who), torso)
     # legs
     legs = {}
     for side, key in ((1, "leg_l"), (-1, "leg_r")):
@@ -302,7 +379,7 @@ def build(who, loc=(0, 0, 0), yaw=0.0, expr=None):
     # arms
     arms = {}
     for side, key in ((1, "arm_l"), (-1, "arm_r")):
-        piv = empty(f"{who}_{key}", (side * 1.5 * sc, 0, 2.0 * sc), torso)
+        piv = empty(f"{who}_{key}", (side * (1.0 * bw + 0.5) * sc, 0, 2.0 * sc), torso)
         block(f"{who}_{key}_a", (0.98 * sc, 0.98 * sc, 1.45 * sc), (0, 0, -0.72 * sc), mat_fabric(sp["top"]), piv, 0.06 * sc)
         block(f"{who}_{key}_b", (0.96 * sc, 0.96 * sc, 0.55 * sc), (0, 0, -1.72 * sc), mat_plastic(sp["skin"]), piv, 0.08 * sc)
         arms[key] = piv
@@ -333,6 +410,28 @@ def build(who, loc=(0, 0, 0), yaw=0.0, expr=None):
             hb(f"c{i}", (x, y, 0.6 + 0.05 * (i % 2)), (0.52, 0.52, 0.32))
         hb("back", (0, 0.54, 0.15), (1.12, 0.12, 0.9))
         hb("l", (0.54, 0, 0.3), (0.12, 0.9, 0.5)); hb("r", (-0.54, 0, 0.3), (0.12, 0.9, 0.5))
+    elif st == "receding":
+        # thinning on top: hair only at the back and sides, a thin patch toward the crown
+        hb("crown", (0, 0.26, 0.55), (1.06, 0.56, 0.1)); hb("back", (0, 0.53, 0.1), (1.08, 0.1, 0.86))
+        hb("l", (0.53, 0.16, 0.18), (0.08, 0.76, 0.56)); hb("r", (-0.53, 0.16, 0.18), (0.08, 0.76, 0.56))
+    elif st == "buzz":
+        hb("top", (0, 0.02, 0.535), (1.04, 1.06, 0.08)); hb("back", (0, 0.515, 0.18), (1.04, 0.05, 0.72))
+        hb("l", (0.515, 0.08, 0.3), (0.04, 0.86, 0.44)); hb("r", (-0.515, 0.08, 0.3), (0.04, 0.86, 0.44))
+    elif st == "braids":
+        hb("top", (0, 0.02, 0.56), (1.1, 1.12, 0.16)); hb("back", (0, 0.55, 0.12), (1.1, 0.12, 0.9))
+        hb("l", (0.55, 0.12, 0.25), (0.1, 0.86, 0.55)); hb("r", (-0.55, 0.12, 0.25), (0.1, 0.86, 0.55))
+        hb("fringe", (0, -0.53, 0.46), (1.08, 0.08, 0.12))
+        tm = mat_plastic(sp.get("ties", (200, 50, 60)), rough=0.5, coat=0.1)
+        for sx in (1, -1):
+            for j in range(4):
+                hb(f"braid{sx}_{j}", (sx * 0.64, 0.06, -0.1 - j * 0.22), (0.2, 0.22, 0.22))
+            hb(f"tie{sx}", (sx * 0.64, 0.06, -0.98), (0.17, 0.18, 0.08), tm)
+            hb(f"tip{sx}", (sx * 0.64, 0.06, -1.1), (0.18, 0.2, 0.14))
+    elif st == "flatcap":
+        cm = mat_plastic(sp["cap"], rough=0.8, coat=0.0)
+        hb("cap", (0, 0.06, 0.6), (1.12, 1.06, 0.2), cm); hb("brim", (0, -0.62, 0.55), (1.08, 0.36, 0.08), cm)
+        hb("back", (0, 0.54, 0.16), (1.08, 0.1, 0.56)); hb("l", (0.53, 0.18, 0.28), (0.08, 0.6, 0.4))
+        hb("r", (-0.53, 0.18, 0.28), (0.08, 0.6, 0.4))
     elif st == "cap":
         cm = mat_plastic(sp["cap"], rough=0.6, coat=0.0)
         hb("cap", (0, 0.02, 0.6), (1.1, 1.12, 0.26), cm); hb("brim", (0, -0.7, 0.5), (1.0, 0.44, 0.07), cm)

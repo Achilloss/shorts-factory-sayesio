@@ -38,6 +38,10 @@ VOICES = {
     "FRIEND": ({"am_echo": 0.6, "am_eric": 0.4}, 1.02, 1.02, "en-us"),
     # the boy: bright and quick, lifted in pitch
     "BOY": ({"af_nova": 0.55, "af_bella": 0.45}, 1.06, 1.17, "en-us"),
+    # episode 2 - the calm father: low, gentle, unhurried
+    "DAD": ({"am_michael": 0.5, "bm_george": 0.5}, 0.95, 0.97, "en-us"),
+    # his little daughter: clear, small, earnest
+    "GIRL": ({"af_sky": 0.6, "af_jessica": 0.4}, 1.03, 1.2, "en-us"),
 }
 
 # delivery tags written in the script, e.g. "[excited] Not one!" - not spoken, they change

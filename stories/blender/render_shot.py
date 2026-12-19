@@ -66,7 +66,8 @@ def main():
             el = time.time() - t0
             print(f"  {a.key} frame {i + 1}/{n}  {el / (i + 1):.1f}s/frame", flush=True)
     # upscale to 1080x1920, a touch of sharpening and fine film grain for a filmic finish
-    vf = ("scale=1080:1920:flags=lanczos,unsharp=5:5:0.6:5:5:0,"
+    grade = getattr(mod, "GRADE", {}).get(a.key)
+    vf = ("scale=1080:1920:flags=lanczos,unsharp=5:5:0.6:5:5:0," + (grade + "," if grade else "") +
           "noise=c0s=5:c0f=t,format=yuv420p")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(a.fps), "-i", os.path.join(fdir, "%05d.png"),
                     "-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-r", str(a.fps), a.out],
