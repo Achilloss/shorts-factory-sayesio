@@ -58,9 +58,20 @@ CHAINS = {
 
 def speak(who, text, ep, flags):
     """-> (mono float32 @48k, words[{text,start,end}])"""
-    voice, rate, pitch = voice_for(who, ep, flags)
-    key = hashlib.md5(f"{voice}|{rate}|{pitch}|{text}".encode()).hexdigest()
-    mp3, js = os.path.join(CACHE, key + ".mp3"), os.path.join(CACHE, key + ".json")
+    import kvoice
+    if kvoice.available(who, ep):                       # open-source Kokoro voice for this episode
+        cfg = kvoice.CAST[who]
+        key = hashlib.md5(f"kokoro4|{cfg}|{sorted(f for f in flags if f in ('vo', 'whisper'))}|{text}".encode()).hexdigest()
+        mp3, js = os.path.join(CACHE, key + ".wav"), os.path.join(CACHE, key + ".json")
+        if not (os.path.exists(mp3) and os.path.exists(js)):
+            import soundfile as sf
+            a_, words_ = kvoice.synth(who, text, flags)
+            sf.write(mp3, a_, kvoice.KSR)
+            json.dump(words_, open(js, "w"))
+    else:
+        voice, rate, pitch = voice_for(who, ep, flags)
+        key = hashlib.md5(f"{voice}|{rate}|{pitch}|{text}".encode()).hexdigest()
+        mp3, js = os.path.join(CACHE, key + ".mp3"), os.path.join(CACHE, key + ".json")
     if not (os.path.exists(mp3) and os.path.exists(js)):
         for attempt in range(5):
             try:
