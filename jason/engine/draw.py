@@ -734,7 +734,7 @@ def draw_character(ctx, cid, ep, x, y, s, st=None):
         for sg in (-1, 1):
             if not hi[sg]:
                 draw_arm(ctx, sg, sh, (sg * pose["hands"][sg][0], pose["hands"][sg][1]), dark(base, 0.12), skin, cuff,
-                         pose.get("shoulder_dy", 0.0), sg in pose.get("phone", ()), sg in pose.get("open", ()))
+                         pose.get("shoulder_dy", 0.0), "out" if sg in pose.get("phone_out", ()) else sg in pose.get("phone", ()), sg in pose.get("open", ()))
     elif full:
         arms(ctx, base, skin, sh, st.get("lie", 0.0))
     if lk.get("pearls"):
@@ -868,7 +868,7 @@ def draw_character(ctx, cid, ep, x, y, s, st=None):
         for sg in (-1, 1):
             if hi[sg]:
                 draw_arm(ctx, sg, sh, (sg * pose["hands"][sg][0], pose["hands"][sg][1]), dark(base, 0.12), skin, cuff,
-                         pose.get("shoulder_dy", 0.0), sg in pose.get("phone", ()), sg in pose.get("open", ()))
+                         pose.get("shoulder_dy", 0.0), "out" if sg in pose.get("phone_out", ()) else sg in pose.get("phone", ()), sg in pose.get("open", ()))
         ctx.restore()
         return
     # the tell: left hand up to left ear (character's left = viewer's right)
@@ -1130,6 +1130,34 @@ def draw_arm(ctx, side, sh, target, sleeve, skin, cuff, shoulder_dy=0.0, phone=F
     ctx.line_to(cx_ + math.cos(ang) * 6, cy_ + math.sin(ang) * 6)
     ctx.stroke()
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    if phone == "out":                               # phone held out, screen to camera: incoming call
+        ctx.save()
+        ctx.translate(hx, hy - 95)
+        ctx.rotate(-side * 0.06)
+        rr = 18
+        ctx.new_path()
+        ctx.arc(-62 + rr, -120 + rr, rr, math.pi, 1.5 * math.pi)
+        ctx.arc(62 - rr, -120 + rr, rr, 1.5 * math.pi, 2 * math.pi)
+        ctx.arc(62 - rr, 120 - rr, rr, 0, 0.5 * math.pi)
+        ctx.arc(-62 + rr, 120 - rr, rr, 0.5 * math.pi, math.pi)
+        ctx.close_path()
+        set_c(ctx, (0.05, 0.05, 0.06))
+        ctx.fill()
+        set_c(ctx, (0.1, 0.13, 0.2))
+        ctx.rectangle(-54, -110, 108, 220)
+        ctx.fill()
+        ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        ctx.set_font_size(30)
+        e = ctx.text_extents("MUM")
+        set_c(ctx, (1, 1, 1))
+        ctx.move_to(-e.x_advance / 2, -50)
+        ctx.show_text("MUM")
+        for bx, col in ((-28, (0.85, 0.2, 0.2)), (28, (0.2, 0.75, 0.35))):
+            set_c(ctx, col)
+            ctx.arc(bx, 72, 16, 0, 2 * math.pi)
+            ctx.fill()
+        ctx.restore()
+        phone = False
     # hand
     ctx.save()
     ctx.translate(hx, hy)

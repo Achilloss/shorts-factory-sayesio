@@ -475,7 +475,7 @@ jason (cry) [whisper]: Her last wish... was to hear my voice cleared. That's all
 VO: Leo opens the original file. Then my phone rings.
 ~ ring
 ! phone mode=call caller="MUM" sub="incoming call"
-@ edit | jason:C=cold | cu push
+@ edit | jason:C=cold+phoneout | cu push
 VO: I don't even flinch. I hold the phone out to him.
 jason (cold): Answer it. I'm curious who's calling now, too.
 == BLOW

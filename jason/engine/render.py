@@ -349,6 +349,15 @@ class Episode:
                     if not spk and not speaking:
                         look *= 0.7
             x, pose = act.pose(t, env, speaking, L, ph, look, ex.get(cid, m["expr"]))
+            if "phoneout" in m["flags"]:                  # holds the ringing phone out to the other person
+                k_ = max(0.0, min(1.0, (lt - 0.3) / 0.5))
+                k_ = k_ * k_ * (3 - 2 * k_)
+                hx_, hy_ = pose["hands"][-1]
+                tx_, ty_ = act.sh + 120, 640
+                pose["hands"][-1] = (hx_ + (tx_ - hx_) * k_, hy_ + (ty_ - hy_) * k_)
+                if k_ > 0.35:
+                    pose["phone_out"] = (-1,)
+                    pose["open"] = tuple(sg for sg in pose.get("open", ()) if sg != -1)
             look = pose.get("look", look)
             y = feet + m["dy"] - 1612 * sc
             st = dict(expr=ex.get(cid, m["expr"]), mouth=env * 0.55 if speaking else 0.0,
