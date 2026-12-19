@@ -18,7 +18,7 @@ os.makedirs(TEX_DIR, exist_ok=True)
 CAST = {
     "MAN": dict(label="The honest man", skin=(232, 186, 148), top=(112, 116, 124), top_kind="sweater",
                 legs=(38, 50, 92), shoes=(70, 48, 34), hair=(34, 27, 24), hair_style="short",
-                beard=(40, 30, 26)),
+                beard=(58, 42, 34)),
     "WIFE": dict(label="His wife", skin=(238, 198, 162), top=(120, 162, 124), top_kind="dress",
                  legs=(120, 162, 124), shoes=(150, 104, 74), hair=(118, 64, 38), hair_style="long",
                  lashes=True, skirt=True),
@@ -66,11 +66,23 @@ def face_png(who, mouth="neutral", brows="neutral", eyes="open"):
     k = S / 256
     dark = (38, 26, 22, 255)
     if sp.get("beard"):
+        # short, neatly trimmed beard: thin jawline + small chin + light moustache,
+        # drawn on its own layer, softened and semi-transparent (stubble look)
+        bl = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(bl)
         bc = sp["beard"] + (255,)
-        d.rounded_rectangle([18 * k, 168 * k, 238 * k, 256 * k], int(18 * k), fill=bc)
-        d.rectangle([0, 112 * k, 30 * k, 230 * k], fill=bc)
-        d.rectangle([226 * k, 112 * k, 256 * k, 230 * k], fill=bc)
-        d.rounded_rectangle([80 * k, 152 * k, 176 * k, 178 * k], int(10 * k), fill=bc)
+        # jawline band: thin sideburns widening gently into a short, rounded chin
+        bd.polygon([(4 * k, 150 * k), (16 * k, 150 * k), (24 * k, 204 * k), (62 * k, 236 * k),
+                    (194 * k, 236 * k), (232 * k, 204 * k), (240 * k, 150 * k), (252 * k, 150 * k),
+                    (252 * k, 220 * k), (210 * k, 256 * k), (46 * k, 256 * k), (4 * k, 220 * k)], fill=bc)
+        # small chin patch under the lower lip
+        bd.rounded_rectangle([112 * k, 226 * k, 144 * k, 246 * k], int(10 * k), fill=bc)
+        # thin moustache, slightly curved ends
+        bd.rounded_rectangle([102 * k, 166 * k, 154 * k, 175 * k], int(5 * k), fill=bc)
+        bl = bl.filter(ImageFilter.GaussianBlur(0.7 * k))
+        a = bl.getchannel("A").point(lambda v: int(v * 0.92))
+        bl.putalpha(a)
+        im.alpha_composite(bl)
     ey = 104
     for cx in (78, 178):
         if eyes in ("closed", "happy"):
