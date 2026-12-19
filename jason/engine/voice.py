@@ -17,8 +17,21 @@ def _hz(s):
     return int(s.replace("Hz", ""))
 
 
+# newer, more natural Edge voices (edge-tts 7.4), tried episode by episode: who -> (voice, rate, pitch)
+EDGE_V2_EPISODES = {1}
+EDGE_V2 = {
+    "jason":   ("en-GB-RyanNeural", "+2%", "+0Hz"),
+    "elena":   ("en-GB-SoniaNeural", "-2%", "+0Hz"),
+    "mark":    ("en-US-BrianMultilingualNeural", "+6%", "+0Hz"),
+    "victor":  ("en-US-AndrewMultilingualNeural", "-10%", "-6Hz"),
+    "planner": ("en-US-AvaMultilingualNeural", "+4%", "+0Hz"),
+}
+
+
 def voice_for(who, ep, flags):
     v = CHARS[who]["voice"]
+    if ep in EDGE_V2_EPISODES and who in EDGE_V2:
+        v = dict(id=EDGE_V2[who][0], rate=EDGE_V2[who][1], pitch=EDGE_V2[who][2])
     if "parts" in v:
         rate, pitch = v["parts"]["4" if ep >= 31 and "4" in v["parts"] else str(ep_part(ep))]
     else:

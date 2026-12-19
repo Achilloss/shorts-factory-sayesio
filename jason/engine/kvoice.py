@@ -8,7 +8,7 @@ import numpy as np
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "cache", "kokoro")
 KSR = 24000
-EPISODES = {1}                 # episodes voiced with Kokoro
+EPISODES = set()      # Kokoro test for ep01 done; ep01 now uses the newer Edge voices                 # episodes voiced with Kokoro
 
 # character -> (voice blend, speed, language). Blends give each character a timbre of their own.
 CAST = {
