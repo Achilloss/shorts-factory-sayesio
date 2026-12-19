@@ -171,6 +171,7 @@ class Actor:
                 if b - (a + abs(dist) / px_speed) > 1.2 and shot["end"] - b > 1.8:
                     self.walks.append((b, b + abs(dist) / px_speed, slot_x + dist, slot_x))
         self.lie = []
+        self.seated = False
 
     # -------------------------------------------------------------- evaluation
     def root(self, t):
@@ -287,4 +288,7 @@ class Actor:
             pose["lean"] = 0.006 * math.sin(t * 0.8 + seed)   # weight shift
             pose["feet"] = {-1: (-102 + 6 * math.sin(t * 0.8 + seed), 1588), 1: (102, 1588)} if not self.female else \
                 {-1: (-80, 1588), 1: (80, 1588)}
+        if self.seated:                              # wheelchair: no weight shift, no feet
+            pose.update(seated=True, lean=0.0, bob=0.0)
+            pose.pop("feet", None)
         return x, pose

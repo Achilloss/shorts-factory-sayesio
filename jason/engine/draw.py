@@ -637,6 +637,8 @@ def draw_character(ctx, cid, ep, x, y, s, st=None):
     face_w, jaw, chin = FACES[lk["face"]]
     skin = rgb(lk["skin"])
     hc = rgb(lk["hair"])
+    if ep >= 31 and cid != "cabbie":           # twenty years on: everyone greyer (the young cabbie aside)
+        hc = (0.93, 0.93, 0.92) if cid == "ruth" else mix(hc, (0.74, 0.74, 0.76), 0.45)
     iris = rgb(lk["eyes"])
     accent = rgb(st.get("tie_override") or c["accent"])
     g = goodness(cid, ep)
@@ -645,10 +647,12 @@ def draw_character(ctx, cid, ep, x, y, s, st=None):
     stubble = lk.get("stubble", False)
     if cid == "jason":
         part = ep_part(ep)
-        if part == 3:
+        if part == 3 and ep < 31:
             style, stubble = "slick_back", True
+        elif ep >= 31:
+            stubble = True
     shirt = light(base, 0.75) if g < 50 else (0.97, 0.97, 0.96)
-    if cid == "jason" and ep_part(ep) == 3:
+    if cid == "jason" and ep_part(ep) == 3 and ep < 31:
         shirt = (0.1, 0.11, 0.14)  # black shirt in the endgame
     if cid in ("victor", "mark", "nina"):
         shirt = (0.93, 0.93, 0.95)
@@ -687,6 +691,9 @@ def draw_character(ctx, cid, ep, x, y, s, st=None):
     sh = 250 if not female else 215
     if pose and gown:
         draw_gown(ctx, pose)
+    elif pose and pose.get("seated"):
+        draw_wheelchair(ctx, base, skin, kind)
+        ctx.translate(0, SEAT_DROP)
     elif pose:
         draw_legs(ctx, base, skin, kind, female, pose)
     elif full and gown:
@@ -1271,3 +1278,99 @@ def _head_xf(ctx, pose):
     ctx.translate(0, 150)
     ctx.rotate(pose.get("tilt", 0.0))
     ctx.translate(0, -150)
+
+
+SEAT_DROP = 250   # a seated figure's upper body sits this much lower
+
+
+def draw_wheelchair(ctx, base, skin, kind):
+    """Front view: wheels edge-on at the sides, tartan blanket over the lap, shins and shoes below."""
+    metal, tyre = (0.62, 0.64, 0.68), (0.08, 0.08, 0.09)
+    set_c(ctx, (0, 0, 0), 0.32)
+    ctx.save()
+    ctx.translate(0, 1612)
+    ctx.scale(1, 0.16)
+    ctx.arc(0, 0, 380, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.fill()
+    for sg in (-1, 1):
+        # push handle and back post, rising behind the shoulder
+        set_c(ctx, metal)
+        ctx.rectangle(sg * 205 - 9, 520, 18, 640)
+        ctx.fill()
+        set_c(ctx, tyre)
+        ctx.save()
+        ctx.translate(sg * 205, 520)
+        ctx.rotate(sg * 0.25)
+        ctx.rectangle(-14, -40, 28, 60)
+        ctx.restore()
+        ctx.fill()
+        # big wheel, seen edge-on
+        set_c(ctx, tyre)
+        ctx.save()
+        ctx.translate(sg * 300, 1260)
+        ctx.scale(0.16, 1)
+        ctx.arc(0, 0, 320, 0, 2 * math.pi)
+        ctx.restore()
+        ctx.fill()
+        set_c(ctx, metal)
+        ctx.save()
+        ctx.translate(sg * 288, 1260)
+        ctx.scale(0.1, 1)
+        ctx.arc(0, 0, 280, 0, 2 * math.pi)
+        ctx.restore()
+        ctx.set_line_width(6)
+        ctx.stroke()
+        # armrest and front frame down to the castor
+        set_c(ctx, (0.15, 0.15, 0.17))
+        ctx.rectangle(sg * 330 - (60 if sg > 0 else 0), 1080, 60, 26)
+        ctx.fill()
+        set_c(ctx, metal)
+        ctx.rectangle(sg * 240 - 7, 1100, 14, 470)
+        ctx.fill()
+        set_c(ctx, tyre)
+        ctx.arc(sg * 240, 1578, 26, 0, 2 * math.pi)
+        ctx.fill()
+    # seat
+    set_c(ctx, (0.12, 0.12, 0.14))
+    ctx.rectangle(-250, 1150, 500, 40)
+    ctx.fill()
+    # shins and shoes under the blanket
+    trous = dark(base, 0.18) if kind in ("suit", "suit_f") else (0.16, 0.18, 0.24)
+    for sg in (-1, 1):
+        set_c(ctx, trous)
+        ctx.rectangle(sg * 75 - 48, 1380, 96, 190)
+        ctx.fill()
+        set_c(ctx, (0.07, 0.07, 0.08))
+        ctx.save()
+        ctx.translate(sg * 78, 1590)
+        ctx.scale(1, 0.45)
+        ctx.arc(0, 0, 62, 0, 2 * math.pi)
+        ctx.restore()
+        ctx.fill()
+    set_c(ctx, metal)
+    ctx.rectangle(-180, 1608, 360, 12)
+    ctx.fill()
+    # tartan blanket over the knees
+    ctx.save()
+    ctx.move_to(-235, 1060)
+    ctx.line_to(235, 1060)
+    ctx.curve_to(250, 1200, 255, 1330, 240, 1420)
+    ctx.curve_to(80, 1445, -80, 1445, -240, 1420)
+    ctx.curve_to(-255, 1330, -250, 1200, -235, 1060)
+    ctx.close_path()
+    set_c(ctx, (0.36, 0.2, 0.2))
+    ctx.fill_preserve()
+    ctx.clip()
+    for i in range(-6, 7):
+        set_c(ctx, (0.18, 0.24, 0.2), 0.55)
+        ctx.rectangle(i * 70 - 14, 1040, 28, 420)
+        ctx.fill()
+    for j in range(7):
+        set_c(ctx, (0.18, 0.24, 0.2), 0.45)
+        ctx.rectangle(-260, 1070 + j * 60, 520, 22)
+        ctx.fill()
+        set_c(ctx, (0.85, 0.75, 0.45), 0.35)
+        ctx.rectangle(-260, 1098 + j * 60, 520, 4)
+        ctx.fill()
+    ctx.restore()

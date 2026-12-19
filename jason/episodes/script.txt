@@ -781,3 +781,41 @@ celeste (tender): When I bought the shipyard, I gave my partner one guarantee. T
 ~ green
 celeste (smile) [off]: Relax. I lied to my partner too.
 ~ end
+
+# 31 | Twenty Years Later | 86
+== HOOK
+! grave caption="20 YEARS LATER"
+VO: Twenty years on. Same London rain. Elena Ward. Forty-eight.
+== RISE
+@ cemetery | jason:L=sad, mark:R=sad | two
+mark (sad): You came, Jase.
+VO: Mark. Victor's lads found him first. A lorry, no brakes. Never walked again.
+mark (sad): She asked for you at the end. Said you never lied to her.
+@ cemetery | jason:C=cold | cu
+jason (cold): Every day for six months, Mark. So did you.
+@ cemetery | mark:C=smirk | cu
+mark (smirk): Lovely couple, the three of us.
+! grave tie=1
+VO: My wedding tie stays with her. Twenty years is long enough.
+== DANGER
+! fates title="WHERE THEY ARE NOW" rows="victor|VICTOR VALE|Died in Belmarsh, 2038|1;nina|NINA SHAH|Struck off. Sells villas in Marbella|0;arthur|ARTHUR WARD|Died again. For real this time|1;leo|LEO BRANDT|Still films weddings. Never the bride's room|0;ellis|D.I. ELLIS|Retired. Seven crime novels|0"
+VO: Victor died inside. Nina sells villas. Arthur died again, properly. Ellis wrote seven novels, all about me.
+! fates rows="frank|FRANK OSEI|Eastgate's new dock carries his name|0;celeste|CELESTE MARLOW|Died 2044. Left me one thing|1"
+VO: Frank got a dock with his name on it. Celeste left me one thing.
+@ garden | ruth:L=smile, ben:R=smile | two
+ruth (smile): Ben, your brother's home. Kettle on.
+ben (smile): Twenty years late, Jase. With interest.
+@ garden | jason:C=smile | cu
+jason (smile): Mum stitched me a new tie. Same colour. No wedding.
+VO: Cork. Grey again. Never white, never black.
+== BLOW
+! ring envelope=1 hand=jason
+~ green
+VO: Last night in London. Five grand, back seat of a cab.
+@ street | jason:L=neutral, cabbie:R=worry | two
+cabbie (worry) [lie]: Sir! Your envelope! It's all there, I counted it twice!
+@ street | jason:C=smirk | cu push
+VO: Left ear. I put in six.
+jason (smirk): Keep it, son. You'll go far.
+~ sting
+~ end

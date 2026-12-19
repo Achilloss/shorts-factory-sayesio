@@ -61,7 +61,12 @@ def I_ring(c, a, t, d, ep, st):
         for k in range(6):
             rect(c, -200 + k * 14, -130 - k * 4, 300, 20, (0.55, 0.65, 0.5))
         c.restore()
-    draw.draw_hand_ring(c, 420 + 20 * ease(t / 1.2), 1000, 1.6, ring=True, skin="#EFCDB4", sleeve="#4C6789", angle=0.1)
+    if a.get("hand") == "jason":     # twenty years on, the ring is on Jason's hand
+        sk = draw.CHARS["jason"]["look"]["skin"]
+        sl = draw.catalog(draw.goodness("jason", ep))["hex"]
+    else:
+        sk, sl = "#EFCDB4", "#4C6789"
+    draw.draw_hand_ring(c, 420 + 20 * ease(t / 1.2), 1000, 1.6, ring=True, skin=sk, sleeve=sl, angle=0.1)
     glow(c, 590, 900, 160, EMERALD, 0.35 + 0.15 * math.sin(t * 3))
     if a.get("caption"):
         rrect(c, 290, 260, 500, 80, 10, (0, 0, 0), 0.6)
@@ -794,6 +799,129 @@ def I_offer(c, a, t, d, ep, st):
     c.restore()
     draw.draw_hand_ring(c, 180, 1450, 1.4, ring=True, skin="#EFCDB4", sleeve="#4C6789", angle=-0.25)
     glow(c, 340, 1330, 140, EMERALD, 0.4)
+
+
+def I_grave(c, a, t, d, ep, st):
+    """Elena's headstone, close, in the rain. tie=1: Jason lays the wedding tie on it."""
+    vgrad(c, (0.4, 0.43, 0.48), (0.25, 0.3, 0.26))
+    rect(c, 0, 1350, W, 570, (0.24, 0.3, 0.24))
+    set_c(c, (0.74, 0.74, 0.73))
+    c.move_to(200, 1420)
+    c.line_to(200, 700)
+    c.arc(540, 700, 340, math.pi, 2 * math.pi)
+    c.line_to(880, 1420)
+    c.close_path()
+    c.fill()
+    set_c(c, (0, 0, 0), 0.12)
+    c.rectangle(820, 600, 60, 820)
+    c.fill()
+    text(c, "IN MEMORY OF", 540, 640, 40, (0.32, 0.32, 0.34), bold=False, align="c")
+    text(c, "ELENA WARD", 540, 790, 96, (0.22, 0.22, 0.24), font="Oswald", bold=False, align="c")
+    text(c, "1997  -  2045", 540, 890, 48, (0.3, 0.3, 0.32), bold=False, align="c")
+    rect(c, 140, 1400, 800, 70, (0.62, 0.62, 0.61))
+    for i in range(7):                                   # white lilies at the foot
+        glow(c, 300 + i * 80, 1380 - (i % 2) * 30, 34, (0.97, 0.97, 0.94), 0.9)
+    if a.get("tie") == "1":
+        # the champagne wedding tie, laid across the foot of the stone
+        k = ease((t - 0.3) / 1.4)
+        tie = rgb(draw.CHARS["jason"]["accent"])
+        cx, cy = 600 - 60 * k, 1060 + 320 * k
+        c.save()
+        c.translate(cx, cy)
+        c.rotate(-0.5 - 1.0 * k)
+        set_c(c, (0, 0, 0), 0.25 * k)                    # its shadow on the plinth
+        c.move_to(-26 + 10, -200 + 14)
+        c.line_to(26 + 10, -200 + 14)
+        c.line_to(50 + 10, 170 + 14)
+        c.line_to(10, 220 + 14)
+        c.line_to(-50 + 10, 170 + 14)
+        c.close_path()
+        c.fill()
+        c.move_to(-26, -200)                             # blade
+        c.line_to(26, -200)
+        c.line_to(50, 170)
+        c.line_to(0, 220)
+        c.line_to(-50, 170)
+        c.close_path()
+        set_c(c, tie)
+        c.fill_preserve()
+        c.save()
+        c.clip()
+        for kk in range(-8, 9):                          # woven diagonal stripes
+            set_c(c, dark(tie, 0.2), 0.6)
+            c.move_to(-80, kk * 44)
+            c.line_to(80, kk * 44 - 60)
+            c.line_to(80, kk * 44 - 46)
+            c.line_to(-80, kk * 44 + 14)
+            c.close_path()
+            c.fill()
+        c.restore()
+        set_c(c, dark(tie, 0.3))                         # knot
+        c.move_to(-34, -260)
+        c.line_to(34, -260)
+        c.line_to(24, -200)
+        c.line_to(-24, -200)
+        c.close_path()
+        c.fill()
+        set_c(c, dark(tie, 0.12))                        # loose neck loop
+        c.set_line_width(14)
+        c.move_to(-30, -258)
+        c.curve_to(-120, -330, -90, -420, 0, -430)
+        c.curve_to(90, -420, 120, -330, 30, -258)
+        c.stroke()
+        c.restore()
+        if k < 0.97:
+            sk = draw.CHARS["jason"]["look"]["skin"]
+            sl = draw.catalog(draw.goodness("jason", ep))["hex"]
+            draw.draw_hand_ring(c, cx + 80, cy - 150, 1.2, ring=True, skin=sk, sleeve=sl, angle=1.4)
+    if a.get("caption"):                                 # below the series title box
+        rrect(c, 290, 330, 500, 80, 10, (0, 0, 0), 0.6)
+        text(c, a["caption"], 540, 385, 40, (1, 1, 1), font="Oswald", bold=False, align="c")
+    rain(c, t)
+
+
+def I_fates(c, a, t, d, ep, st):
+    """Where they are now: one row per character, revealed in turn. rows=cid|NAME|line|dead"""
+    vgrad(c, (0.1, 0.11, 0.14), (0.04, 0.04, 0.06))
+    if a.get("title"):
+        text(c, a["title"], 540, 300, 54, (0.85, 0.85, 0.9), font="Oswald", bold=False, align="c")
+    rows = [r.split("|") for r in a.get("rows", "").split(";") if r]
+    n = len(rows)
+    step = max(0.6, (d - 1.0) / max(n, 1))
+    y0 = 380
+    rh = min(230, (1560 - y0) / max(n, 1))
+    for i, r in enumerate(rows):
+        cid, name, line, dead = (r + ["0"])[:4]
+        k = ease((t - 0.2 - i * step) / 0.4)
+        if k <= 0:
+            continue
+        y = y0 + i * rh
+        c.save()
+        c.translate(60 * (1 - k), 0)
+        c.push_group()
+        rrect(c, 70, y, 940, rh - 20, 18, (1, 1, 1), 0.06)
+        c.save()
+        rrect(c, 90, y + 14, rh - 48, rh - 48, 14, (0.2, 0.21, 0.24))
+        c.new_path()
+        c.rectangle(90, y + 14, rh - 48, rh - 48)
+        c.clip()
+        draw.draw_character(c, cid, ep, 90 + (rh - 48) / 2, y + 14 + (rh - 48) * 0.42, (rh - 48) / 420,
+                            dict(expr="neutral", blink=0, look=0.0))
+        if dead == "1":                                   # the dead are shown in black and white
+            c.set_operator(cairo.OPERATOR_HSL_SATURATION)
+            set_c(c, (0.5, 0.5, 0.5))
+            c.paint()
+            c.set_operator(cairo.OPERATOR_OVER)
+        c.restore()
+        tx = 90 + rh - 20
+        text(c, name + ("   †" if dead == "1" else ""), tx, y + 70, 44, (1, 1, 1), font="Oswald", bold=False)
+        yy = y + 120
+        for ln in wrap(c, line, 32, 1000 - tx - 10):
+            text(c, ln, tx, yy, 32, (0.78, 0.8, 0.85), bold=False)
+            yy += 40
+        c.pop_group_to_source()
+        c.paint_with_alpha(k)
+        c.restore()
 
 
 def rain(c, t):

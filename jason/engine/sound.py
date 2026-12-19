@@ -371,13 +371,13 @@ def amb(loc, d):
     n = int(d * SR)
     t = np.arange(n) / SR
     w = noise(d)
-    if loc in ("street", "shop"):  # rain
+    if loc in ("street", "shop", "cemetery"):  # rain
         x = hp(w, 1800) * 0.25 + lp(w, 500) * 0.25
         drops = np.zeros(n)
         idx = rng.integers(0, n, int(d * 40))
         drops[idx] = rng.uniform(0.3, 1, len(idx))
         x += bp(drops, 2000, 6000) * 0.5
-    elif loc in ("pier",):
+    elif loc in ("pier", "garden"):
         x = lp(w, 700) * (0.4 + 0.6 * np.sin(np.pi * t / 4) ** 2) + hp(lp(w, 3000), 800) * 0.15
     elif loc in ("yacht", "terrace"):
         x = lp(w, 900) * (0.3 + 0.7 * np.sin(np.pi * t / 3.5) ** 2) * 0.8

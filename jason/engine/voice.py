@@ -20,7 +20,7 @@ def _hz(s):
 def voice_for(who, ep, flags):
     v = CHARS[who]["voice"]
     if "parts" in v:
-        rate, pitch = v["parts"][str(ep_part(ep))]
+        rate, pitch = v["parts"]["4" if ep >= 31 and "4" in v["parts"] else str(ep_part(ep))]
     else:
         rate, pitch = v["rate"], v["pitch"]
     r, p = _pct(rate), _hz(pitch)

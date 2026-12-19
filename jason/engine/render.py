@@ -232,9 +232,14 @@ class Episode:
                         enter = st_["x"] + side * 230 * st_["sc"] / 0.5
                     elif cid not in prev_ids:
                         enter = -160 if st_["x"] <= 540 else W + 160
+                seated = cid == "mark" and self.num >= 31        # twenty years on: Mark in a wheelchair
+                if seated:
+                    enter = None
                 lk = draw.CHARS[cid]["look"]
                 s["actors"][cid] = motion.Actor(cid, st_["x"], st_["sc"], s, self.lines, st_["expr"], enter,
                                                 bool(lk.get("female")), cid == "elena" and s["loc"] == "bridal")
+                if seated:
+                    s["actors"][cid].walks, s["actors"][cid].seated = [], True
             for m in cast:
                 last_expr[m["id"]] = m["expr"]
             seen |= {m["id"] for m in cast}
@@ -474,7 +479,7 @@ class Episode:
         if lt > 0.25:
             k2 = min(1, (lt - 0.25) / 0.3)
             text(c, "J A S O N", W / 2, 900, 120, (1, 1, 1), font="Anton", bold=False, align="c", alpha=k2)
-            msg = "THE END" if self.num == 30 else "TO BE CONTINUED"
+            msg = "THE END" if self.num >= 30 else "TO BE CONTINUED"
             text(c, msg, W / 2, 990, 44, (0.8, 0.8, 0.85), font="Oswald", bold=False, align="c", alpha=k2)
             if self.num < 30:
                 text(c, f"NEXT  ·  EPISODE {self.num + 1:02d}", W / 2, 1060, 36, rgb("#0F8A5F") if self.num == 29 else (0.6, 0.65, 0.75),

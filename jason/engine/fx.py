@@ -19,7 +19,7 @@ KIND = {
     "boardroom": ["clouds", "dust"], "lobby": ["sweep_soft", "dust"], "balcony": ["windows", "sweep_soft"],
     # water
     "pier": ["shimmer"], "yacht": ["shimmer", "clouds"], "shipyard": ["shimmer", "sparks"],
-    "terrace": ["shimmer", "clouds"],
+    "terrace": ["shimmer", "clouds"], "cemetery": ["clouds"], "garden": ["clouds"],
 }
 
 

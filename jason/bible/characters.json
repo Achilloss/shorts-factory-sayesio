@@ -82,6 +82,10 @@
           "3": [
             "-6%",
             "-5Hz"
+          ],
+          "4": [
+            "-1%",
+            "-4Hz"
           ]
         }
       },
@@ -122,7 +126,8 @@
         8,
         7,
         5,
-        3
+        3,
+        62
       ],
       "tell": "Touches his LEFT ear when he lies (like his late father)."
     },
@@ -574,6 +579,26 @@
         "eyes": "#2A1A12",
         "face": "broad",
         "beard": true
+      }
+    },
+    "cabbie": {
+      "name": "Cab driver",
+      "age": 24,
+      "role": "extra",
+      "accent": "#E8B33A",
+      "accent_name": "cab amber",
+      "goodness": 84,
+      "voice": {
+        "id": "en-GB-RyanNeural",
+        "rate": "+6%",
+        "pitch": "+2Hz"
+      },
+      "look": {
+        "skin": "#E8C1A2",
+        "hair": "#7A5232",
+        "hair_style": "swept",
+        "eyes": "#3E6A5A",
+        "face": "square"
       }
     }
   }

@@ -610,6 +610,84 @@ def L_terrace(c, v):
     c.fill()
 
 
+def L_cemetery(c, v):
+    """North London cemetery, overcast and raining."""
+    vgrad(c, (0.42, 0.45, 0.5), (0.62, 0.64, 0.66), 0, 1250)
+    rnd = random.Random(31)
+    for i in range(9):                                   # distant tree line
+        x = i * 135 + rnd.uniform(-30, 30)
+        set_c(c, (0.27, 0.31, 0.3), 0.9)
+        c.arc(x, 1080 + rnd.uniform(-30, 30), rnd.uniform(110, 170), 0, 2 * math.pi)
+        c.fill()
+    rect(c, 0, 1080, W, 220, (0.27, 0.31, 0.3))
+    for x in range(0, W, 28):                            # iron railing
+        rect(c, x, 1020, 6, 260, (0.12, 0.13, 0.14))
+    rect(c, 0, 1040, W, 8, (0.12, 0.13, 0.14))
+    rect(c, 0, 1200, W, 8, (0.12, 0.13, 0.14))
+    floor(c, 1280, (0.3, 0.37, 0.3))
+    for row, (y, sc_) in enumerate(((1270, 0.45), (1330, 0.7))):
+        for k in range(8 if row == 0 else 5):
+            x = (60 + k * 140 if row == 0 else 30 + k * 250) + rnd.uniform(-20, 20)
+            if row == 1 and 330 < x < 750:
+                continue
+            w, h = 120 * sc_, 170 * sc_
+            set_c(c, (0.55, 0.56, 0.58))
+            c.move_to(x - w / 2, y)
+            c.line_to(x - w / 2, y - h + w / 2)
+            c.arc(x, y - h + w / 2, w / 2, math.pi, 2 * math.pi)
+            c.line_to(x + w / 2, y)
+            c.close_path()
+            c.fill()
+            rect(c, x - w / 2, y - 4, w, 8, (0.2, 0.22, 0.2), 0.5)
+    # her stone, centre, behind the mourners
+    set_c(c, (0.78, 0.78, 0.77))
+    c.move_to(450, 1330)
+    c.line_to(450, 1110)
+    c.arc(540, 1110, 90, math.pi, 2 * math.pi)
+    c.line_to(630, 1330)
+    c.close_path()
+    c.fill()
+    text(c, "ELENA WARD", 540, 1150, 24, (0.3, 0.3, 0.32), font="Oswald", bold=False, align="c")
+    text(c, "1997 - 2045", 540, 1185, 18, (0.35, 0.35, 0.37), bold=False, align="c")
+    for i in range(5):
+        glow(c, 470 + i * 35, 1325, 22, (0.95, 0.95, 0.9), 0.5)
+
+
+def L_garden(c, v):
+    """Cork coast: Jason's house by the sea, a bright afternoon."""
+    vgrad(c, (0.45, 0.66, 0.9), (0.85, 0.9, 0.95), 0, 1000)
+    glow(c, 820, 330, 300, (1, 0.95, 0.75), 0.5)
+    rect(c, 0, 900, W, 140, (0.25, 0.48, 0.66))         # sea
+    for i in range(12):
+        rect(c, 60 + i * 85, 930 + (i * 37 % 80), 50, 4, (0.9, 0.95, 1), 0.5)
+    set_c(c, (0.36, 0.55, 0.34))                         # far headland
+    c.move_to(600, 920)
+    c.curve_to(760, 840, 950, 830, W, 860)
+    c.line_to(W, 930)
+    c.line_to(600, 930)
+    c.close_path()
+    c.fill()
+    rect(c, 0, 1010, W, 300, (0.42, 0.62, 0.34))         # lawn rising to the cliff
+    rect(c, 40, 640, 380, 400, (0.96, 0.95, 0.91))       # white cottage
+    set_c(c, (0.32, 0.3, 0.33))
+    c.move_to(20, 650)
+    c.line_to(230, 500)
+    c.line_to(440, 650)
+    c.close_path()
+    c.fill()
+    for wx in (90, 300):
+        rect(c, wx, 720, 80, 100, (0.35, 0.5, 0.65))
+        rect(c, wx + 37, 720, 6, 100, (0.96, 0.95, 0.91))
+    rect(c, 195, 880, 70, 160, (0.55, 0.22, 0.2))         # red door
+    for x in range(0, W, 46):                            # low garden wall
+        rect(c, x, 1150, 42, 60, (0.7, 0.68, 0.62))
+    rnd = random.Random(7)
+    for i in range(40):                                  # flowers
+        glow(c, rnd.uniform(0, W), rnd.uniform(1215, 1290), 10,
+             rnd.choice([(0.95, 0.4, 0.5), (1, 0.85, 0.3), (0.9, 0.9, 1)]), 0.9)
+    floor(c, 1300, (0.38, 0.58, 0.32))
+
+
 LOCS = {
     "hall": (L_hall, (1, 0.85, 0.6), {}), "bridal": (L_bridal, (1, 0.9, 0.8), {}),
     "street": (L_street, (0.7, 0.8, 1), {"rain": True}), "office": (L_office, (0.85, 0.92, 1), {}),
@@ -626,6 +704,7 @@ LOCS = {
     "shipyard": (L_shipyard, (1, 0.6, 0.25), {}), "yardoffice": (L_yardoffice, (1, 0.7, 0.35), {}),
     "court": (L_court, (1, 0.8, 0.5), {}), "yacht": (L_yacht, (1, 0.97, 0.9), {}),
     "terrace": (L_terrace, (1, 0.97, 0.9), {}),
+    "cemetery": (L_cemetery, (0.8, 0.85, 0.95), {"rain": True}), "garden": (L_garden, (1, 0.95, 0.82), {}),
 }
 
 _cache = {}

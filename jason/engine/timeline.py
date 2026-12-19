@@ -56,11 +56,12 @@ def build(ep):
         timed.append(dict(sh, start=st, end=t, events=events, index=si))
     natural = t + TAIL_HOLD + END_CARD
     wish = ep["target"]
-    target = min(MAX_T, max(MIN_T, wish, natural))
-    if natural > MAX_T:
-        raise ValueError(f"ep {num}: natural length {natural:.1f}s is over {MAX_T}s - trim the script")
+    lo, hi = (MIN_T, MAX_T) if num <= 30 else (70.0, 90.0)     # the finale may run 70-90 s
+    target = min(hi, max(lo, wish, natural))
+    if natural > hi:
+        raise ValueError(f"ep {num}: natural length {natural:.1f}s is over {hi}s - trim the script")
     # do not pad more than ~9 s of holds: keep it tight, let the wish move down if needed
-    target = min(target, max(MIN_T, natural + 9.0))
+    target = min(target, max(lo, natural + 9.0))
     extra = target - natural
     # weights for holds
     wts = []
