@@ -484,7 +484,10 @@ def mix(tl, ep_num, part):
     mus = np.concatenate([mus, np.zeros(n - len(mus))])[:n]
     # ducking envelope from speech
     k = int(0.25 * SR)
-    sm = np.convolve(speech_mask, np.ones(k) / k, mode="same")
+    cs = np.concatenate([[0.0], np.cumsum(speech_mask, dtype=np.float64)])
+    lo = np.clip(np.arange(n) - k // 2, 0, n)
+    hi = np.clip(np.arange(n) - k // 2 + k, 0, n)
+    sm = (cs[hi] - cs[lo]) / k                      # same as np.convolve(mask, ones(k)/k, "same"), O(n)
     duck = 1 - 0.55 * np.clip(sm * 1.5, 0, 1)
     music = np.stack([mus * duck] * 2, 1) * 0.9
     ambs = np.stack([amb_bus * (1 - 0.35 * np.clip(sm, 0, 1))] * 2, 1)
