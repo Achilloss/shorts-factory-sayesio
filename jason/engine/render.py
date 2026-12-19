@@ -209,6 +209,18 @@ class Episode:
                                       pos=m["pos"], depth="mid"))
                     last_side[m["id"]] = -1 if px[m["pos"]] < 540 else 1 if px[m["pos"]] > 540 else last_side.get(m["id"], -1)
             s["stage"] = stage
+            # a visible character on a call holds the phone for the whole call in this shot
+            inshot = [e for e in self.lines if s["start"] - 0.2 <= e["start"] < s["end"]]
+            ids = {st_["id"] for st_ in stage}
+            pl = [e for e in inshot if "phone" in e["flags"]]
+            callers = [e for e in pl if e["who"] not in ids]
+            s["phone_win"] = {}
+            for st_ in stage:
+                own_call = [e for e in pl if e["who"] == st_["id"]]
+                talks = [e for e in inshot if e["who"] == st_["id"] and "vo" not in e["flags"]]
+                if own_call or (callers and (talks or len(stage) == 1)):
+                    span = pl + talks
+                    s["phone_win"][st_["id"]] = (min(e["start"] for e in span), max(e["end"] for e in span))
             s["solo"] = len(stage) == 1
             s["actors"] = {}
             for st_ in stage:
@@ -316,9 +328,9 @@ class Episode:
                     down = min(1, max(0, (e["end"] + 1.0 - t) / 0.45))
                     L = max(L, min(up, down))
             ph = 0.0
-            for e in act.lines:
-                if "phone" in e["flags"] and e["start"] - 0.5 <= t <= e["end"] + 0.6:
-                    ph = max(ph, min(1, (t - e["start"] + 0.5) / 0.4, (e["end"] + 0.6 - t) / 0.4))
+            win = s.get("phone_win", {}).get(cid)
+            if win and win[0] - 0.5 <= t <= win[1] + 0.6:     # whole call: phone stays at the ear
+                ph = max(0.0, min(1, (t - win[0] + 0.5) / 0.4, (win[1] + 0.6 - t) / 0.4))
             x0, wd0, _ = act.root(t)
             look = 0.0
             others = [o for o in xs if o != cid]
