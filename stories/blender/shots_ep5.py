@@ -232,8 +232,8 @@ def boardroom():
     desk = W.mat_wood((70, 44, 30), planks=False)
     W.box("table", (28, 7, 0.45), (0, 8, 3.6), desk, 0.06)
     W.box("table_base", (22, 3, 3.3), (0, 8, 1.7), desk, 0.04)
-    chair(-5.0, 12.6, math.pi, "ch_a")
-    chair(5.0, 12.6, math.pi, "ch_b")
+    chair(-5.0, 13.0, 0.0, "ch_a")
+    chair(5.0, 13.0, 0.0, "ch_b")
     for i, x in enumerate((-10, 10)):
         chair(x, 3.4, 0.0, f"ch_e{i}")
     W.box("papers", (2.2, 3.0, 0.06), (-5, 9.2, 3.86), cast.mat_plastic((240, 238, 230), rough=0.8, coat=0))
@@ -279,7 +279,7 @@ def flat(night=False, morning=False):
     for lx in (-10.5, 0.5):
         for ly in (-0.5, 4.5):
             W.box(f"tleg{lx}{ly}", (0.4, 0.4, 3.3), (lx, ly, 1.65), desk, 0.03)
-    chair(-5, 4.5, math.pi, "ch_elder")
+    chair(-5, 4.9, 0.0, "ch_elder")
     W.box("shelf", (8, 2, 10), (-18, 14, 5), W.mat_wood((96, 66, 44), planks=False), 0.03)
     journals(-18, 13.8, 10.0, 4, 7)
     if night:
@@ -321,23 +321,23 @@ def shot_lab(total):
 
     def update(t):
         u = t / max(total, 0.1)
-        anim.place(sci, -3.2, 6.0, yaw_to(0.1, 1))
         anim.stand_pose(sci, t)
         cheer = smooth((u - 0.32) / 0.08)
         bounce = 0.12 * abs(math.sin(t * 6.0)) * cheer * (1 - smooth((u - 0.7) / 0.1))
         sci["hip"].location.z += bounce
         sci["arm_l"].rotation_euler = (lerp(0, -2.9, cheer), lerp(0, -0.25, cheer), 0)
         sci["arm_r"].rotation_euler = (lerp(0, -2.9, cheer), lerp(0, 0.25, cheer), 0)
-        sci["head"].rotation_euler = (lerp(-0.2, 0.1, smooth((u - 0.55) / 0.1)), 0,
-                                      lerp(0.0, -0.9, smooth((u - 0.55) / 0.1)))
-        anim.place(eld, 3.0, 5.2, yaw_to(-0.15, 1) if u < 0.55 else yaw_to(lerp(-0.15, -1, smooth((u - 0.55) / 0.1)), lerp(1, -0.3, smooth((u - 0.55) / 0.1))))
+        turn = smooth((u - 0.5) / 0.14)
+        sci["head"].rotation_euler = (lerp(-0.2, 0.05, turn), 0, lerp(0.0, -0.3, turn))
+        anim.place(sci, -3.2, 6.0, yaw_to(lerp(0.1, 0.75, turn), lerp(1, -1, turn)))
+        anim.place(eld, 3.0, 5.2, yaw_to(lerp(-0.15, -0.75, turn), lerp(1, -1, turn)))
         anim.stand_pose(eld, t)
-        eld["head"].rotation_euler = (-0.15, 0, 0)
+        eld["head"].rotation_euler = (lerp(-0.15, 0.0, turn), 0, lerp(0.0, 0.3, turn))
         expr_at(sci, "SCIENTIST", t, [(0, dict(mouth="open", brows="raised")),
                                       (0.32 * total, dict(mouth="big_smile", brows="raised"))], st)
         expr_at(eld, "ELDER", t, [(0, dict(mouth="neutral", brows="raised")),
                                   (0.4 * total, dict(mouth="big_smile", brows="raised"))], st)
-        W.aim(cam, (lerp(-6, 4, smooth(u)), lerp(-22, -16, smooth(u)), lerp(7.0, 6.4, u)), (lerp(-1, 0, u), 10, lerp(8.0, 6.2, smooth(u))))
+        W.aim(cam, (lerp(-6, 2, smooth(u)), lerp(-22, -15, smooth(u)), lerp(7.0, 6.4, u)), (lerp(-1, 0, u), lerp(10, 5.6, smooth(u)), lerp(8.0, 5.6, smooth(u))))
     return update
 
 
@@ -401,9 +401,14 @@ def shot_party(total):
             if 0 <= k <= 1:
                 glow += (1 - k) ** 2
         flash.data.energy = 4.0e6 * glow
-        k = smooth(u)
-        W.aim(cam, (lerp(-10, 14, k), lerp(-12, 8.4, k), lerp(4.4, 4.8, k)),
-              (lerp(0, -4, k), lerp(300, 40, k), lerp(120, 16, k)))
+        # behind them at the sky first, then round in front so the bursts light their faces
+        k = smooth((u - 0.3) / 0.6)
+        cp = (lerp(-10, 13, k), lerp(-12, 11, k), lerp(4.4, 5.2, k))
+        d0 = (10.0, 312.0, 115.6)
+        d1 = (0.0 - cp[0], 4.0 - cp[1], 5.6 - cp[2])
+        n0 = math.sqrt(sum(c * c for c in d0)); n1 = math.sqrt(sum(c * c for c in d1))
+        d = tuple(lerp(a / n0, b / n1, k) for a, b in zip(d0, d1))
+        W.aim(cam, cp, tuple(c + 5.0 * e for c, e in zip(cp, d)))
     return update
 
 
@@ -429,8 +434,8 @@ def shot_board(total):
         k = smooth(u / 0.6)
         m = smooth((u - 0.55) / 0.45)
         px = lerp(-20, 18, k)
-        cam_loc = (lerp(px, 0.0, m), lerp(6, -16, m), lerp(10, 8.6, m))
-        look = (lerp(px + 1.5, 0.0, m), lerp(24, 12, m), lerp(11, 6.0, m))
+        cam_loc = (lerp(px, 0.0, m), lerp(6, -9, m), lerp(10, 10.0, m))
+        look = (lerp(px + 1.5, 0.0, m), lerp(24, 12.5, m), lerp(11, 5.6, m))
         W.aim(cam, cam_loc, look)
     return update
 
@@ -496,7 +501,7 @@ def shot_cake(total):
         for k in ("leg_fl", "leg_fr"):
             dog[k].rotation_euler = (-1.4, 0, 0)
         for k in ("leg_bl", "leg_br"):
-            dog[k].rotation_euler = (1.4, 0, 0)
+            dog[k].rotation_euler = (-1.45, 0, 0)
         dog["head"].rotation_euler = (0.25, 0, 0)
         W.aim(cam, (lerp(2, -1, smooth(u)), lerp(-16, -12.5, smooth(u)), lerp(7.6, 7.0, u)), (-5, 4, lerp(5.4, 5.0, u)))
     return update
@@ -512,7 +517,7 @@ def shot_diary(total):
     cover.location = (0, 0, -0.04)
     cover.rotation_euler = (0, 0, 0)
     cake(-8.6, 2.0, 3.58, lit=True)
-    cam = W.camera((-1.0, 7.0, 9.4), (-5.0, 3.0, 4.0), lens=34, fstop=3.2)
+    cam = W.camera((-1.2, 6.2, 9.4), (-5.0, 3.0, 4.1), lens=30, fstop=4.0)
     W.freeze_static([eld["root"], book])
 
     def update(t):
@@ -524,7 +529,8 @@ def shot_diary(total):
         eld["head"].rotation_euler = (0.45, 0, 0.05 * math.sin(t * 0.6))
         book.location = (-5.0, 3.0, 4.05)
         book.rotation_euler = (0.5, 0, math.pi)
-        W.aim(cam, (lerp(-0.6, -2.0, smooth(u)), lerp(7.4, 6.4, smooth(u)), lerp(9.6, 8.8, u)), (-5.0, lerp(3.2, 2.9, u), lerp(4.4, 4.0, u)))
+        k = smooth((u - 0.45) / 0.5)
+        W.aim(cam, (lerp(-1.2, 3.5, k), lerp(6.2, -0.5, k), lerp(9.4, 8.6, k)), (-5.0, lerp(3.0, 3.6, k), lerp(4.1, 4.8, k)))
     return update
 
 
@@ -534,7 +540,7 @@ def shot_dog(total):
     eld = cast.build("ELDER", expr=dict(mouth="frown", brows="sad"))
     dog = cast.build_dog("DOG", (13, 14, 0), yaw_to(-1, -0.6))
     cake(-8.6, 2.0, 3.58)
-    cam = W.camera((22, -6, 3.2), (12, 13, 2.2), lens=32, fstop=3.5)
+    cam = W.camera((19.5, -6, 3.2), (12, 13, 2.2), lens=26, fstop=3.5)
     W.freeze_static([eld["root"], dog["root"]])
     st = {}
 
@@ -549,12 +555,12 @@ def shot_dog(total):
         for k in ("leg_fl", "leg_fr"):
             dog[k].rotation_euler = (-1.4, 0, 0)
         for k in ("leg_bl", "leg_br"):
-            dog[k].rotation_euler = (1.4, 0, 0)
+            dog[k].rotation_euler = (-1.45, 0, 0)
         lift = smooth((u - 0.25) / 0.25)
         dog["head"].rotation_euler = (lerp(0.25, -0.15, lift), 0, lerp(0.0, -0.5, lift))
         dog["tail"].rotation_euler = (-1.3, 0.3 * math.sin(t * 3.0) * lift, 0)
-        W.aim(cam, (lerp(22, 18, smooth(u)), lerp(-6, -2, smooth(u)), lerp(3.2, 4.6, u)),
-              (lerp(12, 2, smooth(u)), lerp(13, 9, smooth(u)), lerp(2.2, 4.6, smooth(u))))
+        W.aim(cam, (lerp(19.5, 19.5, smooth(u)), lerp(-6, -13, smooth(u)), lerp(3.2, 5.6, u)),
+              (lerp(12, 3, smooth(u)), lerp(13, 8, smooth(u)), lerp(2.2, 4.0, smooth(u))))
     return update
 
 
@@ -611,7 +617,7 @@ def shot_run(total):
 
 
 def shot_end(total):
-    """Sunset in the meadow: he sits in the grass beside the old dog. The camera drifts around them."""
+    """Sunset in the meadow: he sits in the grass beside the old dog, his hand on its back. The camera drifts round."""
     meadow(golden=True)
     eld = cast.build("ELDER", expr=dict(mouth="smile", brows="sad"))
     dog = cast.build_dog("DOG")
@@ -620,23 +626,23 @@ def shot_end(total):
 
     def update(t):
         u = t / max(total, 0.1)
-        anim.place(eld, -1.2, 0.0, math.pi * 0.95)
+        anim.place(eld, -1.6, 0.0, 0.0)
         anim.sit_pose(eld, 0.0, t)
-        eld["arm_l"].rotation_euler = (-0.3, 0, 0.1)
-        eld["arm_r"].rotation_euler = (-0.5, 0, -0.55)
+        eld["arm_r"].rotation_euler = (-0.3, 0, -0.1)
+        eld["arm_l"].rotation_euler = (-0.55, 0, 0.6)
         eld["head"].rotation_euler = (lerp(-0.1, 0.05, smooth(u)), 0, lerp(0.0, 0.55, smooth((u - 0.35) / 0.3)))
-        anim.place(dog, 1.8, 0.6, math.pi * 1.05)
+        anim.place(dog, 2.2, 0.4, 0.0)
         lie = 0.82 * dog["scale"]
         dog["body"].location.z = lie + 0.03 * math.sin(t * 1.4)
         for k in ("leg_fl", "leg_fr"):
             dog[k].rotation_euler = (-1.4, 0, 0)
         for k in ("leg_bl", "leg_br"):
-            dog[k].rotation_euler = (1.4, 0, 0)
+            dog[k].rotation_euler = (-1.45, 0, 0)
         dog["head"].rotation_euler = (-0.1, 0, lerp(0.0, -0.5, smooth((u - 0.4) / 0.3)))
         dog["tail"].rotation_euler = (-1.3, 0.25 * math.sin(t * 2.4), 0)
-        ang = lerp(-2.4, -1.5, smooth(u))
+        ang = lerp(-0.55, 0.45, smooth(u))
         R = lerp(13, 17, u)
-        W.aim(cam, (0.5 + R * math.sin(ang) * -1, R * math.cos(ang) * -1 + 0.0, lerp(3.8, 5.5, u)), (0.5, 0.2, lerp(2.6, 3.4, u)))
+        W.aim(cam, (0.3 + R * math.sin(ang), -R * math.cos(ang), lerp(3.8, 5.5, u)), (0.3, 0.2, lerp(2.6, 3.2, u)))
     return update
 
 
