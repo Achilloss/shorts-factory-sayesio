@@ -176,6 +176,10 @@ CAST = {
                     brow_col=(200, 200, 198)),
     "BUYER": dict(label="A buyer", skin=(200, 150, 112), top=(120, 70, 110), top_kind="blouse",
                   legs=(50, 50, 58), shoes=(30, 30, 30), hair=(36, 28, 24), hair_style="long", lashes=True),
+    # episode 10 - The Last Human in the Universe
+    "LAST_MAN": dict(label="The last human", skin=(220, 174, 136), top=(128, 134, 140), top_kind="jumpsuit",
+                     legs=(128, 134, 140), shoes=(60, 62, 66), hair=(196, 196, 192), hair_style="short",
+                     brow_col=(180, 180, 176)),
 }
 
 DOG = dict(fur=(212, 160, 86), belly=(234, 200, 140), grey=(226, 220, 206), nose=(30, 24, 22),
@@ -408,6 +412,15 @@ def top_png(who):
         # plain, seamless off-white: a mandarin collar and one hidden seam
         d.rectangle([44 * k, 0, 84 * k, 8 * k], fill=tuple(int(c * 0.93) for c in base) + (255,))
         d.line([(64 * k, 8 * k), (64 * k, 60 * k)], fill=tuple(int(c * 0.9) for c in base) + (255,), width=int(1 * k))
+    elif kind == "jumpsuit":
+        # worn station jumpsuit: a collar, a long zip, a chest patch and a darker belt line
+        d.rectangle([42 * k, 0, 86 * k, 9 * k], fill=tuple(int(c * 0.82) for c in base) + (255,))
+        d.line([(64 * k, 0), (64 * k, S)], fill=dk, width=int(2 * k))
+        d.rectangle([76 * k, 22 * k, 100 * k, 38 * k], fill=(196, 120, 60, 255))
+        d.ellipse([82 * k, 25 * k, 94 * k, 35 * k], fill=(236, 226, 200, 255))
+        d.rectangle([0, 98 * k, S, 108 * k], fill=tuple(int(c * 0.7) for c in base) + (255,))
+        for x in (22, 104):
+            d.rectangle([(x - 10) * k, 60 * k, (x + 10) * k, 80 * k], outline=dk, width=int(2 * k))
     elif kind == "labcoat":
         d.polygon([(40 * k, 0), (64 * k, 46 * k), (88 * k, 0)], fill=(70, 110, 140, 255))
         d.line([(40 * k, 0), (64 * k, 46 * k), (64 * k, S)], fill=dk, width=int(2 * k))

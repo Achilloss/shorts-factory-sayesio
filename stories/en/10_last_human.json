@@ -1,0 +1,207 @@
+{
+ "series": "The Human Experiment",
+ "episode": 10,
+ "slug": "last_human",
+ "title": "The Last Human in the Universe",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "-4%",
+ "tts": "kokoro",
+ "characters": {
+  "LAST_MAN": "a man in his 50s, grey hair, clean-shaven, worn grey jumpsuit, calm tired eyes",
+  "STATION_AI": "a soft blue light that pulses when it speaks"
+ },
+ "voices": {
+  "NARRATOR": "blend",
+  "LAST_MAN": "blend",
+  "STATION_AI": "blend"
+ },
+ "segments": [
+  {
+   "img": "station",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] One human was left in the entire universe. [soft] And no one could hear him."
+    }
+   ],
+   "say": "One human was left in the entire universe. And no one could hear him."
+  },
+  {
+   "img": "station",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[soft] Thousands of years after humanity disappeared... only one person remained."
+    }
+   ],
+   "say": "Thousands of years after humanity disappeared... only one person remained."
+  },
+  {
+   "img": "pod",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] He lived on a giant space station. Sleep pods had kept him alive for centuries."
+    }
+   ],
+   "say": "He lived on a giant space station. Sleep pods had kept him alive for centuries."
+  },
+  {
+   "img": "archive",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[warm] The station's AI kept every record of humanity. Music. Films. Wars. Love letters. Pieces of billions of lives."
+    }
+   ],
+   "say": "The station's AI kept every record of humanity. Music. Films. Wars. Love letters. Pieces of billions of lives."
+  },
+  {
+   "img": "dish",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[hopeful] For years, he sent signals to the stars. Another civilization. Another voice. Anyone."
+    }
+   ],
+   "say": "For years, he sent signals to the stars. Another civilization. Another voice. Anyone."
+  },
+  {
+   "img": "flat",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[sad] No answer ever came."
+    }
+   ],
+   "say": "No answer ever came."
+  },
+  {
+   "img": "ask",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[soft] One day, the AI asked him."
+    },
+    {
+     "who": "STATION_AI",
+     "text": "As the last representative of humanity... what is your purpose?"
+    },
+    {
+     "who": "LAST_MAN",
+     "text": "[soft] To find someone else."
+    },
+    {
+     "who": "STATION_AI",
+     "text": "And if there is no one else?"
+    }
+   ],
+   "say": "One day, the AI asked him. As the last representative of humanity... what is your purpose? To find someone else. And if there is no one else?"
+  },
+  {
+   "img": "gaze",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[sad] He had no answer."
+    }
+   ],
+   "say": "He had no answer."
+  },
+  {
+   "img": "lullaby",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[soft] The next day, he opened the archives. He listened to a mother singing a lullaby to her baby."
+    }
+   ],
+   "say": "The next day, he opened the archives. He listened to a mother singing a lullaby to her baby."
+  },
+  {
+   "img": "wedding",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[warm] He watched an old wedding. [hopeful] He watched a child see the sea for the very first time."
+    }
+   ],
+   "say": "He watched an old wedding. He watched a child see the sea for the very first time."
+  },
+  {
+   "img": "capsule",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] Then he built a small capsule, one that could travel for billions of years. [warm] And inside, he didn't put humanity's history... he put the moments that showed what it meant to be human."
+    }
+   ],
+   "say": "Then he built a small capsule, one that could travel for billions of years. And inside, he didn't put humanity's history... he put the moments that showed what it meant to be human."
+  },
+  {
+   "img": "record",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[soft] He made the last recording himself."
+    },
+    {
+     "who": "LAST_MAN",
+     "text": "[soft] If you ever find this... we lived here."
+    }
+   ],
+   "say": "He made the last recording himself. If you ever find this... we lived here."
+  },
+  {
+   "img": "montage",
+   "parts": [
+    {
+     "who": "LAST_MAN",
+     "text": "[warm] We loved each other. [sad] We hurt each other. We made mistakes. [hopeful] And we wondered what lay beyond the stars."
+    }
+   ],
+   "say": "We loved each other. We hurt each other. We made mistakes. And we wondered what lay beyond the stars."
+  },
+  {
+   "img": "eyes",
+   "parts": [
+    {
+     "who": "LAST_MAN",
+     "text": "[soft] We weren't perfect. [warm] But we existed."
+    }
+   ],
+   "say": "We weren't perfect. But we existed."
+  },
+  {
+   "img": "launch",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[tense] He sent the capsule toward an unknown star. [soft] And he looked into the dark."
+    }
+   ],
+   "say": "He sent the capsule toward an unknown star. And he looked into the dark."
+  },
+  {
+   "img": "last",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[warm] His mission was no longer to find someone. [hopeful] It was to make sure humanity could, one day, be found."
+    }
+   ],
+   "say": "His mission was no longer to find someone. It was to make sure humanity could, one day, be found."
+  },
+  {
+   "img": "last",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] If no one is left to remember a civilization... did everything it lived through still mean something? [excited] What moment would you put in that capsule?"
+    }
+   ],
+   "say": "If no one is left to remember a civilization... did everything it lived through still mean something? What moment would you put in that capsule?",
+   "final": true
+  }
+ ]
+}

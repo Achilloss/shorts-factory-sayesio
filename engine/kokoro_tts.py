@@ -65,6 +65,9 @@ VOICES = {
     # episode 9: a worn, tired man (low, a little Hindi grain); the memory clerk - cool, polished, a hint of Spanish
     "SELLER": ({"bm_daniel": 0.45, "am_onyx": 0.35, "hm_omega": 0.2}, 0.93, 0.97, "en-us"),
     "MEM_CLERK": ({"bf_isabella": 0.5, "af_kore": 0.3, "ef_dora": 0.2}, 0.97, 1.01, "en-gb"),
+    # episode 10: the last man - slow, weathered, gentle (a little Japanese and Spanish colour); the station AI - clear, airy
+    "LAST_MAN": ({"bm_fable": 0.45, "em_santa": 0.3, "jm_kumo": 0.25}, 0.9, 0.96, "en-gb"),
+    "STATION_AI": ({"hf_beta": 0.45, "af_aoede": 0.3, "if_sara": 0.25}, 0.95, 1.04, "en-us"),
 }
 
 # delivery tags written in the script, e.g. "[excited] Not one!" - not spoken, they change
