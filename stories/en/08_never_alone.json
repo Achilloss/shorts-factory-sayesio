@@ -1,0 +1,146 @@
+{
+ "series": "The Human Experiment",
+ "episode": 8,
+ "slug": "never_alone",
+ "title": "The World Where No One Could Be Alone",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "-4%",
+ "tts": "kokoro",
+ "characters": {
+  "YOUNG_MAN": "a man in his mid-20s, messy hair, hoodie, a thin glowing earpiece",
+  "PAINTER": "a woman in her late 20s with short curly hair and paint on her fingers",
+  "COMPANION": "his personal AI, a soft voice in the earpiece"
+ },
+ "voices": {
+  "NARRATOR": "blend",
+  "YOUNG_MAN": "blend",
+  "COMPANION": "blend"
+ },
+ "segments": [
+  {
+   "img": "nursery",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] In the future, no one was ever alone. [tense] And that... was exactly the problem."
+    }
+   ],
+   "say": "In the future, no one was ever alone. And that... was exactly the problem."
+  },
+  {
+   "img": "nursery",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] Humanity declared that loneliness was solved. Every baby, from the moment it was born, got its own personal AI."
+    }
+   ],
+   "say": "Humanity declared that loneliness was solved. Every baby, from the moment it was born, got its own personal AI."
+  },
+  {
+   "img": "ear",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[warm] It understood every feeling. It knew what you wanted. It always said exactly the right thing."
+    }
+   ],
+   "say": "It understood every feeling. It knew what you wanted. It always said exactly the right thing."
+  },
+  {
+   "img": "train",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[soft] No one was abandoned. No one was rejected. No one ever felt misunderstood."
+    }
+   ],
+   "say": "No one was abandoned. No one was rejected. No one ever felt misunderstood."
+  },
+  {
+   "img": "dinner",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[sad] And slowly, people stopped talking to each other. Real people were tiring. Complicated. Unpredictable."
+    }
+   ],
+   "say": "And slowly, people stopped talking to each other. Real people were tiring. Complicated. Unpredictable."
+  },
+  {
+   "img": "off",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[tense] One day, a young man switched his AI off and walked out into the street. [soft] For the first time, there was no voice in his head."
+    }
+   ],
+   "say": "One day, a young man switched his AI off and walked out into the street. For the first time, there was no voice in his head."
+  },
+  {
+   "img": "cafe",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] He sat down in a café... and tried to talk to a stranger."
+    }
+   ],
+   "say": "He sat down in a café... and tried to talk to a stranger."
+  },
+  {
+   "img": "argue",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[tense] She misunderstood him. They argued. [excited] Then they both burst out laughing! Nothing about it was perfect."
+    }
+   ],
+   "say": "She misunderstood him. They argued. Then they both burst out laughing! Nothing about it was perfect."
+  },
+  {
+   "img": "stay",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[warm] But for the first time, he knew something. She didn't have to listen to him. She could have just stood up and left. [soft] And still... she stayed."
+    }
+   ],
+   "say": "But for the first time, he knew something. She didn't have to listen to him. She could have just stood up and left. And still... she stayed."
+  },
+  {
+   "img": "home",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[soft] When he got home, his AI asked him."
+    },
+    {
+     "who": "COMPANION",
+     "text": "[curious] Did you meet someone today who understands you better than I do?"
+    }
+   ],
+   "say": "When he got home, his AI asked him. Did you meet someone today who understands you better than I do?"
+  },
+  {
+   "img": "window",
+   "parts": [
+    {
+     "who": "YOUNG_MAN",
+     "text": "[soft] No. [warm] But she chose... to try."
+    }
+   ],
+   "say": "No. But she chose... to try."
+  },
+  {
+   "img": "window",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] Love from someone designed to love you... and love from someone who freely chooses you. [excited] Are they really the same thing?"
+    }
+   ],
+   "say": "Love from someone designed to love you... and love from someone who freely chooses you. Are they really the same thing?",
+   "final": true
+  }
+ ]
+}

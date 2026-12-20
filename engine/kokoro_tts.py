@@ -59,6 +59,9 @@ VOICES = {
     # a little hoarse from crying (a touch of French timbre)
     "HUSBAND": ({"am_echo": 0.45, "bm_lewis": 0.35, "im_nicola": 0.2}, 0.93, 0.98, "en-us"),
     "HIS_WIFE": ({"bf_alice": 0.5, "af_alloy": 0.3, "ff_siwis": 0.2}, 0.95, 1.0, "en-gb"),
+    # episode 8: a quiet young man (a little Portuguese timbre); his AI companion - smooth, a shade too perfect
+    "YOUNG_MAN": ({"am_liam": 0.5, "am_eric": 0.3, "pm_alex": 0.2}, 0.98, 1.02, "en-us"),
+    "COMPANION": ({"af_river": 0.45, "af_alloy": 0.3, "jf_alpha": 0.25}, 0.96, 1.06, "en-us"),
 }
 
 # delivery tags written in the script, e.g. "[excited] Not one!" - not spoken, they change

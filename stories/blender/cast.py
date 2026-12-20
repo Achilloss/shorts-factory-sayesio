@@ -150,6 +150,21 @@ CAST = {
     "DATE_W": dict(label="On a date", skin=(204, 156, 118), top=(236, 220, 160), top_kind="dress",
                    legs=(236, 220, 160), shoes=(150, 60, 70), hair=(60, 40, 30), hair_style="long", lashes=True,
                    skirt=True),
+    # episode 8 - The World Where No One Could Be Alone
+    "YOUNG_MAN": dict(label="The young man", skin=(232, 190, 156), top=(96, 120, 110), top_kind="hoodie",
+                      legs=(58, 60, 66), shoes=(236, 236, 236), hair=(150, 116, 70), hair_style="shaggy"),
+    "PAINTER": dict(label="The woman", skin=(214, 164, 124), top=(110, 140, 180), top_kind="painter",
+                    legs=(220, 210, 190), shoes=(170, 60, 50), hair=(130, 60, 40), hair_style="curly", lashes=True),
+    "BABY": dict(label="A newborn", skin=(240, 200, 170), top=(240, 236, 220), top_kind="minimal",
+                 legs=(240, 236, 220), shoes=(240, 236, 220), hair=(120, 90, 60), hair_style="buzz", blush=True,
+                 scale=0.36, head_scale=1.4),
+    "FAM_DAD": dict(label="Family", skin=(224, 178, 140), top=(70, 80, 96), top_kind="sweater",
+                    legs=(60, 60, 64), shoes=(40, 34, 30), hair=(60, 44, 32), hair_style="short"),
+    "FAM_MUM": dict(label="Family", skin=(230, 188, 152), top=(180, 90, 80), top_kind="cardigan",
+                    legs=(70, 66, 72), shoes=(60, 40, 36), hair=(170, 110, 60), hair_style="bob", lashes=True),
+    "FAM_TEEN": dict(label="Family", skin=(228, 184, 146), top=(230, 200, 80), top_kind="hoodie",
+                     legs=(50, 60, 80), shoes=(236, 236, 236), hair=(60, 44, 32), hair_style="long", lashes=True,
+                     scale=0.86, head_scale=1.08),
 }
 
 DOG = dict(fur=(212, 160, 86), belly=(234, 200, 140), grey=(226, 220, 206), nose=(30, 24, 22),
@@ -420,6 +435,13 @@ def top_png(who):
         for x in range(4, 128, 8):
             d.line([(x * k, 40 * k + abs(64 - x) * 0.56 * k), (x * k, 48 * k + abs(64 - x) * 0.56 * k)], fill=sh, width=int(2 * k))
         d.ellipse([48 * k, -10 * k, 80 * k, 12 * k], fill=CAST[who]["skin"] + (255,))
+    elif kind == "painter":
+        # a rolled-sleeve denim shirt with paint splashes
+        d.polygon([(46 * k, 0), (64 * k, 16 * k), (82 * k, 0)], fill=CAST[who]["skin"] + (255,))
+        d.line([(64 * k, 16 * k), (64 * k, S)], fill=dk, width=int(2 * k))
+        for (x, y, c) in ((24, 40, (240, 200, 60)), (92, 70, (220, 70, 70)), (40, 96, (90, 170, 110)),
+                          (100, 30, (240, 240, 240)), (76, 108, (240, 140, 60))):
+            d.ellipse([(x - 5) * k, (y - 4) * k, (x + 6) * k, (y + 5) * k], fill=c + (255,))
     elif kind == "blouse":
         d.ellipse([44 * k, -16 * k, 84 * k, 18 * k], fill=CAST[who]["skin"] + (255,))
     return _save(im, name)
