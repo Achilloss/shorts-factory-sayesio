@@ -19,7 +19,9 @@ os.makedirs(os.path.dirname(out), exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 order = ["MAN", "WIFE", "BOSS", "FRIEND", "BOY", "COWORKER_1", "COWORKER_2"]
-if "--ep4" in sys.argv:
+if "--ep5" in sys.argv:
+    order = ["ELDER", "SCIENTIST", "LEADER_1", "LEADER_2", "YOUNG_1", "YOUNG_2"]
+elif "--ep4" in sys.argv:
     order = ["ASTRONAUT", "DAUGHTER", "DAUGHTER_TEEN", "DAUGHTER_ADULT", "DAUGHTER_OLD", "GUIDE", "FUTURE_1", "FUTURE_2"]
 elif "--ep3" in sys.argv:
     order = ["SMITH", "SMITH_NOW", "PROF", "SON", "PASSER_1", "PASSER_2"]
@@ -27,7 +29,10 @@ elif "--ep2" in sys.argv:
     order = ["DAD", "GIRL", "VENDOR", "BULLY", "MANAGER", "DAD_YOUNG", "DAD_KID", "KID_A", "KID_B"]
 gap = 4.4 if len(order) <= 7 else 5.0
 xs = [(i - (len(order) - 1) / 2) * gap for i in range(len(order))]
-expr = {"ASTRONAUT": dict(mouth="smile", brows="soft"), "DAUGHTER": dict(mouth="big_smile", brows="raised"),
+expr = {"ELDER": dict(mouth="neutral", brows="soft"), "SCIENTIST": dict(mouth="big_smile", brows="raised"),
+        "LEADER_1": dict(mouth="flat"), "LEADER_2": dict(mouth="flat"), "YOUNG_1": dict(mouth="neutral"),
+        "YOUNG_2": dict(mouth="neutral"),
+        "ASTRONAUT": dict(mouth="smile", brows="soft"), "DAUGHTER": dict(mouth="big_smile", brows="raised"),
         "DAUGHTER_TEEN": dict(mouth="smile"), "DAUGHTER_ADULT": dict(mouth="smile", brows="soft"),
         "DAUGHTER_OLD": dict(mouth="smile", brows="soft"), "GUIDE": dict(mouth="smile", brows="soft"),
         "FUTURE_1": dict(mouth="neutral"), "FUTURE_2": dict(mouth="open", brows="raised"),
@@ -46,6 +51,14 @@ for who, x in zip(order, xs):
     rig["arm_l"].rotation_euler = (0, -0.06, 0)
     rig["arm_r"].rotation_euler = (0, 0.06, 0)
     rig["head"].rotation_euler = (0, 0, 0.12 if x < 0 else -0.12)
+
+if "--ep5" in sys.argv:
+    dog = cast.build_dog("DOG", (xs[-1] + gap, 0.5, 0), -0.5)
+    xs = xs + [xs[-1] + gap]
+    order = order + ["DOG"]
+    expr["DOG"] = {}
+    cast.CAST["DOG"] = dict(label="His old dog", top=cast.DOG["fur"], legs=cast.DOG["belly"],
+                            shoes=cast.DOG["grey"], hair=cast.DOG["collar"])
 
 # studio floor + backdrop (one curved-looking sweep made of floor and wall)
 floor = cast.block("floor", (90, 120, 0.2), (0, 0, -0.1), cast.mat_plastic((214, 218, 226), rough=0.6, coat=0), bevel=0)

@@ -102,7 +102,25 @@ CAST = {
     "FUTURE_2": dict(label="Future citizen", skin=(240, 204, 176), top=(204, 210, 230), top_kind="robe",
                      legs=(204, 210, 230), shoes=(210, 210, 204), hair=(220, 196, 150), hair_style="long",
                      skirt=True, lashes=True),
+    # episode 5 - The World Where No One Dies
+    "ELDER": dict(label="The man (700)", skin=(230, 188, 152), top=(238, 238, 234), top_kind="minimal",
+                  legs=(226, 226, 222), shoes=(214, 214, 210), hair=(60, 44, 34), hair_style="slick"),
+    "SCIENTIST": dict(label="The scientist", skin=(198, 150, 112), top=(246, 246, 246), top_kind="labcoat",
+                      legs=(54, 62, 84), shoes=(40, 40, 44), hair=(32, 26, 24), hair_style="bob", lashes=True,
+                      glasses=True),
+    "LEADER_1": dict(label="Same leader", skin=(226, 182, 144), top=(48, 40, 44), top_kind="suit",
+                     legs=(48, 40, 44), shoes=(18, 18, 20), hair=(120, 84, 52), hair_style="slick",
+                     tie=(150, 40, 44)),
+    "LEADER_2": dict(label="Same leader", skin=(204, 156, 118), top=(84, 86, 92), top_kind="suit",
+                     legs=(84, 86, 92), shoes=(18, 18, 20), hair=(28, 24, 22), hair_style="bob", lashes=True),
+    "YOUNG_1": dict(label="Park visitor", skin=(236, 194, 160), top=(110, 150, 196), top_kind="hoodie",
+                    legs=(70, 70, 78), shoes=(236, 236, 236), hair=(160, 104, 56), hair_style="long", lashes=True),
+    "YOUNG_2": dict(label="Park visitor", skin=(190, 140, 104), top=(204, 150, 92), top_kind="jacket",
+                    legs=(52, 58, 70), shoes=(40, 34, 30), hair=(30, 24, 22), hair_style="short"),
 }
+
+DOG = dict(fur=(212, 160, 86), belly=(234, 200, 140), grey=(226, 220, 206), nose=(30, 24, 22),
+           collar=(150, 40, 44))
 
 
 def lin(c):
@@ -327,6 +345,17 @@ def top_png(who):
         d.polygon([(40 * k, 0), (64 * k, 30 * k), (88 * k, 0)], fill=tuple(int(c * 0.88) for c in base) + (255,))
         d.line([(40 * k, 0), (64 * k, 30 * k), (88 * k, 0)], fill=dk, width=int(2 * k))
         d.rectangle([0, 92 * k, S, 98 * k], fill=dk)
+    elif kind == "minimal":
+        # plain, seamless off-white: a mandarin collar and one hidden seam
+        d.rectangle([44 * k, 0, 84 * k, 8 * k], fill=tuple(int(c * 0.93) for c in base) + (255,))
+        d.line([(64 * k, 8 * k), (64 * k, 60 * k)], fill=tuple(int(c * 0.9) for c in base) + (255,), width=int(1 * k))
+    elif kind == "labcoat":
+        d.polygon([(40 * k, 0), (64 * k, 46 * k), (88 * k, 0)], fill=(70, 110, 140, 255))
+        d.line([(40 * k, 0), (64 * k, 46 * k), (64 * k, S)], fill=dk, width=int(2 * k))
+        d.line([(88 * k, 0), (64 * k, 46 * k)], fill=dk, width=int(2 * k))
+        d.rectangle([80 * k, 58 * k, 104 * k, 76 * k], outline=dk, width=int(2 * k))
+        d.line([(86 * k, 52 * k), (86 * k, 66 * k)], fill=(40, 70, 150, 255), width=int(2 * k))
+        d.rectangle([20 * k, 56 * k, 40 * k, 66 * k], fill=(220, 220, 226, 255))
     elif kind == "blouse":
         d.ellipse([44 * k, -16 * k, 84 * k, 18 * k], fill=CAST[who]["skin"] + (255,))
     return _save(im, name)
@@ -524,3 +553,54 @@ def build(who, loc=(0, 0, 0), yaw=0.0, expr=None):
 def set_face(rig, who, **expr):
     """Swap the face texture (for expression changes between shots)."""
     rig["face"].data.materials[0] = mat_decal(face_png(who, **expr))
+
+
+def build_dog(name="DOG", loc=(0, 0, 0), yaw=0.0, old=True, sc=1.0):
+    """A blocky golden retriever. Faces -Y like the people. Returns its pivots:
+    root, body, head, jaw, tail, leg_fl, leg_fr, leg_bl, leg_br (legs swing on x)."""
+    fur = mat_plastic(DOG["fur"], rough=0.7, coat=0.05)
+    light = mat_plastic(DOG["belly"], rough=0.7, coat=0.05)
+    grey = mat_plastic(DOG["grey"], rough=0.75, coat=0.05) if old else light
+    dark = mat_plastic(DOG["nose"], rough=0.3)
+    root = empty(f"{name}_root", loc)
+    root.rotation_euler = (0, 0, yaw)
+    body = empty(f"{name}_body", (0, 0, 1.75 * sc), root)
+    block(f"{name}_trunk", (1.3 * sc, 3.2 * sc, 1.25 * sc), (0, 0, 0), fur, body, 0.2 * sc)
+    block(f"{name}_chest", (1.18 * sc, 0.5 * sc, 1.0 * sc), (0, -1.45 * sc, -0.28 * sc), light, body, 0.16 * sc)
+    block(f"{name}_feather", (1.0 * sc, 2.4 * sc, 0.3 * sc), (0, 0.1 * sc, -0.66 * sc), light, body, 0.1 * sc)
+    block(f"{name}_collar", (1.24 * sc, 0.26 * sc, 0.98 * sc), (0, -1.62 * sc, 0.32 * sc),
+          mat_plastic(DOG["collar"], rough=0.5), body, 0.06 * sc)
+    head = empty(f"{name}_head", (0, -1.7 * sc, 0.62 * sc), body)
+    block(f"{name}_skull", (1.08 * sc, 1.05 * sc, 0.98 * sc), (0, -0.3 * sc, 0.42 * sc), fur, head, 0.18 * sc)
+    block(f"{name}_snout", (0.62 * sc, 0.78 * sc, 0.46 * sc), (0, -1.12 * sc, 0.22 * sc), grey, head, 0.12 * sc)
+    block(f"{name}_brow", (0.9 * sc, 0.2 * sc, 0.2 * sc), (0, -0.82 * sc, 0.74 * sc), grey if old else fur, head, 0.06 * sc)
+    block(f"{name}_nose", (0.3 * sc, 0.12 * sc, 0.2 * sc), (0, -1.52 * sc, 0.38 * sc), dark, head, 0.06 * sc)
+    for sx in (1, -1):
+        block(f"{name}_eye{sx}", (0.16 * sc, 0.06 * sc, 0.16 * sc), (sx * 0.26 * sc, -0.83 * sc, 0.56 * sc), dark, head, 0.05 * sc)
+        ear = empty(f"{name}_earp{sx}", (sx * 0.56 * sc, -0.2 * sc, 0.78 * sc), head)
+        block(f"{name}_ear{sx}", (0.2 * sc, 0.6 * sc, 0.9 * sc), (sx * 0.04 * sc, 0, -0.42 * sc), fur, ear, 0.08 * sc)
+    jaw = empty(f"{name}_jawp", (0, -0.85 * sc, 0.05 * sc), head)
+    block(f"{name}_jaw", (0.56 * sc, 0.7 * sc, 0.16 * sc), (0, -0.32 * sc, -0.04 * sc), grey, jaw, 0.05 * sc)
+    block(f"{name}_tongue", (0.26 * sc, 0.3 * sc, 0.06 * sc), (0, -0.5 * sc, 0.06 * sc),
+          mat_plastic((214, 96, 104), rough=0.4), jaw, 0.03 * sc)
+    tail = empty(f"{name}_tailp", (0, 1.55 * sc, 0.35 * sc), body)
+    block(f"{name}_tail", (0.3 * sc, 0.34 * sc, 1.5 * sc), (0, 0.12 * sc, 0.6 * sc), fur, tail, 0.12 * sc)
+    block(f"{name}_tailtip", (0.42 * sc, 0.4 * sc, 0.6 * sc), (0, 0.22 * sc, 1.25 * sc), light, tail, 0.14 * sc)
+    tail.rotation_euler = (-0.7, 0, 0)
+    legs = {}
+    for key, x, y in (("leg_fl", 0.38, -1.15), ("leg_fr", -0.38, -1.15), ("leg_bl", 0.38, 1.15), ("leg_br", -0.38, 1.15)):
+        piv = empty(f"{name}_{key}", (x * sc, y * sc, -0.3 * sc), body)
+        block(f"{name}_{key}_a", (0.42 * sc, 0.46 * sc, 1.25 * sc), (0, 0, -0.6 * sc), fur, piv, 0.1 * sc)
+        block(f"{name}_{key}_p", (0.46 * sc, 0.56 * sc, 0.22 * sc), (0, -0.06 * sc, -1.25 * sc), light, piv, 0.08 * sc)
+        legs[key] = piv
+    return dict(root=root, body=body, head=head, jaw=jaw, tail=tail, scale=sc, **legs)
+
+
+def dog_trot(d, t, speed=1.0, amp=0.45):
+    """Pose a dog's legs, body bob and tail for a trot/run at phase t (seconds)."""
+    w = 2 * math.pi * 2.2 * speed
+    a = amp * math.sin(w * t)
+    d["leg_fl"].rotation_euler.x = a; d["leg_br"].rotation_euler.x = a
+    d["leg_fr"].rotation_euler.x = -a; d["leg_bl"].rotation_euler.x = -a
+    d["body"].location.z = 1.75 * d["scale"] + 0.08 * abs(math.sin(w * t))
+    d["tail"].rotation_euler = (-0.7, 0.5 * math.sin(w * t * 1.6), 0)

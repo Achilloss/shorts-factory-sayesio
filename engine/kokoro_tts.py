@@ -50,6 +50,11 @@ VOICES = {
     "ASTRONAUT": ({"am_eric": 0.5, "bm_daniel": 0.5}, 0.94, 0.97, "en-us"),
     # the far-future guide: airy, unhurried, slightly otherworldly
     "GUIDE": ({"af_river": 0.55, "bf_lily": 0.45}, 0.93, 1.03, "en-gb"),
+    # the 700-year-old man: young voice, tired, unhurried (a touch of hm_omega for an unusual timbre)
+    "ELDER": ({"bm_fable": 0.5, "am_liam": 0.3, "hm_omega": 0.2}, 0.9, 0.98, "en-us"),
+    # episode 6: an old gardener, slow and warm; a quick, bright young journalist
+    "GARDENER": ({"bm_george": 0.55, "am_santa": 0.25, "am_adam": 0.2}, 0.88, 0.95, "en-gb"),
+    "JOURNALIST": ({"af_kore": 0.5, "af_aoede": 0.3, "af_nicole": 0.2}, 1.02, 1.03, "en-us"),
 }
 
 # delivery tags written in the script, e.g. "[excited] Not one!" - not spoken, they change

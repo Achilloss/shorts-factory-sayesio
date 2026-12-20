@@ -87,9 +87,13 @@
         {
           "who": "NARRATOR",
           "text": "[sad] He had done none of it. He had always left it for later."
+        },
+        {
+          "who": "ELDER",
+          "text": "[sad] Later. I always said... later."
         }
       ],
-      "say": "He had done none of it. He had always left it for later."
+      "say": "He had done none of it. He had always left it for later. Later. I always said... later."
     },
     {
       "img": "dog",
@@ -134,6 +138,7 @@
     }
   ],
   "voices": {
-    "NARRATOR": "blend"
+    "NARRATOR": "blend",
+    "ELDER": "blend"
   }
 }

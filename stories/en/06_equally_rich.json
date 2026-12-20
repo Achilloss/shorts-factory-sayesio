@@ -1,0 +1,139 @@
+{
+  "series": "The Human Experiment",
+  "episode": 6,
+  "slug": "equally_rich",
+  "title": "The World Where Everyone Is Equally Rich",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-4%",
+  "tts": "kokoro",
+  "characters": {
+    "GARDENER": "a man in his 60s, straw hat, green work apron",
+    "JOURNALIST": "a young woman in a sleek modern outfit with a small camera drone"
+  },
+  "segments": [
+    {
+      "img": "rows",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] One morning, all the wealth in the world was shared out equally. [excited] So what happened next?"
+        }
+      ],
+      "say": "One morning, all the wealth in the world was shared out equally. So what happened next?"
+    },
+    {
+      "img": "rows",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[warm] Everyone had the same money, the same house, the same life. Machines took care of every basic need."
+        }
+      ],
+      "say": "Everyone had the same money, the same house, the same life. Machines took care of every basic need."
+    },
+    {
+      "img": "table",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[warm] Nobody was hungry. Nobody was homeless. [hopeful] Humanity had finally achieved equality."
+        }
+      ],
+      "say": "Nobody was hungry. Nobody was homeless. Humanity had finally achieved equality."
+    },
+    {
+      "img": "street",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] But a few years later, people started measuring each other... by other things."
+        }
+      ],
+      "say": "But a few years later, people started measuring each other... by other things."
+    },
+    {
+      "img": "street",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[tense] Who's more beautiful. Who's smarter. Who's more talented. Who's more loved."
+        }
+      ],
+      "say": "Who's more beautiful. Who's smarter. Who's more talented. Who's more loved."
+    },
+    {
+      "img": "plaza",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] In the new world, the most valuable wealth was other people's attention. [tense] Those who once wanted to be billionaires... now wanted to be known by millions."
+        }
+      ],
+      "say": "In the new world, the most valuable wealth was other people's attention. Those who once wanted to be billionaires... now wanted to be known by millions."
+    },
+    {
+      "img": "garden",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[soft] In that same world, an ordinary gardener worked in the same park, every single day. [warm] He wasn't famous. He wasn't better than anyone."
+        }
+      ],
+      "say": "In that same world, an ordinary gardener worked in the same park, every single day. He wasn't famous. He wasn't better than anyone."
+    },
+    {
+      "img": "ask",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] A journalist asked him."
+        },
+        {
+          "who": "JOURNALIST",
+          "text": "[curious] You have the same chances as everyone else. Why don't you try to become someone important?"
+        }
+      ],
+      "say": "A journalist asked him. You have the same chances as everyone else. Why don't you try to become someone important?"
+    },
+    {
+      "img": "water",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[soft] The gardener kept watering his flowers."
+        },
+        {
+          "who": "GARDENER",
+          "text": "[warm] Being someone important... and doing something important... are not the same thing."
+        }
+      ],
+      "say": "The gardener kept watering his flowers. Being someone important... and doing something important... are not the same thing."
+    },
+    {
+      "img": "quiet",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[soft] The journalist fell silent."
+        }
+      ],
+      "say": "The journalist fell silent."
+    },
+    {
+      "img": "quiet",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] We can make everyone's needs equal. But can we erase the wish to be better than each other? [excited] In that world... what would you chase?"
+        }
+      ],
+      "say": "We can make everyone's needs equal. But can we erase the wish to be better than each other? In that world... what would you chase?",
+      "final": true
+    }
+  ],
+  "voices": {
+    "NARRATOR": "blend",
+    "GARDENER": "blend",
+    "JOURNALIST": "blend"
+  }
+}
