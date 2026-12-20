@@ -119,9 +119,9 @@ def mat_earth(sun_dir):
     nt.links.new(sc.outputs[0], n.inputs["Vector"])
     land = nt.nodes.new("ShaderNodeMapRange")
     nt.links.new(n.outputs["Fac"], land.inputs["Value"])
-    land.inputs["From Min"].default_value = 0.52; land.inputs["From Max"].default_value = 0.54
-    col = W._ramp(nt, n.outputs["Fac"], [(0.0, (10, 34, 80)), (0.5, (20, 60, 120)), (0.53, (88, 110, 60)),
-                                         (0.62, (120, 104, 70)), (1.0, (200, 196, 190))])
+    land.inputs["From Min"].default_value = 0.49; land.inputs["From Max"].default_value = 0.51
+    col = W._ramp(nt, n.outputs["Fac"], [(0.0, (10, 34, 80)), (0.48, (20, 60, 120)), (0.5, (88, 110, 60)),
+                                         (0.6, (120, 104, 70)), (1.0, (200, 196, 190))])
     nt.links.new(col, b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.55
     # night side mask from the normal against the sun direction
@@ -283,58 +283,60 @@ def shot_hug(total):
 
 
 def shot_orb(total):
-    """Years later: the cockpit. Out of the window, the night side of Earth; the lights are all wrong."""
+    """Years later: he stands at the big front window of the ship. Beyond it, the night side of Earth;
+    the city lights are all in the wrong places. Over his shoulder first, then round to his face."""
     W.sky(0, 0, strength=0.15, sun=False, night=True, stars=True)
-    bpy.context.scene.view_settings.exposure = 0.8
-    sun_dir = (0.9, -0.1, 0.42)
+    bpy.context.scene.view_settings.exposure = 0.6
+    sun_dir = (0.95, 0.25, 0.2)
     bpy.ops.object.light_add(type="SUN")
     sn = bpy.context.object
     sn.data.energy = 4.0
-    sn.rotation_euler = (math.radians(65), 0, math.radians(95))
-    earth = W.sphere("earth", 300, (150, 640, -255), mat_earth(sun_dir), 5)
+    sn.rotation_euler = (math.radians(78.5), 0, math.radians(104.8))
+    earth = W.sphere("earth", 300, (60, 330, -280), mat_earth(sun_dir), 5)
     for p in earth.data.polygons:
         p.use_smooth = True
-    atm = W.sphere("atmo", 306, (0, 520, -180), W.mat_glass((140, 180, 255), 0.4), 5)
-    atm.data.materials[0] = W.mat_emit((90, 140, 255), 0.25)
-    atm.hide_render = True
-    # cockpit: floor, side walls, a frame around the big front window, a lit console
-    shell = W.mat_metal((60, 64, 70), 0.5)
-    W.box("c_floor", (14, 14, 0.4), (0, 0, -0.2), shell)
-    W.box("c_left", (0.4, 14, 10), (-6.5, 0, 5), shell)
-    W.box("c_right", (0.4, 14, 10), (6.5, 0, 5), shell)
-    W.box("c_roof", (14, 14, 0.4), (0, 0, 10), shell)
-    W.box("c_sill", (14, 0.6, 3.0), (0, 6.6, 1.5), shell)
-    for x in (-6.2, 6.2):
-        W.box(f"c_post{x}", (1.0, 0.6, 10), (x, 6.6, 5), shell)
-    W.box("c_head", (14, 0.6, 1.6), (0, 6.6, 9.2), shell)
-    console = W.box("console", (10, 2.4, 1.2), (0, 4.8, 3.2), W.mat_metal((30, 32, 36), 0.4), 0.1, rot=(0.4, 0, 0))
-    rnd = random.Random(2)
-    for i in range(22):
-        W.box(f"btn{i}", (0.3, 0.1, 0.2), (rnd.uniform(-4.5, 4.5), 4.3, rnd.uniform(3.2, 3.7)),
-              W.mat_emit(rnd.choice(((80, 200, 255), (255, 170, 60), (90, 255, 140))), 6.0))
-    W.box("screen", (3.0, 0.1, 1.8), (-3, 5.3, 4.6), W.mat_emit((60, 140, 200), 2.0), 0.03, rot=(0.3, 0, 0))
-    W.area((0, 8, 6), (math.radians(-90), 0, 0), 2600, 10, (0.55, 0.7, 1.0))
-    seat = W.box("seat", (2.6, 2.6, 0.4), (0, 0.4, 2.0), W.mat_fabric_soft((40, 42, 48)))
-    W.box("seat_back", (2.6, 0.4, 3.4), (0, 1.8 - 3.0, 3.6), W.mat_fabric_soft((40, 42, 48)))
+    # a narrow observation bay: floor, roof, side walls and a floor-to-ceiling window frame at y = 6.6
+    shell = W.mat_metal((70, 74, 80), 0.45)
+    W.box("c_floor", (14, 16, 0.4), (0, -1, -0.2), W.mat_metal((44, 46, 50), 0.5))
+    W.box("c_left", (0.4, 16, 11), (-6.5, -1, 5.5), shell)
+    W.box("c_right", (0.4, 16, 11), (6.5, -1, 5.5), shell)
+    W.box("c_roof", (14, 16, 0.4), (0, -1, 11), shell)
+    W.box("c_back", (14, 0.4, 11), (0, -9, 5.5), shell)
+    W.box("c_sill", (14, 0.8, 0.6), (0, 6.6, 0.3), shell)
+    W.box("c_head", (14, 0.8, 1.0), (0, 6.6, 10.5), shell)
+    for x in (-6.0, 6.0):
+        W.box(f"c_post{x}", (1.0, 0.8, 11), (x, 6.6, 5.5), shell)
+    W.box("rail", (11, 0.2, 0.2), (0, 6.0, 3.6), W.mat_metal((150, 154, 160), 0.3))
+    for x in (-5.4, 5.4):
+        W.box(f"strip{x}", (0.15, 12, 0.15), (x, -1, 10.6), W.mat_emit((150, 190, 255), 3.0))
+    # earthlight through the glass, and a low fill so his face reads when he turns
+    W.area((0, 6.2, 5.5), (math.radians(-90), 0, 0), 500, 11, (0.55, 0.7, 1.0))
+    W.area((4.0, 0.0, 4.0), (math.radians(-80), 0, math.radians(-120)), 60, 3, (1.0, 0.92, 0.85))
     astro = cast.build("ASTRONAUT", expr=dict(mouth="neutral", brows="neutral"))
-    cam = W.camera((-2.8, -5.0, 7.0), (20, 600, 10), lens=26, fstop=None)
+    cam = W.camera((1.5, -3.0, 6.6), (0, 60, 2.0), lens=26, fstop=None)
     W.freeze_static([astro["root"], earth])
     st = {}
+    HX, HY = 0.0, 3.4
 
     def update(t):
         u = t / max(total, 0.1)
-        anim.place(astro, 0, -0.6, yaw_to(0, 1))
-        anim.sit_pose(astro, 2.0, t)
-        astro["arm_l"].rotation_euler = (-1.1, 0, 0.1)
-        astro["arm_r"].rotation_euler = (-1.1, 0, -0.1)
-        astro["head"].rotation_euler = (lerp(0.0, 0.15, smooth((u - 0.5) / 0.3)), 0, lerp(0.0, -0.3, smooth((u - 0.6) / 0.3)))
+        anim.place(astro, HX, HY, yaw_to(0.15, 1))
+        anim.stand_pose(astro, t)
+        astro["head"].rotation_euler = (lerp(0.0, 0.12, smooth((u - 0.5) / 0.3)), 0, lerp(0.0, 0.35, smooth((u - 0.6) / 0.3)))
         expr_at(astro, "ASTRONAUT", t, [(0, dict(mouth="open", brows="raised")),
                                         (0.62 * total, dict(mouth="flat", brows="sad"))], st)
         earth.rotation_euler = (0, 0, 0.02 * t)
-        # over his shoulder at the planet, then round to the side so we see his face in its light
-        k = smooth((u - 0.4) / 0.5)
-        W.aim(cam, (lerp(-2.8, 3.6, k), lerp(-5.0, 2.6, k), lerp(7.0, 5.8, k)),
-              (lerp(20.0, 0.0, k), lerp(600, -0.6, k), lerp(10, 5.2, k)))
+        k = smooth((u - 0.35) / 0.55)
+        th = lerp(-1.2, 0.85, k)
+        R = lerp(6.5, 4.6, k)
+        cp = (HX + R * math.cos(th), HY + R * math.sin(th), lerp(6.6, 5.4, k))
+        d0 = (-0.22, 1.0, -0.1)
+        d1 = (HX - cp[0], HY - cp[1], 4.9 - cp[2])
+        n1 = math.sqrt(sum(c * c for c in d1))
+        d1 = tuple(c / n1 for c in d1)
+        kk = smooth((u - 0.4) / 0.45)
+        d = tuple(lerp(a, b, kk) for a, b in zip(d0, d1))
+        W.aim(cam, cp, tuple(c + 5.0 * e for c, e in zip(cp, d)))
     return update
 
 
@@ -537,8 +539,9 @@ def shot_face(total):
     """From beside the screen: his face in its light, looking up at the little girl."""
     museum4()
     astro, guide = _museum_people(dict(mouth="flat", brows="sad"), dict(mouth="flat", brows="soft"))
-    cam = W.camera((6, 24, 8), (3.6, 6, 6.2), lens=40, fstop=3.0)
-    W.area((2, 26, 11), (math.radians(-90 + 15), 0, 0), 700, 8, (0.85, 0.92, 1.0))
+    bpy.context.scene.view_settings.exposure = -0.7
+    cam = W.camera((14, 16, 6.6), (3.6, 6, 6.2), lens=30, fstop=4.0)
+    W.area((8, 14, 9), (math.radians(-90 + 15), 0, math.radians(200)), 500, 8, (0.85, 0.92, 1.0))
     W.freeze_static([astro["root"], guide["root"]])
     st = {}
 
@@ -551,7 +554,8 @@ def shot_face(total):
         anim.stand_pose(guide, t)
         expr_at(astro, "ASTRONAUT", t, [(0, dict(mouth="flat", brows="sad")),
                                         (0.55 * total, dict(mouth="smile", brows="sad"))], st)
-        W.aim(cam, (lerp(6.5, 4.5, u), lerp(24, 21, smooth(u)), lerp(8.2, 7.6, u)), (3.6, 6.0, lerp(5.8, 6.2, u)))
+        k = smooth(u)
+        W.aim(cam, (lerp(14, 11.5, k), lerp(16, 13.5, k), lerp(6.6, 6.2, k)), (3.6, 6.0, lerp(6.2, 6.0, k)))
     return update
 
 
@@ -603,13 +607,14 @@ def shot_win(total):
     """At the tall window: the blue sky over a world he does not know. He answers, then the camera pulls back."""
     museum4()
     astro, guide = _museum_people(dict(mouth="flat", brows="sad"), dict(mouth="flat", brows="soft"))
-    cam = W.camera((34, -9, 6.2), (31.5, 2, 5.6), lens=34, fstop=3.5)
+    bpy.context.scene.view_settings.exposure = -0.7
+    cam = W.camera((25, -8, 5.5), (33.5, 3.5, 7.0), lens=30, fstop=4.0)
     W.freeze_static([astro["root"], guide["root"]])
     st = {}
 
     def update(t):
         u = t / max(total, 0.1)
-        anim.place(astro, 31.5, 2.0, yaw_to(1, -0.6))
+        anim.place(astro, 31.5, 2.0, yaw_to(0.6, -1))
         anim.stand_pose(astro, t)
         astro["head"].rotation_euler = (-0.1, 0, 0.1)
         say(astro, t, 0.16 * total, 0.48 * total, 0.4)
@@ -617,7 +622,7 @@ def shot_win(total):
         anim.stand_pose(guide, t)
         expr_at(astro, "ASTRONAUT", t, [(0, dict(mouth="flat", brows="sad")), (0.5 * total, dict(mouth="smile", brows="sad"))], st)
         k = smooth((u - 0.5) / 0.5)
-        W.aim(cam, (lerp(34.0, 24.0, k), lerp(-9.0, -26.0, k), lerp(6.2, 10.0, k)), (lerp(31.5, 31.0, k), lerp(2.0, 3.0, k), lerp(5.6, 7.0, k)))
+        W.aim(cam, (lerp(25.0, 18.0, k), lerp(-8.0, -24.0, k), lerp(5.5, 9.0, k)), (lerp(33.5, 32.0, k), lerp(3.5, 4.0, k), lerp(7.0, 8.0, k)))
     return update
 
 
