@@ -55,6 +55,10 @@ VOICES = {
     # episode 6: an old gardener, slow and warm; a quick, bright young journalist
     "GARDENER": ({"bm_george": 0.55, "am_santa": 0.25, "am_adam": 0.2}, 0.88, 0.95, "en-gb"),
     "JOURNALIST": ({"af_kore": 0.5, "af_aoede": 0.3, "af_nicole": 0.2}, 1.02, 1.03, "en-us"),
+    # episode 7: the man with one day left, soft and steady (a little Italian timbre); his wife, gentle,
+    # a little hoarse from crying (a touch of French timbre)
+    "HUSBAND": ({"am_echo": 0.45, "bm_lewis": 0.35, "im_nicola": 0.2}, 0.93, 0.98, "en-us"),
+    "HIS_WIFE": ({"bf_alice": 0.5, "af_alloy": 0.3, "ff_siwis": 0.2}, 0.95, 1.0, "en-gb"),
 }
 
 # delivery tags written in the script, e.g. "[excited] Not one!" - not spoken, they change

@@ -129,6 +129,27 @@ CAST = {
                       legs=(120, 118, 114), shoes=(236, 236, 236), hair=(28, 24, 22), hair_style="bob", lashes=True),
     "INFLUENCER": dict(label="Wants to be known", skin=(234, 190, 156), top=(236, 84, 140), top_kind="jacket",
                        legs=(250, 250, 250), shoes=(250, 220, 60), hair=(240, 220, 120), hair_style="slick"),
+    # episode 7 - The People Who Knew the Day They Would Die
+    "HUSBAND": dict(label="The man (one day left)", skin=(218, 170, 130), top=(150, 104, 70), top_kind="cardigan",
+                    legs=(66, 70, 84), shoes=(70, 50, 36), hair=(86, 58, 40), hair_style="short"),
+    "HIS_WIFE": dict(label="His wife", skin=(232, 190, 154), top=(112, 140, 170), top_kind="blouse",
+                     legs=(54, 54, 62), shoes=(120, 70, 60), hair=(40, 30, 26), hair_style="long", lashes=True),
+    "LITTLE_SON": dict(label="Their son (5)", skin=(228, 184, 146), top=(150, 190, 230), top_kind="pajamas",
+                       legs=(150, 190, 230), shoes=(236, 236, 236), hair=(86, 58, 40), hair_style="short",
+                       blush=True, scale=0.6, head_scale=1.22),
+    "MOTHER": dict(label="His mother", skin=(226, 184, 152), top=(170, 120, 130), top_kind="shawl",
+                   legs=(90, 80, 84), shoes=(60, 44, 40), hair=(232, 232, 230), hair_style="bob", lashes=True,
+                   glasses=True, brow_col=(220, 220, 218)),
+    "OLD_FRIEND": dict(label="His childhood friend", skin=(196, 144, 106), top=(84, 110, 80), top_kind="jacket",
+                       legs=(100, 92, 80), shoes=(40, 34, 30), hair=(40, 32, 28), hair_style="receding"),
+    "CLERK": dict(label="Bank clerk", skin=(236, 196, 164), top=(60, 64, 72), top_kind="suit",
+                  legs=(60, 64, 72), shoes=(18, 18, 20), hair=(170, 120, 70), hair_style="bob", lashes=True,
+                  tie=(60, 120, 150)),
+    "DATE_M": dict(label="On a date", skin=(226, 180, 140), top=(200, 80, 60), top_kind="shirt",
+                   legs=(50, 56, 70), shoes=(30, 30, 30), hair=(30, 26, 24), hair_style="slick"),
+    "DATE_W": dict(label="On a date", skin=(204, 156, 118), top=(236, 220, 160), top_kind="dress",
+                   legs=(236, 220, 160), shoes=(150, 60, 70), hair=(60, 40, 30), hair_style="long", lashes=True,
+                   skirt=True),
 }
 
 DOG = dict(fur=(212, 160, 86), belly=(234, 200, 140), grey=(226, 220, 206), nose=(30, 24, 22),
@@ -385,6 +406,20 @@ def top_png(who):
         d.rounded_rectangle([80 * k, 28 * k, 104 * k, 40 * k], int(2 * k), fill=(236, 236, 240, 255))
         d.rectangle([84 * k, 32 * k, 100 * k, 36 * k], fill=(200, 40, 44, 255))
         d.rectangle([0, 116 * k, S, S], fill=tuple(int(c * 0.7) for c in base) + (255,))
+    elif kind == "pajamas":
+        # soft pyjama top: white stars and round buttons
+        for (x, y) in ((24, 30), (90, 22), (40, 80), (100, 90), (20, 104), (70, 60)):
+            d.regular_polygon((x * k, y * k, 5 * k), 5, fill=(250, 250, 240, 255))
+        for y in (40, 64, 88):
+            d.ellipse([61 * k, y * k, 67 * k, (y + 6) * k], fill=(250, 250, 240, 255))
+        d.ellipse([46 * k, -12 * k, 82 * k, 14 * k], fill=CAST[who]["skin"] + (255,))
+    elif kind == "shawl":
+        # a knitted shawl over the shoulders, fringed, crossed at the chest
+        sh = tuple(int(c * 0.7) for c in base) + (255,)
+        d.polygon([(0, 0), (S, 0), (S, 40 * k), (64 * k, 76 * k), (0, 40 * k)], fill=sh)
+        for x in range(4, 128, 8):
+            d.line([(x * k, 40 * k + abs(64 - x) * 0.56 * k), (x * k, 48 * k + abs(64 - x) * 0.56 * k)], fill=sh, width=int(2 * k))
+        d.ellipse([48 * k, -10 * k, 80 * k, 12 * k], fill=CAST[who]["skin"] + (255,))
     elif kind == "blouse":
         d.ellipse([44 * k, -16 * k, 84 * k, 18 * k], fill=CAST[who]["skin"] + (255,))
     return _save(im, name)

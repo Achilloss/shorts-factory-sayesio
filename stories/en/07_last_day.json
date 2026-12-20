@@ -1,0 +1,162 @@
+{
+ "series": "The Human Experiment",
+ "episode": 7,
+ "slug": "last_day",
+ "title": "The People Who Knew the Day They Would Die",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "-4%",
+ "tts": "kokoro",
+ "characters": {
+  "HUSBAND": "a man in his 40s, warm brown eyes, knitted cardigan",
+  "HIS_WIFE": "his wife in her 40s, long dark hair",
+  "LITTLE_SON": "their 5-year-old son in pajamas",
+  "MOTHER": "his elderly mother with white hair and a shawl",
+  "OLD_FRIEND": "his childhood friend"
+ },
+ "voices": {
+  "NARRATOR": "blend",
+  "HUSBAND": "blend",
+  "HIS_WIFE": "blend"
+ },
+ "segments": [
+  {
+   "img": "card",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] In this world, everyone learned the day they would die... [excited] on the day they were born!"
+    }
+   ],
+   "say": "In this world, everyone learned the day they would die... on the day they were born!"
+  },
+  {
+   "img": "card",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] On every ID card, right next to the date of birth... was the date of death."
+    }
+   ],
+   "say": "On every ID card, right next to the date of birth... was the date of death."
+  },
+  {
+   "img": "bank",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[tense] Banks gave loans based on how much life you had left. Companies hired people by their remaining years."
+    }
+   ],
+   "say": "Banks gave loans based on how much life you had left. Companies hired people by their remaining years."
+  },
+  {
+   "img": "date",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[sad] Some refused to marry anyone with a short life. Some only made friends with people who would live long."
+    }
+   ],
+   "say": "Some refused to marry anyone with a short life. Some only made friends with people who would live long."
+  },
+  {
+   "img": "wake",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[tense] One man had only twenty-four hours left."
+    }
+   ],
+   "say": "One man had only twenty-four hours left."
+  },
+  {
+   "img": "dream",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[excited] He could have spent all his savings. The most expensive restaurant... one last great adventure!"
+    }
+   ],
+   "say": "He could have spent all his savings. The most expensive restaurant... one last great adventure!"
+  },
+  {
+   "img": "mother",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[soft] He did none of it. In the morning, he visited his mother."
+    }
+   ],
+   "say": "He did none of it. In the morning, he visited his mother."
+  },
+  {
+   "img": "river",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[warm] At noon, he walked by the river with his childhood friend."
+    }
+   ],
+   "say": "At noon, he walked by the river with his childhood friend."
+  },
+  {
+   "img": "story",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[warm] In the evening, he cooked dinner with his wife. He stroked his little boy's hair... and read him a story."
+    }
+   ],
+   "say": "In the evening, he cooked dinner with his wife. He stroked his little boy's hair... and read him a story."
+  },
+  {
+   "img": "ask",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[soft] That night, his wife asked him, in tears."
+    },
+    {
+     "who": "HIS_WIFE",
+     "text": "[sad] Didn't you want to do something more special... on your last day?"
+    }
+   ],
+   "say": "That night, his wife asked him, in tears. Didn't you want to do something more special... on your last day?"
+  },
+  {
+   "img": "hand",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[soft] He took her hand."
+    },
+    {
+     "who": "HUSBAND",
+     "text": "[warm] For years, I waited for a special day. But what I really missed... were our ordinary days."
+    }
+   ],
+   "say": "He took her hand. For years, I waited for a special day. But what I really missed... were our ordinary days."
+  },
+  {
+   "img": "sleep",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[soft] He spent his last minutes beside his family."
+    }
+   ],
+   "say": "He spent his last minutes beside his family."
+  },
+  {
+   "img": "sleep",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] If you knew today was your last day... would you live a different life? [excited] Or would you finally see the value of the one you already have?"
+    }
+   ],
+   "say": "If you knew today was your last day... would you live a different life? Or would you finally see the value of the one you already have?",
+   "final": true
+  }
+ ]
+}

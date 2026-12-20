@@ -19,7 +19,9 @@ os.makedirs(os.path.dirname(out), exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 order = ["MAN", "WIFE", "BOSS", "FRIEND", "BOY", "COWORKER_1", "COWORKER_2"]
-if "--ep6" in sys.argv:
+if "--ep7" in sys.argv:
+    order = ["HUSBAND", "HIS_WIFE", "LITTLE_SON", "MOTHER", "OLD_FRIEND", "CLERK", "DATE_M", "DATE_W"]
+elif "--ep6" in sys.argv:
     order = ["GARDENER", "JOURNALIST", "CITIZEN_A", "CITIZEN_B", "INFLUENCER"]
 elif "--ep5" in sys.argv:
     order = ["ELDER", "SCIENTIST", "LEADER_1", "LEADER_2", "YOUNG_1", "YOUNG_2"]
@@ -36,6 +38,10 @@ expr = {"ELDER": dict(mouth="neutral", brows="soft"), "SCIENTIST": dict(mouth="b
         "YOUNG_2": dict(mouth="neutral"), "GARDENER": dict(mouth="smile", brows="soft"),
         "JOURNALIST": dict(mouth="smile", brows="raised"), "CITIZEN_A": dict(mouth="neutral"),
         "CITIZEN_B": dict(mouth="neutral"), "INFLUENCER": dict(mouth="big_smile", brows="raised"),
+        "HUSBAND": dict(mouth="smile", brows="soft"), "HIS_WIFE": dict(mouth="smile", brows="soft"),
+        "LITTLE_SON": dict(mouth="big_smile", brows="raised"), "MOTHER": dict(mouth="smile", brows="soft"),
+        "OLD_FRIEND": dict(mouth="smile", brows="raised"), "CLERK": dict(mouth="flat"), "DATE_M": dict(mouth="smile"),
+        "DATE_W": dict(mouth="neutral"),
         "ASTRONAUT": dict(mouth="smile", brows="soft"), "DAUGHTER": dict(mouth="big_smile", brows="raised"),
         "DAUGHTER_TEEN": dict(mouth="smile"), "DAUGHTER_ADULT": dict(mouth="smile", brows="soft"),
         "DAUGHTER_OLD": dict(mouth="smile", brows="soft"), "GUIDE": dict(mouth="smile", brows="soft"),
