@@ -1,0 +1,154 @@
+{
+ "series": "The Human Experiment",
+ "episode": 9,
+ "slug": "sold_memories",
+ "title": "The Man Who Sold His Memories",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "-4%",
+ "tts": "kokoro",
+ "characters": {
+  "SELLER": "a man in his 40s, thin face, clean-shaven, worn navy coat",
+  "MEM_CLERK": "a polished clerk in a white suit with an emotionless smile",
+  "OLD_MUM": "an elderly woman with grey hair in a bun and a warm smile"
+ },
+ "voices": {
+  "NARRATOR": "blend",
+  "SELLER": "blend",
+  "MEM_CLERK": "blend"
+ },
+ "segments": [
+  {
+   "img": "vault",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] He got rich by selling his memories. [tense] But he can't remember who he sold."
+    }
+   ],
+   "say": "He got rich by selling his memories. But he can't remember who he sold."
+  },
+  {
+   "img": "vault",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] In the future, people could sell their memories. First loves, holidays, childhood summers... sold to strangers as experiences."
+    }
+   ],
+   "say": "In the future, people could sell their memories. First loves, holidays, childhood summers... sold to strangers as experiences."
+  },
+  {
+   "img": "scan",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[tense] And once a memory was sold, it was erased from its owner's mind. Completely."
+    }
+   ],
+   "say": "And once a memory was sold, it was erased from its owner's mind. Completely."
+  },
+  {
+   "img": "sign",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[soft] A man drowning in debt sold his holidays first. Then his school years. Then the summers with his childhood friends."
+    }
+   ],
+   "say": "A man drowning in debt sold his holidays first. Then his school years. Then the summers with his childhood friends."
+  },
+  {
+   "img": "house",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] With the money, he bought a beautiful house. [soft] But he couldn't remember why some of the photos in it were there."
+    }
+   ],
+   "say": "With the money, he bought a beautiful house. But he couldn't remember why some of the photos in it were there."
+  },
+  {
+   "img": "offer",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[tense] One day, he went back to the company. The clerk showed him his most valuable memory. [soft] The last day he spent with his mother."
+    }
+   ],
+   "say": "One day, he went back to the company. The clerk showed him his most valuable memory. The last day he spent with his mother."
+  },
+  {
+   "img": "pen",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[tense] It was worth enough to clear all his debts. He hesitated... [sad] then he signed."
+    }
+   ],
+   "say": "It was worth enough to clear all his debts. He hesitated... then he signed."
+  },
+  {
+   "img": "photo",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[soft] The next morning, he looked at a photo of a woman on the wall. He didn't know her."
+    }
+   ],
+   "say": "The next morning, he looked at a photo of a woman on the wall. He didn't know her."
+  },
+  {
+   "img": "photo",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[sad] But without knowing why... he started to cry. The memory was gone. [soft] The mark it left was not."
+    }
+   ],
+   "say": "But without knowing why... he started to cry. The memory was gone. The mark it left was not."
+  },
+  {
+   "img": "counter",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[tense] He ran back to the company."
+    },
+    {
+     "who": "SELLER",
+     "text": "[excited] I want my memory back!"
+    },
+    {
+     "who": "NARRATOR",
+     "text": "[soft] The clerk shook her head."
+    },
+    {
+     "who": "MEM_CLERK",
+     "text": "Your memories no longer belong to you."
+    }
+   ],
+   "say": "He ran back to the company. I want my memory back! The clerk shook her head. Your memories no longer belong to you."
+  },
+  {
+   "img": "rain",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[sad] He looked at the money in his hands. He was rich now. [soft] But he couldn't even remember who he had given up to have it."
+    }
+   ],
+   "say": "He looked at the money in his hands. He was rich now. But he couldn't even remember who he had given up to have it."
+  },
+  {
+   "img": "rain",
+   "parts": [
+    {
+     "who": "NARRATOR",
+     "text": "[curious] If every memory you had was taken from you... would the person left still be you? [excited] Which memory would you never sell?"
+    }
+   ],
+   "say": "If every memory you had was taken from you... would the person left still be you? Which memory would you never sell?",
+   "final": true
+  }
+ ]
+}

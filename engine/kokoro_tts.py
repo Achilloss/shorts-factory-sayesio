@@ -62,6 +62,9 @@ VOICES = {
     # episode 8: a quiet young man (a little Portuguese timbre); his AI companion - smooth, a shade too perfect
     "YOUNG_MAN": ({"am_liam": 0.5, "am_eric": 0.3, "pm_alex": 0.2}, 0.98, 1.02, "en-us"),
     "COMPANION": ({"af_river": 0.45, "af_alloy": 0.3, "jf_alpha": 0.25}, 0.96, 1.06, "en-us"),
+    # episode 9: a worn, tired man (low, a little Hindi grain); the memory clerk - cool, polished, a hint of Spanish
+    "SELLER": ({"bm_daniel": 0.45, "am_onyx": 0.35, "hm_omega": 0.2}, 0.93, 0.97, "en-us"),
+    "MEM_CLERK": ({"bf_isabella": 0.5, "af_kore": 0.3, "ef_dora": 0.2}, 0.97, 1.01, "en-gb"),
 }
 
 # delivery tags written in the script, e.g. "[excited] Not one!" - not spoken, they change

@@ -19,7 +19,9 @@ os.makedirs(os.path.dirname(out), exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 order = ["MAN", "WIFE", "BOSS", "FRIEND", "BOY", "COWORKER_1", "COWORKER_2"]
-if "--ep8" in sys.argv:
+if "--ep9" in sys.argv:
+    order = ["SELLER", "MEM_CLERK", "OLD_MUM", "BUYER"]
+elif "--ep8" in sys.argv:
     order = ["YOUNG_MAN", "PAINTER", "BABY", "FAM_DAD", "FAM_MUM", "FAM_TEEN"]
 elif "--ep7" in sys.argv:
     order = ["HUSBAND", "HIS_WIFE", "LITTLE_SON", "MOTHER", "OLD_FRIEND", "CLERK", "DATE_M", "DATE_W"]
@@ -35,7 +37,9 @@ elif "--ep2" in sys.argv:
     order = ["DAD", "GIRL", "VENDOR", "BULLY", "MANAGER", "DAD_YOUNG", "DAD_KID", "KID_A", "KID_B"]
 gap = 4.4 if len(order) <= 7 else 5.0
 xs = [(i - (len(order) - 1) / 2) * gap for i in range(len(order))]
-expr = {"ELDER": dict(mouth="neutral", brows="soft"), "SCIENTIST": dict(mouth="big_smile", brows="raised"),
+expr = {"SELLER": dict(mouth="neutral", brows="soft"), "MEM_CLERK": dict(mouth="smile", brows="neutral"),
+        "OLD_MUM": dict(mouth="big_smile", brows="soft"), "BUYER": dict(mouth="smile", brows="raised"),
+        "ELDER": dict(mouth="neutral", brows="soft"), "SCIENTIST": dict(mouth="big_smile", brows="raised"),
         "LEADER_1": dict(mouth="flat"), "LEADER_2": dict(mouth="flat"), "YOUNG_1": dict(mouth="neutral"),
         "YOUNG_2": dict(mouth="neutral"), "GARDENER": dict(mouth="smile", brows="soft"),
         "JOURNALIST": dict(mouth="smile", brows="raised"), "CITIZEN_A": dict(mouth="neutral"),

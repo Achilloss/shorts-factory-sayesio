@@ -165,6 +165,17 @@ CAST = {
     "FAM_TEEN": dict(label="Family", skin=(228, 184, 146), top=(230, 200, 80), top_kind="hoodie",
                      legs=(50, 60, 80), shoes=(236, 236, 236), hair=(60, 44, 32), hair_style="long", lashes=True,
                      scale=0.86, head_scale=1.08),
+    # episode 9 - The Man Who Sold His Memories
+    "SELLER": dict(label="The man", skin=(222, 176, 138), top=(40, 52, 78), top_kind="coat",
+                   legs=(64, 62, 60), shoes=(52, 40, 32), hair=(58, 48, 42), hair_style="short"),
+    "MEM_CLERK": dict(label="Memory clerk", skin=(238, 204, 178), top=(244, 244, 240), top_kind="suit",
+                      legs=(244, 244, 240), shoes=(230, 230, 226), hair=(226, 214, 190), hair_style="slick",
+                      lashes=True, tie=(150, 190, 220)),
+    "OLD_MUM": dict(label="His mother", skin=(232, 192, 160), top=(198, 150, 84), top_kind="cardigan",
+                    legs=(110, 96, 90), shoes=(80, 56, 44), hair=(204, 204, 204), hair_style="bun", lashes=True,
+                    brow_col=(200, 200, 198)),
+    "BUYER": dict(label="A buyer", skin=(200, 150, 112), top=(120, 70, 110), top_kind="blouse",
+                  legs=(50, 50, 58), shoes=(30, 30, 30), hair=(36, 28, 24), hair_style="long", lashes=True),
 }
 
 DOG = dict(fur=(212, 160, 86), belly=(234, 200, 140), grey=(226, 220, 206), nose=(30, 24, 22),
@@ -623,6 +634,11 @@ def build(who, loc=(0, 0, 0), yaw=0.0, expr=None):
         hb("top", (0, 0.02, 0.56), (1.1, 1.12, 0.16)); hb("back", (0, 0.55, 0.0), (1.12, 0.14, 1.12))
         hb("l", (0.56, 0.02, 0.02), (0.12, 1.04, 1.08)); hb("r", (-0.56, 0.02, 0.02), (0.12, 1.04, 1.08))
         hb("fringe", (0, -0.53, 0.43), (1.08, 0.08, 0.2))
+    elif st == "bun":
+        # pulled back flat, a round bun on the back of the crown
+        hb("top", (0, 0.04, 0.55), (1.08, 1.1, 0.14)); hb("back", (0, 0.53, 0.2), (1.08, 0.1, 0.76))
+        hb("l", (0.53, 0.14, 0.3), (0.08, 0.84, 0.44)); hb("r", (-0.53, 0.14, 0.3), (0.08, 0.84, 0.44))
+        hb("bun", (0, 0.5, 0.62), (0.52, 0.46, 0.46))
     elif st == "flatcap":
         cm = mat_plastic(sp["cap"], rough=0.8, coat=0.0)
         hb("cap", (0, 0.06, 0.6), (1.12, 1.06, 0.2), cm); hb("brim", (0, -0.62, 0.55), (1.08, 0.36, 0.08), cm)
