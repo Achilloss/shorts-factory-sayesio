@@ -1,0 +1,170 @@
+{
+  "series": "The Human Experiment",
+  "episode": 4,
+  "slug": "light_years",
+  "title": "The Man Who Went 1,000 Light-Years Away",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-4%",
+  "tts": "kokoro",
+  "characters": {
+    "ASTRONAUT": "astronaut, late 30s, cropped hair, white and grey spacesuit",
+    "DAUGHTER": "his 6-year-old daughter, curly hair, red cardigan",
+    "GUIDE": "a far-future museum guide in a pale robe"
+  },
+  "segments": [
+    {
+      "img": "l1",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] He travelled a thousand light-years away. [excited] And when he came back, two thousand years had passed on Earth!"
+        }
+      ],
+      "say": "He travelled a thousand light-years away. And when he came back, two thousand years had passed on Earth!"
+    },
+    {
+      "img": "l1",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] An astronaut was chosen for the longest journey in human history. [tense] His target: a star, a thousand light-years away."
+        }
+      ],
+      "say": "An astronaut was chosen for the longest journey in human history. His target: a star, a thousand light-years away."
+    },
+    {
+      "img": "sp",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] His ship would fly at almost the speed of light. For him, only a few years would pass. [excited] For Earth... about two thousand!"
+        }
+      ],
+      "say": "His ship would fly at almost the speed of light. For him, only a few years would pass. For Earth... about two thousand!"
+    },
+    {
+      "img": "hug",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[soft] Before launch, he held his little girl tight. [sad] He knew all of this. But knowing something and accepting it... are not the same thing."
+        }
+      ],
+      "say": "Before launch, he held his little girl tight. He knew all of this. But knowing something and accepting it... are not the same thing."
+    },
+    {
+      "img": "orb",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] Years later, he entered Earth's orbit. He recognised the continents. [tense] But the city lights were shining in all the wrong places."
+        }
+      ],
+      "say": "Years later, he entered Earth's orbit. He recognised the continents. But the city lights were shining in all the wrong places."
+    },
+    {
+      "img": "city",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[tense] Countries, languages, borders... [sad] the civilisation he knew was gone."
+        }
+      ],
+      "say": "Countries, languages, borders... the civilisation he knew was gone."
+    },
+    {
+      "img": "walk",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] People stared at him like someone who had stepped out of a history book. [warm] They took him to a museum."
+        }
+      ],
+      "say": "People stared at him like someone who had stepped out of a history book. They took him to a museum."
+    },
+    {
+      "img": "hall",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] In the middle of the hall stood a copy of his own spacesuit. [tense] And on the wall... the footage from before the launch."
+        }
+      ],
+      "say": "In the middle of the hall stood a copy of his own spacesuit. And on the wall... the footage from before the launch."
+    },
+    {
+      "img": "hall",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[soft] Under the video of his goodbye, it said: one of the first explorers humanity ever sent to the stars."
+        }
+      ],
+      "say": "Under the video of his goodbye, it said: one of the first explorers humanity ever sent to the stars."
+    },
+    {
+      "img": "face",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[soft] He looked at his daughter on the screen. [sad] In his memory, she was still a little girl."
+        }
+      ],
+      "say": "He looked at his daughter on the screen. In his memory, she was still a little girl."
+    },
+    {
+      "img": "port",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[sad] But she had lived. She grew up. She grew old. [soft] And she died... almost two thousand years ago."
+        }
+      ],
+      "say": "But she had lived. She grew up. She grew old. And she died... almost two thousand years ago."
+    },
+    {
+      "img": "guide",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[soft] The guide asked him gently."
+        },
+        {
+          "who": "GUIDE",
+          "text": "[soft] How does it feel... to be home?"
+        }
+      ],
+      "say": "The guide asked him gently. How does it feel... to be home?"
+    },
+    {
+      "img": "win",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[soft] He looked out at the blue sky."
+        },
+        {
+          "who": "ASTRONAUT",
+          "text": "[sad] This is the planet that was my home. But it's not my world anymore."
+        }
+      ],
+      "say": "He looked out at the blue sky. This is the planet that was my home. But it's not my world anymore."
+    },
+    {
+      "img": "win",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] If seeing humanity's future meant leaving everyone you love in the past... [excited] would you still get on that ship?"
+        }
+      ],
+      "say": "If seeing humanity's future meant leaving everyone you love in the past... would you still get on that ship?",
+      "final": true
+    }
+  ],
+  "voices": {
+    "NARRATOR": "blend",
+    "ASTRONAUT": "blend",
+    "GUIDE": "blend"
+  }
+}

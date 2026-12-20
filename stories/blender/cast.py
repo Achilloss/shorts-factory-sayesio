@@ -80,6 +80,28 @@ CAST = {
     "SON": dict(label="His son (1026)", skin=(226, 180, 140), top=(206, 192, 160), top_kind="linen",
                 legs=(120, 98, 72), shoes=(96, 70, 46), hair=(70, 48, 32), hair_style="shaggy",
                 blush=True, scale=0.6, head_scale=1.22),
+    # episode 4 - The Man Who Went 1000 Light-Years Away
+    "ASTRONAUT": dict(label="The astronaut", skin=(214, 166, 126), top=(232, 234, 236), top_kind="spacesuit",
+                      legs=(222, 224, 226), shoes=(110, 114, 120), hair=(46, 36, 30), hair_style="buzz"),
+    "DAUGHTER": dict(label="His daughter (6)", skin=(228, 184, 146), top=(196, 46, 52), top_kind="cardigan",
+                     legs=(64, 70, 96), shoes=(236, 220, 120), hair=(88, 54, 34), hair_style="curly",
+                     lashes=True, blush=True, scale=0.6, head_scale=1.22),
+    "DAUGHTER_TEEN": dict(label="At 16", skin=(228, 184, 146), top=(196, 46, 52), top_kind="cardigan",
+                          legs=(64, 70, 96), shoes=(236, 220, 120), hair=(88, 54, 34), hair_style="curly",
+                          lashes=True, scale=0.9, head_scale=1.06),
+    "DAUGHTER_ADULT": dict(label="At 40", skin=(226, 180, 142), top=(170, 44, 50), top_kind="cardigan",
+                           legs=(60, 62, 76), shoes=(90, 60, 46), hair=(80, 50, 32), hair_style="curly", lashes=True),
+    "DAUGHTER_OLD": dict(label="At 85", skin=(222, 178, 144), top=(150, 52, 56), top_kind="cardigan",
+                         legs=(70, 70, 80), shoes=(90, 60, 46), hair=(214, 212, 208), hair_style="curly", lashes=True,
+                         glasses=True),
+    "GUIDE": dict(label="The guide (4026)", skin=(206, 160, 124), top=(226, 222, 212), top_kind="robe",
+                  legs=(226, 222, 212), shoes=(200, 196, 186), hair=(196, 196, 204), hair_style="bob", skirt=True,
+                  lashes=True),
+    "FUTURE_1": dict(label="Future citizen", skin=(184, 136, 100), top=(196, 216, 204), top_kind="robe",
+                     legs=(196, 216, 204), shoes=(210, 210, 204), hair=(30, 26, 24), hair_style="buzz", skirt=True),
+    "FUTURE_2": dict(label="Future citizen", skin=(240, 204, 176), top=(204, 210, 230), top_kind="robe",
+                     legs=(204, 210, 230), shoes=(210, 210, 204), hair=(220, 196, 150), hair_style="long",
+                     skirt=True, lashes=True),
 }
 
 
@@ -283,6 +305,28 @@ def top_png(who):
             d.line([0, y * k, S, y * k], fill=tuple(int(c * 0.94) for c in base) + (255,), width=int(1 * k))
         d.polygon([(48 * k, 0), (64 * k, 20 * k), (80 * k, 0)], fill=CAST[who]["skin"] + (255,))
         d.rectangle([0, 96 * k, S, 103 * k], fill=(120, 90, 60, 255))
+    elif kind == "spacesuit":
+        g = (150, 156, 164, 255)
+        d.rectangle([34 * k, 30 * k, 94 * k, 80 * k], fill=(196, 200, 206, 255))
+        d.rounded_rectangle([42 * k, 38 * k, 86 * k, 62 * k], int(4 * k), fill=(70, 76, 88, 255))
+        for i, c in enumerate(((220, 60, 50), (240, 200, 60), (60, 200, 120))):
+            d.ellipse([(48 + i * 12) * k, 66 * k, (56 + i * 12) * k, 74 * k], fill=c + (255,))
+        d.rectangle([0, 0, S, 12 * k], fill=g)
+        d.rectangle([98 * k, 20 * k, 118 * k, 34 * k], fill=(40, 70, 150, 255))
+        d.rectangle([0, 112 * k, S, S], fill=g)
+        d.line([(64 * k, 80 * k), (64 * k, 112 * k)], fill=g, width=int(3 * k))
+    elif kind == "cardigan":
+        d.polygon([(44 * k, 0), (64 * k, 40 * k), (84 * k, 0)], fill=(240, 236, 226, 255))
+        d.line([(64 * k, 40 * k), (64 * k, S)], fill=dk, width=int(3 * k))
+        for y in (52, 74, 96):
+            d.ellipse([67 * k, y * k, 74 * k, (y + 7) * k], fill=(240, 230, 200, 255))
+        for x in (16, 84):
+            d.rectangle([x * k, 84 * k, (x + 26) * k, 104 * k], outline=dk, width=int(2 * k))
+        d.rectangle([0, 120 * k, S, S], fill=dk)
+    elif kind == "robe":
+        d.polygon([(40 * k, 0), (64 * k, 30 * k), (88 * k, 0)], fill=tuple(int(c * 0.88) for c in base) + (255,))
+        d.line([(40 * k, 0), (64 * k, 30 * k), (88 * k, 0)], fill=dk, width=int(2 * k))
+        d.rectangle([0, 92 * k, S, 98 * k], fill=dk)
     elif kind == "blouse":
         d.ellipse([44 * k, -16 * k, 84 * k, 18 * k], fill=CAST[who]["skin"] + (255,))
     return _save(im, name)

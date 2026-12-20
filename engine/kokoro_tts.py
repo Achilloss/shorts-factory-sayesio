@@ -46,6 +46,10 @@ VOICES = {
     "SMITH": ({"bm_lewis": 0.6, "am_onyx": 0.4}, 0.92, 0.95, "en-gb"),
     # the history professor: calm, precise, kind
     "PROF": ({"bf_emma": 0.6, "bf_isabella": 0.4}, 0.96, 1.0, "en-gb"),
+    # episode 4 - the astronaut: steady, a little hoarse, tired (less common voices blended)
+    "ASTRONAUT": ({"am_eric": 0.5, "bm_daniel": 0.5}, 0.94, 0.97, "en-us"),
+    # the far-future guide: airy, unhurried, slightly otherworldly
+    "GUIDE": ({"af_river": 0.55, "bf_lily": 0.45}, 0.93, 1.03, "en-gb"),
 }
 
 # delivery tags written in the script, e.g. "[excited] Not one!" - not spoken, they change

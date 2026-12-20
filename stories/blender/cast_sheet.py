@@ -19,13 +19,19 @@ os.makedirs(os.path.dirname(out), exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 order = ["MAN", "WIFE", "BOSS", "FRIEND", "BOY", "COWORKER_1", "COWORKER_2"]
-if "--ep3" in sys.argv:
+if "--ep4" in sys.argv:
+    order = ["ASTRONAUT", "DAUGHTER", "DAUGHTER_TEEN", "DAUGHTER_ADULT", "DAUGHTER_OLD", "GUIDE", "FUTURE_1", "FUTURE_2"]
+elif "--ep3" in sys.argv:
     order = ["SMITH", "SMITH_NOW", "PROF", "SON", "PASSER_1", "PASSER_2"]
 elif "--ep2" in sys.argv:
     order = ["DAD", "GIRL", "VENDOR", "BULLY", "MANAGER", "DAD_YOUNG", "DAD_KID", "KID_A", "KID_B"]
 gap = 4.4 if len(order) <= 7 else 5.0
 xs = [(i - (len(order) - 1) / 2) * gap for i in range(len(order))]
-expr = {"SMITH": dict(mouth="neutral", brows="soft"), "SMITH_NOW": dict(mouth="smile", brows="soft"),
+expr = {"ASTRONAUT": dict(mouth="smile", brows="soft"), "DAUGHTER": dict(mouth="big_smile", brows="raised"),
+        "DAUGHTER_TEEN": dict(mouth="smile"), "DAUGHTER_ADULT": dict(mouth="smile", brows="soft"),
+        "DAUGHTER_OLD": dict(mouth="smile", brows="soft"), "GUIDE": dict(mouth="smile", brows="soft"),
+        "FUTURE_1": dict(mouth="neutral"), "FUTURE_2": dict(mouth="open", brows="raised"),
+        "SMITH": dict(mouth="neutral", brows="soft"), "SMITH_NOW": dict(mouth="smile", brows="soft"),
         "PROF": dict(mouth="smile", brows="soft"), "SON": dict(mouth="big_smile", brows="raised"),
         "PASSER_1": dict(mouth="neutral"), "PASSER_2": dict(mouth="neutral"),
         "MAN": dict(mouth="neutral"), "WIFE": dict(mouth="smile"), "BOSS": dict(mouth="flat", brows="angry"),

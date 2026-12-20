@@ -1,0 +1,139 @@
+{
+  "series": "The Human Experiment",
+  "episode": 5,
+  "slug": "no_one_dies",
+  "title": "The World Where No One Dies",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-4%",
+  "tts": "kokoro",
+  "characters": {
+    "ELDER": "a man who looks 30 but is 700 years old, minimalist white clothes",
+    "DOG": "his old golden retriever with a grey muzzle"
+  },
+  "segments": [
+    {
+      "img": "lab",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] Humanity defeated death. [sad] And slowly... it forgot how to live."
+        }
+      ],
+      "say": "Humanity defeated death. And slowly... it forgot how to live."
+    },
+    {
+      "img": "lab",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[excited] One day, science stopped ageing! [curious] Nobody died of old age anymore."
+        }
+      ],
+      "say": "One day, science stopped ageing! Nobody died of old age anymore."
+    },
+    {
+      "img": "party",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[excited] Diseases disappeared. People stayed young for centuries. The whole world celebrated!"
+        }
+      ],
+      "say": "Diseases disappeared. People stayed young for centuries. The whole world celebrated!"
+    },
+    {
+      "img": "board",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[tense] But over time, births were limited. Jobs never opened up. The same leaders, the same fortunes... in the same hands, for centuries."
+        }
+      ],
+      "say": "But over time, births were limited. Jobs never opened up. The same leaders, the same fortunes... in the same hands, for centuries."
+    },
+    {
+      "img": "park",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[soft] People put off getting married. They put off their dreams. [curious] After all... they had forever."
+        }
+      ],
+      "say": "People put off getting married. They put off their dreams. After all... they had forever."
+    },
+    {
+      "img": "cake",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] On his seven hundredth birthday, a man opened his old journals."
+        }
+      ],
+      "say": "On his seven hundredth birthday, a man opened his old journals."
+    },
+    {
+      "img": "diary",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] In his first century, he wanted to see the world. In the next, he would write a book. [soft] In another, he would spend more time with his family."
+        }
+      ],
+      "say": "In his first century, he wanted to see the world. In the next, he would write a book. In another, he would spend more time with his family."
+    },
+    {
+      "img": "cake",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[sad] He had done none of it. He had always left it for later."
+        }
+      ],
+      "say": "He had done none of it. He had always left it for later."
+    },
+    {
+      "img": "dog",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[soft] He looked up at his dog. His dog had grown old. [warm] Its life was still nature's life."
+        }
+      ],
+      "say": "He looked up at his dog. His dog had grown old. Its life was still nature's life."
+    },
+    {
+      "img": "run",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[excited] But every morning it ran to the door with the same joy! It loved everyone it met, and lived every day like the very first."
+        }
+      ],
+      "say": "But every morning it ran to the door with the same joy! It loved everyone it met, and lived every day like the very first."
+    },
+    {
+      "img": "end",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[soft] The man had been alive for seven hundred years. [sad] But his dog seemed to have lived so much more."
+        }
+      ],
+      "say": "The man had been alive for seven hundred years. But his dog seemed to have lived so much more."
+    },
+    {
+      "img": "end",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] If we got rid of death, would we get rid of the value of life too? [excited] If you had unlimited time... what would you put off?"
+        }
+      ],
+      "say": "If we got rid of death, would we get rid of the value of life too? If you had unlimited time... what would you put off?",
+      "final": true
+    }
+  ],
+  "voices": {
+    "NARRATOR": "blend"
+  }
+}
