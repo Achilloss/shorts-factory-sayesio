@@ -42,6 +42,10 @@ VOICES = {
     "DAD": ({"am_michael": 0.5, "bm_george": 0.5}, 0.95, 0.97, "en-us"),
     # his little daughter: clear, small, earnest
     "GIRL": ({"af_sky": 0.6, "af_jessica": 0.4}, 1.03, 1.2, "en-us"),
+    # episode 3 - the blacksmith from 1026: deep, rough, slow, an old-world British lilt
+    "SMITH": ({"bm_lewis": 0.6, "am_onyx": 0.4}, 0.92, 0.95, "en-gb"),
+    # the history professor: calm, precise, kind
+    "PROF": ({"bf_emma": 0.6, "bf_isabella": 0.4}, 0.96, 1.0, "en-gb"),
 }
 
 # delivery tags written in the script, e.g. "[excited] Not one!" - not spoken, they change

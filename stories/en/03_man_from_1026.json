@@ -1,0 +1,170 @@
+{
+  "series": "The Human Experiment",
+  "episode": 3,
+  "slug": "man_from_1026",
+  "title": "The Man from 1026",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-4%",
+  "tts": "kokoro",
+  "characters": {
+    "SMITH": "a medieval blacksmith in his 30s, long dark hair, clean-shaven, brown wool tunic and leather apron",
+    "PROF": "a female history professor in her 50s, grey bob, round glasses, long teal coat",
+    "SON": "his little son, about six, simple linen tunic"
+  },
+  "segments": [
+    {
+      "img": "h1",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] In the year ten twenty-six, a blacksmith got lost in a forest. [excited] And he opened his eyes... in twenty twenty-six!"
+        }
+      ],
+      "say": "In the year ten twenty-six, a blacksmith got lost in a forest. And he opened his eyes... in twenty twenty-six!"
+    },
+    {
+      "img": "c1",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[tense] One night, on his way home, a blinding white light swallowed him whole."
+        }
+      ],
+      "say": "One night, on his way home, a blinding white light swallowed him whole."
+    },
+    {
+      "img": "c2",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] When he woke up, metal birds were flying across the sky. [excited] Carts rolled by with no horses! [curious] And people talked to little pieces of glass."
+        }
+      ],
+      "say": "When he woke up, metal birds were flying across the sky. Carts rolled by with no horses! And people talked to little pieces of glass."
+    },
+    {
+      "img": "c3",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] He thought electricity was magic. [tense] And the elevator... a trap!"
+        }
+      ],
+      "say": "He thought electricity was magic. And the elevator... a trap!"
+    },
+    {
+      "img": "c4",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[warm] Then a history professor took him in. [hopeful] He learned the language, the rules, the machines."
+        }
+      ],
+      "say": "Then a history professor took him in. He learned the language, the rules, the machines."
+    },
+    {
+      "img": "c5",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[soft] But only one thing was on his mind. [sad] Getting back to his wife and children."
+        }
+      ],
+      "say": "But only one thing was on his mind. Getting back to his wife and children."
+    },
+    {
+      "img": "c6",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[tense] For months, he searched the forest where he had vanished. For the light. For a door. For any way back."
+        }
+      ],
+      "say": "For months, he searched the forest where he had vanished. For the light. For a door. For any way back."
+    },
+    {
+      "img": "c7",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] One day, the professor took him to where his village once stood. [sad] In its place... a city of glass towers."
+        }
+      ],
+      "say": "One day, the professor took him to where his village once stood. In its place... a city of glass towers."
+    },
+    {
+      "img": "c8",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] In a museum, among the relics from a dig, [tense] he saw a small iron pendant."
+        }
+      ],
+      "say": "In a museum, among the relics from a dig, he saw a small iron pendant."
+    },
+    {
+      "img": "f1",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[soft] He had forged it himself... with his own hands... for his son."
+        }
+      ],
+      "say": "He had forged it himself... with his own hands... for his son."
+    },
+    {
+      "img": "c9",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[sad] He touched the glass with trembling hands."
+        },
+        {
+          "who": "SMITH",
+          "text": "[sad] Did my boy... grow up?"
+        }
+      ],
+      "say": "He touched the glass with trembling hands. Did my boy... grow up?"
+    },
+    {
+      "img": "c10",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[soft] The professor lowered her head."
+        },
+        {
+          "who": "PROF",
+          "text": "[soft] We don't know. But a thousand years have passed over his world."
+        }
+      ],
+      "say": "The professor lowered her head. We don't know. But a thousand years have passed over his world."
+    },
+    {
+      "img": "c11",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] Now two roads lay before him. [tense] Spend the rest of his life searching for a lost door... [hopeful] or learn to live again, in a strange new age."
+        }
+      ],
+      "say": "Now two roads lay before him. Spend the rest of his life searching for a lost door... or learn to live again, in a strange new age."
+    },
+    {
+      "img": "c11",
+      "parts": [
+        {
+          "who": "NARRATOR",
+          "text": "[curious] If you lose the time you belong to, can you still find a place to belong? [excited] If you were him, would you keep searching?"
+        }
+      ],
+      "say": "If you lose the time you belong to, can you still find a place to belong? If you were him, would you keep searching?",
+      "final": true
+    }
+  ],
+  "voices": {
+    "NARRATOR": "blend",
+    "SMITH": "blend",
+    "PROF": "blend"
+  }
+}

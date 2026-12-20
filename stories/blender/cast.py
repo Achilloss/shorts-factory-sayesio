@@ -69,6 +69,17 @@ CAST = {
                        legs=(40, 46, 70), shoes=(30, 30, 30), hair=(180, 120, 60), hair_style="slick"),
     "EXFRIEND_B": dict(label="Old friend", skin=(200, 150, 112), top=(220, 220, 214), top_kind="hoodie",
                        legs=(46, 50, 46), shoes=(190, 60, 50), hair=(36, 28, 24), hair_style="curly"),
+    # episode 3 - The Man from 1026
+    "SMITH": dict(label="The blacksmith", skin=(222, 174, 132), top=(112, 82, 56), top_kind="tunic",
+                  legs=(84, 74, 60), shoes=(70, 50, 34), hair=(52, 36, 26), hair_style="shaggy"),
+    "SMITH_NOW": dict(label="Him, in 2026", skin=(222, 174, 132), top=(66, 70, 80), top_kind="hoodie",
+                      legs=(48, 54, 70), shoes=(70, 50, 34), hair=(52, 36, 26), hair_style="shaggy"),
+    "PROF": dict(label="The professor", skin=(236, 198, 166), top=(44, 112, 118), top_kind="coat",
+                 legs=(52, 52, 58), shoes=(60, 34, 30), hair=(176, 176, 178), hair_style="bob", glasses=True,
+                 lashes=True),
+    "SON": dict(label="His son (1026)", skin=(226, 180, 140), top=(206, 192, 160), top_kind="linen",
+                legs=(120, 98, 72), shoes=(96, 70, 46), hair=(70, 48, 32), hair_style="shaggy",
+                blush=True, scale=0.6, head_scale=1.22),
 }
 
 
@@ -255,6 +266,23 @@ def top_png(who):
         for y in range(0, 128, 16):
             d.rectangle([0, y * k, S, (y + 7) * k], fill=(236, 232, 214, 255))
         d.ellipse([46 * k, -12 * k, 82 * k, 14 * k], fill=CAST[who]["skin"] + (255,))
+    elif kind == "tunic":
+        # coarse wool tunic, rope belt, leather smith's apron with a scorch mark
+        for y in range(0, 128, 5):
+            d.line([0, y * k, S, y * k], fill=tuple(int(c * 0.92) for c in base) + (255,), width=int(1 * k))
+        d.polygon([(46 * k, 0), (64 * k, 22 * k), (82 * k, 0)], fill=CAST[who]["skin"] + (255,))
+        d.line([(50 * k, 6 * k), (78 * k, 6 * k)], fill=dk, width=int(2 * k))
+        d.rectangle([26 * k, 34 * k, 102 * k, S], fill=(78, 54, 36, 255))
+        d.line([(26 * k, 34 * k), (14 * k, 0)], fill=(60, 42, 28, 255), width=int(3 * k))
+        d.line([(102 * k, 34 * k), (114 * k, 0)], fill=(60, 42, 28, 255), width=int(3 * k))
+        d.ellipse([70 * k, 88 * k, 90 * k, 102 * k], fill=(50, 36, 26, 255))
+        d.rectangle([0, 104 * k, 26 * k, 110 * k], fill=(150, 126, 86, 255))
+        d.rectangle([102 * k, 104 * k, S, 110 * k], fill=(150, 126, 86, 255))
+    elif kind == "linen":
+        for y in range(0, 128, 5):
+            d.line([0, y * k, S, y * k], fill=tuple(int(c * 0.94) for c in base) + (255,), width=int(1 * k))
+        d.polygon([(48 * k, 0), (64 * k, 20 * k), (80 * k, 0)], fill=CAST[who]["skin"] + (255,))
+        d.rectangle([0, 96 * k, S, 103 * k], fill=(120, 90, 60, 255))
     elif kind == "blouse":
         d.ellipse([44 * k, -16 * k, 84 * k, 18 * k], fill=CAST[who]["skin"] + (255,))
     return _save(im, name)
@@ -427,6 +455,15 @@ def build(who, loc=(0, 0, 0), yaw=0.0, expr=None):
                 hb(f"braid{sx}_{j}", (sx * 0.64, 0.06, -0.1 - j * 0.22), (0.2, 0.22, 0.22))
             hb(f"tie{sx}", (sx * 0.64, 0.06, -0.98), (0.17, 0.18, 0.08), tm)
             hb(f"tip{sx}", (sx * 0.64, 0.06, -1.1), (0.18, 0.2, 0.14))
+    elif st == "shaggy":
+        # thick, unkempt hair down to the neck, a ragged fringe
+        hb("top", (0, 0.02, 0.57), (1.12, 1.14, 0.2)); hb("back", (0, 0.56, -0.02), (1.14, 0.16, 1.2))
+        hb("l", (0.56, 0.12, 0.08), (0.14, 0.86, 0.95)); hb("r", (-0.56, 0.12, 0.08), (0.14, 0.86, 0.95))
+        hb("fr1", (-0.3, -0.54, 0.45), (0.5, 0.1, 0.18)); hb("fr2", (0.28, -0.54, 0.47), (0.46, 0.1, 0.14))
+    elif st == "bob":
+        hb("top", (0, 0.02, 0.56), (1.1, 1.12, 0.16)); hb("back", (0, 0.55, 0.0), (1.12, 0.14, 1.12))
+        hb("l", (0.56, 0.02, 0.02), (0.12, 1.04, 1.08)); hb("r", (-0.56, 0.02, 0.02), (0.12, 1.04, 1.08))
+        hb("fringe", (0, -0.53, 0.43), (1.08, 0.08, 0.2))
     elif st == "flatcap":
         cm = mat_plastic(sp["cap"], rough=0.8, coat=0.0)
         hb("cap", (0, 0.06, 0.6), (1.12, 1.06, 0.2), cm); hb("brim", (0, -0.62, 0.55), (1.08, 0.36, 0.08), cm)
