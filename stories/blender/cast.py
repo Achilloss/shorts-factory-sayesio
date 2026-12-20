@@ -117,6 +117,18 @@ CAST = {
                     legs=(70, 70, 78), shoes=(236, 236, 236), hair=(160, 104, 56), hair_style="long", lashes=True),
     "YOUNG_2": dict(label="Park visitor", skin=(190, 140, 104), top=(204, 150, 92), top_kind="jacket",
                     legs=(52, 58, 70), shoes=(40, 34, 30), hair=(30, 24, 22), hair_style="short"),
+    # episode 6 - The World Where Everyone Is Equally Rich
+    "GARDENER": dict(label="The gardener", skin=(212, 162, 122), top=(176, 194, 212), top_kind="apron",
+                     apron=(62, 110, 66), legs=(112, 98, 74), shoes=(72, 52, 36), hair=(206, 204, 198),
+                     hair_style="strawhat", hat=(218, 190, 124), band=(96, 64, 40), brow_col=(206, 204, 198)),
+    "JOURNALIST": dict(label="The journalist", skin=(240, 204, 176), top=(28, 30, 36), top_kind="sleek",
+                       legs=(232, 232, 236), shoes=(22, 22, 24), hair=(176, 72, 46), hair_style="long", lashes=True),
+    "CITIZEN_A": dict(label="Citizen", skin=(226, 182, 146), top=(200, 196, 188), top_kind="minimal",
+                      legs=(120, 118, 114), shoes=(236, 236, 236), hair=(60, 44, 32), hair_style="short"),
+    "CITIZEN_B": dict(label="Citizen", skin=(196, 146, 108), top=(200, 196, 188), top_kind="minimal",
+                      legs=(120, 118, 114), shoes=(236, 236, 236), hair=(28, 24, 22), hair_style="bob", lashes=True),
+    "INFLUENCER": dict(label="Wants to be known", skin=(234, 190, 156), top=(236, 84, 140), top_kind="jacket",
+                       legs=(250, 250, 250), shoes=(250, 220, 60), hair=(240, 220, 120), hair_style="slick"),
 }
 
 DOG = dict(fur=(212, 160, 86), belly=(234, 200, 140), grey=(226, 220, 206), nose=(30, 24, 22),
@@ -356,6 +368,23 @@ def top_png(who):
         d.rectangle([80 * k, 58 * k, 104 * k, 76 * k], outline=dk, width=int(2 * k))
         d.line([(86 * k, 52 * k), (86 * k, 66 * k)], fill=(40, 70, 150, 255), width=int(2 * k))
         d.rectangle([20 * k, 56 * k, 40 * k, 66 * k], fill=(220, 220, 226, 255))
+    elif kind == "apron":
+        # light work shirt, a green canvas gardening apron with straps and a front pocket
+        ap = sp.get("apron", (62, 110, 66))
+        apd = tuple(int(c * 0.8) for c in ap) + (255,)
+        d.polygon([(48 * k, 0), (64 * k, 18 * k), (80 * k, 0)], fill=CAST[who]["skin"] + (255,))
+        d.rectangle([30 * k, 30 * k, 98 * k, S], fill=ap + (255,))
+        d.line([(30 * k, 30 * k), (18 * k, 0)], fill=apd, width=int(4 * k))
+        d.line([(98 * k, 30 * k), (110 * k, 0)], fill=apd, width=int(4 * k))
+        d.rectangle([42 * k, 72 * k, 86 * k, 100 * k], outline=apd, width=int(3 * k))
+        d.line([(64 * k, 72 * k), (64 * k, 100 * k)], fill=apd, width=int(2 * k))
+    elif kind == "sleek":
+        # a fitted black jacket: high collar, a thin silver zip, a small press badge
+        d.rectangle([40 * k, 0, 88 * k, 10 * k], fill=tuple(min(255, int(c * 1.5) + 10) for c in base) + (255,))
+        d.line([(64 * k, 10 * k), (64 * k, S)], fill=(190, 194, 200, 255), width=int(2 * k))
+        d.rounded_rectangle([80 * k, 28 * k, 104 * k, 40 * k], int(2 * k), fill=(236, 236, 240, 255))
+        d.rectangle([84 * k, 32 * k, 100 * k, 36 * k], fill=(200, 40, 44, 255))
+        d.rectangle([0, 116 * k, S, S], fill=tuple(int(c * 0.7) for c in base) + (255,))
     elif kind == "blouse":
         d.ellipse([44 * k, -16 * k, 84 * k, 18 * k], fill=CAST[who]["skin"] + (255,))
     return _save(im, name)
@@ -542,6 +571,13 @@ def build(who, loc=(0, 0, 0), yaw=0.0, expr=None):
         hb("cap", (0, 0.06, 0.6), (1.12, 1.06, 0.2), cm); hb("brim", (0, -0.62, 0.55), (1.08, 0.36, 0.08), cm)
         hb("back", (0, 0.54, 0.16), (1.08, 0.1, 0.56)); hb("l", (0.53, 0.18, 0.28), (0.08, 0.6, 0.4))
         hb("r", (-0.53, 0.18, 0.28), (0.08, 0.6, 0.4))
+    elif st == "strawhat":
+        hm2 = mat_fabric(sp.get("hat", (218, 190, 124)))
+        bm = mat_plastic(sp.get("band", (96, 64, 40)), rough=0.6, coat=0.0)
+        hb("back", (0, 0.53, 0.12), (1.08, 0.1, 0.7)); hb("l", (0.53, 0.14, 0.24), (0.08, 0.7, 0.4))
+        hb("r", (-0.53, 0.14, 0.24), (0.08, 0.7, 0.4))
+        hb("crown", (0, 0.02, 0.74), (1.02, 1.02, 0.4), hm2); hb("band", (0, 0.02, 0.6), (1.04, 1.04, 0.1), bm)
+        hb("brim", (0, 0.02, 0.56), (1.86, 1.86, 0.06), hm2)
     elif st == "cap":
         cm = mat_plastic(sp["cap"], rough=0.6, coat=0.0)
         hb("cap", (0, 0.02, 0.6), (1.1, 1.12, 0.26), cm); hb("brim", (0, -0.7, 0.5), (1.0, 0.44, 0.07), cm)
