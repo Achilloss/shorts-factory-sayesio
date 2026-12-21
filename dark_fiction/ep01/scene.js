@@ -65,7 +65,7 @@ renderer.setSize(W, H);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.45;
+renderer.toneMappingExposure = 1.62;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.getElementById('wrap').prepend(renderer.domElement);
 
@@ -85,7 +85,7 @@ moon.shadow.mapSize.set(2048, 2048);
 Object.assign(moon.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 50 });
 moon.shadow.bias = -0.0004; moon.shadow.normalBias = 0.03; moon.shadow.radius = 3;
 scene.add(moon, moon.target);
-const hemi = new THREE.HemisphereLight(0x33456b, 0x0c0907, 0.8);
+const hemi = new THREE.HemisphereLight(0x3a4c74, 0x0e0b09, 0.95);
 scene.add(hemi);
 const lampLight = new THREE.PointLight(0xffd6b8, 5, 14, 1.8);
 lampLight.position.set(6.9, 3.4, -0.6);
@@ -468,7 +468,7 @@ function makeChar(name, o) {
 
 const walter = makeChar('walter', { face: 'walter', top: '#4c1f22', legs: '#3a3a3c', shoe: 0x2a1a10, seed: 40, glasses: true });
 const kyle = makeChar('kyle', { face: 'kyle', top: '#18181b', legs: '#1d2433', seed: 50, beanie: true, gloves: true, gun: true });
-const rick = makeChar('rick', { face: 'marge', top: '#2a2a31', legs: '#3a3630', seed: 60, gloves: true, hair: 0x8d8a86 });
+const rick = makeChar('rick', { face: 'rick', top: '#2a2a31', legs: '#3a3630', seed: 60, gloves: true, hair: 0x15100c });
 const dana = makeChar('dana', { face: 'dana', top: '#1f3326', legs: '#151515', seed: 70, hair: 0x1c120c, gloves: true });
 const body = makeChar('body', { face: 'kyle', top: '#18181b', legs: '#1d2433', seed: 50, beanie: true, gloves: true });
 // the ghost casts no shadow

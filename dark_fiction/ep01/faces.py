@@ -8,6 +8,8 @@ from PIL import Image, ImageFilter
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "..", "..", "assets", "characters")
 OUT = os.path.join(ROOT, "build", "faces")
+FACES = os.path.join(ROOT, "..", "..", "assets", "faces")
+POOL = json.load(open(os.path.join(FACES, "pool.json")))   # heads from the face pool (assets/faces/landmarks.py)
 os.makedirs(OUT, exist_ok=True)
 
 # crop box (x0, y0, x1, y1) inside each 576x432 reference, mouth line y, eye centres
@@ -15,6 +17,7 @@ CHARS = {
     "kyle":  dict(src="kerem.png", box=(150, 62, 428, 372), mouth=310, eyes=[(222, 187), (352, 187)]),
     "walter": dict(src="yasli_adam.png", box=(152, 52, 428, 362), mouth=296, eyes=[(226, 178), (348, 178)]),
     "marge": dict(src="yasli_kadin.png", box=(150, 52, 428, 362), mouth=297, eyes=[(234, 185), (352, 185)]),
+    "rick":  dict(pool="g4_12"),
     "dana":  dict(src="kadin.png", box=(150, 62, 428, 372), mouth=312, eyes=[(222, 190), (352, 190)]),
 }
 
@@ -49,6 +52,12 @@ def warp(rgba, lm, ops):
     out = np.stack([map_coordinates(rgba[..., c].astype(np.float64), [yy - dy, xx - dx], order=1, mode="nearest") for c in range(4)], -1)
     return np.clip(out, 0, 255).astype(np.uint8)
 
+
+for name, c in CHARS.items():
+    if "pool" in c:
+        p = POOL[c["pool"]]
+        c.update(src=os.path.join(FACES, p["file"]), box=tuple(p["box"]), mouth=p["mouth"], eyes=[tuple(e) for e in p["eyes"]])
+        LM[name] = {k: [tuple(v) for v in vs] for k, vs in p["lm"].items()}
 
 meta = {}
 for name, c in CHARS.items():

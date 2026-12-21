@@ -71,7 +71,7 @@ def reverb(x, wet=0.3, decay=1.4, seed=3):
 # intensity over the trailer: starts low, climbs, holds its breath in the glass, lifts at the
 # reveal, then fades gently through the black ending (no hit at the end)
 inten = np.interp(t, [0, 2, 9, 16.5, GLASS["o"], GLASS["o"] + GLASS["d"], REVEAL_O, REVEAL_O + 1.5, BLACK_O, BLACK_O + 1.6, D],
-                  [0.25, 0.4, 0.55, 0.75, 0.6, 0.85, 1.0, 0.9, 0.75, 0.0, 0.0])
+                  [0.45, 0.5, 0.6, 0.75, 0.65, 0.85, 1.0, 0.9, 0.75, 0.0, 0.0])
 inten = lp(inten, 3)
 
 
@@ -100,7 +100,7 @@ def pluck(f, d=0.22):
 def bpm_at(k): return 96 + 30 * min(1, k / REVEAL_O)
 
 
-k, i = 1.0, 0
+k, i = 0.15, 0
 while k < BLACK_O + 0.6:
     lvl = float(np.interp(k, t, inten))
     if lvl > 0.3:
@@ -114,7 +114,7 @@ def kick():
     return np.sin(2 * np.pi * 52 * tt * (1 - 0.4 * tt)) * np.exp(-tt / 0.09)
 
 
-k = 9.0
+k = 0.15
 while k < BLACK_O:
     place(lp(kick(), 140), k, db(-22) * float(np.interp(k, t, inten)), music)
     k += 60 / bpm_at(k) * 2
@@ -234,8 +234,13 @@ for key, c in CUE.items():
     vo[i:i + n] += y[:n]
     place(y, o_, 1.0, vmix, pan=fx["pan"])
 
-duck = 1 / (1 + 3.0 * norm(lp(np.abs(vo), 6), 1))
-mixd = (music * db(5) + sfx * db(1.5)) * duck[:, None] + vmix
+speech = norm(lp(np.abs(vo), 6), 1)
+duck_m = 1 / (1 + 1.6 * speech)            # music dips ~4 dB under lines, never drops out
+duck_s = 1 / (1 + 2.5 * speech)
+# carve the voice band out of the music so it can sit louder without masking the lines
+mus = music * db(10)
+mus = mus - 0.5 * np.stack([bp(mus[:, 0], 900, 3500), bp(mus[:, 1], 900, 3500)], 1)
+mixd = mus * duck_m[:, None] + sfx * db(1.5) * duck_s[:, None] + vmix
 mixd *= np.clip((D - t) / 0.3, 0, 1)[:, None]
 mixd = np.tanh(mixd * 1.1) / np.tanh(1.1)
 wavfile.write(os.path.join(B, "mix.wav"), SR, (norm(mixd, 0.95) * 32767).astype(np.int16))
