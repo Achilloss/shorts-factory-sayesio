@@ -10,15 +10,14 @@ const V3 WIFE1(39.1f, 0, -3.0f), KILL(40.0f, 0, 2.6f), DOWN(40.9f, 0.5f, 1.6f);
 const V3 BUNK(119.1f, 0, -2.6f), VISIT(120.45f, 0, 2.9f); const float BARZ = 1.4f;
 // story beats
 const float SEE1 = 5.5f, BACK1 = 6.95f, SEE2 = 8.0f, BACK2 = 10.45f, NIGHT = 14.5f, JAIL = 17.7f, RAIN = 21.1f, PEEL = 22.7f, CELL2 = 25.7f, DREAM = 29.1f, AWAKE = 30.4f, NEXT = 35.0f, OPEN = 38.0f;
-enum { BLOODY = 7 };
+enum { GLOVED = 7 };
 Look manL, detL, wifeL, copL, darkL;
 
 // ---------------------------------------------------------------- props
-void knife(std::vector<Part>& o, const Xf& k, float blood = 0) {   // +y = blade direction
+void knife(std::vector<Part>& o, const Xf& k) {   // +y = blade direction
   o.push_back(P(V3(.1f, .3f, .08f), .03f, k, hex(0x6a3a1a), WOOD));
   Part b = P(V3(.13f, .8f, .025f), .015f, k * T(V3(0, 1.08f, 0)), hex(0xd8e0e8), METAL); o.push_back(b);
   for (int i = 0; i < 8; i++) o.push_back(P(V3(.05f, .05f, .02f), .01f, k * TR(V3(.13f, .42f + i * .18f, 0), rotZ(.785f)), hex(0xc8d0d8), METAL));
-  if (blood > 0) { Part r = P(V3(.135f, .42f, .03f), .015f, k * T(V3(0, 1.45f, 0)), hex(0x8a0a10)); r.spec = .8f; o.push_back(r); }
 }
 // a framed photograph: small relief busts of real characters inside a frame. local +z faces the viewer
 void photo(Scene& S, const Xf& at, float hw, float hh, std::vector<std::pair<Look, float>> who) {
@@ -40,11 +39,11 @@ void watch(std::vector<Part>& o, const Xf& hand, const char* txt) {   // on the 
 
 void setup() {
   g_epMat = [](const Scene& S, const Part& pt, const GB& g, V3& c, V3& emis, float& spec, float& shin, V3& n) {
-    if (pt.tag != BLOODY) return false;
+    if (pt.tag != GLOVED) return false;
     if (pt.kind == LIMB && g.l.y > -1 + 2 * pt.skinFrac) return false;
     emis = V3(); c = hex(0x1a1a1e); spec = .5f; shin = 30;
     V3 l = g.l; float q = vnoise(l.x * 2.2f + 3.1f, l.z * 2.2f + l.y * 5.f + 1.7f) * .65f + vnoise(l.x * 6 + 9, l.z * 6 + l.y * 14) * .35f;
-    float b = sstep(.535f, .58f, q); c = mix3(c, hex(0xc00c18), b); spec = mixf(.25f, .45f, b); shin = mixf(24, 50, b); return true;
+spec = .25f + .1f * q; shin = 24; return true;
   };
   // MR. HALE: gaunt, grey curls, big moustache, mustard coat over a dark red shirt
   manL.face.skin = hex(0xe6b48c); manL.face.stubble = true; manL.face.iris = hex(0x4a7a8a); manL.hairStyle = H_SPIKY; manL.hair = hex(0x7a6e62); manL.beard = B_MOUSTACHE; manL.beardCol = hex(0x7a6e62);
@@ -238,7 +237,7 @@ void cell(Scene& S, float t) {
 }
 
 // ---------------------------------------------------------------- people
-void bloodyArms(Scene& S, size_t i0, bool l, bool r) { if (l) S.parts[i0 + 3].tag = BLOODY, S.parts[i0 + 3].skinFrac = .22f; if (r) S.parts[i0 + 4].tag = BLOODY, S.parts[i0 + 4].skinFrac = .22f; }
+void glovedArms(Scene& S, size_t i0, bool l, bool r) { if (l) S.parts[i0 + 3].tag = GLOVED, S.parts[i0 + 3].skinFrac = .22f; if (r) S.parts[i0 + 4].tag = GLOVED, S.parts[i0 + 4].skinFrac = .22f; }
 Built putDet(Scene& S, const Look& L, const Pose& p, const char* nm = "det") { size_t i0 = S.parts.size(); Built b = put(S, nm, L, p); S.parts[i0 + 2].textCol = hex(0x14988c); return b; }
 Scene build(float t) {
   Scene S; g_time = t; Look M = manL, D = detL, W = wifeL; Pose mp, dp, wp;
@@ -287,11 +286,9 @@ Scene build(float t) {
   }
   if (t < JAIL) {
     kitchen(S, t, false); auto& o = S.parts;
-    // she lies as he described; a small dark pool, the knife beside her
+    // she lies as he described; the bread is there, the knife is missing
     wp.pos = DOWN; wp.pitch = -PI / 2; wp.yaw = .45f; wp.armLr = 1.1f; wp.armRr = .5f; wp.legLp = -.05f; wp.headYaw = .45f; W.face.dead = true; W.face.lidTop = 1; W.face.mouthCurve = -.4f; W.face.skin = hex(0xe0ccc0);
     put(S, "wife", W, wp);
-    Part bl = P(V3(1.15f, .012f, 1.15f), .005f, T(KI + V3(-1.35f, .02f, -.9f)), hex(0x7a0810)); bl.shape = 1; bl.spec = 1; bl.shin = 90; o.push_back(bl); bl.h = V3(.6f, .013f, .6f); bl.xf.t = KI + V3(-2.35f, .02f, -.1f); o.push_back(bl);
-    knife(o, TR(KI + V3(2.7f, .06f, 1.5f), rotY(.6f) * rotZ(PI / 2) * rotY(PI / 2)), 1);
     o.push_back(sign(KI + V3(2.9f, .3f, .7f), V3(.28f, .3f, .04f), .2f, hex(0xf8c81c), hex(0x101010), "1"));
     Part tp = P(V3(6.2f, .16f, .02f), .01f, TR(KI + V3(0, 3.2f, 5.6f), rotZ(.1f)), hex(0xf8c81c)); o.push_back(tp);
     // the officer writes it down; the detective looks at the clock
@@ -324,10 +321,11 @@ Scene build(float t) {
   dp.pos = CAR; dp.sit = 1; float pe = kf(t, {{22.2f, 0}, {22.7f, 1}, {24.4f, 1}, {24.9f, .55f}}), pull = smooth(prog(t, PEEL + .2f, PEEL + 1.2f));
   dp.armLp = mixf(-1.2f, -1.6f, pe); dp.armLr = mixf(-.35f, -.5f, pe); dp.armRp = mixf(-1.2f, -1.57f, pe) - .1f * pull; dp.armRr = mixf(-.35f, -.62f, pe) + .5f * pull; dp.headPitch = kf(t, {{21.1f, 0}, {22.3f, .05f}, {22.8f, .32f}, {24.3f, .3f}, {24.8f, -.02f}}); dp.headYaw = kf(t, {{21.1f, .3f}, {21.8f, -.15f}, {22.5f, 0}});
   D.gloves = false; D.face.lidTop = std::max(D.face.lidTop, .38f); D.face.lidBot = .06f; D.face.browAngle = -.3f; D.face.mouthCurve = -.2f; D.face.gazeY = kf(t, {{22.3f, 0}, {22.8f, -.7f}, {24.4f, -.7f}, {24.8f, .1f}});
-  size_t i0 = S.parts.size(); Built b = putDet(S, D, dp); bloodyArms(S, i0, false, true); watch(S.parts, b.handR, "12:31");
-  Part gl = P(V3(.54f, .3f, .54f), .1f, b.handL * T(V3(0, .24f - 1.0f * pull, 0)), hex(0x1a1a1e)); gl.tag = BLOODY;
+  size_t i0 = S.parts.size(); Built b = putDet(S, D, dp); glovedArms(S, i0, false, true); watch(S.parts, b.handR, "12:31");
+  Part gl = P(V3(.54f, .3f, .54f), .1f, b.handL * T(V3(0, .24f - 1.0f * pull, 0)), hex(0x1a1a1e)); gl.tag = GLOVED;
   if (pull >= 1) gl.xf = b.handR * TR(V3(-.75f, .1f, 0), rotZ(.4f)); else if (pull > .5f) gl.xf.t = mix3(gl.xf.t, b.handR * V3(-.75f, .1f, 0), smooth((pull - .5f) * 2));
   S.parts.push_back(gl);
-  for (int k = 0; k < 1; k++) { Part f = P(V3(.16f, .26f, .2f), .1f, gl.xf * TR(V3(.55f, -.05f, .2f), rotZ(-.5f)), hex(0x1a1a1e)); f.tag = BLOODY; S.parts.push_back(f); }
+  for (int k = 0; k < 1; k++) { Part f = P(V3(.16f, .26f, .2f), .1f, gl.xf * TR(V3(.55f, -.05f, .2f), rotZ(-.5f)), hex(0x1a1a1e)); f.tag = GLOVED; S.parts.push_back(f); }
+  knife(S.parts, TR(CAR + V3(1.0f, 3.12f, 2.42f), rotY(-.12f) * rotZ(PI / 2) * rotY(PI / 2)));   // the missing knife, on the dashboard
   return S;
 }

@@ -1,6 +1,6 @@
 **Cast**
 - Ethan: golden skin, black side-parted hair, moustache, round red glasses, mint jacket with a cream stripe, wine trousers, white shoes
-- The Copy: the same man with grey skin, a bandaged head, a cut cheek, a bloodied jacket and one bruised purple hand
+- The Copy: the same man with grey skin, a bandaged head, a cut cheek, a dust-stained jacket and one bruised purple hand
 - The other copies: dozens of him in faded clothes, each hurt by a minute he undid (tyre marks, spilled coffee, slings, bandages)
 
 **YouTube**

@@ -39,10 +39,10 @@ void setup() {
   // ---- FLASHBACK courtroom: wide
   shot(FB0, 7.0f, [=](float t) { float p = prog(t, FB0, 7.0f);
     return lookCam(CT + lerpV(V3(-9.0f, 8.0f, 8.2f), V3(-7.8f, 7.4f, 7.4f), p), CT + V3(0.5f, 2.6f, -1.0f), 60); });
-  // the cough, the blood on the handkerchief (L2 over it)
+  // the cough, the doctor's card (L2 over it)
   shot(7.0f, 8.4f, [=](float t) { Built e = B("eli"); return faceCam(e, 4.4f, 1.2f, 0.4f, 44, 0.8f); });
   shot(8.4f, 9.6f, [=](float t) { Built e = B("eli"); V3 h = BUILT["hanky"].headPos; V3 f = norm(V3(h.x - e.headPos.x, 0, h.z - e.headPos.z)); V3 sd = norm(cross(V3(0, 1, 0), f)); float p = prog(t, 8.4f, 9.6f);
-    return lookCam(e.headPos - f * mixf(0.5f, 0.3f, p) + sd * 1.1f + V3(0, mixf(1.5f, 1.3f, p), 0), h, 46); });
+    return lookCam(e.headPos + f * 0.62f + sd * 0.12f + V3(0, mixf(0.75f, 0.6f, p), 0), h + V3(0, 0.02f, 0), 56); });   // through his eyes
   // the parents never look at him
   shot(9.6f, FB1, [=](float t) { float p = prog(t, 9.6f, FB1);
     return lookCam(CT + lerpV(V3(-7.6f, 4.7f, 6.4f), V3(-7.0f, 4.4f, 6.0f), p), CT + V3(1.4f, 2.5f, 1.0f), 50); });
@@ -184,8 +184,7 @@ Scene build(float t) {
     V3 hf(0, 0, -1); V3 hc = be.headPos + hf * 1.15f + V3(0.05f, -0.85f, 0); BUILT["hanky"].headPos = hc;
     Xf hx = TR(hc, rotX(-0.9f));   // lies open, facing up at him
     if (cough + look > 0.05f) {
-      S.parts.push_back(P(V3(.42f, .36f, .03f), .02f, hx, hex(0xf0f0ea)));
-      if (t > 7.5f) for (int k = 0; k < 4; k++) S.parts.push_back(P(V3(.13f - k * .025f, .1f - k * .018f, .012f), .01f, hx * TR(V3((k % 2 ? .17f : -.05f) * (k ? 1.f : .4f), (k - 1.5f) * .09f, .03f), rotZ(k * .7f)), hex(0xa00812)));
+      Part card = sign(V3(), V3(.5f, .36f, .03f), 0, hex(0x8c887c), hex(0x080c20), "ELI, AGE 8|NO CURE"); card.xf = hx; card.spec = 0; S.parts.push_back(card);   // the doctor's card
     }
     return S;
   }

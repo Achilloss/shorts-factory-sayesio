@@ -42,3 +42,5 @@ The machine has 4 cores shared with the renderer: keep the number of stills reas
 **TikTok** caption with 5 to 6 hashtags
 ```
 All in English. Curiosity without spoiling the twist.
+
+- No blood anywhere: no stains, pools, drops or bloodied clothes. Use another clue (a missing object, a card, dust, oil).

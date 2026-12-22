@@ -101,10 +101,10 @@ void lift(Scene& S, float t) {
   for (int s = -1; s <= 1; s += 2) { Part d = P(V3(HX / 2, HT / 2, .1f), .02f, T(V3(s * HX / 2, HT / 2, HZ + .1f)), hex(0x9aa4ae), PLAIN, 2); d.emis = V3(.17f, .15f, .13f) * (.15f + .85f * L); d.reflectOnly = true; d.noShadow = true; o.push_back(d); }
   { Part d = P(V3(.04f, HT / 2, .02f), .01f, T(V3(0, HT / 2, HZ - .04f)), hex(0x050505), PLAIN, 1); d.reflectOnly = true; d.noShadow = true; o.push_back(d); }
   counter(o, T(V3(0, 7.5f, BACK + .12f)), "1", false, t < .4f ? .5f + .5f * (std::sin(t * 100) > 0) : 1.f);
-  // a drop at a time, from a dark seam in the ceiling
-  V3 src(.35f, HT, 1.1f); o.push_back(box(src + V3(0, -.03f, 0), V3(.55f, .04f, .55f), hex(0x5a0508), PLAIN, .03f)); o.back().shape = 1; o.push_back(box(src + V3(.45f, -.03f, .2f), V3(.32f, .04f, .32f), hex(0x4a0406), PLAIN, .03f)); o.back().shape = 1;
-  float ph = std::fmod(t + 1.25f, 2.4f); float y = HT - .15f - (ph > .35f ? 13.f * (ph - .35f) * (ph - .35f) : 0); if (y > .05f) o.push_back(P(V3(.055f, .1f, .055f), .05f, T(V3(src.x, y, src.z)), hex(0xb00812)));
-  float pool = .3f + .02f * t; o.push_back(P(V3(pool, .015f, pool), .01f, T(V3(src.x, .01f, src.z)), hex(0x7a060c))); o.back().shape = 1; o.push_back(P(V3(pool * .45f, .014f, pool * .45f), .01f, T(V3(src.x + pool, .01f, src.z + .15f)), hex(0x7a060c))); o.back().shape = 1;
+  // oil, a drop at a time, from a dark seam in the ceiling
+  V3 src(.35f, HT, 1.1f); o.push_back(box(src + V3(0, -.03f, 0), V3(.55f, .04f, .55f), hex(0x1a1612), PLAIN, .03f)); o.back().shape = 1; o.push_back(box(src + V3(.45f, -.03f, .2f), V3(.32f, .04f, .32f), hex(0x16120e), PLAIN, .03f)); o.back().shape = 1;
+  float ph = std::fmod(t + 1.25f, 2.4f); float y = HT - .15f - (ph > .35f ? 13.f * (ph - .35f) * (ph - .35f) : 0); if (y > .05f) o.push_back(P(V3(.055f, .1f, .055f), .05f, T(V3(src.x, y, src.z)), hex(0x2a2218)));
+  float pool = .3f + .02f * t; o.push_back(P(V3(pool, .015f, pool), .01f, T(V3(src.x, .01f, src.z)), hex(0x14100c))); o.back().shape = 1; o.push_back(P(V3(pool * .45f, .014f, pool * .45f), .01f, T(V3(src.x + pool, .01f, src.z + .15f)), hex(0x14100c))); o.back().shape = 1;
   S.hasSpot = true; S.spot.pos = V3(1.0f, 8.6f, 5.2f); S.spot.dir = norm(V3(0, 2.6f, -1.2f) - S.spot.pos); S.spot.col = V3(1.45f, 1.12f, .78f) * 1.15f * L; S.spot.cosIn = std::cos(.75f); S.spot.cosOut = std::cos(1.0f);
   S.points.push_back({V3(-2.5f, 7.6f, 2.5f), V3(1.2f, .85f, .6f) * .55f * L, .03f}); S.points.push_back({V3(4.0f, 7.8f, 4.6f), V3(.35f, .7f, 1.0f) * (.5f * L + .12f), .03f});
   S.points.push_back({V3(0, 6.6f, -1.4f), V3(1.6f, .8f, .15f) * (.35f + (t > DARK ? .35f : 0)), .25f});

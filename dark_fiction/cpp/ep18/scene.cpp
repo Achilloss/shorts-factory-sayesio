@@ -11,7 +11,7 @@ const V3 CX(80, 0, 0), KX(160, 0, 0), HX(240, 0, 0);
 const float PICK = 1.9f, CAFE = 3.2f, SPILL = 3.72f, U1 = 5.0f, CASINO = 8.3f, U2 = 9.2f, WIN = 9.9f, ROAD = 11.0f, U3 = 12.0f, SAFE = 12.8f, COPY1 = 14.7f, COPY2 = 16.0f,
             FB1 = 18.6f, FB2 = 19.7f, RING = 20.9f, FB3 = 24.0f, FB3E = 25.05f, TAKE = 27.6f, TAKEE = 29.0f, PRESS = 30.8f, ALONE = 31.3f, HWY = 32.3f;
 Look ethanL, copyL;
-enum Hurt { TYRE, COFFEE, BLOODY, SLING };
+enum Hurt { TYRE, COFFEE, DUSTY, SLING };
 
 bool inR(float t, float a, float b) { return t >= a && t < b; }
 float rewind(float t) { float m = 0; for (float u : {U1, U2, U3, PRESS}) if (t > u && t < u + .75f) m = std::max(m, std::sin((t - u) / .75f * PI)); return m; }
@@ -81,15 +81,15 @@ Built person(Scene& S, const std::string& name, const Look& L, const Pose& p, in
   Built b = put(S, name.c_str(), L, p); auto& o = S.parts; if (hurt < 0) return b;
   Xf root = TR(p.pos, rotY(p.yaw) * rotX(p.pitch)); Xf ch = root * T(V3(0, 2.0f - p.kneel * 1.25f, 0)) * R(rotX(p.lean)) * T(V3(0, 1.0f, .5f));   // chest
   auto patch = [&](Xf at, float x, float y, float hx, float hy, float rz, V3 c) { Part q = P(V3(hx, hy, .02f), .012f, at * TR(V3(x, y, 0.005f), rotZ(rz)), c, PLAIN, 2); q.spec = .1f; o.push_back(q); };
-  V3 blood = hex(0x7a0c12), cof = hex(0x4a2410), blk = hex(0x101014);
+  V3 grime = hex(0x5a5046), cof = hex(0x4a2410), blk = hex(0x101014);
   if (hurt == TYRE) { for (int k = 0; k < 7; k++) { patch(ch, -.62f + k * .2f, -.72f + k * .22f, .15f, .05f, .3f, blk); if (k < 6) patch(ch, -.3f + k * .2f, -.86f + k * .22f, .15f, .05f, .3f, blk); } }
   if (hurt == COFFEE) { patch(ch, -.1f, .2f, .5f, .42f, .2f, cof); patch(ch, .1f, -.42f, .3f, .4f, 0, cof); patch(ch, -.35f, -.5f, .08f, .4f, 0, cof); patch(ch, .45f, -.1f, .16f, .2f, 0, cof); }
-  if (hurt == BLOODY) { patch(ch, .3f, .5f, .3f, .2f, .4f, blood); patch(ch, .32f, .1f, .07f, .4f, 0, blood); }
+  if (hurt == DUSTY) { patch(ch, .3f, .5f, .3f, .2f, .4f, grime); patch(ch, .32f, .1f, .07f, .4f, 0, grime); }
   if (hurt == SLING) { patch(ch, 0, .15f, 1.05f, .12f, .75f, hex(0xe8e0d0)); patch(ch, -.35f, -.3f, .5f, .3f, .1f, hex(0xe8e0d0)); }
   // a plaster / a cut on the face
   Xf hd = b.head * T(V3(0, 0, .0f)); float a = hurt == COFFEE ? -.75f : .72f;
-  o.push_back(P(V3(.17f, .05f, .02f), .012f, hd * R(rotY(a)) * TR(V3(0, -.12f, .645f), rotZ(.5f)), hurt == TYRE || hurt == BLOODY ? blood : hex(0xe8c8a0), PLAIN, 2));
-  if (hurt != COFFEE) { Part bd = P(V3(.665f, .09f, .665f), .03f, hd * TR(V3(0, .36f, 0), rotZ(.08f)), hex(0xeae4d8)); bd.shape = 1; o.push_back(bd); if (hurt != SLING) o.push_back(P(V3(.12f, .07f, .02f), .01f, hd * TR(V3(-.25f, .36f, .63f), rotY(-.38f)), blood, PLAIN, 2)); }
+  o.push_back(P(V3(.17f, .05f, .02f), .012f, hd * R(rotY(a)) * TR(V3(0, -.12f, .645f), rotZ(.5f)), hurt == TYRE || hurt == DUSTY ? grime : hex(0xe8c8a0), PLAIN, 2));
+  if (hurt != COFFEE) { Part bd = P(V3(.665f, .09f, .665f), .03f, hd * TR(V3(0, .36f, 0), rotZ(.08f)), hex(0xeae4d8)); bd.shape = 1; o.push_back(bd); if (hurt != SLING) o.push_back(P(V3(.12f, .07f, .02f), .01f, hd * TR(V3(-.25f, .36f, .63f), rotY(-.38f)), grime, PLAIN, 2)); }
   return b;
 }
 void purple(std::vector<Part>& o, const Built& b) { Part h = P(V3(.51f, .3f, .51f), .07f, b.handR * T(V3(0, .28f, 0)), hex(0x6a2a9a)); h.spec = .2f; o.push_back(h);
@@ -206,7 +206,7 @@ Scene build(float t) {
     // ---- the lead copy
     if (t < PICK || fb3) {
       Look L; lead(L); Pose q; float tt = fb3 ? (t - FB3) * 1.0f + .35f : t; q.pos = LEAD0; float up = kf(tt, {{1.1f, 0}, {1.5f, 1}}); float dn = kf(tt, {{0, .55f}, {.7f, 1}}); q.kneel = 1; q.lean = .75f - .25f * up; q.armRp = mixf(-1.1f, -.70f, dn) - .9f * up; q.armRr = -.32f; q.armLp = -.5f; q.headPitch = .1f; if (fb3) { q.headYaw = .35f; q.headPitch = -.35f; L.face.gazeX = .4f; }
-      Built b = person(S, "lead", L, q, BLOODY); purple(o, b);
+      Built b = person(S, "lead", L, q, DUSTY); purple(o, b);
       V3 d = D0 + V3(0, .16f, 0); if (tt < .7f) d = d + V3(0, .55f * (1 - smooth(tt / .7f)), 0); device(o, d, .35f, 0);
     } else if (t < CAFE) {
       float k = prog(t, PICK, 2.45f); p.pos = lerpV(V3(-3.6f, PV, -5.2f), V3(-.35f, PV, -5.9f), k); p.yaw = k < 1 ? PI / 2 - .2f : .25f; float bn = kf(t, {{2.4f, 0}, {2.65f, 1}, {2.75f, 1}, {3.1f, .1f}}); p.kneel = bn; p.lean = .7f * bn; p.armRp = -.7f * bn - .1f; p.armRr = -.3f * bn; if (k < 1) { p.legLp = std::sin(t * 13) * .6f; p.legRp = -p.legLp; p.armRp = p.legLp * .6f; p.armLp = -p.legLp * .6f; } p.headPitch = .25f; f.gazeY = -.5f; f.browRaise = .6f; f.browAngle = .2f;
@@ -244,7 +244,7 @@ Scene build(float t) {
         L.face.mouthOpen = talk("L2 L4", t) * .7f; blinkFace(L.face, t, 8); q.headPitch = .05f; if (t > TAKEE) { L.face.lidTop = .2f; L.face.browAngle = -.7f; }
         bool has = t > 28.35f; float pk = pressK(t, PRESS); if (has) { q.armLp = mixf(-.1f, -1.22f, smooth(prog(t, 28.6f, 29.0f))); q.armLr = -.42f * smooth(prog(t, 28.6f, 29.0f)); if (t > 29.0f) { q.armRp = mixf(-.5f, -1.42f, std::max(pk, kf(t, {{29.6f, 0}, {30.2f, .75f}, {31.0f, .75f}, {31.3f, .2f}}))); q.armRr = mixf(-.1f, -.5f, std::max(pk, .6f)); } }
         if (gone) { L.face.skin = ethanL.face.skin; L.face.age = 0; L.top = ethanL.top; L.top2 = ethanL.top2; L.legs = ethanL.legs; L.shoes = ethanL.shoes; L.hair = ethanL.hair; L.face.glassCol = ethanL.face.glassCol; L.face.mouthCurve = -.05f; L.face.browAngle = 0; L.face.lidTop = .3f; q.yaw = mixf(q.yaw, -.25f, smooth(prog(t, 31.0f, 31.5f))); q.headPitch = kf(t, {{31.5f, .3f}, {31.9f, 0}}); if (t > 31.1f) { q.armRp = -1.38f; q.armRr = -.46f; } }
-        Built b = person(S, "lead", L, q, gone ? -1 : BLOODY); purple(o, b); if (has) device(o, t < 28.95f ? b.handR * V3(0, -.12f, 0) + V3(0, .42f, 0) : onHand(b), q.yaw, pk, 0);
+        Built b = person(S, "lead", L, q, gone ? -1 : DUSTY); purple(o, b); if (has) device(o, t < 28.95f ? b.handR * V3(0, -.12f, 0) + V3(0, .42f, 0) : onHand(b), q.yaw, pk, 0);
       }
     }
   }
