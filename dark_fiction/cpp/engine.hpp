@@ -76,6 +76,7 @@ struct Face {
   float eyeScale = 1.f;                      // >1 wide with fear
   float mouthOpen = 0, mouthW = 0.26f, mouthCurve = 0;   // curve<0: frown
   float blush = 0, tremble = 0;
+  float age = 0;   // 0..1: deep wrinkles, eye bags, sagging lids, jowls, age spots, bushy white brows
   bool female = false; V3 lipCol = hex(0xd86a7a), lashCol = hex(0x141012);
 };
 
@@ -329,40 +330,52 @@ struct Renderer {
   std::vector<V3> hdr, mir, out;
   ShadowMap sm;
 
+  // Light one sample. Albedo/emission are given, so a whole supersample block on one surface can share one lighting evaluation.
+  V3 lightSample(const Scene& S, const Proj& P, const std::vector<GB>& g, int x, int y, V3 n, V3 alb, V3 emis, float spec, float shin, bool mirrorPass) {
+    int w = P.W, h = P.H; const GB& gg = g[(size_t)y * w + x]; const Part& pt = S.parts[gg.id];
+    V3 vdir = norm(P.pos - gg.p);
+    if (mirrorPass) { V3 rp = gg.p; rp.z = 2 * S.mirror.z - rp.z; vdir = norm(P.pos - rp); vdir.z = -vdir.z; }
+    static const float CA[8][2] = {{.955f, .296f}, {.466f, .885f}, {-.296f, .955f}, {-.885f, .466f}, {-.955f, -.296f}, {-.466f, -.885f}, {.296f, -.955f}, {.885f, -.466f}};
+    float ao = 1;   // SSAO (screen-space, cheap): compare neighbours' view depth
+    if (!mirrorPass) {
+      float occ = 0; int cnt = 0; float rad = std::max(3.f, 0.6f * P.f / gg.z);
+      for (int k = 0; k < 8; k++) {
+        int xx = x + (int)(CA[k][0] * rad), yy = y + (int)(CA[k][1] * rad);
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        float dz = gg.z - g[(size_t)yy * w + xx].z; if (dz > 0.04f && dz < 1.2f) occ += 1 - dz / 1.2f; cnt++;
+      }
+      ao = 1 - 0.55f * (cnt ? occ / cnt : 0);
+    }
+    V3 c;
+    if (pt.kind == MIRROR && !mirrorPass) {
+      V3 r = mir.empty() ? V3() : mir[(size_t)y * w + x];
+      float fr = 0.25f + 0.55f * std::pow(1 - std::max(0.f, dot(n, vdir)), 3.f);
+      c = alb * 0.2f + r * (0.55f + fr) * V3(0.85f, 0.95f, 1.15f);
+      c += shadeLights(S, sm, gg.p, n, vdir, V3(0, 0, 0), 0.9f, 90, 1);
+    } else c = shadeLights(S, sm, gg.p, n, vdir, alb, spec, shin, ao);
+    c += emis;
+    return mix3(c, S.fogCol, 1 - std::exp(-S.fogDen * gg.z));
+  }
   void shadeBuffer(const Scene& S, const Proj& P, std::vector<GB>& g, std::vector<V3>& col, bool mirrorPass) {
     int w = P.W, h = P.H; col.assign((size_t)w * h, V3());
-    parallelRows(h, [&](int y) {
-      for (int x = 0; x < w; x++) {
-        GB& gg = g[(size_t)y * w + x];
-        if (gg.id < 0) { col[(size_t)y * w + x] = S.fogCol; continue; }
-        const Part& pt = S.parts[gg.id];
-        V3 n = norm(gg.n); V3 vdir = norm(P.pos - gg.p);
-        if (mirrorPass) { V3 rp = gg.p; rp.z = 2 * S.mirror.z - rp.z; vdir = norm(P.pos - rp); vdir.z = -vdir.z; }
-        V3 emis; float spec = pt.spec, shin = pt.shin;
-        V3 alb = materialColor(S, pt, gg, emis, spec, shin, n);
-        // SSAO (screen-space, cheap): compare neighbours' view depth
-        float ao = 1;
-        if (!mirrorPass) {
-          float occ = 0; int cnt = 0; float rad = std::max(3.f, 0.6f * P.f / gg.z);
-          for (int k = 0; k < 8; k++) {
-            float a = k * 0.785f + 0.3f; int xx = x + (int)(std::cos(a) * rad), yy = y + (int)(std::sin(a) * rad);
-            if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
-            float dz = gg.z - g[(size_t)yy * w + xx].z; if (dz > 0.04f && dz < 1.2f) occ += 1 - dz / 1.2f; cnt++;
-          }
-          ao = 1 - 0.55f * (cnt ? occ / cnt : 0);
+    parallelRows(h / SS, [&](int by) {
+      for (int bx = 0; bx < w / SS; bx++) {
+        int n2 = SS * SS; V3 alb[16], emi[16], nn[16]; float sp[16], sh[16]; int id0 = g[(size_t)by * SS * w + bx * SS].id; bool same = id0 >= 0;
+        for (int k = 0; k < n2; k++) {
+          GB& gg = g[(size_t)(by * SS + k / SS) * w + bx * SS + k % SS]; if (gg.id != id0) same = false;
+          if (gg.id < 0) continue;
+          const Part& pt = S.parts[gg.id]; nn[k] = norm(gg.n); sp[k] = pt.spec; sh[k] = pt.shin;
+          alb[k] = materialColor(S, pt, gg, emi[k], sp[k], sh[k], nn[k]);
         }
-        V3 c;
-        if (pt.kind == MIRROR && !mirrorPass) {
-          V3 r = mir.empty() ? V3() : mir[(size_t)y * w + x];
-          float fr = 0.25f + 0.55f * std::pow(1 - std::max(0.f, dot(n, vdir)), 3.f);
-          c = alb * 0.2f + r * (0.55f + fr) * V3(0.85f, 0.95f, 1.15f);
-          c += shadeLights(S, sm, gg.p, n, vdir, V3(0, 0, 0), 0.9f, 90, 1);
-        } else c = shadeLights(S, sm, gg.p, n, vdir, alb, spec, shin, ao);
-        c += emis;
-        // fog
-        float d = gg.z; float fg = 1 - std::exp(-S.fogDen * d);
-        c = mix3(c, S.fogCol, fg);
-        col[(size_t)y * w + x] = c;
+        if (same && S.parts[id0].kind != MIRROR) for (int k = 1; k < n2; k++) if (dot(nn[0], nn[k]) < 0.985f) same = false;
+        if (same && S.parts[id0].kind != MIRROR) {
+          V3 a, e, n; for (int k = 0; k < n2; k++) { a += alb[k]; e += emi[k]; n += nn[k]; }
+          float q = 1.f / n2; V3 c = lightSample(S, P, g, bx * SS, by * SS, norm(n), a * q, e * q, sp[0], sh[0], mirrorPass);
+          for (int k = 0; k < n2; k++) col[(size_t)(by * SS + k / SS) * w + bx * SS + k % SS] = c;
+        } else for (int k = 0; k < n2; k++) {
+          int x = bx * SS + k % SS, y = by * SS + k / SS; size_t i = (size_t)y * w + x;
+          col[i] = g[i].id < 0 ? S.fogCol : lightSample(S, P, g, x, y, nn[k], alb[k], emi[k], sp[k], sh[k], mirrorPass);
+        }
       }
     });
   }
@@ -390,21 +403,31 @@ struct Renderer {
     });
     // volumetric beam + breath puffs
     Proj Po; Po.setup(cam, W, H);
+    bool beam = S.hasSpot && S.beamDen > 0; int hw = W / 2, hh = H / 2; std::vector<V3> bm(beam ? (size_t)hw * hh : 0);   // the beam is soft: half resolution
+    if (beam) parallelRows(hh, [&](int y) {
+      V3 sd = norm(S.spot.dir);
+      for (int x = 0; x < hw; x++) {
+        V3 rd = Po.ray(x * 2 + 1.f, y * 2 + 1.f); float zv = zmin[(size_t)(y * 2) * W + x * 2];
+        float tmax = std::min(30.f, zv / std::max(0.2f, dot(rd, Po.fw))); V3 acc;
+        int NS = 24; float jit = std::fmod(52.9829189f * std::fmod(0.06711056f * x + 0.00583715f * y, 1.f), 1.f);
+        for (int k = 0; k < NS; k++) {
+          float tt = (k + jit) / NS * tmax; V3 q = Po.pos + rd * tt;
+          V3 L = S.spot.pos - q; float dl = len(L); L = L / dl; float cs = dot(-L, sd);
+          float cone = sstep(S.spot.cosOut, S.spot.cosIn, cs); if (cone <= 0) continue;
+          float v = sm.visFast(q); if (v <= 0) continue;
+          float dust = 0.6f + 0.8f * vnoise(q.x * 1.3f + S.t * 0.15f, q.y * 1.3f + q.z * 0.7f - S.t * 0.1f);
+          acc += S.spot.col * (cone * v * dust * S.beamDen * tmax / NS * 0.05f);
+        }
+        bm[(size_t)y * hw + x] = acc;
+      }
+    });
     parallelRows(H, [&](int y) {
       for (int x = 0; x < W; x++) {
         V3 rd = Po.ray(x + .5f, y + .5f); float zv = zmin[(size_t)y * W + x];
-        float tmax = std::min(30.f, zv / std::max(0.2f, dot(rd, Po.fw)));
         V3 acc;
-        if (S.hasSpot && S.beamDen > 0) {
-          int NS = 24; float jit = std::fmod(52.9829189f * std::fmod(0.06711056f * x + 0.00583715f * y, 1.f), 1.f);
-          for (int k = 0; k < NS; k++) {
-            float tt = (k + jit) / NS * tmax; V3 q = Po.pos + rd * tt;
-            V3 L = S.spot.pos - q; float dl = len(L); L = L / dl; float cs = dot(-L, norm(S.spot.dir));
-            float cone = sstep(S.spot.cosOut, S.spot.cosIn, cs); if (cone <= 0) continue;
-            float v = sm.visFast(q); if (v <= 0) continue;
-            float dust = 0.6f + 0.8f * vnoise(q.x * 1.3f + S.t * 0.15f, q.y * 1.3f + q.z * 0.7f - S.t * 0.1f);
-            acc += S.spot.col * (cone * v * dust * S.beamDen * tmax / NS * 0.05f);
-          }
+        if (beam) {
+          float fx = (x - .5f) / 2, fy = (y - .5f) / 2; int ix = std::clamp((int)fx, 0, hw - 2), iy = std::clamp((int)fy, 0, hh - 2); float ax = clampf(fx - ix), ay = clampf(fy - iy);
+          const V3* q = &bm[(size_t)iy * hw + ix]; acc = mix3(mix3(q[0], q[1], ax), mix3(q[hw], q[hw + 1], ax), ay);
         }
         V3 c = out[(size_t)y * W + x] + acc;
         for (const Puff& pf : S.puffs) {
@@ -422,14 +445,14 @@ struct Renderer {
     });
     // bloom (quarter res box blur of highlights)
     int bw = W / 4, bh = H / 4; std::vector<V3> b((size_t)bw * bh), b2((size_t)bw * bh);
-    for (int y = 0; y < bh; y++) for (int x = 0; x < bw; x++) {
+    parallelRows(bh, [&](int y) { for (int x = 0; x < bw; x++) {
       V3 s; for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) { V3 c = out[(size_t)(y * 4 + j) * W + x * 4 + i] * S.exposure; float l = std::max({c.x, c.y, c.z}); s += c * clampf((l - 0.8f) / 1.5f); }
       b[(size_t)y * bw + x] = s / 16.f;
-    }
+    } });
     for (int pass = 0; pass < 3; pass++) {
       int R = 6;
-      for (int y = 0; y < bh; y++) for (int x = 0; x < bw; x++) { V3 s; int c = 0; for (int k = -R; k <= R; k++) { int xx = x + k; if (xx < 0 || xx >= bw) continue; s += b[(size_t)y * bw + xx]; c++; } b2[(size_t)y * bw + x] = s / float(c); }
-      for (int y = 0; y < bh; y++) for (int x = 0; x < bw; x++) { V3 s; int c = 0; for (int k = -R; k <= R; k++) { int yy = y + k; if (yy < 0 || yy >= bh) continue; s += b2[(size_t)yy * bw + x]; c++; } b[(size_t)y * bw + x] = s / float(c); }
+      parallelRows(bh, [&](int y) { for (int x = 0; x < bw; x++) { V3 s; int c = 0; for (int k = -R; k <= R; k++) { int xx = x + k; if (xx < 0 || xx >= bw) continue; s += b[(size_t)y * bw + xx]; c++; } b2[(size_t)y * bw + x] = s / float(c); } });
+      parallelRows(bh, [&](int y) { for (int x = 0; x < bw; x++) { V3 s; int c = 0; for (int k = -R; k <= R; k++) { int yy = y + k; if (yy < 0 || yy >= bh) continue; s += b2[(size_t)yy * bw + x]; c++; } b[(size_t)y * bw + x] = s / float(c); } });
     }
     rgb.resize((size_t)W * H * 3);
     parallelRows(H, [&](int y) {
@@ -597,6 +620,20 @@ inline V3 drawFaceRoblox(const Face& f, float u, float v, V3 base) {
     for (int k = 0; k < 2; k++) { float d = std::fabs(v - (0.56f + k * 0.08f + 0.015f * std::sin(u * 8))); c = mix3(c, INK, 0.55f * (1 - sstep(0.006f, 0.014f, d)) * sstep(0.3f, 0.18f, std::fabs(u))); }
     for (int s = -1; s <= 1; s += 2) { float d = sdSeg(u, v, s * 0.2f, -0.2f, s * 0.27f, -0.36f); c = mix3(c, INK, 0.45f * (1 - sstep(0.006f, 0.014f, d))); }
   }
+  if (f.age > 0) {
+    float A = f.age; V3 crease = mix3(c, hex(0x5a3020), 0.8f);
+    c = mix3(c, c * V3(0.92f, 0.86f, 0.84f), A * 0.5f * sstep(0.1f, 0.5f, std::fabs(u)));                   // sallow, sunken temples
+    for (int k = 0; k < 4; k++) { float d = std::fabs(v - (0.5f + k * 0.065f + 0.02f * std::sin(u * 7 + k))); c = mix3(c, crease, A * 0.8f * (1 - sstep(0.005f, 0.013f, d)) * sstep(0.42f, 0.2f, std::fabs(u))); }
+    for (int s = -1; s <= 1; s += 2) {
+      float ex = s * 0.3f;
+      for (int k = 0; k < 2; k++) { float d = std::fabs(sdEllipse(u - ex, v - 0.07f + k * 0.045f, 0.12f, 0.06f + k * 0.02f)); c = mix3(c, crease, A * 0.75f * (1 - sstep(0.005f, 0.013f, d)) * sstep(0.03f, -0.05f, v - 0.03f)); }   // eye bags
+      c = mix3(c, c * V3(0.8f, 0.68f, 0.66f), A * 0.6f * fill(sdEllipse(u - ex, v + 0.0f, 0.13f, 0.06f), 0.04f) * sstep(0.05f, 0.0f, v - 0.03f));
+      for (int k = -1; k <= 1; k++) { float d = sdSeg(u, v, s * 0.44f, 0.13f + k * 0.04f, s * 0.56f, 0.13f + k * 0.08f); c = mix3(c, crease, A * 0.7f * (1 - sstep(0.005f, 0.012f, d))); }   // crow's feet
+      float d = sdSeg(u, v, s * 0.17f, -0.1f, s * 0.3f, -0.5f); c = mix3(c, crease, A * 0.8f * (1 - sstep(0.006f, 0.015f, d)));   // deep nose-to-mouth folds
+      float j = sdSeg(u, v, s * 0.22f, -0.5f, s * 0.2f, -0.68f); c = mix3(c, crease, A * 0.6f * (1 - sstep(0.006f, 0.014f, j)));    // jowl lines
+    }
+    for (int k = 0; k < 7; k++) { float fx = (hash1(k * 5.3f) - .5f) * 1.3f, fy = 0.3f + hash1(k * 9.1f) * 0.4f; c = mix3(c, hex(0x8a5a3a), A * 0.55f * fill(sdEllipse(u - fx, v - fy, 0.025f + 0.015f * hash1(k), 0.02f), 0.01f)); }   // age spots
+  }
   float maskA = 0;
   if (f.mask) {
     float band = sdEllipse(u, v - 0.12f, 0.6f, 0.2f), hole = sdEllipse(u, v + 0.38f, 0.2f, 0.11f);
@@ -650,8 +687,9 @@ inline V3 drawFaceRoblox(const Face& f, float u, float v, V3 base) {
     float bx0 = ex - s * 0.15f, bx1 = ex + s * 0.13f;
     float by = 0.36f + f.browRaise * 0.07f;
     float yi = by + f.browAngle * 0.075f, yo = by - f.browAngle * 0.03f;
-    float db = sdSeg(u, v, bx0, yi, bx1, yo);
-    V3 bc = f.blind ? f.brow : (f.mask ? INK : mix3(INK, f.brow, 0.35f));
+    float db = sdSeg(u, v, bx0, yi, bx1, yo - f.age * 0.06f);
+    if (f.age > 0) db += 0.012f * f.age * std::sin(u * 90 + v * 40);   // shaggy
+    V3 bc = (f.blind || f.age > 0) ? f.brow : (f.mask ? INK : mix3(INK, f.brow, 0.35f));
     if (f.mask && maskA > 0.5f) bc = mix3(f.maskCol, INK, 0.7f);
     c = mix3(c, bc, fill(db - f.browThick * 0.55f, 0.012f));
   }

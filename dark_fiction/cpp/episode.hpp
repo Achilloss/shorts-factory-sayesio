@@ -3,6 +3,7 @@
 #pragma once
 #include "chars.hpp"
 #include <cstdlib>
+#include <deque>
 float g_time = 0;
 const float PI = 3.14159265f, FPS = 30.f;
 
@@ -62,12 +63,12 @@ inline const uint8_t* glyph(char ch) {
   return SP;
 }
 // text block: lines split by '|', drawn centered in [0,1]^2 (u right, v up). Returns coverage 0..1.
-inline float textMask(const std::string& s, float u, float v, float pad = 0.08f) {
+inline float textMask(const std::string& s, float u, float v, float aspect = 1.6f, float pad = 0.08f) {   // aspect = width / height of the face
   std::vector<std::string> L; { std::string cur; for (char c : s) { if (c == '|') { L.push_back(cur); cur.clear(); } else cur += c; } L.push_back(cur); }
   size_t mx = 1; for (auto& l : L) mx = std::max(mx, l.size());
-  float cw = 6, ch = 9; float bw = mx * cw, bh = L.size() * ch;
-  float sc = std::min((1 - 2 * pad) / bw, (1 - 2 * pad) / bh * 0.62f);   // texture is usually wider than tall
-  float x = (u - 0.5f) / sc + bw / 2, y = (0.5f - v) / (sc / 0.62f) + bh / 2;
+  float cw = 6, ch = 9; float bw = mx * cw - 1, bh = L.size() * ch - 2;
+  float sc = std::min(aspect * (1 - 2 * pad) / bw, (1 - 2 * pad) / bh);   // world units (height = 1) per font pixel
+  float x = (u - 0.5f) * aspect / sc + bw / 2, y = (0.5f - v) / sc + bh / 2;
   if (x < 0 || y < 0 || x >= bw || y >= bh) return 0;
   int li = (int)(y / ch); float ly = y - li * ch; if (ly >= 7 || li >= (int)L.size()) return 0;
   const std::string& l = L[li]; float off = (mx - l.size()) * cw / 2; float lx = x - off; if (lx < 0) return 0;
@@ -165,10 +166,10 @@ V3 materialColor(const Scene& S, const Part& pt, const GB& g, V3& emis, float& s
     }
     case SIGN: case SCREEN: {
       // text on the face whose normal is local +z (or +y for flat signs with pattern 1)
-      float u, v, w;
-      if (pt.pattern == 1) { u = (l.x + 1) / 2; v = (-l.z + 1) / 2; w = sstep(0.8f, 0.95f, l.y); }
-      else { u = (l.x + 1) / 2; v = (l.y + 1) / 2; w = sstep(0.8f, 0.95f, l.z); }
-      float m = w * textMask(pt.text, u, v);
+      float u, v, w, asp;
+      if (pt.pattern == 1) { u = (l.x + 1) / 2; v = (-l.z + 1) / 2; w = sstep(0.05f, 0.25f, l.y); asp = pt.h.x / pt.h.z; }
+      else { u = (l.x + 1) / 2; v = (l.y + 1) / 2; w = sstep(0.05f, 0.25f, l.z); asp = pt.h.x / pt.h.y; }
+      float m = w * textMask(pt.text, u, v, asp);
       if (pt.kind == SCREEN) {
         float scan = 0.85f + 0.15f * std::sin(v * 300 + S.t * 8);
         emis = (pt.emis + (pt.textCol - pt.emis) * m) * scan * w + pt.emis * 0.2f * (1 - w); return pt.col * 0.2f;
@@ -234,6 +235,9 @@ struct Shot { float t0, t1; std::function<Cam(float)> cam; };
 std::vector<Shot> SHOTS;
 std::map<std::string, Built> BUILT;
 inline void shot(float t0, float t1, std::function<Cam(float)> f) { SHOTS.push_back({t0, t1, f}); }
+// Parts keep a pointer to their Look's Face, so every Look used in a frame must outlive build(): always build characters with put().
+std::deque<Look> LOOKPOOL;
+inline Built put(Scene& S, const char* name, const Look& L, const Pose& p) { LOOKPOOL.push_back(L); Built b = buildChar(S.parts, LOOKPOOL.back(), p); BUILT[name] = b; return b; }
 
 // breath puffs (cold scenes)
 inline void breathe(Scene& S, const Built& b, const char* keys, float t, float period, float phase, float bright = 0.4f) {
@@ -258,7 +262,7 @@ int main(int argc, char** argv) {
   for (int fr = first; fr < first + count; fr++) {
     float t = fr / FPS; g_time = t;
     if (t >= BLACK) { rgb.assign((size_t)W * H * 3, 0); fwrite(rgb.data(), 1, rgb.size(), stdout); continue; }
-    Scene S = build(t); S.t = t;
+    LOOKPOOL.clear(); Scene S = build(t); S.t = t;
     Cam cam; bool got = false;
     for (const Shot& s : SHOTS) if (t >= s.t0 && t < s.t1) { cam = s.cam(t); got = true; break; }
     if (!got) cam = SHOTS.back().cam(t);

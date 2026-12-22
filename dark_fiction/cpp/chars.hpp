@@ -19,6 +19,7 @@ struct Pose {
   float armLp = 0, armRp = 0, armLr = 0, armRr = 0;   // pitch (negative = forward/up), roll (outward)
   float legLp = 0, legRp = 0;
   bool gun = false, flashlight = false, money = false;
+  float scale = 1.f;   // uniform size (children ~0.72)
 };
 struct Built { Xf head, handR, handL, mouth; V3 headPos; };
 
@@ -28,7 +29,8 @@ inline Built buildChar(std::vector<Part>& out, const Look& L, const Pose& ps) {
   Built b;
   const float PI = 3.14159265f;
   float hipY = 2.0f - ps.sit * 0.0f;
-  Xf root = TR(ps.pos, rotY(ps.yaw) * rotX(ps.pitch));
+  M3 rm = rotY(ps.yaw) * rotX(ps.pitch); rm.c0 = rm.c0 * ps.scale; rm.c1 = rm.c1 * ps.scale; rm.c2 = rm.c2 * ps.scale;
+  Xf root = TR(ps.pos, rm);
   float kneelDrop = ps.kneel * 1.25f;
   Xf hips = root * T(V3(0, hipY - kneelDrop, 0));
   auto tag = [&](Part p) { p.noReflect = L.ghost; return p; };
@@ -98,7 +100,8 @@ inline Built buildChar(std::vector<Part>& out, const Look& L, const Pose& ps) {
   V3 bc = L.beardCol;
   if (L.beard == B_FULL) { out.push_back(bx(V3(.56f, .2f, .26f), .12f, head * T(V3(0, -.6f, .44f)), bc));
     for (int s2 = -1; s2 <= 1; s2 += 2) out.push_back(bx(V3(.1f, .34f, .24f), .06f, head * T(V3(s2 * .6f, -.24f, .26f)), bc));
-    out.push_back(bx(V3(.24f, .05f, .06f), .03f, head * T(V3(0, -.13f, .66f)), bc)); }
+    out.push_back(bx(V3(.24f, .05f, .06f), .03f, head * T(V3(0, -.13f, .66f)), bc));
+    if (L.face.age > 0) for (int k = 0; k < 7; k++) { float x = (k - 3) * .15f; out.push_back(bx(V3(.1f, .08f + .04f * hash1(k * 3.3f), .1f), .05f, head * TR(V3(x, -.8f - .04f * hash1(k), .5f + .05f * hash1(k * 7.f)), rotZ((hash1(k * 1.7f) - .5f) * .6f)), bc * (0.9f + 0.1f * hash1(k)))); } }
   if (L.beard == B_GOATEE) out.push_back(bx(V3(.17f, .13f, .12f), .06f, head * T(V3(0, -.56f, .55f)), bc));
   if (L.beard == B_MOUSTACHE) out.push_back(bx(V3(.26f, .055f, .06f), .03f, head * T(V3(0, -.13f, .66f)), bc));
   // ---- hats

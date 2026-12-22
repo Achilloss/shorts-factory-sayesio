@@ -115,9 +115,9 @@ V3 materialColor(const Scene& S, const Part& pt, const GB& g, V3& emis, float& s
 // ------------------------------------------------------------ cast
 Look walterL, kyleL, rickL, danaL, bodyL;
 void setupCast() {
-  Face& w = walterL.face; w.skin = hex(0xf0c49a); w.blind = true; w.beard = false; w.wrinkles = true; walterL.beard = B_FULL; walterL.beardCol = hex(0xf2f2f2); w.brow = hex(0xf0f0f0); w.browThick = 0.07f; w.lip = hex(0xb07060);
+  Face& w = walterL.face; w.skin = hex(0xf0c49a); w.blind = true; w.beard = false; w.wrinkles = true; walterL.beard = B_FULL; walterL.beardCol = hex(0xf2f2f2); w.brow = hex(0xf0f0f0); w.browThick = 0.1f; w.age = 1.f; w.skin = hex(0xe6b898); w.lip = hex(0xb07060);
   walterL.top = hex(0xe8a818); walterL.top2 = hex(0xb81e3a); walterL.pattern = 1; walterL.legs = hex(0x1f5a5a); walterL.shoes = hex(0x5a1a28);
-  walterL.hat = HAT_OLD; walterL.hair = hex(0xf2f2f2);
+  walterL.hat = HAT_OLD; walterL.hair = hex(0xf4f4f4); walterL.beardCol = hex(0xe8e8e4);
   Face& k = kyleL.face; k.mask = true; k.maskCol = hex(0x16161a); k.maskTrim = hex(0xd01e2a); k.skin = hex(0xc88a62); k.iris = hex(0x4a7a3a); k.brow = hex(0x2a1a10);
   kyleL.top = hex(0xd8222e); kyleL.top2 = hex(0xf0f0f0); kyleL.pattern = 2; kyleL.legs = hex(0x1f2a5a); kyleL.shoes = hex(0xf0f0f0); kyleL.gloves = true; kyleL.ghost = true;
   bodyL = kyleL; bodyL.ghost = false; bodyL.face.dead = true; bodyL.face.bullet = true; bodyL.face.lidTop = 1;
@@ -270,12 +270,12 @@ Scene buildScene(float t, Cam& cam) {
   room(S.parts, t);
   static Look W, K, Rk, Dn, Bd; W = walterL; K = kyleL; Rk = rickL; Dn = danaL; Bd = bodyL;
   // ---------------- Walter
-  Pose wp; wp.pos = W0 + V3(0, 0.05f, 0.1f); wp.yaw = yawTo(W0, K0); wp.sit = 1; wp.armLp = wp.armRp = -0.75f; wp.armLr = wp.armRr = 0.12f;
+  Pose wp; wp.pos = W0 + V3(0, 0.05f, 0.1f); wp.yaw = yawTo(W0, K0); wp.sit = 1; wp.armLp = wp.armRp = -0.75f; wp.armLr = wp.armRr = 0.12f; wp.lean = 0.22f; wp.armRp += 0.05f * std::sin(t * 23) * std::sin(t * 3.1f); wp.armLp += 0.035f * std::sin(t * 19 + 1);
   wp.headYaw = kf(t, {{0, 0.75f}, {1.45f, 0.75f}, {2.3f, 0.f}});
   wp.headPitch = kf(t, {{0, 0.15f}, {1.3f, 0.12f}, {2.3f, 0.f}});
   wp.headRoll = kf(t, {{14.0f, 0}, {14.8f, 0.2f}, {17.5f, 0.2f}, {18.2f, 0}});
-  wp.headPitch += 0.015f * std::sin(t * 1.3f);
-  W.face.lidTop = kf(t, {{0, 1.f}, {0.22f, 1.f}, {0.4f, 0.02f}, {6.0f, 0.0f}, {29.6f, 0.0f}, {30.0f, 0.25f}});
+  wp.headPitch += 0.015f * std::sin(t * 1.3f) + 0.12f + 0.02f * std::sin(t * 17) * std::sin(t * 2.3f);
+  W.face.lidTop = kf(t, {{0, 1.f}, {0.22f, 1.f}, {0.4f, 0.02f}, {6.0f, 0.22f}, {29.6f, 0.22f}, {30.0f, 0.4f}});
   W.face.browRaise = kf(t, {{0, 0.9f}, {1.0f, 0.4f}, {6.5f, 0.2f}, {29.6f, 0.2f}, {30.0f, -0.3f}});
   W.face.browAngle = kf(t, {{0, 0.2f}, {29.6f, 0.1f}, {30.0f, -0.35f}});
   W.face.mouthOpen = talk("L1L3L4L6L7L9", t) * 0.7f; W.face.mouthCurve = -0.4f;
