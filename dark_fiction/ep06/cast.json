@@ -1,0 +1,15 @@
+{
+  "title": "VERIFY YOU ARE HUMAN",
+  "cast": {
+    "leo": {"head": "h3_12", "voice": "en-CA-LiamNeural", "rate": "-6%", "pitch": "-2Hz", "label": "LEO"},
+    "mom": {"head": "h6_11", "voice": "en-GB-SoniaNeural", "rate": "-14%", "pitch": "-6Hz", "label": "MOTHER"},
+    "t1": {"head": "h4_12"}, "t2": {"head": "h7_10"}, "t3": {"head": "h8_10"}, "t4": {"head": "h5_12"},
+    "t5": {"head": "h4_02"}, "t6": {"head": "h8_02"}, "t7": {"head": "h7_12"}, "t8": {"head": "h6_00"}
+  },
+  "lines": [
+    ["L1", "leo", "This is ridiculous."],
+    ["L2", "mom", "Your tea's gone cold again. You never drink it."],
+    ["L3", "leo", "Mom. The computer says I'm not human."],
+    ["L4", "mom", "Number six noticed that too."]
+  ]
+}
