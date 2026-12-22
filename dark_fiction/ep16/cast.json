@@ -1,0 +1,22 @@
+{
+  "title": "THE IMAGINARY FRIEND",
+  "cast": {
+    "sam":   {"head": "h8_11", "voice": "en-US-AnaNeural", "rate": "-6%", "pitch": "+0Hz", "label": "SAM", "fx": "child"},
+    "samw":  {"head": "h8_11", "voice": "en-US-AnaNeural", "rate": "-14%", "pitch": "+0Hz", "label": "SAM", "fx": "whisper"},
+    "mom":   {"head": "h5_00", "voice": "en-US-AriaNeural", "rate": "-6%", "pitch": "+0Hz", "label": "MOM"},
+    "momg":  {"head": "h5_00", "voice": "en-US-AriaNeural", "rate": "-4%", "pitch": "+0Hz", "label": "MOM", "fx": "ghost"},
+    "doc":   {"head": "h4_10", "voice": "en-US-AndrewNeural", "rate": "-10%", "pitch": "-4Hz", "label": "DR. HALE"},
+    "matt":  {"head": "h8_02", "voice": "en-GB-MaisieNeural", "rate": "-8%", "pitch": "-14Hz", "label": "MATT", "fx": "child"},
+    "mmom":  {"head": "h5_12"}
+  },
+  "lines": [
+    ["L1", "sam", "Matt wants me to leave."],
+    ["L2", "mom", "Tell him this is our house."],
+    ["L3", "sam", "He says the same thing."],
+    ["L4", "samw", "Matt... please don't forget me."],
+    ["L5", "doc", "Do you still see your imaginary friend, Matt?"],
+    ["L6", "matt", "Sometimes. With his mom."],
+    ["L7", "momg", "Don't be scared. I'm here."],
+    ["L8", "doc", "You'll forget his mom too."]
+  ]
+}
