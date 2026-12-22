@@ -1,0 +1,27 @@
+{
+  "num": 7, "title": "THE PERFECT\\NMURDER", "titleSize": 94, "file": "PERFECT_MURDER", "src": "ep07",
+  "cues": {"L1": 1.05, "L2": 2.6, "L3": 3.6, "L4": 10.6, "L5": 17.9, "L6": 25.95, "L7": 27.3, "L8": 30.8},
+  "fade": 39.9, "black": 40.2, "end": 42.0, "reveal": 22.6,
+  "accent": "ffb020",
+  "hook": {"big": "11:57", "bigAt": [0.05, 0.95], "text": "HE CONFESSED|A DAY TOO EARLY.", "at": [0.95, 3.5]},
+  "names": {"man": "MR. HALE", "det": "DETECTIVE"},
+  "outro": "Rewatch: who is in the photo on the desk?",
+  "fx": {"man": "thin"},
+  "score": {"root": 55.0, "mode": "minor", "pad": "drone", "instr": "pluck", "motif": [7, 7, 11, 10, 7, 7, 12, 8], "step": 0.5, "octave": 1, "motifDb": -28,
+            "ambience": "room", "reveal": 22.6, "heartbeat": [[33.4, 40.0]], "riser": [[13.2, 14.6], [27.6, 29.2], [37.4, 40.0]], "bpm": [56, 92]},
+  "sfx": [
+    {"type": "tick", "t": 0.3, "every": 1.0, "for": 13.5, "gain": -4},
+    {"type": "static", "t": 5.5, "d": 0.4, "gain": 2}, {"type": "whoosh", "t": 5.4},
+    {"type": "static", "t": 8.0, "d": 0.4, "gain": 2}, {"type": "whoosh", "t": 7.9},
+    {"type": "click", "t": 8.9, "gain": -4},
+    {"type": "step", "t": 12.8, "every": 0.42, "for": 1.6},
+    {"type": "whoosh", "t": 14.4}, {"type": "siren", "t": 14.5, "d": 3.2}, {"type": "shutter", "t": 15.3}, {"type": "shutter", "t": 16.1, "gain": -4},
+    {"type": "thud", "t": 17.75}, {"type": "knock", "t": 18.0, "gain": -4},
+    {"type": "splash", "t": 21.1, "gain": -8}, {"type": "static", "t": 21.1, "d": 4.6, "gain": 4}, {"type": "engine", "t": 21.1, "d": 4.4, "gain": -4},
+    {"type": "creak", "t": 22.9, "d": 1.0, "gain": -4},
+    {"type": "step", "t": 25.7, "gain": 2}, {"type": "creak", "t": 25.6, "d": 0.7, "gain": -6},
+    {"type": "static", "t": 29.1, "d": 0.4, "gain": 2}, {"type": "whoosh", "t": 29.0},
+    {"type": "tick", "t": 35.0, "every": 1.0, "for": 5.0, "gain": 2},
+    {"type": "creak", "t": 37.9, "d": 1.9, "gain": 3}, {"type": "step", "t": 39.3, "gain": 1}
+  ]
+}

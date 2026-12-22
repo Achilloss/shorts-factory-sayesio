@@ -1,0 +1,26 @@
+{
+  "num": 8, "title": "THE CRACK\\NIN THE SKY", "file": "CRACK_IN_THE_SKY", "src": "ep08",
+  "cues": {"L1": 1.75, "L2": 5.3, "L3": 22.3, "L4": 25.7},
+  "fade": 36.3, "black": 36.7, "end": 38.9, "reveal": 19.0,
+  "accent": "7ad8ff", "titleSize": 104,
+  "hook": {"big": "CRACK", "bigAt": [0.1, 1.3], "text": "HE FOUND A CRACK|IN THE SKY.", "at": [1.5, 4.6]},
+  "names": {"boy": "SAM", "dad": "DAD", "giant": "???", "gmom": "???"},
+  "outro": "Rewatch: what is on the table?",
+  "fx": {"boy": "child", "giant": "giant", "gmom": "giant"},
+  "score": {"root": 77.78, "mode": "lydian", "pad": "choir", "instr": "bell", "motif": [7, 11, 10, 14, 11, 9, 10, 6], "step": 0.7, "octave": 2,
+            "ambience": "wind", "reveal": 19.0, "riser": [[9.8, 13.4], [18.2, 20.0], [33.4, 36.3]], "bpm": [56, 92], "heartbeat": [[29.3, 30.9]]},
+  "sfx": [
+    {"type": "glass", "t": 0.15, "gain": -8}, {"type": "creak", "t": 0.3, "d": 1.1, "gain": -8},
+    {"type": "step", "t": 3.6, "every": 0.36, "for": 2.2, "gain": -3},
+    {"type": "whoosh", "t": 6.7, "gain": -6},
+    {"type": "creak", "t": 7.7, "d": 1.2, "gain": -5}, {"type": "glass", "t": 8.6, "gain": -8},
+    {"type": "gasp", "t": 9.3, "gain": 2},
+    {"type": "glass", "t": 10.6}, {"type": "glass", "t": 11.5, "gain": -3}, {"type": "glass", "t": 12.4, "gain": -5}, {"type": "creak", "t": 10.6, "d": 2.2, "gain": -2},
+    {"type": "drone", "t": 13.0, "d": 5.6, "f": 38}, {"type": "thud", "t": 14.6, "gain": -6}, {"type": "gasp", "t": 15.6, "gain": 0},
+    {"type": "whoosh", "t": 18.9, "d": 1.6, "gain": 2}, {"type": "whoosh", "t": 20.3, "d": 1.0},
+    {"type": "tick", "t": 22.2, "every": 1.0, "for": 7.0},
+    {"type": "whoosh", "t": 30.0, "gain": 0}, {"type": "glass", "t": 30.75, "gain": 2}, {"type": "thud", "t": 30.72, "gain": 0},
+    {"type": "glass", "t": 31.1, "gain": -8},
+    {"type": "creak", "t": 34.2, "d": 1.8, "gain": 0}, {"type": "glass", "t": 35.0, "gain": -4}, {"type": "drone", "t": 34.0, "d": 3.0, "f": 34}
+  ]
+}

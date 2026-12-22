@@ -122,7 +122,7 @@ def applause(d=3.0): x = tt(d); return hp(noise(d), 800) * (rng.random(len(x)) >
 def zap(d=.8): x = tt(d); f = 200 + 1800 * x / d; return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * x / d)
 def shutter(): d = tt(.15); return bp(noise(.15), 2000, 8000) * (np.exp(-d / .01) + .7 * np.exp(-np.maximum(0, d - .07) / .01) * (d > .07))
 def vibrate(d=1.0): x = tt(d); return lp(np.sin(2 * np.pi * 150 * x) * ((x * 2.5) % 1 < .6), 400)
-def shovel(): d = tt(.6); return lp(noise(.6), 1800) * np.exp(-d / .1) + .4 * thud()[:len(d)]
+def shovel(): d = tt(.5); return lp(noise(.5), 1800) * np.exp(-d / .1) + .4 * thud()
 def hum(d=3.0, f=60): x = tt(d); return lp(np.sin(2 * np.pi * f * x) + .5 * np.sign(np.sin(2 * np.pi * f * 2 * x)), 400)
 def drone(d=4.0, f=40): x = tt(d); return (np.sin(2 * np.pi * f * x) + .6 * np.sin(2 * np.pi * f * 1.5 * x)) * np.minimum(1, x) * np.minimum(1, (d - x))
 def gasp(): d = tt(.5); return bp(noise(.5), 700, 3500) * np.sin(np.pi * d / .5) ** .7

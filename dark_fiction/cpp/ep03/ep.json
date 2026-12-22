@@ -1,0 +1,30 @@
+{
+  "num": 3, "title": "LAST PENALTY", "file": "LAST_PENALTY", "src": "ep03", "titleSize": 104,
+  "cues": {"A1": 0.35, "L1": 5.7, "L2": 9.1, "L3": 19.0, "A2": 27.9, "L4": 32.6},
+  "fade": 35.2, "black": 35.8, "end": 38.0, "reveal": 22.6,
+  "accent": "3ad8ff",
+  "hook": {"big": "1 KICK", "bigSize": 230, "bigAt": [0.1, 1.2], "text": "ONE PENALTY DECIDES|WHICH NATION LIVES.", "at": [1.2, 3.9]},
+  "names": {"striker": "STRIKER", "keeper": "GOALKEEPER", "pa": "THE SHIPS"},
+  "outro": "Rewatch: which stand do they scan?",
+  "fx": {"pa": "robot"},
+  "score": {"root": 65.41, "mode": "phrygian", "pad": "choir", "instr": "bell", "motif": [7, 8, 7, 4, 9, 8, 7, 3], "step": 0.86, "octave": 1,
+            "ambience": "wind", "reveal": 22.6, "heartbeat": [[12.6, 15.8]], "riser": [[13.6, 15.9], [21.0, 22.8]], "bpm": [72, 104], "motifDb": -31, "quiet": [[16.0, 17.6]]},
+  "sfx": [
+    {"type": "drone", "t": 0.0, "d": 5.0, "f": 44, "gain": 2},
+    {"type": "crowd", "t": 0.2, "d": 5.2, "gain": -2},
+    {"type": "zap", "t": 2.8, "d": 1.4, "gain": -8},
+    {"type": "step", "t": 4.3, "every": 0.34, "for": 1.3, "gain": -4},
+    {"type": "horn", "t": 13.7, "d": 0.35, "gain": -10},
+    {"type": "step", "t": 15.35, "every": 0.17, "for": 0.45, "gain": 0},
+    {"type": "thud", "t": 15.92, "gain": 4},
+    {"type": "whoosh", "t": 16.4, "d": 0.8, "gain": 2},
+    {"type": "crowd", "t": 17.2, "d": 5.2, "gain": 5},
+    {"type": "applause", "t": 17.5, "d": 3.4, "gain": -4},
+    {"type": "hum", "t": 22.2, "d": 5.6, "f": 72, "gain": 8},
+    {"type": "whoosh", "t": 22.5, "d": 1.2, "gain": 3},
+    {"type": "gasp", "t": 23.1, "gain": 2}, {"type": "gasp", "t": 26.6, "gain": 1},
+    {"type": "drone", "t": 24.3, "d": 4.0, "f": 52, "gain": 3},
+    {"type": "beep", "t": 27.75, "f": 520, "d": 0.12, "gain": -2},
+    {"type": "thud", "t": 30.6, "gain": 0}
+  ]
+}

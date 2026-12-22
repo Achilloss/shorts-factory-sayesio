@@ -1,0 +1,29 @@
+{
+  "num": 9, "title": "THE ELEVATOR", "file": "THE_ELEVATOR", "src": "ep09", "titleSize": 104,
+  "cues": {"L1": 2.9, "L2": 7.0, "L3": 14.45, "L4": 18.8, "L5": 23.4},
+  "fade": 33.0, "black": 33.6, "end": 35.8, "reveal": 23.2,
+  "accent": "ffb020",
+  "hook": {"big": "1", "bigSize": 460, "bigAt": [0.45, 1.5], "text": "TWO PEOPLE IN THE LIFT.|IT ONLY COUNTS ONE.", "at": [1.5, 4.2]},
+  "names": {"woman": "CLAIRE", "man": "FRANK", "res1": "RESCUER"},
+  "outro": "Rewatch: look for them in the mirror.",
+  "fx": {"res1": "normal"},
+  "score": {"root": 77.78, "mode": "dorian", "pad": "strings", "instr": "piano", "motif": [9, 7, 8, 4, 6, 4, 5, 2], "step": 0.94, "octave": 1,
+            "ambience": "hum", "reveal": 23.2, "heartbeat": [[15.8, 19.6], [25.4, 28.6]], "riser": [[19.8, 22.4]], "bpm": [58, 84], "motifDb": -27, "quiet": [[0, 2.2], [21.2, 23.2]]},
+  "sfx": [
+    {"type": "thud", "t": 0.22, "gain": 5}, {"type": "creak", "t": 0.3, "d": 1.4, "gain": 2},
+    {"type": "buzz", "t": 0.35, "d": 0.6, "gain": -4},
+    {"type": "beep", "t": 1.75, "f": 760, "d": 0.14}, {"type": "beep", "t": 2.05, "f": 760, "d": 0.14},
+    {"type": "tick", "t": 5.95, "gain": 3}, {"type": "tick", "t": 8.35, "gain": 1}, {"type": "tick", "t": 13.15, "gain": 3},
+    {"type": "beep", "t": 10.45, "f": 440, "d": 0.7, "gain": -3},
+    {"type": "beep", "t": 11.9, "f": 440, "d": 0.7, "gain": -3},
+    {"type": "gasp", "t": 13.0, "gain": 0},
+    {"type": "beat", "t": 16.3, "gain": 3}, {"type": "beat", "t": 17.45, "gain": 4},
+    {"type": "gasp", "t": 18.3, "gain": 2},
+    {"type": "click", "t": 20.0}, {"type": "buzz", "t": 19.95, "d": 0.5, "gain": -4},
+    {"type": "knock", "t": 20.9, "gain": 2}, {"type": "creak", "t": 21.4, "d": 1.4, "gain": 4}, {"type": "knock", "t": 21.5, "gain": 0},
+    {"type": "static", "t": 23.2, "d": 0.3, "gain": 0},
+    {"type": "beep", "t": 26.9, "f": 900, "d": 0.08}, {"type": "beep", "t": 27.35, "f": 900, "d": 0.08}, {"type": "beep", "t": 27.8, "f": 900, "d": 0.08}, {"type": "beep", "t": 28.25, "f": 900, "d": 0.08},
+    {"type": "exhale", "t": 29.6, "d": 1.4, "gain": 3},
+    {"type": "click", "t": 32.3, "gain": 1}, {"type": "beep", "t": 32.35, "f": 380, "d": 0.5, "gain": -4}
+  ]
+}

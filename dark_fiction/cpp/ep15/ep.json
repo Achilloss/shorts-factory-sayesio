@@ -1,0 +1,30 @@
+{
+  "num": 15, "title": "30 SECONDS", "file": "SENTENCE_30_SECONDS", "src": "ep15", "titleSize": 118,
+  "cues": {"L1": 0.35, "L2": 2.7, "L3": 16.3, "L4": 19.9, "L5": 21.25, "L6": 22.7, "L7": 31.1, "L8": 34.7, "L9": 36.5},
+  "fade": 39.1, "black": 39.7, "end": 41.7, "reveal": 28.6,
+  "accent": "ff7a1a",
+  "hook": {"big": "30 SEC", "bigSize": 230, "bigAt": [0.1, 1.2], "text": "HE KILLED 47 PEOPLE.|HIS SENTENCE: 30 SECONDS.", "at": [1.2, 4.0]},
+  "names": {"judge": "JUDGE", "killer": "VICTOR", "old": "VICTOR"},
+  "outro": "Rewatch: watch her mother when he crawls out.",
+  "fx": {"old": "old"},
+  "score": {"root": 61.74, "mode": "locrian", "pad": "drone", "instr": "sine", "motif": [4, 7, 5, 8, 4, 2, 3, 0], "step": 0.72, "octave": 2,
+            "ambience": "room", "reveal": 28.6, "heartbeat": [[8.3, 15.2], [36.4, 39.4]], "riser": [[7.6, 9.0], [11.4, 15.0], [27.0, 29.4]], "bpm": [66, 108], "motifDb": -33, "quiet": [[0, 1.4], [7.4, 16.0]]},
+  "sfx": [
+    {"type": "knock", "t": 0.24, "gain": 8}, {"type": "thud", "t": 0.24, "gain": 2},
+    {"type": "crowd", "t": 1.0, "d": 1.9, "gain": 0}, {"type": "crowd", "t": 3.9, "d": 1.6, "gain": 6},
+    {"type": "step", "t": 5.3, "every": 0.3, "for": 1.1, "gain": 0},
+    {"type": "engine", "t": 6.4, "d": 0.9, "gain": -8}, {"type": "click", "t": 7.1, "gain": 2}, {"type": "thud", "t": 7.45, "gain": 4},
+    {"type": "tick", "t": 7.5, "every": 0.26, "for": 7.8, "gain": 0},
+    {"type": "zap", "t": 8.25, "d": 0.5, "gain": -4}, {"type": "hum", "t": 8.3, "d": 7.0, "f": 66, "gain": 6},
+    {"type": "whoosh", "t": 8.85, "d": 0.6, "gain": 0}, {"type": "creak", "t": 9.0, "d": 0.9, "gain": 0},
+    {"type": "whoosh", "t": 11.15, "d": 0.6, "gain": 0}, {"type": "step", "t": 11.3, "every": 0.4, "for": 1.0, "gain": 2},
+    {"type": "whoosh", "t": 12.25, "d": 0.5, "gain": 0},
+    {"type": "beep", "t": 15.3, "f": 700, "d": 0.5, "gain": 0}, {"type": "engine", "t": 15.5, "d": 0.8, "gain": -8}, {"type": "exhale", "t": 15.6, "d": 1.0, "gain": 6},
+    {"type": "gasp", "t": 18.9, "gain": 0},
+    {"type": "whoosh", "t": 24.95, "d": 0.7, "gain": 0}, {"type": "creak", "t": 28.6, "d": 0.8, "gain": 1},
+    {"type": "thud", "t": 32.0, "gain": -6}, {"type": "whoosh", "t": 32.9, "d": 0.35, "gain": -4},
+    {"type": "step", "t": 36.0, "every": 0.2, "for": 0.5, "gain": -2},
+    {"type": "engine", "t": 37.85, "d": 0.5, "gain": -8}, {"type": "thud", "t": 38.35, "gain": 4},
+    {"type": "tick", "t": 38.6, "gain": 4}, {"type": "tick", "t": 39.1, "gain": 4}, {"type": "tick", "t": 39.6, "gain": 4}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "num": 12, "title": "PAIR #212", "file": "LAST_HUMAN", "src": "ep12",
+  "cues": {"L1": 0.9, "L2": 14.0, "L3": 29.1, "L4": 30.5},
+  "fade": 32.9, "black": 33.2, "end": 35.8, "reveal": 20.6,
+  "accent": "ff9a2a",
+  "hook": {"big": "ALONE", "bigSize": 230, "bigAt": [0.05, 0.9], "text": "THE LAST MAN ON EARTH|JUST HEARD A VOICE.", "at": [1.2, 4.2]},
+  "names": {"radio": "RADIO", "woman": "EVE", "man": "ADAM"},
+  "outro": "Rewatch: the marks on the wall are not days.",
+  "fx": {"radio": "radio", "woman": "whisper", "man": "normal"},
+  "score": {"root": 98.0, "mode": "dorian", "pad": "choir", "instr": "pluck", "motif": [4, 7, 8, 11, 9, 8, 7, 5], "step": 0.42, "octave": 1,
+            "ambience": "wind", "reveal": 20.6, "heartbeat": [[25.2, 32.9]], "riser": [[14.5, 16.8], [29.0, 33.0]], "bpm": [76, 108], "motifDb": -28, "quiet": [[0, 2.2], [16.6, 18.5]]},
+  "sfx": [
+    {"type": "static", "t": 0.0, "d": 2.6, "gain": 3}, {"type": "beep", "t": 0.75, "f": 900, "d": 0.08, "gain": -4},
+    {"type": "gasp", "t": 2.35}, {"type": "exhale", "t": 3.7, "d": 0.4, "gain": 4}, {"type": "exhale", "t": 4.3, "d": 0.4, "gain": 4},
+    {"type": "whoosh", "t": 5.1, "gain": -4}, {"type": "tick", "t": 6.2, "gain": 3}, {"type": "tick", "t": 7.2, "gain": 4}, {"type": "knock", "t": 7.8, "gain": -6},
+    {"type": "step", "t": 8.5, "every": 0.24, "for": 3.3, "gain": 0}, {"type": "exhale", "t": 9.2, "d": 0.6, "gain": 4}, {"type": "exhale", "t": 10.2, "d": 0.6, "gain": 4},
+    {"type": "thud", "t": 12.0, "gain": -8},
+    {"type": "click", "t": 16.8, "gain": 6}, {"type": "thud", "t": 16.85, "gain": -2}, {"type": "click", "t": 17.1, "gain": 5}, {"type": "click", "t": 17.4, "gain": 5}, {"type": "click", "t": 17.7, "gain": 5},
+    {"type": "hum", "t": 16.9, "d": 15.8, "f": 50, "gain": 4}, {"type": "crowd", "t": 18.0, "d": 7.4, "gain": 2}, {"type": "applause", "t": 18.8, "d": 2.2, "gain": -6},
+    {"type": "beep", "t": 20.8, "f": 520, "d": 0.2}, {"type": "beep", "t": 23.4, "f": 390, "d": 0.3},
+    {"type": "coin", "t": 25.7, "gain": -10}, {"type": "gasp", "t": 28.0, "gain": -4},
+    {"type": "whoosh", "t": 32.6, "gain": -2}, {"type": "thud", "t": 33.75, "gain": 4}
+  ]
+}

@@ -41,8 +41,8 @@ for k, c in E["cues"].items():
     d = L[k]["dur"]; e = c + d + 0.35
     nxt = [t for t in E["cues"].values() if t > c]
     if nxt: e = min(e, min(nxt) - 0.02)
-    ev.append(f"Dialogue: 0,{ts(c)},{ts(e)},Who,,0,0,0,,{names.get(L[k]['who'], L[k]['who'].upper())}")
-    ev.append(f"Dialogue: 0,{ts(c)},{ts(e)},Cap,,0,0,0,,{L[k]['text']}")
+    who = names.get(L[k]['who'], L[k]['who'].upper())   # one event, so the name always sits above the text however it wraps
+    ev.append(f"Dialogue: 0,{ts(c)},{ts(e)},Cap,,0,0,0,,{{\\rWho}}{who}\\N{{\\r}}{L[k]['text']}")
 B = E["black"]; END = E["end"]
 ev.append(f"Dialogue: 0,{ts(B + 0.2)},{ts(END)},Title,,0,0,0,,{{\\fad(300,200)\\pos(540,900)}}{E['title']}")
 ev.append(f"Dialogue: 0,{ts(B + 0.5)},{ts(END)},Tag,,0,0,0,,{{\\fad(300,200)\\pos(540,1040)}}DARK FICTION · EP {E['num']}")

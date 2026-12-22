@@ -1,0 +1,24 @@
+{
+  "num": 14, "title": "SMILE FOR\\NTHE PHOTO", "file": "SMILE_FOR_THE_PHOTO", "src": "ep14",
+  "cues": {"L1": 14.3, "L2": 16.0, "L3": 19.0, "L4": 33.4},
+  "fade": 35.5, "black": 35.8, "end": 38.0, "reveal": 24.2,
+  "accent": "ffb040", "titleSize": 110,
+  "hook": {"big": "WHO?", "bigAt": [0.15, 1.35], "text": "THREE OF US POSED.|THE PHOTO SHOWS FOUR.", "at": [1.5, 4.7]},
+  "names": {"girl": "ROSE", "dad": "DAD"},
+  "outro": "Rewatch: where does Dad never go?",
+  "fx": {"girl": "child"},
+  "score": {"root": 69.30, "mode": "phrygian", "pad": "strings", "instr": "piano", "motif": [7, 8, 7, 4, 9, 8, 5, 4], "step": 0.8, "octave": 2,
+            "ambience": "room", "reveal": 24.2, "heartbeat": [[24.4, 33.2]], "riser": [[7.6, 9.2], [22.0, 24.2], [30.6, 33.2]], "bpm": [52, 84], "quiet": [[19.0, 23.0]]},
+  "sfx": [
+    {"type": "shutter", "t": 0.08, "gain": 2}, {"type": "zap", "t": 0.1, "d": 0.5, "gain": -10}, {"type": "type", "t": 0.3, "d": 0.7, "gain": -6},
+    {"type": "whoosh", "t": 1.4, "gain": -8},
+    {"type": "shutter", "t": 5.0, "gain": 2}, {"type": "type", "t": 5.2, "d": 0.6, "gain": -6},
+    {"type": "shutter", "t": 8.7, "gain": 2}, {"type": "type", "t": 8.9, "d": 0.5, "gain": -6},
+    {"type": "gasp", "t": 11.2, "gain": 2}, {"type": "whoosh", "t": 12.7, "gain": 2}, {"type": "thud", "t": 13.35, "gain": 3}, {"type": "glass", "t": 13.38, "gain": -2},
+    {"type": "creak", "t": 20.8, "d": 1.6, "gain": -4},
+    {"type": "static", "t": 22.7, "d": 0.5, "gain": -4}, {"type": "shutter", "t": 23.1, "gain": 3}, {"type": "type", "t": 23.3, "d": 0.9, "gain": -4},
+    {"type": "gasp", "t": 25.0, "gain": 0}, {"type": "whoosh", "t": 26.9, "gain": -6},
+    {"type": "step", "t": 29.6, "every": 0.45, "for": 1.4, "gain": -4}, {"type": "creak", "t": 31.3, "d": 1.5, "gain": 0},
+    {"type": "exhale", "t": 34.2, "d": 1.3, "gain": 6}, {"type": "shutter", "t": 35.45, "gain": 3}
+  ]
+}

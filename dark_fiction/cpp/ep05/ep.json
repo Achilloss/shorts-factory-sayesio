@@ -1,0 +1,28 @@
+{
+  "num": 5, "title": "THE STRANGER", "file": "THE_STRANGER", "src": "ep05",
+  "cues": {"L1": 4.5, "L2": 6.0, "L3": 9.5, "L4": 10.7, "L5": 15.0, "L6": 28.9, "L7": 30.1, "L8": 31.2},
+  "fade": 38.0, "black": 38.5, "end": 40.7, "reveal": 28.8,
+  "accent": "ffc23a",
+  "hook": {"big": "00:31", "bigSize": 260, "bigAt": [0.1, 1.2], "text": "HE ISN'T A GUEST.|HE'S WAITING.", "at": [1.2, 4.1]},
+  "names": {"groom": "GROOM", "stranger": "STRANGER"},
+  "outro": "Rewatch: count the grooms on the cake.",
+  "fx": {"stranger": "thin"},
+  "score": {"root": 98.0, "mode": "minor", "pad": "strings", "instr": "piano", "motif": [7, 11, 11, 4, 9, 9, 5, 10, 10, 4, 8, 7], "step": 0.42, "octave": 1, "motifDb": -27,
+            "ambience": "room", "reveal": 28.8, "heartbeat": [[27.0, 37.6]], "riser": [[17.4, 22.6], [31.4, 33.4]], "bpm": [60, 92], "quiet": [[28.6, 34.6]]},
+  "sfx": [
+    {"type": "tick", "t": 0.1, "every": 0.5, "for": 2.0, "gain": 8},
+    {"type": "crowd", "t": 2.0, "d": 9.0, "gain": -2},
+    {"type": "step", "t": 2.5, "every": 0.4, "for": 1.7, "gain": 0},
+    {"type": "creak", "t": 8.0, "d": 0.7, "gain": -6},
+    {"type": "whoosh", "t": 11.7}, {"type": "crowd", "t": 11.9, "d": 5.4, "gain": -3},
+    {"type": "whoosh", "t": 17.2},
+    {"type": "tick", "t": 18.6, "every": 0.5, "for": 5.6, "gain": 3},
+    {"type": "step", "t": 18.8, "every": 0.38, "for": 1.8, "gain": -2},
+    {"type": "crowd", "t": 18.4, "d": 9.6, "gain": -5},
+    {"type": "click", "t": 24.7, "gain": -4}, {"type": "thud", "t": 25.1, "gain": -8},
+    {"type": "tick", "t": 28.7, "every": 0.5, "for": 3.4, "gain": 9},
+    {"type": "gasp", "t": 32.3, "gain": 4}, {"type": "exhale", "t": 32.8, "d": 0.4, "gain": 8}, {"type": "exhale", "t": 33.4, "d": 0.4, "gain": 8},
+    {"type": "thud", "t": 34.0, "gain": -2},
+    {"type": "creak", "t": 36.3, "d": 1.3, "gain": 3}, {"type": "drone", "t": 34.0, "d": 4.5, "f": 40, "gain": -2}
+  ]
+}
