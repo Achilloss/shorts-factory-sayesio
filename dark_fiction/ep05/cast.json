@@ -1,0 +1,82 @@
+{
+  "title": "THE STRANGER AT THE WEDDING",
+  "cast": {
+    "groom": {
+      "head": "h4_00",
+      "voice": "en-US-BrianNeural",
+      "rate": "-8%",
+      "pitch": "-2Hz",
+      "label": "GROOM"
+    },
+    "stranger": {
+      "head": "h3_00",
+      "voice": "en-US-SteffanNeural",
+      "rate": "-16%",
+      "pitch": "-8Hz",
+      "label": "STRANGER"
+    },
+    "bride": {
+      "head": "h5_11"
+    },
+    "ghost2": {
+      "head": "h4_01"
+    },
+    "ghost3": {
+      "head": "h3_01"
+    },
+    "g1": {
+      "head": "h6_10"
+    },
+    "g2": {
+      "head": "h7_11"
+    },
+    "g3": {
+      "head": "h6_01"
+    },
+    "waiter": {
+      "head": "h4_11"
+    }
+  },
+  "lines": [
+    [
+      "L1",
+      "groom",
+      "Whose side are you on?"
+    ],
+    [
+      "L2",
+      "stranger",
+      "The bride's. I'm her first husband."
+    ],
+    [
+      "L3",
+      "groom",
+      "You're divorced?"
+    ],
+    [
+      "L4",
+      "stranger",
+      "No. Three years ago, I sat where you're sitting."
+    ],
+    [
+      "L5",
+      "stranger",
+      "I didn't believe the one before me either."
+    ],
+    [
+      "L6",
+      "stranger",
+      "Three."
+    ],
+    [
+      "L7",
+      "stranger",
+      "Two."
+    ],
+    [
+      "L8",
+      "stranger",
+      "One."
+    ]
+  ]
+}

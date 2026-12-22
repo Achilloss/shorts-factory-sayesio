@@ -195,7 +195,7 @@ const EDIT = [
   { d: 1.2, s: 4.6, c: () => cam(V(-1.5, 3.8, 4.5), V(-2.0, 3.8, 4.0), V(-6.6, 3.4, 0.2), null, 46, 42, 0.03) },                                             // the door opens
   { d: 1.4, s: 5.7, c: () => faceCam(momY, 5.6, 4.8, { side: 0.5, fov: 40, tgtUp: -0.5 }) },
   { d: 1.2, s: 6.4, c: () => cam(V(-3.4, 4.4, 5.6), V(-3.6, 4.2, 5.0), V(-5.3, 3.6, 0.2), null, 44, 42, 0.03) },                                             // he goes to her
-  { d: 2.9, s: 7.8, c: () => { const h = hp(momY).add(V(0.62, -0.4, 0)); return cam(h.clone().add(V(-0.4, 0.8, 4.9)), h.clone().add(V(-0.3, 0.7, 4.5)), h, null, 46, 44, 0.02); } },   // the embrace
+  { d: 2.9, s: 7.8, c: () => { const c = hp(momY).lerp(hp(son), 0.5).add(V(0, -1.0, 0)); return cam(c.clone().add(V(1.6, 0.9, 6.4)), c.clone().add(V(1.3, 0.7, 5.6)), c, null, 44, 40, 0.02); } },   // the embrace
   { d: 3.0, s: 11.5, c: () => { const h = hp(momY); return cam(h.clone().add(V(4.0, 0.45, 3.3)), h.clone().add(V(3.7, 0.4, 3.0)), h.clone().add(V(0, -0.3, 0)), null, 38, 36, 0.02); } },   // L2
   { d: 1.0, s: 14.8, c: () => { const h = hp(son); return cam(h.clone().add(V(-2.6, 0.45, 3.4)), h.clone().add(V(-2.45, 0.4, 3.2)), h.clone().add(V(0, -0.3, 0)), null, 38, 36, 0.02); } },   // L3
   { d: 1.5, s: 15.8, c: () => { const h = hp(momY); return cam(h.clone().add(V(3.8, 0.45, 3.1)), h.clone().add(V(3.5, 0.4, 2.9)), h.clone().add(V(0, -0.3, 0)), null, 36, 34, 0.02); } },   // L4
