@@ -1,0 +1,919 @@
+# Format: "# PART n | title", "## episode | chapter title", then shots.
+#   @ location | id:POS=expr+flags, ... | est|wide|two|ms|ots [push|pull|hold]
+#   ! insert key=value            VO: inner voice            who (expr) [flags]: line
+#   ~ beat s   silence            ~ tense s  silence with the suspense bed        ~ music mood
+#   ~ sfx      sound effect       ~ sting    hit
+
+# PART 1 | THE MOST HONEST MAN IN LONDON
+## 1 | The Best Man
+~ music calm
+@ street | jason:C=smile+walk | est push
+VO: They say everyone has one moment. One second, that splits their life in two. Mine started with an envelope.
+! ring envelope=1
+VO: A lady left it in the back of my cab. Five grand, cash. It took me three streets to catch her.
+@ street | jason:C=smile | ms
+jason (smile): Madam! Your envelope! It's all there, I counted it twice. Have a lovely day!
+VO: Jason Hale. Accounts, Vale Holding. Honest to a fault, my mum says. Like it's a bad thing.
+@ hall | jason:C=neutral+walk | wide push
+VO: That's why I was late. To my own wedding.
+@ hall | planner:L=worry, jason:R=worry | two
+planner (worry): You're the groom, yeah? I'm so sorry. It's your best man. He won't come out of the bride's room.
+~ music tense
+@ hall | jason:C=worry | ms push
+~ giggle
+VO: I knock. Nothing. And then I hear her laugh. I know that laugh. I thought it was mine.
+! frosted pair=kiss
+~ tense 2.2
+~ door
+@ bridal | mark:L=shock+tie, elena:R=shock | two hold
+~ sting
+~ beat 1.4
+VO: Elena. And Mark. My best mate since uni. And round his neck... my wedding tie.
+@ bridal | elena:C=fear | ms
+elena (fear): Mark, don't. Don't say a word.
+@ bridal | jason:C=sad | ms push
+~ beat 1.6
+jason (sad): How long?
+~ tense 1.8
+@ bridal | mark:L=smirk+tie, elena:R=worry | two
+mark (smirk): Mate. Listen. This isn't what it looks like. Let's just go outside, and...
+~ buzz
+! phone mode=call caller="VICTOR VALE" sub="speaker on"
+victor (cold) [phone]: Mark? Did you get the signature?
+@ bridal | jason:C=shock | ms push
+~ sting
+~ tense 2.4
+
+## 2 | Wet Ink
+~ music sad
+! thumb
+VO: Look at my thumb. Blue ink. Still wet. It's funny, what you notice while your life is ending.
+@ office | mark:L=smile, jason:R=neutral | two
+VO: That same morning, before the church, Mark had dropped a payment list on my desk.
+mark (smile): Last page just says you received it. Sign and go, mate. You'll be late for your own wedding.
+jason (smile): I'll be late because I read it, Mark. That's the job.
+@ office | jason:C=neutral | ms
+VO: I read every line. I always read every line. That's why they trusted me with the final check.
+~ music tense
+! doc title="PORT PROJECT - PAYMENT SCHEDULE" rows="Harbour Works Ltd|£2,400,000;Harbour Works Ltd|£3,100,000;Harbour Works Ltd|£2,500,000" total="£8,000,000" sig=1 stamp="NOT THE LIST I SIGNED"
+VO: And now it's back on my desk. My signature. My ink. On a list I have never seen. Eight million pounds, to a company that doesn't exist.
+@ lobby | jason:C=worry+walk | est push
+~ alarm
+VO: I fold it into my pocket. I walk. I tell myself, don't run. Honest men don't run.
+@ lobby | jason:L=worry, guard:R=cold | two
+guard (cold): Mr Hale. That paper stays in the building.
+jason (worry): It's got my name on it, Tony. I just want to show someone...
+guard (cold): On the desk. Now. Please don't make me ask twice.
+~ ding
+! lift caption="MISSING: £8,000,000"
+VO: Floor nine. The screen in the lift. My own face, looking back at me. And under it, eight million quid.
+~ sting
+~ tense 2.0
+
+## 3 | Three Red Lights
+~ music warm
+@ kitchen | ruth:C=smile | ms
+ruth (smile): My boy counts his change and hands it back. That's how I raised him. Look, there he is!
+! tv headline="CITY ACCOUNTANT WINS HONESTY AWARD" ticker="Jason Hale returned £40,000 found on a bus" tag="LAST YEAR"
+VO: Mum was showing the neighbours last year's award again. She was so proud. And at that very minute, on the top floor...
+~ music tense
+@ boardroom | victor:L=cold, jason:R=fear | wide push
+VO: Victor Vale. He has never raised his voice in his life. He's never had to.
+@ boardroom | victor:L=cold, jason:R=fear | two
+victor (cold): Sit down, Jason. Just one question. Who had final sign-off on the port payments?
+jason (fear): The final check was mine. But I never saw that list, Mr Vale, I swear I...
+victor (cold): That'll do. Thank you.
+@ boardroom | victor:C=cold | ms push
+~ beat 1.2
+VO: The press were already downstairs. Victor didn't even need to lie. He just played them one sentence.
+! recorder label="BOARD MEETING 09:14"
+jason (fear) [rec]: The final check was mine.
+@ lobby | jason:C=fear | ms push
+~ red
+~ beat 0.7
+~ red
+~ beat 0.7
+~ red
+VO: My card. Three times. Three red lights. Six years of my life, and a little machine says no.
+@ kitchen | reporter:L=neutral, ruth:R=shock | two
+reporter (neutral): Mrs Hale? Channel Six. Quick question. Is this your address?
+! phone mode=web title="COMPANIES HOUSE" lines="HARBOUR WORKS LTD;Registered office:;14 Cable Street, London E1;(Ruth's Tailoring)"
+@ kitchen | ruth:C=shock | ms push
+~ sting
+~ tense 2.4
+
+## 4 | Four Walls
+~ music sad
+@ shop | jason:C=sad | wide push
+VO: Mum's tailoring shop. Four walls. One sewing machine. And on paper, the head office of an eight million pound fraud.
+@ shop | jason:C=sad | ms
+~ rip
+VO: They'd pasted her face to the shutter. I peeled it off in the rain, strip by strip, so she wouldn't have to see.
+@ shop | nina:L=tender, jason:R=sad | two
+nina (tender): Jason. Look at me. It's a clerical error. Somebody typed the wrong postcode.
+jason (sad): Somebody typed my mum's postcode, Nina.
+nina (tender): And I'm going to fix it. I'll look after her. I promise.
+@ shop | ruth:C=tender | ms
+ruth (tender): Here, love. The old lease. Twenty-six years in this shop. Everything's in there.
+! doc title="LEASE - 14 CABLE STREET" rows="Tenant|Ruth Hale;Since|1998;Use|Tailoring only" sig=0
+nina (smile) [off]: Perfect. Leave it with me.
+VO: And we did. God help us, we did.
+~ music tense
+@ station | officer:L=neutral, nina:R=cold | two
+officer (neutral): The lease file, Ms Shah. Mrs Hale says she gave it to you.
+nina (cold): What file? I'm sorry, Jason. I didn't want to say it like this. But your mum's been forgetting things lately.
+@ station | jason:C=shock | ms push
+~ tense 2.0
+@ station | ruth:C=cold | ms push
+ruth (cold): Then I suppose I've forgotten this as well.
+! key tag="E. WARD - BOX 112"
+ruth (cold) [off]: Elena's safe deposit box. She left it with me months ago.
+~ sting
+~ beat 1.2
+
+## 5 | One Way
+~ music sad
+! tickets a="MS ELENA WARD" b="MR A. W"
+VO: Two plane tickets to Malta. One way. I read the names three times. Mine is on neither.
+! statement title="JOINT ACCOUNT - HALE & WARD" rows="Jan|J. Hale +£900;Feb|J. Hale +£900;Mar|J. Hale +£900;Apr|E. Ward -£2,700" total="£0.00"
+VO: And under them, our account. For the house. For the little garden she wanted. Every single month, I paid in. Balance... zero.
+@ bank | elena:C=worry | ms
+elena (worry): Jason. Put that down. I was going to tell you, I swear. I just needed the right moment.
+@ bank | elena:L=worry, jason:R=cry | ots push
+jason (cry): Yeah? Which instalment were you gonna tell me on? January? February?
+~ beat 1.6
+jason (cry): I'd have given it to you, Elena. All you had to do was ask.
+~ tense 2.0
+@ bank | clerk:L=neutral, jason:R=shock | two
+clerk (neutral): I'm so sorry, sir. Access to this box was removed this morning. By the account holder.
+@ bank | elena:C=cold+walk | wide pull
+VO: She takes the papers. All of them. She walks right past me, like I'm a chair somebody left out. I manage to keep one photo.
+~ music tense
+! photo scene=ribbon
+VO: Mark. Cutting the ribbon at the marina. The marina he swore to the whole board was never finished.
+~ sting
+~ beat 1.2
+
+## 6 | The Empty Pier
+@ pier | jason:C=worry+walk | est push
+~ mud
+VO: The exact spot in the photo. Mud up to my ankles. No marina. No boats. Just the wind, laughing at me.
+! photo scene=compare
+VO: And then I see it. The red lighthouse is on the wrong side. They staged the whole opening on a different pier.
+@ pier | jason:C=neutral | ms
+jason (neutral): Leo, it's Jason. You shot the marina opening, right? I need your raw footage. Everything you've got.
+leo (smile) [phone]: Raw footage? Yeah, course, mate. I'll bring it down tonight, yeah? Promise.
+VO: Promise. I used to love that word.
+~ music dark
+@ pier/night | jason:C=worry+walk | est push
+VO: Eleven o'clock. I climb the fence. I'm looking for my friend.
+~ tense 1.6
+~ flood
+@ pier/night | leo:C=cold | ms push
+VO: And there he is. Behind the camera. Waiting.
+leo (cold): That's it, mate. Over you go. And... rolling.
+! tv headline="ACCUSED ACCOUNTANT CAUGHT AT CRIME SCENE" ticker="Hale filmed breaking into Vale marina site" smoke=1
+anchor (neutral): Caught on camera last night, returning to destroy the evidence.
+VO: But I'm not looking at me. I'm looking at the corner of the screen. At the smoke. Over Mum's shop.
+~ sting
+~ tense 2.2
+
+## 7 | Ash
+~ music sad
+~ siren
+@ street/fire | ruth:C=cry | wide push
+VO: Four in the morning. Somebody pushed a lit torch through her letterbox. Twenty-six years, gone in eleven minutes.
+@ street/fire | ruth:C=cry | ms
+VO: She was on the pavement, picking beads off a burnt wedding dress. One by one. It belonged to a customer. She was worried about the customer.
+~ beat 1.4
+@ street/fire | jason:C=angry | ms push
+VO: And in the crowd, a lens I know.
+! lens
+jason (angry) [off]: Leo! You're filming this? Get that thing out of my mum's face!
+~ shove
+@ street/fire | officer:L=angry, jason:R=fear | two
+officer (angry): Oi! Hands off him! Hands behind your back. Now!
+jason (fear): That's my mum's shop! He set me up, he's the one you want!
+~ cuffs
+officer (cold): Yeah. They all say that.
+@ street/fire | ruth:C=sad | ms push
+~ tense 1.6
+ruth (sad): Just once, Jason. Just once in your life, you could've told a lie, and got us out of this.
+~ doors
+VO: She gets in the ambulance. She doesn't look back.
+~ beat 1.6
+~ music dark
+@ interview | officer:C=cold | ms
+officer (cold): Right. You keep saying you're innocent. Let's have a listen, shall we?
+! recorder label="EVIDENCE 7A"
+jason (neutral) [rec]: I took the money.
+@ interview | jason:C=shock | ms push
+~ sting
+~ tense 2.2
+
+## 8 | Two Seconds
+@ interview | jason:C=angry | ms
+jason (angry): "I took the money... to get it back to its owner!" That's the full sentence! Play the rest!
+VO: I know that speech by heart. My award night. Leo cut two seconds, and turned me into a thief.
+@ interview | jason:C=worry | ms
+jason (worry): The man who hosted that night was my brother. Ben. He records everything. He'll have the original.
+~ music warm
+ben (smile) [phone]: The original? Yeah, I've got it, little brother. Course I have. I'll bring it in. Don't you worry.
+VO: And for one night, in that cell, I slept. Because my brother was coming.
+~ music tense
+@ station | ben:C=neutral | wide push
+VO: Through the glass, I watch him arrive. And I watch Victor's driver slip him an envelope.
+! envelope mode=pass
+~ beat 1.2
+@ interview | ben:L=worry, jason:R=worry | two
+ben (worry): The recording? Yeah, about that. Sorry, Jase. Hard drive died. It got wiped.
+jason (angry): Wiped. Just like that.
+! envelope mode=bill
+VO: He leaves the envelope on the table. I open it. It isn't money. It's Mum's hospital bill. Paid.
+~ music sad
+@ interview | ben:C=sad | ms push
+~ tense 1.8
+ben (sad) [whisper]: Could you have paid it?
+~ sting
+@ interview | jason:C=cry | ms pull
+~ tense 3.0
+
+# PART 2 | THE FIRST LIE
+## 9 | The Last Guest
+~ music sad
+@ banquet | jason:C=sad | est push
+VO: Our wedding day. I couldn't afford to cancel the venue. So they set one table. For one guest. Me.
+@ banquet | jason:C=sad | ms
+~ pour
+VO: Cold soup. Two glasses. I keep filling both of them. Don't ask me why.
+~ beat 1.4
+@ banquet | elena:C=worry+walk | wide push
+elena (worry): Hi. I've come to bring the dress back. I didn't know you'd actually be here.
+@ banquet | jason:L=sad, elena:R=sad | two
+jason (sad): Sit down. Please. Five minutes. You owe me five minutes.
+~ beat 1.2
+jason (sad): Did you ever love me?
+~ tense 2.4
+elena (sad): At the start? Yes. At the start, I was trying to protect you from Mark. You've no idea what he's like.
+VO: And I wanted to believe her. That's the worst part. I still wanted to.
+~ music tense
+! bagphone
+VO: Then I see her bag. Her phone. Screen dark. One little red dot. Recording.
+@ banquet | jason:C=cold | ms push
+~ tense 1.4
+jason (cold): So which sentence do they want from me, Elena? Just tell me. I'll say it.
+@ banquet | elena:C=fear | ms
+elena (fear): Jason, please. It's not like that...
+~ beat 1.2
+@ banquet | elena:C=cry | ms push
+elena (cry) [whisper]: Say you gave them your mum's address. Or tomorrow, they take her too.
+~ sting
+~ tense 2.0
+
+## 10 | Yes
+@ registry | jason:C=sad | ms push
+~ mic
+jason (sad): Yes. I gave them the address.
+~ beat 1.4
+VO: And it's true. Months ago, Nina asked for staff addresses. For the Christmas hampers. I gave her Mum's. I wanted her to get the nice biscuits.
+~ music sad
+@ street | officer:L=neutral, ruth:R=sad+walk | wide pull
+VO: Next morning, they take her in anyway. Second time in a week. She's sixty-one years old. She asked if she could bring her glasses.
+@ street | jason:C=sad | ms
+VO: My things are on the doorstep. In the rain, the felt peels off the back of my award. The most honest man in London. It's cheap plastic, that plaque.
+~ music tense
+! usb
+VO: And taped inside... a memory stick. From award night.
+! laptop title="AWARD NIGHT - FULL RECORDING" who=mark
+VO: The whole speech. Start to finish. It could clear my name by breakfast. And backstage, Mark. With his microphone still live.
+@ street | jason:C=neutral | ms
+~ dial
+dispatch (neutral) [phone]: Emergency. Which service do you require?
+~ tense 1.4
+mark (smirk) [rec]: Victor thinks he's left all the money with me.
+@ street | jason:C=smirk | ms push
+~ tense 2.0
+~ hangup
+VO: I hang up. And for the first time in weeks... I smile.
+~ sting
+~ tense 1.6
+
+## 11 | The First Lie
+~ music dark
+@ laundry | jason:C=cold | wide push
+~ washer
+VO: A coin laundry. Two in the morning. My only suit, going round and round. I've practised one sentence for an hour.
+@ laundry | jason:C=cold+lie | ms push
+~ beat 1.0
+jason (cold) [lie]: Mark. It's me. Elena told me everything last night.
+VO: The first lie of my life. I waited for it to hurt. It didn't hurt.
+mark (fear) [phone]: Jason? Mate. It's late. What are you on about? Everything... like what? Which part?
+@ laundry | jason:C=cold | ms push
+VO: I don't answer. I watch the machine. Let him sweat.
+~ washer_stop
+~ tense 1.6
+jason (smirk): The part you're most scared of, Mark.
+mark (angry) [phone]: She's lying. Whatever she said, she's lying to you.
+! video who=mark,elena
+VO: He flips to video. And Elena's right there. In his kitchen. In his shirt.
+mark (angry) [phone]: Go on, then. She's right here. Say it to her face.
+elena (fear) [phone]: Jason, I didn't tell him anything. Mark, I swear to God I didn't.
+@ laundry | jason:C=cold | ms push
+~ tense 1.6
+jason (cold): Elena. Want me to tell him who the second ticket was for?
+~ sting
+~ tense 1.4
+
+## 12 | One Phone Call
+! video who=elena
+~ beat 1.0
+elena (shock) [phone]: ...My dad.
+@ laundry | jason:C=cold | ms
+VO: I never could read the man's name on that ticket. I was bluffing. And I'd just hit bone.
+VO: Arthur Ward. Elena's father. On paper, director of the missing company.
+@ flat | mark:C=fear | ms push
+~ zip
+mark (fear): Her dad? What director? You never said a word about your dad! Where's my passport? Elena! Where's the bloody passport?
+@ balcony | elena:C=cold | wide push
+~ door
+VO: She walks out on to the balcony. Closes the door behind her. Now it's just us. Like it used to be.
+@ balcony | elena:C=cold | ms
+elena (cold) [phone]: How do you know about my dad, Jason? Nobody knows about my dad.
+@ laundry | jason:C=worry | ms push
+VO: In the dryer glass, I catch my old face. The scared one. I look at him. I tell him, not tonight.
+~ tense 1.4
+@ laundry | jason:C=cold+lie | ms
+jason (cold) [lie]: Nobody told me. Your dad hired me.
+~ tense 2.4
+@ balcony | elena:C=sad | ms push
+elena (sad) [phone]: Then you know he's dead.
+~ sting
+~ tense 2.0
+
+## 13 | A Dead Man's Job
+@ laundry | jason:C=shock | ms push
+~ beat 1.0
+VO: Don't blink. Don't breathe. Don't give her time to think.
+jason (cold) [lie]: I know. The day he died, he paid me six months up front.
+jason (neutral): So what did he leave unfinished, Elena? What was he scared of?
+~ music sad
+@ balcony | elena:C=sad | ms
+elena (sad) [phone]: He bought the tickets before he died. I'm flying alone now. I'm handing his ledger to his auditor in Malta. That's all it ever was.
+~ music tense
+~ door
+@ flat | mark:C=cold | ms push
+VO: The balcony door slides open. Mark takes the phone right out of her hand.
+mark (cold): Go on, then, expert. If he hired you, tell me the auditor's name.
+@ laundry | jason:C=worry | ms push
+~ tense 1.6
+VO: Think. The photo. The ribbon. What was behind the ribbon?
+! photo scene=banner
+@ laundry | jason:C=cold | ms
+jason (cold): Bell. Bell Audit.
+~ tense 1.8
+@ flat | mark:C=smile | ms
+VO: Mark relaxes. He even laughs. And behind him, Elena types. Quietly.
+~ buzz
+! phone mode=msg from="ELENA" text="Bell shut down a year ago. Come alone tomorrow."
+~ sting
+~ tense 1.8
+
+## 14 | The Bride's Share
+~ music warm
+@ cafe | elena:C=tender | wide push
+VO: Two coffees. And a lie detector.
+! toy
+VO: The daft little toy we used to play with. Hand on the plate. Tell a lie, and it buzzes.
+@ cafe | jason:L=neutral, elena:R=tender | two
+elena (tender): Remember this? You always cheated. Go on, then. Watch. I still love you.
+~ toybuzz
+~ laugh
+@ cafe | jason:L=smile, elena:R=smile | wide
+VO: It's the first time we've laughed together in months. And for one second, I forget to hate her.
+@ cafe | elena:C=worry | ms
+elena (worry): I'm serious now. Get me out, Jason. Me, and the ledger. Mark's going to kill someone, and it won't be him.
+@ cafe | jason:C=tender | ms push
+VO: My turn. Hand on the plate.
+jason (tender): I'm not leaving you behind.
+~ tense 2.6
+VO: Silence. No buzz.
+@ cafe | elena:C=tender | ms
+elena (tender): Okay. Locker key. Liverpool Street. Don't open it till I text.
+! key tag="LEFT LUGGAGE - 37"
+~ bell
+~ music dark
+@ cafe | mark:C=cold+walk | wide push
+VO: The door goes. And behind her, Mark walks in.
+! bin
+VO: On my way out the back, I drop two tiny batteries in the bin.
+~ sting
+~ tense 1.6
+
+## 15 | In Trust
+~ music tense
+! locker
+VO: No money in the locker. Just thirty-seven photographs. Thirty-seven faces.
+VO: Welders. Cleaners. Crane drivers. On the back of each one, the wages they were never paid.
+! doc title="PAYMENT SCHEDULE - ORIGINAL" rows="37 workers|wages owed;Total|£8,000,000" sig=1 stamp="SAME INK SMUDGE"
+VO: And the real list. The smudge on my signature is identical to the fake. They photocopied me.
+~ steps
+VO: Then, down the corridor, shoes. I know those shoes. I was with him when he bought them.
+@ lockers | mark:C=angry+walk | wide push
+~ tense 1.4
+~ kick
+VO: I leave it open. Empty. He kicks that door so hard, it bends.
+@ lockers | frank:C=cold | ms push
+VO: And on the bench opposite, an old man in a flat cap stands up.
+frank (cold): That ledger's ours, son. Thirty-seven families. Every name in there.
+@ lockers | jason:L=neutral, frank:R=neutral | two
+jason (neutral): I know. I'll get your money back. All of it.
+VO: He shook my hand. He had tears in his eyes. And I pressed send.
+~ ding
+! phone mode=msg from="ME -> FRANK" text="My commission: 40%." out=1
+~ sting
+~ tense 1.8
+
+## 16 | Forty
+~ music warm
+@ workers | frank:C=smile | wide push
+frank (smile): Son, we thought they'd sacked you too. Sit down. Sugar? You look like you need sugar.
+@ workers | jason:L=smile, frank:R=neutral | two
+VO: He never mentioned the message. He just made me a cup of tea. So I slid him one little form.
+frank (neutral): So what's this one, then? Before I sign for everybody.
+jason (smile) [lie]: Just a formality. Last page just says you received it.
+~ music tense
+@ workers | jason:C=neutral | ms push
+VO: Mark's line. Word for word. Out of my own mouth. It came out so easy.
+~ paper
+@ workers | frank:C=cold | ms push
+~ tense 1.4
+frank (cold): "The agent shall retain forty percent." Forty percent. Of our wages. Our own wages.
+@ workers | jason:C=cold | ms
+VO: I don't blush. I don't run. I just change the price.
+jason (cold): Fine. Make it zero. In exchange, give me whatever you filmed on opening day.
+~ music dark
+! cctv who=leo,ruth label="FRANK - OPENING DAY - HANDHELD"
+VO: Frank's old camcorder. There's Leo, filming the fake pier. And he's taking orders from somebody. A woman. In a yellow tape measure.
+~ tense 1.4
+@ workers | jason:C=shock | ms push
+VO: My mum.
+~ sting
+~ tense 3.0
+
+# PART 3 | THE ONE POUND MAN
+## 17 | My Mother's Voice
+~ music tense
+! cctv who=leo,ruth label="FRANK - OPENING DAY - HANDHELD"
+ruth (neutral) [rec]: Bit to the left, son. Bit more. Don't let them see the banner.
+@ kitchen | ruth:L=neutral, jason:R=cold | wide push
+VO: Mum's kitchen. I pause the video. She just keeps stirring her tea.
+@ kitchen | ruth:L=neutral, jason:R=cold | two
+jason (cold): You knew Leo. You were there. Mum, you were there.
+~ tense 1.6
+! banner
+VO: She unfolds a banner on the table. She'd sewn it herself, for the workers. Thirty-seven names. In my school scarf colours.
+~ music sad
+@ kitchen | ruth:C=neutral | ms
+ruth (neutral): They hadn't been paid in a year, love. Security would've ripped that down in a minute. So I told him to keep it out of shot.
+VO: She was protecting them. Of course she was. And I'd come to accuse her.
+~ music tense
+! cctv who=nina,victor label="FRANK - OPENING DAY - 14:22"
+nina (smile) [rec]: Don't worry. We'll take this to the police together.
+VO: And there it is. Nina, handing Victor a page from Mum's lease. I pop the memory card out. Into my palm.
+@ kitchen | jason:C=neutral+lie | ms
+jason (neutral) [lie]: Card's broken, Mum. Shame.
+@ kitchen | ruth:C=cold | ms push
+~ tense 2.2
+ruth (cold): You touch your left ear when you lie. Just like your father did.
+~ sting
+~ tense 1.8
+
+## 18 | Blind Spot
+~ music dark
+@ mirror | jason:C=sad | ms push
+jason (sad) [lie]: Mum's dead.
+~ beat 1.2
+VO: Bathroom mirror. I say it again. And again. Until my eyes actually fill up. That's when I know I'm ready.
+@ edit | leo:L=shock, jason:R=cry | two
+jason (cry) [lie]: Mum's dead, Leo. Heart. Last night.
+leo (shock): Oh, mate. Oh, Jase. Come here. I'm so sorry.
+VO: He switches the camera off. He hugs me. He actually hugs me. And I count the seconds.
+@ edit | jason:C=cry | ms push
+jason (cry) [whisper]: Her last wish... was to hear my voice cleared. That's all she wanted.
+~ music tense
+@ edit | leo:C=sad | ms
+VO: Leo opens the original file. We are one click away. And then, my phone rings.
+~ ring
+! phone mode=call caller="MUM" sub="incoming call"
+~ tense 2.0
+@ edit | leo:L=shock, jason:R=cold | ots push
+VO: I don't even flinch. I hold the phone out to him.
+jason (cold): Answer it. I'm curious who's calling now, too.
+@ edit | leo:C=cold | ms push
+~ tense 1.6
+leo (cold): Nice. Real nice. I'll tell you how I cut the audio. But the order came from your brother.
+~ sting
+~ tense 1.8
+
+## 19 | Family Discount
+~ music sad
+! waves
+jason (cold) [off]: Two recordings, Ben. Which one did they pay you for?
+@ suite | ben:C=sad | ms
+ben (sad): The hospital money wasn't the first time, Jase. Your debts. Your mates. The letters you wrote Elena. I sold the lot.
+ben (sad): They wanted to know everything about you. And you're... easy to know. You never hide anything.
+@ suite | ben:L=sad, jason:R=cold | two
+~ beat 1.4
+jason (cold): How much was I worth?
+~ tense 1.4
+ben (sad): Not as much as you'd think.
+@ suite | ben:C=angry | ms push
+ben (angry): Don't look at me like that. Mum needed that money, and you were too busy being honest to notice.
+VO: That one went in. I'll give him that. That one went all the way in.
+~ music dark
+! recbutton
+VO: And then, under the desk, he presses record. Old habits.
+@ suite | jason:C=smirk | ms push
+VO: I see it. I let him. I just turn his phone a little closer to me.
+jason (cold): Good. Now I'll give you something more expensive to sell.
+! phone mode=voice to="VICTOR VALE"
+jason (cold) [rec]: Victor. I know who took the eight million. I'll be at the board meeting tomorrow.
+~ sting
+~ tense 1.6
+
+## 20 | Payday
+~ music dark
+@ lobby/green | jason:C=cold+walk | est push
+~ green
+VO: My old turnstile. Green light. The same little machine. It doesn't care who you are. Only who let you in.
+@ boardroom | victor:L=cold, jason:R=cold | wide push
+VO: Victor's hired me back. Consultant. Six figures. To keep me quiet.
+@ boardroom | victor:L=cold, jason:R=cold | two
+victor (cold): Generous, I think. Considering.
+~ rip
+jason (cold): Keep your salary, Victor. Sell me this instead.
+! doc title="VALE MARINA LTD - DISPOSAL FILE" rows="Assets|1 pier (condemned);Debt|£11,200,000;Offers|none in 4 years" sig=0
+jason (cold) [off]: Your marina. Eleven million in debt. The one nobody'll touch. I'll give you a pound for it.
+@ boardroom | victor:C=smirk | ms push
+~ beat 1.2
+victor (smirk): A pound.
+@ boardroom | nina:C=smirk | ms
+nina (smirk): The demolition order comes through tomorrow, Jason. You'd own a hole in the river. You do know that?
+@ boardroom | jason:C=cold | ms push
+~ tense 1.4
+jason (cold): I know.
+! coin
+~ beat 1.0
+@ boardroom | victor:C=cold | ms
+~ pen
+VO: Victor signs. He doesn't even read it. I always read it.
+@ boardroom | nina:C=smirk | ms push
+VO: And as I leave, Nina opens the blinds. Down below, the machines start up.
+~ engine
+~ sting
+~ tense 1.6
+
+## 21 | One Pound
+~ music tense
+@ pier/demolition | jason:C=cold | est push
+~ crash
+VO: The first bucket splits the pier in two. And I clap.
+~ clap
+@ pier/demolition | frank:L=angry, jason:R=cold | two
+frank (angry): Are you mad? Our money was in there! The whole company's going in the river!
+jason (cold): Read the old contract, Frank. Clause nine.
+! doc title="VALE MARINA LTD - 2006 LEASE" rows="Clause 9|If the pier is demolished,;the 20-year right of use of;Eastgate Shipyard passes;to the marina company" sig=0
+VO: When the pier comes down, the old shipyard across the water belongs to the marina company. For twenty years. Victor forgot. I didn't. And I own the marina company.
+@ pier/demolition | frank:C=neutral | ms
+frank (neutral): "Provided thirty-seven licensed workers are present on day one." Day one is today, son.
+jason (cold) [off]: Then call them. Call every one of them.
+frank (neutral): Half my lads are on nights in Kent. That's two hours away. You've got till midnight.
+~ music dark
+! clock time="23:50"
+@ shipyard | frank:C=cold | est push
+VO: Ten to midnight. At the shipyard gate, one man. Just Frank.
+~ tense 1.4
+@ shipyard | frank:C=cold | ms push
+frank (cold): You wanted forty percent off us. Now we want ours.
+~ sting
+~ tense 1.4
+
+## 22 | The Thirty-Seventh Man
+~ music tense
+! counter n=36 time="23:58:30"
+VO: Ninety seconds to midnight. The counter's stuck on thirty-six.
+@ shipyard | jason:L=cold, frank:R=neutral | two
+jason (cold): Forty percent of the company goes to the workers' co-op. In writing. Done.
+frank (neutral): Shake on it.
+~ gate
+@ shipyard | arthur:C=smirk+walk | est push
+VO: Frank opens the gate. And the last worker steps out of the dark.
+~ tense 1.4
+@ shipyard | arthur:C=smirk | ms push
+VO: Grey beard. Tobacco coat. A face I'd only seen on a funeral card. Elena's dead father.
+~ sting
+@ shipyard | jason:C=shock+lie | ms push
+~ beat 1.0
+VO: My hand goes to my ear before I can stop it.
+@ shipyard | arthur:C=smirk | ms
+arthur (smirk): Easy, son. My daughter described you very well.
+~ music dark
+@ shipyard | auditor:C=neutral | ms
+~ red
+auditor (neutral): Arthur Ward. Licence card... invalid. Sorry, mate.
+! card
+VO: Arthur flips the card. Presses the cracked code flat with his thumb. Like he's done it a hundred times.
+~ green
+auditor (neutral) [off]: Valid. Thirty-seven. You're in, sir.
+@ shipyard | arthur:L=cold, jason:R=cold | ots push
+~ tense 1.4
+arthur (cold): Right. Now let me tell you why my daughter needed a dead father.
+~ sting
+~ tense 1.2
+
+## 23 | Funeral Rehearsal
+@ yardoffice | arthur:C=sad | ms push
+arthur (sad): "My dad's dead."
+~ beat 1.0
+~ laugh
+@ yardoffice | arthur:L=grin, jason:R=cold | two
+arthur (grin): Ha! She does it better than me. Proper tears and everything.
+arthur (smirk): The night she got her phone back off Mark, she tested your bluff. You didn't blink. She liked that.
+jason (cold): And Mark?
+arthur (grin): Mark? Mark's a wallet with legs, son. She's been playing grown men since she was twelve.
+! phone mode=msg from="ELENA -> DAD" text="He swallowed it. He'll win the shipyard back for us."
+VO: Every tear on that balcony. Every one. Rehearsed.
+@ yardoffice | arthur:C=cold | ms
+arthur (cold): Victor took this yard off me twelve years ago. Took my house with it. My family wants it back.
+! doc title="SHARE TRANSFER - J. HALE TO A. WARD" rows="Shares|all;Price|£1" sig=0
+arthur (cold) [off]: Sign your shares over to me. One pound. Seems fair, you paid one. Or the press gets the cafe.
+~ music tense
+! cctv who=jason label="CAFE - HIDDEN CAMERA" batteries=1
+VO: I watch myself, pulling the batteries out of that toy. And in the mirror behind me...
+~ tense 1.2
+! cctv who=mark,elena label="CAFE - HIDDEN CAMERA - ZOOM" money=1
+VO: Mark and Elena. Counting money. Together.
+~ sting
+~ tense 1.6
+
+## 24 | The Wedding Film
+~ music dark
+@ banquet | jason:C=cold+walk | est push
+VO: Same venue. Same tables. I'm finishing the wedding I never had. And I've invited everyone who ever sold me.
+@ banquet | leo:L=neutral, jason:R=cold | two
+jason (cold): Leo. This time, don't cut a single frame.
+leo (neutral): Not one frame, mate. Promise. A real one this time.
+@ banquet | ruth:L=neutral, frank:C=neutral, ben:R=worry | wide push
+VO: Mum's here. And Frank. And Ben, who can't look at me. The lights go down.
+! cctv who=mark,elena label="CAFE - SECURITY CAMERA" money=1
+mark (smirk) [rec]: You got Jason's signature. Victor pays the rest. Like we said.
+~ music tense
+@ banquet | arthur:C=angry | ms push
+~ unplug
+VO: Arthur yanks the plug.
+! black
+~ tense 1.8
+jason (cold) [off]: Phones out, everyone. Check your messages.
+~ buzzes
+! phone mode=video title="video received - 47 phones"
+VO: It's on every phone in the room. All of it. Including the part where I cheat. I left that in.
+@ banquet | jason:C=smirk | ms push
+~ beat 1.2
+VO: For ten seconds, I have won.
+@ banquet | reporter:C=neutral | ms push
+reporter (neutral): Mr Hale. Then why is the eight million sitting in your company right now?
+~ sting
+@ banquet | jason:C=cold | ms pull
+~ tense 3.0
+
+# PART 4 | THE WEDDING TIE
+## 25 | Handover
+~ music dark
+! statement title="EASTGATE HOLDINGS - ACCOUNT 2" rows="Incoming|£8,000,000.00" total="FROZEN" frozen=1
+~ alarm
+VO: Eight million pounds, on my screen. One second later, frozen.
+@ office | nina:C=smirk | ms
+nina (smirk): Your company's second account, Jason. Dormant for months. The money came back this morning. Isn't that lovely?
+! statement title="TRANSFER DETAILS" rows="From|Mark Doyle;Reference|Held in trust on;  |Jason's instructions" total="£8,000,000.00"
+nina (smirk) [off]: From Mark. "Held in trust, on Jason's instructions." Your instructions.
+@ office | nina:L=smirk, jason:R=cold | ots push
+jason (cold): I know where it came from, Nina. I'm the one who asked for it.
+~ tense 1.8
+VO: Mark did exactly what I told him to. Almost.
+~ music tense
+@ office | ellis:C=cold+walk | wide push
+ellis (cold): Step away from the desk, Ms Shah. Mr Hale. D.I. Ellis, financial crimes. I'll need your phone, please. Unlocked.
+@ office | jason:C=cold | ms push
+~ tense 2.0
+VO: I could have dropped it. I could have smashed it. I handed it over. And I watched his face. Nothing. Not a flicker.
+! phone mode=msg from="ME -> MARK" text="When the pier's down, put the money back." out=1
+ellis (cold) [off]: "When the pier's down, put the money back." Sender, Jason Hale.
+@ office | ellis:C=cold | ms push
+~ beat 1.4
+ellis (cold): Funny. They told me I'd be questioning the most honest man in London.
+~ sting
+~ tense 2.2
+
+## 26 | Hear It All
+@ interview | ellis:L=cold, jason:R=cold | wide push
+VO: Same room. Same chair. Same buzzing light. But the last time I sat here, I was frightened.
+@ interview | jason:C=cold | ms
+jason (cold): I wrote that message. And I'd write it again.
+jason (cold): But you've only read half. Play the voice note I sent Mark ten minutes before it.
+! phone mode=voice to="MARK"
+jason (cold) [rec]: Mark. I know you took the workers' money. While that pier's standing, Victor can empty the account any time he likes.
+VO: Get it out of Victor's reach. Then put it back. That was the plan. That was the whole plan.
+@ interview | ellis:C=neutral | ms
+ellis (neutral): Fine. Then why hide that the money had come back? Why not tell us that morning?
+@ interview | jason:C=cold | ms push
+~ tense 2.2
+jason (cold): Because I wanted to see what Mark would write in the reference.
+~ click
+~ music sad
+@ interview | ellis:C=cold | ms push
+VO: He switches the recorder off. He leans in.
+~ beat 1.2
+ellis (cold): Off the record. Is that also why you told people your mother was dead?
+~ tense 2.0
+! frosted pair=ruth
+VO: And behind the frosted glass... Mum. Holding my award memory stick. She'd heard every word.
+~ sting
+~ tense 2.0
+
+## 27 | The Witness
+@ interview | ruth:C=cold | ms push
+~ beat 1.0
+ruth (cold): Inspector. Don't trust a single word my son says.
+~ music tense
+! laptop title="AWARD NIGHT - BACKSTAGE MIC" who=mark
+mark (smirk) [rec]: Victor thinks he's left all the money with me. Nina's already pulled half of it.
+VO: The rest of Mark's sentence. And then him, laughing about the swapped files. Who did it, when, how much. All of it.
+~ music warm
+@ interview | jason:C=smile | ms
+VO: I smile at Mum. She saved me. She's always saved me.
+~ beat 1.2
+~ music sad
+@ interview | ruth:C=sad | ms push
+VO: She doesn't smile back. She puts a second recording on the table.
+! recorder label="FRANK'S PHONE - TEA"
+jason (smile) [rec]: Just a formality. Last page just says you received it.
+frank (cold) [rec]: Forty percent. Of our wages.
+@ interview | jason:C=shock | ms push
+~ tense 2.2
+@ interview | ruth:C=cry | ms push
+ruth (sad): I raised an honest boy, Inspector. I'd like him back.
+~ tense 2.4
+@ interview | ellis:C=cold | ms push
+ellis (cold): In the first one, you're the victim, Mr Hale. In the second one... call your lawyer.
+~ sting
+~ tense 1.6
+
+## 28 | The Last Friend
+~ music sad
+~ door
+@ interview | frank:C=neutral+walk | wide push
+VO: Then Frank walks in. And for the first time in my life, I feel my knees shake.
+@ interview | frank:C=neutral | ms
+frank (neutral): He offered us a commission deal. I never signed it. And the shares went to the workers anyway.
+frank (cold): He tried to con me, Inspector. It didn't work. That's my statement.
+@ station | jason:L=sad, frank:R=cold | wide push
+VO: In the corridor, I go to hug him. He steps back.
+@ station | jason:L=sad, frank:R=sad | two
+~ beat 1.4
+frank (sad): I only told them the truth, son. You used to do that too.
+~ tense 2.0
+~ music tense
+@ court | victor:L=cold, nina:C=cold, mark:R=fear | wide push
+~ gavel
+VO: Months go by. Victor, Nina and Mark in the dock. The eight million goes home, to the thirty-seven families it belonged to.
+VO: And my chair... empty. I won. I kept waiting for it to feel like something.
+~ music dark
+@ street | elena:C=cold+walk | est push
+VO: And outside the court, in the rain, she was waiting.
+! offer
+VO: A purchase offer. Somebody wants my shipyard. Twenty million pounds.
+@ street | elena:L=cold, jason:R=cold | ots
+~ beat 0.6
+@ street | elena:C=cold | ms push
+elena (cold): Sell it. Or I publish the real recording from that night.
+~ sting
+~ tense 1.8
+
+## 29 | The Rehearsal
+@ banquet | elena:L=cold, jason:R=cold | wide push
+VO: One last time, that wedding table. Two glasses. This time, nobody pours.
+@ banquet | elena:C=cold | ms
+elena (cold): You think there's no worse angle on the night I cheated on you?
+~ music tense
+! cctv who=mark,elena label="BRIDAL SUITE - BEHIND THE GLASS" kiss=1
+VO: Mark checks the door. He gives a signal. And only then, they kiss.
+elena (cold) [off]: You were meant to see us. Lose your head. Storm the office, grab the papers, get caught. That was the plan.
+@ banquet | elena:C=smirk | ms push
+elena (cold): Mark practised his face for a week. Your face, Jason. The shocked one.
+@ banquet | jason:C=cold | ms push
+~ tense 2.2
+@ banquet | elena:C=smirk | ms push
+elena (smirk) [whisper]: But what'll really scare you is the date.
+! cctv who=mark,elena label="BRIDAL SUITE - BEHIND THE GLASS" date="14/12/2025" kiss=1
+VO: Six months before the wedding. They rehearsed it. Like a play. And there, in the glass behind them... my reflection.
+@ banquet | elena:C=cold | ms push
+elena (cold): So. Did you know? All six months? Every time you kissed me?
+~ tense 2.6
+@ banquet | jason:C=cold | ms push
+jason (cold): I wasn't there that day.
+~ beat 1.0
+! cctv who=ben label="BRIDAL SUITE - BEHIND THE GLASS" date="14/12/2025" camera=1
+VO: The man in the reflection turns round. It's Ben. Holding a second camera.
+~ sting
+~ tense 2.0
+
+## 30 | Honeymoon
+~ music warm
+@ yacht | jason:C=cold | est push
+~ waves
+VO: Valletta. Forty degrees, and not one drop of rain.
+@ yacht | malta:L=neutral, jason:R=cold | two
+malta (neutral): Mr Hale? Sorry to disturb you, sir. London's on the phone for you.
+@ yacht | jason:C=cold | ms
+ellis (neutral) [phone]: Ben's second camera also caught Elena swapping your signature page. It's done, Mr Hale. You're a free man.
+! statement title="EASTGATE SHIPYARD - SALE" rows="After debts|£20,000,000;Workers' co-op 40%|£8,000,000;J. Hale 60%|£12,000,000" total="SETTLED"
+VO: Eight million to the workers. Twelve to me. And the yacht's called Honeymoon.
+~ music tense
+! video who=ben
+ben (smile) [phone]: I handed the footage in the day you said, Jase. To the hour. So when are you sending my share?
+@ terrace | jason:C=smirk | ms push
+~ beat 1.0
+jason (smirk): What share, Ben? That envelope was for Mum's hospital bill. Remember?
+~ block
+VO: Blocked. Then, breakfast. For two.
+! ring envelope=0
+~ tense 1.4
+@ terrace | celeste:C=tender | ms push
+VO: She sits down. The woman from the cab. The envelope. Day one.
+celeste (tender): When I bought the shipyard, I gave my partner one guarantee. This man has never told a lie in his life.
+~ tense 1.4
+@ terrace | jason:C=cold+lie | ms push
+~ beat 1.4
+@ terrace | celeste:C=smile | ms push
+~ green
+celeste (smile): Relax. I lied to my partner too.
+~ sting
+~ tense 2.2
+
+## 31 | Twenty Years Later
+~ music sad
+! grave caption="20 YEARS LATER"
+VO: Twenty years on. The same London rain. Elena Ward. Forty-eight.
+@ cemetery | jason:C=sad+walk | est push
+VO: I told myself I wouldn't come. I told myself that on the plane, and in the car, and at the gate.
+@ cemetery | jason:L=sad, mark:R=sad+chair | two
+mark (sad): You came, Jase.
+VO: Mark. Victor's lads found him first. A lorry, no brakes. He never walked again.
+mark (sad): She asked for you, at the end. Said you never lied to her.
+~ tense 2.0
+@ cemetery | jason:C=cold | ms push
+jason (cold): Every day for six months, Mark. So did you.
+@ cemetery | mark:C=smirk+chair | ms
+mark (smirk): Lovely couple, the three of us.
+! grave tie=1
+VO: My wedding tie stays with her. Twenty years is long enough, to wear a thing that hurts you.
+~ beat 1.6
+~ music calm
+! fates who=victor title="VICTOR VALE" sub="Died in Belmarsh, 2038"
+VO: Victor died inside.
+! fates who=nina title="NINA SHAH" sub="Struck off. Sells villas in Marbella"
+VO: Nina sells villas.
+! fates who=arthur title="ARTHUR WARD" sub="Died again. For real this time"
+VO: Arthur died again. Properly.
+! fates who=ellis title="D.I. ELLIS" sub="Retired. Seven crime novels"
+VO: Ellis wrote seven novels. All about me.
+! fates who=frank title="FRANK OSEI" sub="Eastgate's new dock carries his name"
+VO: Frank got a dock with his name on it.
+! fates who=celeste title="CELESTE MARLOW" sub="Died 2044. Left him one thing"
+VO: And Celeste left me one thing. I'll get to that.
+~ music warm
+@ garden | ruth:L=smile, jason:R=smile | wide push
+VO: Cork. A small garden. The one I used to save up for.
+@ garden | ruth:L=smile, ben:R=smile | two
+ruth (smile): Ben, your brother's home. Put the kettle on.
+ben (smile): Twenty years late, Jase. With interest.
+@ garden | jason:C=smile | ms push
+jason (smile): Mum stitched me a new tie. Same colour. No wedding.
+VO: I'm not white any more. I'm not black either. I'm grey. Most people are. They just don't tell you.
+~ music tense
+! ring envelope=1 hand=jason
+VO: My last night in London. Celeste left me her ring. And one question. So I put five grand in an envelope, and I left it in a cab.
+@ street | jason:C=neutral+walk | est push
+~ tense 2.0
+@ street | jason:L=neutral, cabbie:R=worry | two
+cabbie (worry) [lie]: Sir! Your envelope! It's all there, I counted it twice!
+~ tense 1.8
+@ street | jason:C=smirk | ms push
+VO: He touched his left ear. I'd put in six.
+~ beat 1.8
+jason (smirk): Keep it, son. You'll go far.
+~ sting
+@ street | jason:C=smile+walk | est pull
+~ music calm
+~ tense 3.0
+~ end
