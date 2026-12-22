@@ -27,7 +27,7 @@ for f in sorted(glob.glob(os.path.join(HERE, "pool", "*.png"))):
     eyes = sorted(eyes, key=lambda e: e[0])
     cheekL, cheekR = p[234], p[454]
     cx = (cheekL[0] + cheekR[0]) / 2
-    w = (cheekR[0] - cheekL[0]) * 1.08
+    w = (cheekR[0] - cheekL[0]) * 1.2
     h = w / ASPECT
     ey = (eyes[0][1] + eyes[1][1]) / 2
     y0 = ey - 0.40 * h; x0 = cx - w / 2

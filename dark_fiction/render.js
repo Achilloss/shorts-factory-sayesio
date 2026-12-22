@@ -27,13 +27,16 @@ const server = http.createServer((req, res) => {
   await page.waitForTimeout(500);
 
   if (process.env.CAM) await page.evaluate(c => { window.overrideCam = JSON.parse(c); }, process.env.CAM);
-  if (mode === 'still') {
+  if (mode === 'info') {
+    fs.writeFileSync(path.join(BUILD, 'edit.json'), JSON.stringify(await page.evaluate(() => window.edit())));
+    console.log('DURATION', await page.evaluate(() => window.DURATION));
+  } else if (mode === 'still') {
     for (const t of rest.map(Number)) {
       // physics needs to be stepped from 0; renderAt handles that.
       const t0 = Date.now();
       await page.evaluate(t => window.renderAt(t), t);
       await page.screenshot({ path: path.join(BUILD, `still_${t}.jpg`), type: 'jpeg', quality: 88 });
-      console.log(`still ${t} (${Date.now() - t0} ms)`, JSON.stringify(await page.evaluate(() => window.camDbg && window.camDbg())));
+      console.log(`still ${t} (${Date.now() - t0} ms)`);
     }
     console.log('events', JSON.stringify(await page.evaluate(() => window.events())));
   } else {

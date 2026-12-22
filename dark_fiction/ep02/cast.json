@@ -1,0 +1,18 @@
+{
+  "title": "CUSTODY",
+  "cast": {
+    "eli":   {"pool": "g8_00", "voice": "en-US-AnaNeural", "rate": "-4%", "pitch": "-6Hz", "fx": "child", "label": "ELI"},
+    "tech":  {"pool": "g2_01", "voice": "en-US-MichelleNeural", "rate": "-10%", "pitch": "-4Hz", "label": "TECHNICIAN"},
+    "mom":   {"pool": "g5_00"},
+    "dad":   {"pool": "g4_10"},
+    "judge": {"pool": "g7_02"}
+  },
+  "lines": [
+    ["L1", "eli", "Which one of us goes to Mom?"],
+    ["L2", "tech", "Don't be scared. They both get you."],
+    ["L3", "eli", "Then who gets me?"],
+    ["L4", "tech", "Copies don't get sick."],
+    ["L5", "eli", "Does Mom know?"],
+    ["L6", "tech", "It was her idea."]
+  ]
+}

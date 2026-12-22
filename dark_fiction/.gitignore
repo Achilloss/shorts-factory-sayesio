@@ -1,3 +1,4 @@
 node_modules/
 ep*/build/
-ep01/*.mp4
+ep*/scene.html
+ep*/*.mp4
