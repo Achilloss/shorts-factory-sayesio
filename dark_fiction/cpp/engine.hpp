@@ -160,7 +160,7 @@ struct Spot { V3 pos, dir, col; float cosIn = .9f, cosOut = .8f, range = 40; boo
 struct Point { V3 pos, col; float k = 0.05f; };
 struct Puff { V3 c; float r, d; V3 col{1, 1, 1}; };
 struct Cam { V3 pos, tgt; float fov = 45, roll = 0; };
-struct Mirror { bool on = false; float z = 0; V3 lo, hi; };   // a plane z = const facing +z, used for the TV
+struct Mirror { bool on = false; float z = 0; V3 lo, hi; float glare = 0.05f, gain = 1.f; };   // a plane z = const facing +z, used for the TV
 struct Scene {
   std::vector<Part> parts; std::vector<Point> points; Spot spot; bool hasSpot = false;
   V3 hemiSky{.05f, .06f, .09f}, hemiGround{.02f, .015f, .012f};
@@ -350,8 +350,8 @@ struct Renderer {
     if (pt.kind == MIRROR && !mirrorPass) {
       V3 r = mir.empty() ? V3() : mir[(size_t)y * w + x];
       float fr = 0.25f + 0.55f * std::pow(1 - std::max(0.f, dot(n, vdir)), 3.f);
-      c = alb * 0.2f + r * (0.55f + fr) * V3(0.85f, 0.95f, 1.15f);
-      c += shadeLights(S, sm, gg.p, n, vdir, V3(0, 0, 0), 0.9f, 90, 1);
+      c = alb * 0.2f + r * ((0.8f + 0.2f * fr) * S.mirror.gain) * V3(0.95f, 0.98f, 1.05f);
+      c += shadeLights(S, sm, gg.p, n, vdir, V3(0, 0, 0), 0.9f, 90, 1) * S.mirror.glare;   // lamps must not smear over the reflection
     } else c = shadeLights(S, sm, gg.p, n, vdir, alb, spec, shin, ao);
     c += emis;
     return mix3(c, S.fogCol, 1 - std::exp(-S.fogDen * gg.z));

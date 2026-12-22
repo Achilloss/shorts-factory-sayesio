@@ -174,7 +174,7 @@ void room(std::vector<Part>& o, float t) {
   { o.push_back(P(V3(2.6f, .9f, .7f), .06f, T(V3(3, .9f, -7.6f)), hex(0x3a2418)));
     o.push_back(P(V3(1.85f, 1.15f, .12f), .06f, T(V3(TVC.x, TVC.y, -7.75f)), hex(0x101012)));
     Part scr = P(V3(1.7f, 1.0f, .02f), .005f, T(V3(TVC.x, TVC.y, MIRZ - .02f)), hex(0x050505), MIRROR, 2); scr.noShadow = true; o.push_back(scr);
-    Part led = P(V3(.04f, .04f, .02f), .01f, T(V3(TVC.x + 1.6f, TVC.y - 1.05f, MIRZ + .01f)), hex(0xff2020)); led.emis = V3(6, .3f, .2f); o.push_back(led); }
+    Part led = P(V3(.04f, .04f, .02f), .01f, T(V3(TVC.x + 1.6f, TVC.y - 1.05f, MIRZ + .01f)), hex(0xff2020)); led.emis = V3(1.1f, .05f, .04f); o.push_back(led); }
   // bookshelf on the back wall (left), picture frames, clock with a pendulum
   { o.push_back(P(V3(1.6f, 3.4f, .6f), .05f, T(V3(-4.4f, 3.4f, -7.5f)), hex(0x3a2214)));
     for (int k = 0; k < 4; k++) { Part b = P(V3(1.4f, .5f, .45f), .02f, T(V3(-4.4f, 1.0f + k * 1.6f, -7.3f)), hex(0x888888), BOOKS, 2); o.push_back(b); } }
@@ -244,14 +244,14 @@ void setupShots() {
     return lookCam(h + f * 5.0f - side * 1.6f + V3(0, 0.1f, 0), h + V3(0, -0.8f, 0), 48); }});
   // over his shoulder, into the black screen
   SHOTS.push_back({20.0f, 24.6f, [=](float t, const Built& w, const Built& k) {
-    float p = prog(t, 20.0f, 24.6f); V3 tg = mix3(V3(3.0f, 3.2f, -7.5f), V3(3.1f, 3.0f, -7.5f), p);
-    return lookCam(lerpV(V3(4.4f, 5.8f, 2.6f), V3(3.6f, 4.4f, -3.4f), p), tg, mixf(44, 40, p)); }});
+    float p = prog(t, 20.0f, 24.6f); V3 tg = mix3(V3(3.3f, 3.4f, -7.5f), V3(3.2f, 3.45f, -7.5f), p);
+    return lookCam(lerpV(V3(4.5f, 4.9f, 0.6f), V3(2.9f, 4.1f, -3.4f), p), tg, mixf(44, 40, p)); }});
   // the body's face in the reflection
   SHOTS.push_back({24.6f, 26.0f, [=](float t, const Built& w, const Built& k) {
-    float p = prog(t, 24.6f, 26.0f); return lookCam(lerpV(V3(4.0f, 4.8f, -4.4f), V3(4.0f, 4.6f, -5.2f), p), V3(4.0f, 3.45f, -7.5f), 46); }});
+    float p = prog(t, 24.6f, 26.0f); return lookCam(lerpV(V3(3.9f, 4.1f, -4.6f), V3(3.9f, 4.0f, -5.1f), p), V3(3.95f, 3.6f, -7.5f), 46); }});
   // he turns around
   SHOTS.push_back({26.0f, 27.4f, [=](float t, const Built& w, const Built& k) {
-    V3 h = k.headPos; return lookCam(V3(1.6f, 5.0f, -5.2f), h + V3(0, -1.0f, 0), 52); }});
+    V3 h = k.headPos; return lookCam(V3(5.6f, 5.8f, -5.6f), h + V3(1.0f, -2.3f, 0), 66); }});
   // REVEAL: they are really there
   SHOTS.push_back({27.4f, 29.6f, [=](float t, const Built& w, const Built& k) {
     float p = prog(t, 27.4f, 29.6f); return lookCam(lerpV(V3(7.3f, 8.2f, 7.7f), V3(7.0f, 7.6f, 7.2f), p), V3(3.4f, 1.6f, 2.2f), 62); }});
@@ -312,7 +312,7 @@ Scene buildScene(float t, Cam& cam) {
   for (float bt : {5.6f, 11.2f, 20.4f, 25.0f}) if (t > bt && t < bt + 0.12f) W.face.lidTop = std::max(W.face.lidTop, 0.9f);
   Built bk = buildChar(S.parts, K, kp);
   // ---------------- the partners and the body (unseen by him until he turns; always in the mirror)
-  bool inRoom = t >= TURN_BACK + 0.6f;
+  bool inRoom = t >= 20.0f;   // in the room before the camera ever looks that way again: nothing pops in
   size_t first = S.parts.size();
   Pose bp; bp.pos = BODY + V3(0, 0.52f, 0); bp.yaw = 0; bp.pitch = -PI / 2; bp.armLr = 0.4f; bp.armRp = -0.3f; bp.armRr = 0.5f; bp.headPitch = -0.85f; bp.headYaw = 0.15f; bp.legLp = 0.12f;
   buildChar(S.parts, Bd, bp);
@@ -336,6 +336,7 @@ Scene buildScene(float t, Cam& cam) {
   S.points.push_back({V3(TVC.x + 1.6f, TVC.y - 1.0f, MIRZ + .3f), V3(1.2f, 0.05f, 0.05f), 2.f});   // standby LED
   S.points.push_back({V3(2.8f, 7.5f, 1.5f), V3(0.35f, 0.42f, 0.6f) * 0.5f, 0.02f});              // cold fill
   if (inRoom) S.points.push_back({bd.handL * V3(0, -0.4f, 0.5f), V3(2.4f, 2.2f, 1.9f) * 0.35f, 0.3f});   // flashlight
+  if (t >= 18.4f && t < 27.4f) S.points.push_back({V3(4.2f, 6.5f, 0.6f), V3(2.0f, 1.8f, 1.6f) * 1.3f, 0.06f});   // the reflected group must read clearly
   // ---------------- breath (cold room): only the living fog
   auto breathe = [&](const Built& b, const char* keys, float period, float phase, bool visible) {
     if (!visible) return;

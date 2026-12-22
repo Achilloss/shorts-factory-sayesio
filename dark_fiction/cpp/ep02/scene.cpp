@@ -71,7 +71,7 @@ void setup() {
   shot(26.0f, 27.4f, [=](float t) { Built c = B("tech"); float p = prog(t, 26.0f, 27.4f); return faceCam(c, mixf(3.3f, 2.8f, p), -1.2f, 0.15f, 52, 0.7f); });
   // the hand to DESTROY
   shot(27.4f, END, [=](float t) { float p = std::pow(prog(t, 27.4f, 29.6f), 0.8f); V3 btn = CONSOLE + V3(0.5f, 3.45f, -0.2f);
-    return lookCam(btn + lerpV(V3(0.2f, 3.0f, 4.0f), V3(0.1f, 1.9f, 2.4f), p), btn + V3(0, 0, 0.3f), mixf(52, 44, p)); });
+    return lookCam(btn + lerpV(V3(-0.5f, 2.6f, 5.0f), V3(-0.1f, 1.9f, 3.4f), p), btn + lerpV(V3(-0.6f, 0.5f, 0), V3(-0.08f, 0.25f, 0.2f), p), mixf(54, 52, p)); });
 }
 
 // ---------------------------------------------------------------- sets
@@ -108,9 +108,10 @@ void lab(Scene& S, float t) {
   Part dr = box(COMP + V3(0, 3.6f + open * 6.4f, 1.35f), V3(1.5f, 3.45f, .06f), hex(0x7a8690), METAL); o.push_back(dr);
   o.push_back(sign(COMP + V3(0, 7.6f + open * 0.f, 1.25f), V3(1.3f, .24f, .03f), 0, hex(0x2a2a2a), hex(0xff5040), "HOLDING"));
   // console + DESTROY button + screen
-  o.push_back(box(CONSOLE + V3(0, 1.6f, 0), V3(1.4f, 1.6f, .9f), hex(0x3a4650), METAL));
-  o.push_back(boxR(CONSOLE + V3(0, 3.3f, 0), V3(1.4f, .12f, .95f), 0, hex(0x2a323a), METAL));
+  o.push_back(box(CONSOLE + V3(0, 1.6f, 0), V3(1.4f, 1.6f, .9f), hex(0x3a4650), t > 27.4f ? PLAIN : METAL)); if (t > 27.4f) o.back().spec = 0.05f;
+  o.push_back(boxR(CONSOLE + V3(0, 3.3f, 0), V3(1.4f, .12f, .95f), 0, hex(0x2a323a), t > 27.4f ? PLAIN : METAL)); if (t > 27.4f) o.back().spec = 0.05f;
   Part scr = sign(CONSOLE + V3(-0.2f, 4.6f, -0.6f), V3(1.1f, .7f, .05f), 0, hex(0x0a1418), hex(0xff5060), t > OPEN ? "ORIGINAL|STATUS: SURPLUS" : "COPY 1: OK|COPY 2: OK", true, hex(0x06202a));
+  if (t > 27.4f) scr.spec = 0.02f;
   o.push_back(scr);
   float press = kf(t, {{29.2f, 0}, {29.75f, 1}});
   Part btn = P(V3(.3f, .12f - press * .06f, .3f), .1f, T(CONSOLE + V3(0.5f, 3.48f - press * .05f, -0.2f)), hex(0xe01020)); btn.shape = 1; btn.emis = V3(0.8f, 0.02f, 0.02f) * (0.4f + 0.6f * (0.5f + 0.5f * std::sin(t * 7))); o.push_back(btn);
