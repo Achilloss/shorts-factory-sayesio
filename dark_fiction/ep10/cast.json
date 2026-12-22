@@ -1,0 +1,17 @@
+{
+  "title": "MY FATHER'S FUNERAL",
+  "cast": {
+    "son":  {"head": "h4_10", "voice": "en-US-EricNeural", "rate": "-10%", "pitch": "-4Hz", "label": "OWEN"},
+    "dad":  {"head": "h7_02", "voice": "en-GB-ThomasNeural", "rate": "-8%", "pitch": "-6Hz", "label": "DAD"},
+    "m1":   {"head": "h6_10"},
+    "m2":   {"head": "h5_00"},
+    "m3":   {"head": "h7_11"}
+  },
+  "lines": [
+    ["L1", "dad", "Son! Don't let them bury it!"],
+    ["L2", "son", "Dad... you're dead."],
+    ["L3", "dad", "No, son. Turn around."],
+    ["L4", "dad", "Your phone is ringing inside the coffin. Can you hear it?"],
+    ["L5", "son", "Dad..."]
+  ]
+}
