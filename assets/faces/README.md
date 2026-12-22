@@ -16,3 +16,11 @@ an episode's `faces.py` then uses a head with `dict(pool="g4_12")`.
 | g8 | children (g8_00/02/11 boys, g8_01/10/12 girls) |
 
 Used: episode 1 partner "Rick" = g4_12.
+
+## Block-head pool (heads/) — use this for all new episodes
+`heads/hG_RC.png`: whole heads (hair, ears, face) cut from the user's 3x2 grids in `heads/src/`
+(h3 young men longer hair, h4 young men short hair, h5 young women, h6 older women, h7 older men,
+h8 children; same people and positions as g3..g8). `python3 assets/faces/heads/heads.py` writes
+`heads.json`. In a cast use `"head": "h4_12"`: engine/faces.py stretches each head row by row to fill
+the cube front edge to edge (no backdrop at the sides or under the chin); the cube top/back take the hair colour.
+Used: ep02 h8_00 h5_01 h5_00 h4_10 h7_02 · ep03 h3_10 h3_11 h7_00 h5_10 h8_11 h8_12

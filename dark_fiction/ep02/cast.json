@@ -1,11 +1,11 @@
 {
   "title": "CUSTODY",
   "cast": {
-    "eli":   {"pool": "g8_00", "voice": "en-US-AnaNeural", "rate": "-4%", "pitch": "-6Hz", "fx": "child", "label": "ELI"},
-    "tech":  {"pool": "g2_01", "voice": "en-US-MichelleNeural", "rate": "-10%", "pitch": "-4Hz", "label": "TECHNICIAN"},
-    "mom":   {"pool": "g5_00"},
-    "dad":   {"pool": "g4_10"},
-    "judge": {"pool": "g7_02"}
+    "eli":   {"head": "h8_00", "voice": "en-US-AnaNeural", "rate": "-4%", "pitch": "-6Hz", "fx": "child", "label": "ELI"},
+    "tech":  {"head": "h5_01", "voice": "en-US-MichelleNeural", "rate": "-10%", "pitch": "-4Hz", "label": "TECHNICIAN"},
+    "mom":   {"head": "h5_00"},
+    "dad":   {"head": "h4_10"},
+    "judge": {"head": "h7_02"}
   },
   "lines": [
     ["L1", "eli", "Which one of us goes to Mom?"],

@@ -343,13 +343,19 @@ export function makeChar(name, o) {
   rbox(0.6, 0.18, 0.6, 0.05, skin, 0, 0.06, 0, neck);
   const head = new THREE.Group(); head.position.y = 0.76; neck.add(head); parts.head = head;
   const scalp = std(F.scalp, 0.5);
-  const hm = new THREE.Mesh(new RoundedBoxGeometry(HEAD.w, HEAD.h, HEAD.d, 5, HEAD.r), [skin, skin, scalp, skin, skin, skin]);
+  // block heads (photographed whole head): hair colour on top / back, hair-to-skin on the sides, ears are in the photo
+  let sideM = skin, backM = skin;
+  if (F.block) {
+    const sideTex = canvasTex(64, 128, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, F.hair); g.addColorStop(0.36, F.hair); g.addColorStop(0.46, F.skin); g.addColorStop(1, F.skin); c.fillStyle = g; c.fillRect(0, 0, w, h); }, [1, 1]);
+    sideM = std(0xffffff, 0.6); sideM.map = sideTex; backM = std(F.hair, 0.75);
+  }
+  const hm = new THREE.Mesh(new RoundedBoxGeometry(HEAD.w, HEAD.h, HEAD.d, 5, HEAD.r), [sideM, sideM, scalp, skin, skin, F.block ? backM : skin]);
   hm.castShadow = hm.receiveShadow = true; head.add(hm); parts.headMesh = hm;
-  for (const s of [-1, 1]) { const e = rbox(0.12, 0.34, 0.22, 0.05, skin, s * (HEAD.w / 2 + 0.03), -0.02, 0.02, head); e.castShadow = false; }
+  if (!F.block) for (const s of [-1, 1]) { const e = rbox(0.12, 0.34, 0.22, 0.05, skin, s * (HEAD.w / 2 + 0.03), -0.02, 0.02, head); e.castShadow = false; }
 
   // face: upper + jaw split at the mouth line, gap strip + dark mouth behind
   // the face covers the whole front of the block head, edge to edge
-  const fh = HEAD.h * 0.96, fw = HEAD.w * 0.96, fz = HEAD.d / 2 + 0.006, fy = -0.01, m = F.mouth;
+  const fh = HEAD.h * (F.block ? 1.0 : 0.96), fw = HEAD.w * (F.block ? 1.0 : 0.96), fz = HEAD.d / 2 + 0.006, fy = F.block ? 0 : -0.01, m = F.mouth;
   const tint = new THREE.Color(1, 1, 1);
   const expr = { wF: { value: 0 }, wA: { value: 0 } }; parts.expr = expr;
   const faceMat = () => {
@@ -383,7 +389,7 @@ export function makeChar(name, o) {
   const eyeY = fy + (0.5 - F.eyes[0][1]) * fh;
 
   // ---- hair
-  if (o.hair) {
+  if (o.hair && !F.block) {
     const hmat = std(col(o.hair.color || o.hair), 0.75), st = o.hair.style || 'short';
     if (st === 'buzz') rbox(HEAD.w + 0.03, 0.2, HEAD.d + 0.03, 0.1, hmat, 0, HEAD.h / 2 - 0.05, 0, head);
     else {

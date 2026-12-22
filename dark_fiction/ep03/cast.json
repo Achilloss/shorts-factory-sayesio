@@ -1,0 +1,20 @@
+{
+  "title": "LAST PENALTY",
+  "cast": {
+    "striker": {"head": "h3_10", "voice": "en-GB-RyanNeural", "rate": "-12%", "pitch": "-4Hz", "label": "STRIKER"},
+    "keeper":  {"head": "h3_11", "voice": "en-US-ChristopherNeural", "rate": "-6%", "pitch": "+2Hz", "label": "GOALKEEPER"},
+    "pa":      {"voice": "en-US-EricNeural", "rate": "-18%", "pitch": "-14Hz", "fx": "robot", "label": "STADIUM SIGNAL"},
+    "ref":     {"head": "h7_00"},
+    "exwife":  {"head": "h5_10"},
+    "son":     {"head": "h8_11"},
+    "daughter":{"head": "h8_12"}
+  },
+  "lines": [
+    ["A1", "pa", "The winning nation will be chosen."],
+    ["L1", "keeper", "Please don't. I have two kids."],
+    ["L2", "striker", "So do I. They live in your country."],
+    ["L3", "keeper", "You saved us. You saved all of us."],
+    ["A2", "pa", "Harvest complete. Thank you, winners."],
+    ["L4", "striker", "I made my kids win."]
+  ]
+}
