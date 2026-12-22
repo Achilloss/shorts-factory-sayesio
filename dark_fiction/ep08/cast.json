@@ -1,0 +1,15 @@
+{
+  "title": "THE CRACK IN THE SKY",
+  "cast": {
+    "boy":   {"head": "h8_02", "voice": "en-US-AnaNeural", "rate": "+0%", "pitch": "-6Hz", "label": "SAM"},
+    "dad":   {"head": "h4_12", "voice": "en-US-AndrewNeural", "rate": "-10%", "pitch": "-4Hz", "label": "DAD"},
+    "giant": {"head": "h8_01", "voice": "en-GB-MaisieNeural", "rate": "-12%", "pitch": "-10Hz", "label": "???"},
+    "gmom":  {"voice": "en-US-AvaNeural", "rate": "-22%", "pitch": "-18Hz", "label": "???"}
+  },
+  "lines": [
+    ["L1", "boy", "Dad! The sky is broken!"],
+    ["L2", "dad", "Okay, let me see."],
+    ["L3", "giant", "Mom, the little boy inside waved at me!"],
+    ["L4", "gmom", "They all do that. Throw away the cracked one."]
+  ]
+}
