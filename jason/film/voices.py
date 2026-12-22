@@ -192,7 +192,7 @@ if __name__ == "__main__":
             if eps and c["ep"] not in eps:
                 continue
             for it in c["items"]:
-                if it["k"] == "say" and not os.path.exists(path(it, part, c["ep"])):
+                if it["k"] == "say" and it["who"] not in os.environ.get("SKIP", "").split(",") and not os.path.exists(path(it, part, c["ep"])):
                     print(c["ep"], it["who"], end=" ")
                     st.best(it["text"], direction(it, part, c["ep"]), ref(it["who"]), CAST[it["who"]][2], 3, path(it, part, c["ep"]))
     print("done", round(time.time() - t0), "s")

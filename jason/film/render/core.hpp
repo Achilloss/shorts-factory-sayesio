@@ -224,6 +224,12 @@ struct Stage{
   return max(.23f,1-aoStrength*strength*(sum*.118f*16/nt));
  }
  V material(int m,V p,V n,V eye,V col,V uv,int x,int y,float z)const;
+ void box(int m,V center,V half,V col,M R={},int nu=1,int nv=1){
+  for(int k=0;k<3;k++){
+   M B=k==0?M{}:k==1?M{Y,Z,X}:M{Z,X,Y};
+   for(int j:{-1,1})grid(m,nu,nv,[&](float u,float v){V uv=(B*V{2*u-1,2*v-1,float(j)})*half;return Vertex{center+R*uv,col,uv};});
+  }
+ }
  void lens(int m,V a,V b,float width,float depth,V col,V hint=Z,float power=.95f,int seg=16,float taper=0){
    loft(m,seg,14,[&](float u){float r=powf(max(1e-6f,sinf(pi*u)),power)*(1+taper*(u-.5f));
     return Vertex{mix(a,b,u),col,{width*r,depth*r,0}};},hint);
