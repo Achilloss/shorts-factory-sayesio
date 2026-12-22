@@ -24,3 +24,11 @@ h8 children; same people and positions as g3..g8). `python3 assets/faces/heads/h
 `heads.json`. In a cast use `"head": "h4_12"`: engine/faces.py stretches each head row by row to fill
 the cube front edge to edge (no backdrop at the sides or under the chin); the cube top/back take the hair colour.
 Used: ep02 h8_00 h5_01 h5_00 h4_10 h7_02 · ep03 h3_10 h3_11 h7_00 h5_10 h8_11 h8_12
+
+## Heads used (ep15–ep20)
+- ep15: h3_12, h6_02, h5_11, h3_10, h7_01, h8_00, h4_01
+- ep16: h8_11, h5_00, h4_10, h8_02, h5_12
+- ep17: h3_00, h4_11, h5_10, h7_11, h6_10
+- ep18: h4_01 (Ethan + all copies)
+- ep19: h3_10, h5_01, h7_01, h8_00
+- ep20: h5_12 (Jade + video Jade)
