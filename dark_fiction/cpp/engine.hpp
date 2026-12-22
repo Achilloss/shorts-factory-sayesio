@@ -15,6 +15,7 @@
 #include <algorithm>
 #include <string>
 #include <mutex>
+constexpr float PI_F = 3.14159265f;
 
 // ============================================================ math
 struct V3 { float x = 0, y = 0, z = 0; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} };
@@ -75,6 +76,7 @@ struct Face {
   float eyeScale = 1.f;                      // >1 wide with fear
   float mouthOpen = 0, mouthW = 0.26f, mouthCurve = 0;   // curve<0: frown
   float blush = 0, tremble = 0;
+  bool female = false; V3 lipCol = hex(0xd86a7a), lashCol = hex(0x141012);
 };
 
 // ============================================================ parts and materials
@@ -85,6 +87,9 @@ struct Part {
   float spec = 0.25f, shin = 24.f; int kind = PLAIN; int pattern = 0;
   const Face* face = nullptr; float skinFrac = 0;   // LIMB: bottom fraction drawn in col2 (hands/shoes)
   bool noReflect = false, noShadow = false, reflectOnly = false;
+  int shape = 0;                  // 0 rounded box, 1 classic Roblox head (rounded cylinder)
+  float alpha = 1.f;              // <1: screen-door transparency (ghosts, fades)
+  std::string text; V3 textCol{1, 1, 1}; int tag = 0;   // signs/screens (episode materials)
 };
 
 struct Vtx { V3 p, n, l; };   // object-space position, normal, normalized local coords
@@ -120,6 +125,35 @@ inline const Mesh& roundedBox(V3 h, float r, int N) {
   return cache[key] = m;
 }
 
+// classic toy-avatar head: a vertical cylinder (radius h.x, half height h.y) with rounded rims
+inline const Mesh& robloxHead(V3 h, float e, int N) {
+  static std::map<std::tuple<int, int, int, int>, Mesh> cache; static std::mutex mu; std::lock_guard<std::mutex> lk(mu);
+  auto key = std::make_tuple(int(h.x * 1000), int(h.y * 1000), int(e * 1000), N);
+  auto it = cache.find(key); if (it != cache.end()) return it->second;
+  float R = h.x, H = h.y; std::vector<std::pair<V3, V3>> prof;   // (r, y) point and (nr, ny) normal in .x/.y
+  prof.push_back({V3(0, -H, 0), V3(0, -1, 0)});
+  for (int i = 0; i <= 3; i++) prof.push_back({V3((R - e) * i / 3.f, -H, 0), V3(0, -1, 0)});
+  for (int i = 1; i <= 6; i++) { float a = -PI_F / 2 + (PI_F / 2) * i / 6; prof.push_back({V3(R - e + e * std::cos(a), -H + e + e * std::sin(a), 0), V3(std::cos(a), std::sin(a), 0)}); }
+  for (int i = 1; i <= 4; i++) prof.push_back({V3(R, -H + e + (2 * H - 2 * e) * i / 4.f, 0), V3(1, 0, 0)});
+  for (int i = 1; i <= 6; i++) { float a = (PI_F / 2) * i / 6; prof.push_back({V3(R - e + e * std::cos(a), H - e + e * std::sin(a), 0), V3(std::cos(a), std::sin(a), 0)}); }
+  for (int i = 2; i >= 0; i--) prof.push_back({V3((R - e) * i / 3.f, H, 0), V3(0, 1, 0)});
+  Mesh m; int P = prof.size();
+  for (int j = 0; j <= N; j++) { float th = 2 * PI_F * j / N; float cs = std::cos(th), sn = std::sin(th);
+    for (int i = 0; i < P; i++) { V3 q = prof[i].first, nq = prof[i].second; V3 pos(q.x * sn, q.y, q.x * cs); V3 n = norm(V3(nq.x * sn, nq.y, nq.x * cs));
+      m.v.push_back({pos, n, V3(pos.x / h.x, pos.y / h.y, pos.z / h.z)}); } }
+  for (int j = 0; j < N; j++) for (int i = 0; i + 1 < P; i++) { int a = j * P + i, b = a + 1, c = a + P, d = c + 1; m.idx.insert(m.idx.end(), {a, b, d, a, d, c}); }
+  for (size_t k = 0; k < m.idx.size(); k += 3) {
+    V3 a = m.v[m.idx[k]].p, b = m.v[m.idx[k + 1]].p, c = m.v[m.idx[k + 2]].p; V3 nn = cross(b - a, c - a);
+    if (len(nn) < 1e-9f) continue; if (dot(nn, (m.v[m.idx[k]].n + m.v[m.idx[k + 1]].n + m.v[m.idx[k + 2]].n)) < 0) std::swap(m.idx[k + 1], m.idx[k + 2]); }
+  return cache[key] = m;
+}
+// face coordinates on a Roblox head: u across the front (-1..1 ~ +-70 degrees), v up. w = how much of the face decal applies here
+inline bool headUV(V3 l, float& u, float& v, float& w) {
+  float ang = std::atan2(l.x, l.z); float rad = std::sqrt(l.x * l.x + l.z * l.z);
+  u = ang / 1.25f; v = l.y * 0.92f; w = sstep(1.3f, 1.1f, std::fabs(ang)) * sstep(0.55f, 0.8f, rad);
+  return w > 0;
+}
+
 // ============================================================ lights, camera, scene
 struct Spot { V3 pos, dir, col; float cosIn = .9f, cosOut = .8f, range = 40; bool shadow = true; };
 struct Point { V3 pos, col; float k = 0.05f; };
@@ -149,7 +183,7 @@ struct Proj {
   V3 ray(float sx, float sy) const { return norm(fw + rt * ((sx - cx) / f) - up * ((sy - cy) / f)); }
 };
 
-struct RTri { float sx[3], sy[3], iz[3]; V3 a[3][3]; int id; };   // a[v][0]=world p, [1]=n, [2]=local; all pre-divided by z
+struct RTri { float sx[3], sy[3], iz[3]; V3 a[3][3]; int id; float alpha; };   // a[v][0]=world p, [1]=n, [2]=local; all pre-divided by z
 
 template <class F> inline void parallelRows(int H, F fn) {
   int nt = std::max(1u, std::thread::hardware_concurrency()); std::vector<std::thread> th;
@@ -164,9 +198,10 @@ inline void buildTris(const Scene& S, const Proj& P, std::vector<RTri>& out, boo
   for (int id = 0; id < (int)S.parts.size(); id++) {
     const Part& pt = S.parts[id];
     if (shadowPass && pt.noShadow) continue;
+    if (pt.alpha <= 0.01f) continue;
     if (mirrorPass && pt.noReflect) continue;
     if (!mirrorPass && pt.reflectOnly) continue;
-    const Mesh& m = roundedBox(pt.h, pt.r, pt.res);
+    const Mesh& m = pt.shape == 1 ? robloxHead(pt.h, pt.r, 40) : roundedBox(pt.h, pt.r, pt.res);
     std::vector<V3> wp(m.v.size()), wn(m.v.size()), vp(m.v.size());
     for (size_t i = 0; i < m.v.size(); i++) {
       wp[i] = pt.xf * m.v[i].p; wn[i] = norm(pt.xf.m * m.v[i].n);
@@ -198,7 +233,7 @@ inline void buildTris(const Scene& S, const Proj& P, std::vector<RTri>& out, boo
           t.sx[j] = P.cx + q[j]->v.x * iz * P.f; t.sy[j] = P.cy - q[j]->v.y * iz * P.f;
           t.a[j][0] = q[j]->p * iz; t.a[j][1] = q[j]->n * iz; t.a[j][2] = q[j]->l * iz;
         }
-        t.id = id; out.push_back(t);
+        t.id = id; t.alpha = pt.alpha; out.push_back(t);
       }
     }
   }
@@ -223,6 +258,7 @@ inline void rasterize(const std::vector<RTri>& tris, int W, int H, std::vector<G
         float w1 = ((t.sx[2] - px) * (t.sy[0] - py) - (t.sx[0] - px) * (t.sy[2] - py)) * ia;
         float w2 = 1 - w0 - w1;
         if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+        if (t.alpha < 1.f) { static const float B4[16] = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5}; if (t.alpha <= (B4[(y & 3) * 4 + (x & 3)] + .5f) / 16.f) continue; }
         float iz = w0 * t.iz[0] + w1 * t.iz[1] + w2 * t.iz[2]; float z = 1.f / iz;
         GB& g = gb[(size_t)y * W + x]; if (z >= g.z) continue;
         if (depthOnly) { g.z = z; g.id = t.id; continue; }
@@ -422,8 +458,11 @@ inline float sdSeg(float px, float py, float ax, float ay, float bx, float by) {
 }
 inline float fill(float sd, float aa = 0.012f) { return 1 - sstep(-aa, aa, sd); }
 
+inline V3 drawFaceRoblox(const Face& f, float u, float v, V3 base);
+inline bool g_robloxFace = true;
 inline V3 drawFace(const Face& f, float u, float v, V3 base) {
   extern float g_time;
+  if (g_robloxFace) return drawFaceRoblox(f, u, v, base);
   V3 c = base;
   const float AA = 0.01f;
   float tr = f.tremble * 0.006f * std::sin(g_time * 60.f);
@@ -541,6 +580,110 @@ inline V3 drawFace(const Face& f, float u, float v, V3 base) {
     c = mix3(c, hex(0x5a0606), fill(d - 0.04f, 0.03f) * 0.8f);
     c = mix3(c, hex(0x100202), fill(d, 0.01f));
     float drip = sdSeg(u, v, -0.04f, 0.46f, -0.02f, 0.3f); c = mix3(c, hex(0x6a0808), 1 - sstep(0.012f, 0.024f, drip));
+  }
+  return c;
+}
+
+// ============================================================ classic toy-avatar face decal (flat ink shapes)
+inline V3 drawFaceRoblox(const Face& f, float u, float v, V3 base) {
+  extern float g_time;
+  V3 c = base; const V3 INK = hex(0x141012); const float AA = 0.012f;
+  float tr = f.tremble * 0.007f * std::sin(g_time * 60.f);
+  v -= tr;
+  if (f.blush > 0) for (int s = -1; s <= 1; s += 2) c = mix3(c, hex(0xe86a70), f.blush * 0.55f * fill(sdEllipse(u - s * 0.42f, v + 0.14f, 0.11f, 0.06f), 0.04f));
+  if (f.freckles) for (int k = 0; k < 12; k++) { float fx = (hash1(k * 3.1f) - .5f) * 0.8f, fy = -0.06f - hash1(k * 7.7f) * 0.12f; if (std::fabs(fx) > 0.18f) c = mix3(c, hex(0x8a4a2a), 0.7f * fill(sdEllipse(u - fx, v - fy, 0.014f, 0.014f), 0.006f)); }
+  if (f.stubble) c = mix3(c, hex(0x3a2a22), 0.3f * sstep(-0.22f, -0.36f, v) * (0.5f + 0.5f * hash2(std::floor(u * 120), std::floor(v * 120))));
+  if (f.wrinkles) {
+    for (int k = 0; k < 2; k++) { float d = std::fabs(v - (0.56f + k * 0.08f + 0.015f * std::sin(u * 8))); c = mix3(c, INK, 0.55f * (1 - sstep(0.006f, 0.014f, d)) * sstep(0.3f, 0.18f, std::fabs(u))); }
+    for (int s = -1; s <= 1; s += 2) { float d = sdSeg(u, v, s * 0.2f, -0.2f, s * 0.27f, -0.36f); c = mix3(c, INK, 0.45f * (1 - sstep(0.006f, 0.014f, d))); }
+  }
+  float maskA = 0;
+  if (f.mask) {
+    float band = sdEllipse(u, v - 0.12f, 0.6f, 0.2f), hole = sdEllipse(u, v + 0.38f, 0.2f, 0.11f);
+    maskA = 1 - fill(std::min(band, hole), 0.01f);
+    V3 mc = f.maskCol * (0.86f + 0.14f * std::sin(u * 130) * std::sin(v * 60));
+    mc = mix3(mc, f.maskTrim, 1 - sstep(0.015f, 0.035f, std::min(std::fabs(band), std::fabs(hole))));
+    c = mix3(c, mc, maskA);
+  }
+  if (f.beard) {   // chunky toy beard
+    float b = sdEllipse(u, v + 0.5f, 0.58f, 0.36f), hole = sdEllipse(u, v + 0.38f, 0.17f, 0.075f);
+    float a = fill(b, 0.015f) * (1 - fill(hole, 0.015f)) * sstep(-0.1f, -0.2f, v);
+    c = mix3(c, f.beardCol * (0.9f + 0.1f * std::sin(u * 60 + v * 20)), a);
+    for (int s = -1; s <= 1; s += 2) c = mix3(c, f.beardCol * 0.95f, fill(sdEllipse(u - s * 0.14f, v + 0.27f + 0.06f * std::fabs(u), 0.16f, 0.055f), 0.015f));
+  }
+  // eyes
+  for (int s = -1; s <= 1; s += 2) {
+    float ex = s * 0.3f, ey = 0.12f;
+    float sc = f.eyeScale, scared = sstep(1.08f, 1.2f, sc);
+    float x = u - ex, y = v - ey;
+    float rx = 0.085f * sc, ry = 0.14f * sc;
+    float top = ry - 2 * ry * f.lidTop, bot = -ry + 2 * ry * f.lidBot;
+    float clipY = (1 - sstep(top - AA, top + AA, y)) * sstep(bot - AA, bot + AA, y);
+    if (f.dead) {
+      float d = std::min(sdSeg(x, y, -0.07f, -0.07f, 0.07f, 0.07f), sdSeg(x, y, -0.07f, 0.07f, 0.07f, -0.07f));
+      c = mix3(c, INK, 1 - sstep(0.016f, 0.028f, d));
+    } else if (f.blind) {   // milky white eyes, a faint grey iris, no pupil
+      float de = sdEllipse(x, y, rx * 1.4f, ry * 1.1f);
+      float r = std::sqrt(x * x + y * y);
+      V3 milk = mix3(hex(0xf6f8fa), hex(0xd8dee4), clampf(r / (ry * 1.1f)));
+      milk = mix3(milk, hex(0xb4bec8), 0.55f * fill(r - 0.055f, 0.02f) * (0.7f + 0.3f * vnoise(x * 60, y * 60)));
+      c = mix3(c, milk, fill(de, AA) * clipY);
+      c = mix3(c, INK, (1 - sstep(0.008f, 0.02f, std::fabs(de))) * clipY);
+      c = mix3(c, INK, (1 - sstep(0.008f, 0.02f, std::fabs(y - top))) * fill(de, AA) * (f.lidTop > 0.03f ? 1.f : 0.f));
+    } else {
+      float gx = f.gazeX * 0.05f, gy = f.gazeY * 0.04f;
+      if (scared > 0) {   // white eyes with a small pupil: fear
+        float de = sdEllipse(x, y, rx * 1.25f, ry * 1.0f);
+        c = mix3(c, hex(0xfafafa), fill(de, AA) * clipY * scared);
+        c = mix3(c, INK, (1 - sstep(0.008f, 0.02f, std::fabs(de))) * scared * (y < top ? 1.f : 0.f));
+        float dp = sdEllipse(x - gx * 1.6f, y - gy * 1.6f, 0.04f, 0.055f);
+        c = mix3(c, INK, fill(dp, AA) * clipY * scared);
+        if (scared > 0.99f) continue;
+      }
+      float de = sdEllipse(x - gx, y - gy, rx, ry);
+      c = mix3(c, INK, fill(de, AA) * clipY * (1 - scared));
+      float hl = sdEllipse(x - gx + rx * 0.3f, y - gy - ry * 0.38f, 0.024f, 0.03f);
+      c = mix3(c, hex(0xffffff), fill(hl, AA) * clipY * (1 - scared));
+      if (f.lidTop > 0.85f) c = mix3(c, INK, (1 - sstep(0.01f, 0.022f, std::fabs(y + 0.02f))) * fill(sdEllipse(x, y, rx * 1.3f, ry), AA));
+    }
+    // brows
+    float bx0 = ex - s * 0.15f, bx1 = ex + s * 0.13f;
+    float by = 0.36f + f.browRaise * 0.07f;
+    float yi = by + f.browAngle * 0.075f, yo = by - f.browAngle * 0.03f;
+    float db = sdSeg(u, v, bx0, yi, bx1, yo);
+    V3 bc = f.blind ? f.brow : (f.mask ? INK : mix3(INK, f.brow, 0.35f));
+    if (f.mask && maskA > 0.5f) bc = mix3(f.maskCol, INK, 0.7f);
+    c = mix3(c, bc, fill(db - f.browThick * 0.55f, 0.012f));
+  }
+  if (f.glasses) {
+    for (int s = -1; s <= 1; s += 2) { float d = std::fabs(sdEllipse(u - s * 0.3f, v - 0.12f, 0.19f, 0.19f)); c = mix3(c, f.glassCol, 1 - sstep(0.014f, 0.026f, d)); }
+    c = mix3(c, f.glassCol, 1 - sstep(0.012f, 0.022f, sdSeg(u, v, -0.11f, 0.16f, 0.11f, 0.16f)));
+  }
+  if (f.female && !f.dead && !f.blind) for (int s = -1; s <= 1; s += 2) {   // lashes + a touch of eyeshadow
+    float ex = s * 0.3f, ey = 0.12f, ry = 0.14f * f.eyeScale, rx = 0.085f * f.eyeScale; float top = ry - 2 * ry * f.lidTop;
+    for (int k = 0; k < 2; k++) { float ax = ex + s * (rx * 0.6f + k * 0.03f), ay = ey + top * 0.75f; float d = sdSeg(u, v, ax, ay, ax + s * 0.06f, ay + 0.04f + k * 0.015f); c = mix3(c, f.lashCol, 1 - sstep(0.007f, 0.016f, d)); }
+    c = mix3(c, mix3(c, hex(0x9a6a8a), 0.5f), 0.5f * fill(sdEllipse(u - ex, v - ey - top * 0.6f, rx * 1.5f, 0.05f), 0.03f) * (1 - fill(sdEllipse(u - ex, v - ey, rx * 1.1f, ry), 0.01f)));
+  }
+  // mouth
+  {
+    float mx = u, my = v + 0.38f; float w = f.mouthW * 0.9f;
+    if (f.female && f.mouthOpen < 0.05f) { float yc0 = f.mouthCurve * (mx * mx / (w * w) - 0.5f) * 0.09f; c = mix3(c, f.lipCol, fill(sdEllipse(mx, my - yc0, w * 0.62f, 0.042f), 0.012f)); }
+    float yc = f.mouthCurve * (mx * mx / (w * w) - 0.5f) * 0.09f;
+    float o = f.mouthOpen;
+    if (o < 0.05f) {
+      float d = std::fabs(my - yc); c = mix3(c, INK, (1 - sstep(0.012f, 0.024f, d)) * sstep(w + 0.01f, w - 0.02f, std::fabs(mx)));
+    } else {
+      float hgt = 0.025f + o * 0.13f; float ww = w * (0.95f - 0.25f * o);
+      float d = sdEllipse(mx, my - yc + hgt * 0.1f, ww, hgt);
+      V3 in = INK; if (my - yc > hgt * 0.5f) in = hex(0xf4f4f0); if (my - yc < -hgt * 0.55f) in = hex(0xc04a5a);
+      c = mix3(c, in, fill(d, AA));
+      c = mix3(c, INK, 1 - sstep(0.01f, 0.02f, std::fabs(d)));
+    }
+  }
+  if (f.bullet) {
+    float d = sdEllipse(u + 0.05f, v - 0.58f, 0.06f, 0.06f);
+    c = mix3(c, hex(0x5a0606), fill(d - 0.045f, 0.03f) * 0.8f); c = mix3(c, hex(0x100202), fill(d, 0.01f));
+    c = mix3(c, hex(0x7a0a0a), 1 - sstep(0.014f, 0.026f, sdSeg(u, v, -0.05f, 0.52f, -0.03f, 0.3f)));
   }
   return c;
 }

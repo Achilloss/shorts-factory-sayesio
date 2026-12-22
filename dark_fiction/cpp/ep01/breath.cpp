@@ -39,8 +39,8 @@ V3 materialColor(const Scene& S, const Part& pt, const GB& g, V3& emis, float& s
   emis = pt.emis; V3 p = g.p, l = g.l;
   switch (pt.kind) {
     case HEAD: {
-      float w = sstep(0.8f, 0.93f, l.z);
-      if (w > 0 && pt.face) return mix3(pt.col, drawFace(*pt.face, l.x * 0.98f, l.y * 0.98f, pt.face->skin), w);
+      float u, v, w;
+      if (pt.face && headUV(l, u, v, w)) return mix3(pt.col, drawFace(*pt.face, u, v, pt.face->skin), w);
       return pt.col;
     }
     case TORSO: {
@@ -115,15 +115,15 @@ V3 materialColor(const Scene& S, const Part& pt, const GB& g, V3& emis, float& s
 // ------------------------------------------------------------ cast
 Look walterL, kyleL, rickL, danaL, bodyL;
 void setupCast() {
-  Face& w = walterL.face; w.skin = hex(0xe8b896); w.blind = true; w.beard = true; w.wrinkles = true; w.brow = hex(0xf0f0f0); w.browThick = 0.07f; w.lip = hex(0xb07060);
+  Face& w = walterL.face; w.skin = hex(0xf0c49a); w.blind = true; w.beard = false; w.wrinkles = true; walterL.beard = B_FULL; walterL.beardCol = hex(0xf2f2f2); w.brow = hex(0xf0f0f0); w.browThick = 0.07f; w.lip = hex(0xb07060);
   walterL.top = hex(0xe8a818); walterL.top2 = hex(0xb81e3a); walterL.pattern = 1; walterL.legs = hex(0x1f5a5a); walterL.shoes = hex(0x5a1a28);
   walterL.hat = HAT_OLD; walterL.hair = hex(0xf2f2f2);
   Face& k = kyleL.face; k.mask = true; k.maskCol = hex(0x16161a); k.maskTrim = hex(0xd01e2a); k.skin = hex(0xc88a62); k.iris = hex(0x4a7a3a); k.brow = hex(0x2a1a10);
   kyleL.top = hex(0xd8222e); kyleL.top2 = hex(0xf0f0f0); kyleL.pattern = 2; kyleL.legs = hex(0x1f2a5a); kyleL.shoes = hex(0xf0f0f0); kyleL.gloves = true; kyleL.ghost = true;
   bodyL = kyleL; bodyL.ghost = false; bodyL.face.dead = true; bodyL.face.bullet = true; bodyL.face.lidTop = 1;
-  Face& r = rickL.face; r.mask = true; r.maskCol = hex(0x3a3a40); r.maskTrim = hex(0xf08a10); r.skin = hex(0xa06a48); r.iris = hex(0x3a2a1a);
+  rickL.beard = B_GOATEE; rickL.beardCol = hex(0x2a1a10); Face& r = rickL.face; r.mask = true; r.maskCol = hex(0x3a3a40); r.maskTrim = hex(0xf08a10); r.skin = hex(0xa06a48); r.iris = hex(0x3a2a1a);
   rickL.top = hex(0x7ccc2a); rickL.top2 = hex(0x1a1a1a); rickL.pattern = 3; rickL.legs = hex(0x2a4a8a); rickL.gloves = true; rickL.hat = HAT_BEANIE; rickL.hatCol = hex(0xf08a10); rickL.hatCol2 = hex(0xffd23a);
-  Face& d = danaL.face; d.mask = true; d.maskCol = hex(0x2a1a3a); d.maskTrim = hex(0x20d0e0); d.skin = hex(0xf0c0a0); d.iris = hex(0x2a5ab0); d.lidTop = 0.1f;
+  danaL.hairStyle = H_PONY; danaL.hair = hex(0xd04a1a); Face& d = danaL.face; d.female = true; d.mask = true; d.maskCol = hex(0x2a1a3a); d.maskTrim = hex(0x20d0e0); d.skin = hex(0xf0c0a0); d.iris = hex(0x2a5ab0); d.lidTop = 0.1f;
   danaL.top = hex(0xa02ad8); danaL.top2 = hex(0x20d0e0); danaL.pattern = 3; danaL.legs = hex(0x18181c); danaL.gloves = true; danaL.hat = HAT_BEANIE; danaL.hatCol = hex(0x20c8d8); danaL.hatCol2 = hex(0xf0f0f0);
 }
 
@@ -201,8 +201,8 @@ void setupShots() {
   // HOOK: a hard push into the blind man's white eyes as they open
   SHOTS.push_back({0.0f, 1.3f, [=](float t, const Built& w, const Built& k) {
     V3 h = w.head * V3(0, 0.1f, 0); V3 f = norm(w.head.m * V3(0, 0, 1));
-    float p = std::pow(prog(t, 0, 1.3f), 0.6f); V3 pos = h + f * mixf(4.5f, 1.5f, p) + V3(0, 0.05f, 0);
-    Cam c = lookCam(pos, h, mixf(34, 26, p)); c.roll = 0.02f * std::sin(t * 20) * (1 - p); return c; }});
+    float p = std::pow(prog(t, 0, 1.3f), 0.6f); V3 pos = h + f * mixf(6.5f, 2.6f, p) + V3(0, 0.05f, 0);
+    Cam c = lookCam(pos, h, mixf(36, 30, p)); c.roll = 0.02f * std::sin(t * 20) * (1 - p); return c; }});
   // WIDE: the room. Walter turns his head to the intruder
   SHOTS.push_back({1.3f, 3.4f, [=](float t, const Built& w, const Built& k) {
     float p = prog(t, 1.3f, 3.4f); return lookCam(lerpV(V3(-7.0f, 6.4f, -7.0f), V3(-6.6f, 6.1f, -6.4f), p), V3(1.2f, 2.8f, 0.4f), 62); }});
@@ -275,7 +275,7 @@ Scene buildScene(float t, Cam& cam) {
   wp.headPitch = kf(t, {{0, 0.15f}, {1.3f, 0.12f}, {2.3f, 0.f}});
   wp.headRoll = kf(t, {{14.0f, 0}, {14.8f, 0.2f}, {17.5f, 0.2f}, {18.2f, 0}});
   wp.headPitch += 0.015f * std::sin(t * 1.3f);
-  W.face.lidTop = kf(t, {{0, 1.f}, {0.22f, 1.f}, {0.4f, 0.02f}, {6.0f, 0.1f}, {29.6f, 0.1f}, {30.0f, 0.32f}});
+  W.face.lidTop = kf(t, {{0, 1.f}, {0.22f, 1.f}, {0.4f, 0.02f}, {6.0f, 0.0f}, {29.6f, 0.0f}, {30.0f, 0.25f}});
   W.face.browRaise = kf(t, {{0, 0.9f}, {1.0f, 0.4f}, {6.5f, 0.2f}, {29.6f, 0.2f}, {30.0f, -0.3f}});
   W.face.browAngle = kf(t, {{0, 0.2f}, {29.6f, 0.1f}, {30.0f, -0.35f}});
   W.face.mouthOpen = talk("L1L3L4L6L7L9", t) * 0.7f; W.face.mouthCurve = -0.4f;
