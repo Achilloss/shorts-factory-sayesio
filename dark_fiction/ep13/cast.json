@@ -1,0 +1,14 @@
+{
+  "title": "THE MAN I SAVED",
+  "cast": {
+    "hero":  {"head": "h7_00", "voice": "en-US-SteffanNeural", "rate": "-6%", "pitch": "-4Hz", "label": "NOAH"},
+    "kid":   {"head": "h3_02", "voice": "en-US-BrianNeural", "rate": "-4%", "pitch": "+2Hz", "label": "JAKE"},
+    "twin":  {"head": "h3_02"},
+    "c1": {"head": "h5_11"}, "c2": {"head": "h4_01"}, "c3": {"head": "h3_01"}, "c4": {"head": "h6_01"}, "c5": {"head": "h8_11"}, "c6": {"head": "h7_01"}
+  },
+  "lines": [
+    ["L1", "kid", "Let go! If I don't jump, the one who holds me has to!"],
+    ["L2", "hero", "Don't be stupid!"],
+    ["L3", "kid", "I saved someone last week too."]
+  ]
+}
