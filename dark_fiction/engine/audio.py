@@ -169,7 +169,12 @@ for s in E["sfx"]:
         while k < s["o"] + s.get("dur", 3):
             place(lp(beat(), 150), k, db(-17 + s.get("gain", 0)), sfx); bpm += s.get("accel", 7); k += 60 / bpm
         continue
-    f = LIB[ty]; args = {k: v for k, v in s.items() if k in ("d", "f", "f0", "every")}
+    f = LIB[ty]; import inspect; _ps = inspect.signature(f).parameters; args = {k: v for k, v in s.items() if k in ("d", "f", "f0", "every") and k in _ps}
+    if "every" in s and "every" not in _ps:
+        k = s["o"]
+        while k < s["o"] + s.get("d", 1):
+            y = f(**args); place(norm(y, 1), k, db(BASE[ty] + s.get("gain", 0)), sfx, pan=s.get("pan", 0)); k += s["every"]
+        continue
     x = f(**args)
     if ty in REV: x = reverb(norm(x, 1), REV[ty], 1.0)
     place(norm(x, 1), s["o"], db(BASE[ty] + s.get("gain", 0)), sfx, pan=s.get("pan", 0))

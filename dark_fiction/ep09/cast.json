@@ -1,0 +1,16 @@
+{
+  "title": "THE ELEVATOR",
+  "cast": {
+    "woman": {"head": "h5_12", "voice": "en-US-EmmaNeural", "rate": "-12%", "pitch": "-4Hz", "label": "CLAIRE"},
+    "man":   {"head": "h7_12", "voice": "en-US-ChristopherNeural", "rate": "-10%", "pitch": "-6Hz", "label": "FRANK"},
+    "res1":  {"head": "h6_00", "voice": "en-US-AriaNeural", "rate": "+2%", "pitch": "-2Hz", "label": "RESCUER"},
+    "res2":  {"head": "h4_12"}
+  },
+  "lines": [
+    ["L1", "man", "There are two of us. The sensor's broken."],
+    ["L2", "woman", "And what if it isn't?"],
+    ["L3", "man", "Then who?"],
+    ["L4", "woman", "Him."],
+    ["L5", "res1", "We've got a live one in here! The baby's alive!"]
+  ]
+}
