@@ -9,7 +9,7 @@ def _kv(s):
 
 
 def parse(path=None):
-    parts, part, ch = {}, None, None
+    parts, part, ch, mood = {}, None, None, "calm"
     for n, raw in enumerate(open(path or os.path.join(HERE, "script.txt"), encoding="utf8"), 1):
         ln = raw.strip()
         if not ln:
@@ -46,6 +46,7 @@ def parse(path=None):
                 it.update(k="hold", tense=w[0] == "tense", d=float(w[1]))
             elif w[0] == "music":
                 it.update(k="music", mood=w[1])
+                mood = w[1]
             else:
                 it.update(k="sfx", name=w[0])
         elif ln.startswith("VO:"):
@@ -56,6 +57,8 @@ def parse(path=None):
                 raise ValueError(f"line {n}: {ln!r}")
             it.update(k="say", who=m[1], vo=False, expr=m[2], text=m[4],
                       flags=[f.strip() for f in (m[3] or "").split(",") if f.strip()])
+        if it["k"] == "say":
+            it["mood"] = mood
         ch["items"].append(it)
     return parts
 

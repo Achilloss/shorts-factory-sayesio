@@ -18,8 +18,8 @@ import script  # noqa: E402
 
 # id -> (voice description, reference passage, expected median pitch range in Hz)
 CAST = {
-    "jason": ("A British man in his early thirties, soft London accent, warm low intimate voice, thoughtful storyteller, natural pauses",
-              "They say everyone has one moment. One second, that splits their life in two. Mine started with an envelope.", (80, 150)),
+    "jason": ("A young British man, twenty-nine, friendly down-to-earth voice, a bit nervous, northern English accent",
+              "Hang on, hang on, it's all there. I counted it twice, honest. Have a lovely day, yeah?", (100, 185)),   # the user's pick, no. 3
     "elena": ("A British woman, twenty-eight, smooth slightly husky voice, guarded and elegant, natural conversational delivery",
               "I was going to tell you, I swear. I just needed the right moment, and it never came.", (150, 250)),
     "ruth": ("An Irish woman in her sixties, gentle, warm, slightly tired motherly voice, soft Irish accent",
@@ -63,6 +63,9 @@ MOOD = {
 }
 # the narrator hardens as the story goes on
 ARC = {1: "innocent and open", 2: "bruised, bitter", 3: "darker, lower, colder, slower", 4: "weary, dark, calm"}
+# Jason tells the story the way you tell a mate: the scene colours the voice, never a "narrator" tone
+TELL = {"calm": "chatty and lively, telling a mate a story", "warm": "chatty, fond, with a smile", "sad": "talking to a close friend, hurt, honest",
+        "tense": "quick and nervous, telling a friend what happened next", "dark": "talking to a friend, dry humour, bitter edge"}
 SAY = {r"\bElena\b": "Elaina", r"\bD\.I\.": "Dee Eye", r"\bOi\b": "Oy", r"£(\d+)": r"\1 pounds"}
 
 
@@ -75,14 +78,16 @@ def spoken(t):
 def direction(it, part, ep):
     d = MOOD[it["expr"]]
     if it["who"] == "jason":
-        d += ", " + ("peaceful, wiser, older" if ep == 31 else ARC[part])
+        d = TELL[it.get("mood", "calm")] if it["vo"] else d + ", natural everyday speech"
+        if ep == 31:
+            d += ", older, at peace"
     if "whisper" in it["flags"]:
         d = "whispering, barely audible, " + d
     return d
 
 
 def key(it, part, ep):
-    return hashlib.sha1(json.dumps([it["who"], it["text"], direction(it, part, ep), "v1"]).encode()).hexdigest()[:16]
+    return hashlib.sha1(json.dumps([it["who"], it["text"], direction(it, part, ep), "v3" if it["who"] == "jason" else "v1"]).encode()).hexdigest()[:16]
 
 
 def path(it, part, ep):
@@ -111,6 +116,15 @@ def f0(x, sr):
     f, v, _ = librosa.pyin(y, fmin=55, fmax=420, sr=16000, frame_length=1024)
     f = f[v]
     return float(np.median(f)) if len(f) > 5 else 0.
+
+
+def spread(x, sr):
+    """liveliness: standard deviation of the melody in semitones"""
+    import librosa
+    y = librosa.resample(x, orig_sr=sr, target_sr=16000)
+    f, v, _ = librosa.pyin(y, fmin=60, fmax=420, sr=16000, frame_length=1024)
+    f = f[v]
+    return float(np.std(12 * np.log2(f / np.median(f)))) if len(f) > 8 else 0.
 
 
 class Studio:
@@ -148,7 +162,8 @@ class Studio:
             h = self.hear(x)
             d, p = len(x) / self.sr, f0(x, self.sr)
             pace = d / max(n, 1)
-            bad = wer(text, h) + (0.5 if p and not rng[0] * .85 <= p <= rng[1] * 1.3 else 0) + (0.6 if pace > 1.1 and n > 3 else 0) \
+            flat = max(0, 2.2 - spread(x, self.sr)) * .12 if n > 8 else 0
+            bad = flat + wer(text, h) + (0.5 if p and not rng[0] * .85 <= p <= rng[1] * 1.3 else 0) + (0.6 if pace > 1.1 and n > 3 else 0) \
                 + (0.4 if pace < .17 else 0)
             if top is None or bad < top[0]:
                 top = (bad, x, h, p, d)
@@ -192,7 +207,7 @@ if __name__ == "__main__":
             if eps and c["ep"] not in eps:
                 continue
             for it in c["items"]:
-                if it["k"] == "say" and it["who"] not in os.environ.get("SKIP", "").split(",") and not os.path.exists(path(it, part, c["ep"])):
+                if it["k"] == "say" and it["who"] not in os.environ.get("SKIP", "").split(",") and it["who"] in (os.environ.get("ONLY") or it["who"]).split(",") and not os.path.exists(path(it, part, c["ep"])):
                     print(c["ep"], it["who"], end=" ")
                     st.best(it["text"], direction(it, part, c["ep"]), ref(it["who"]), CAST[it["who"]][2], 3, path(it, part, c["ep"]))
     print("done", round(time.time() - t0), "s")
