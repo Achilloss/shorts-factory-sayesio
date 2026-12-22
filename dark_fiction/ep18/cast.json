@@ -1,0 +1,15 @@
+{
+  "title": "UNDO ONE MINUTE",
+  "cast": {
+    "ethan": {"head": "h4_01", "voice": "en-US-EricNeural", "rate": "-2%", "pitch": "+0Hz", "label": "ETHAN"},
+    "lead":  {"head": "h4_01", "voice": "en-US-EricNeural", "rate": "-12%", "pitch": "-8Hz", "label": "COPY", "fx": "ghost"},
+    "c1": {"head": "h4_01"}, "c2": {"head": "h4_01"}, "crowd": {"head": "h4_01"}
+  },
+  "lines": [
+    ["L0", "ethan", "Huh. It actually works."],
+    ["L1", "lead", "You thought you turned back time? You left us there."],
+    ["L2", "lead", "I'm the one who made you find it."],
+    ["L3", "ethan", "Why?"],
+    ["L4", "lead", "Because when you undo a minute... someone has to take your place."]
+  ]
+}
