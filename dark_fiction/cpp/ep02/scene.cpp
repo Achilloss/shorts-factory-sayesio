@@ -57,18 +57,18 @@ void setup() {
     return faceCam(m, mixf(5.6f, 5.0f, p), 1.8f, 0.3f, 52, 1.4f); });
   // the technician opens the back compartment
   shot(18.2f, 20.4f, [=](float t) { float p = prog(t, 18.2f, 20.4f);
-    return lookCam(lerpV(V3(5.4f, 5.2f, 3.6f), V3(5.4f, 4.4f, 2.2f), p), COMP + V3(-0.4f, 2.4f, 0), 56); });
+    return lookCam(lerpV(V3(6.0f, 5.4f, 5.2f), V3(5.6f, 3.9f, 1.6f), p), COMP + V3(mixf(-1.5f, -.1f, p), 2.5f, 0), 56); });
   // L3 the pale original
   shot(20.4f, 21.9f, [=](float t) { Built e = B("eli"); float p = prog(t, 20.4f, 21.9f); return lookCam(e.headPos + V3(1.1f, 0.35f, mixf(3.4f, 3.0f, p)), e.headPos - V3(0, 0.45f, 0), 42); });
   // L4 the technician
-  shot(21.9f, 23.5f, [=](float t) { Built c = B("tech"); return faceCam(c, 2.4f, -1.0f, 0.15f, 56, 0.55f); });
+  shot(21.9f, 23.5f, [=](float t) { Built c = B("tech"); return faceCam(c, 3.6f, -1.5f, 0.2f, 54, 0.9f); });
   // the form: signed by mom
   shot(23.5f, 24.6f, [=](float t) { Built c = B("tech"); V3 f = c.handL * V3(0, -0.55f, 0.35f); float p = prog(t, 23.5f, 24.6f);
     V3 fw = fwdOf(c); V3 cb = c.headPos + fw * 1.0f - V3(0, 1.5f, 0); return lookCam(cb + fw * mixf(2.4f, 2.0f, p) + V3(0, 0.4f, 0), cb, 46); });
   // L5
   shot(24.6f, 26.0f, [=](float t) { Built e = B("eli"); float p = prog(t, 24.6f, 26.0f); return lookCam(e.headPos + V3(0.9f, 0.25f, mixf(2.9f, 2.5f, p)), e.headPos - V3(0, 0.3f, 0), 40); });
   // L6
-  shot(26.0f, 27.4f, [=](float t) { Built c = B("tech"); float p = prog(t, 26.0f, 27.4f); return faceCam(c, mixf(2.4f, 2.1f, p), -0.9f, 0.1f, 52, 0.5f); });
+  shot(26.0f, 27.4f, [=](float t) { Built c = B("tech"); float p = prog(t, 26.0f, 27.4f); return faceCam(c, mixf(3.3f, 2.8f, p), -1.2f, 0.15f, 52, 0.7f); });
   // the hand to DESTROY
   shot(27.4f, END, [=](float t) { float p = std::pow(prog(t, 27.4f, 29.6f), 0.8f); V3 btn = CONSOLE + V3(0.5f, 3.45f, -0.2f);
     return lookCam(btn + lerpV(V3(0.2f, 3.0f, 4.0f), V3(0.1f, 1.9f, 2.4f), p), btn + V3(0, 0, 0.3f), mixf(52, 44, p)); });
@@ -123,12 +123,13 @@ void lab(Scene& S, float t) {
   S.hasSpot = true; S.spot.pos = V3(-2, 10.6f, 4); S.spot.dir = norm(BOOTH + V3(0, 2, 2) - S.spot.pos); S.spot.col = V3(1.0f, 1.08f, 1.15f) * 0.9f;
   S.spot.cosIn = std::cos(0.55f); S.spot.cosOut = std::cos(0.8f);
   S.points.push_back({BOOTH + V3(0, 4, 0.5f), V3(0.3f, 1.4f, 2.0f) * (0.15f + 2.4f * glow), 0.15f});
-  S.points.push_back({V3(-6, 9, 4), V3(0.9f, 0.95f, 1.0f) * 0.35f, 0.03f});
+  S.points.push_back({V3(-1, 6, 6.5f), V3(1.0f, 0.92f, 0.82f) * 0.8f, 0.03f});
   S.points.push_back({V3(6, 9, 4), V3(0.9f, 0.95f, 1.0f) * 0.35f, 0.03f});
   S.points.push_back({CONSOLE + V3(0, 5, 1), V3(1.6f, 0.2f, 0.2f) * (t > 27 ? 0.9f : 0.25f), 0.2f});
+  if (t > 17.6f) S.points.push_back({COMP + V3(-1.0f, 5.6f, 3.2f), V3(1.5f, 1.3f, 1.1f) * 0.9f, 0.12f});   // warm key on the technician
   if (t > OPEN) S.points.push_back({COMP + V3(0, 6.2f, 1.0f), V3(0.6f, 0.8f, 1.0f) * 1.0f * open, 0.3f});
-  S.hemiSky = V3(.07f, .08f, .1f); S.hemiGround = V3(.03f, .03f, .035f); S.fogCol = V3(.015f, .02f, .025f); S.fogDen = 0.004f; S.beamDen = 0.0f;
-  S.exposure = 0.8f;
+  S.hemiSky = V3(.13f, .145f, .17f); S.hemiGround = V3(.06f, .06f, .065f); S.fogCol = V3(.015f, .02f, .025f); S.fogDen = 0.004f; S.beamDen = 0.0f;
+  S.exposure = 0.95f;
 }
 void court(Scene& S, float t) {
   RoomOpt R; R.floorKind = FLOOR; R.floor = hex(0x7a4a24); R.wallKind = WOOD; R.wallA = hex(0x5a3218); R.ceil = hex(0x2a1a10);
@@ -200,7 +201,7 @@ Scene build(float t) {
       E.face.mouthOpen = talk("L1", t) * 0.8f; E.face.gazeX = 0.3f; blinkFace(E.face, t, 1);
       if (t > GLOW) { E.face.lidTop = 0.7f; E.face.browAngle = 0.9f; }
     } else {
-      ep.pos = COMP + V3(0, 0.2f, 0.0f); ep.sit = 0.75f; ep.yaw = 0; ep.armLp = ep.armRp = -0.4f; ep.armLr = ep.armRr = 0.1f;
+      ep.pos = COMP + V3(0, 0.2f, -0.55f); ep.sit = 0.75f; ep.yaw = 0; ep.armLp = ep.armRp = -0.4f; ep.armLr = ep.armRr = 0.1f;
       E.face.skin = hex(0xd8cec4); E.top = hex(0x9a9070); E.face.freckles = false;
       E.face.lidTop = 0.35f; E.face.lidBot = 0.12f; E.face.browAngle = 0.8f; E.face.browRaise = 0.3f; E.face.mouthCurve = -0.6f;
       E.face.mouthOpen = talk("L3 L5", t) * 0.7f; E.face.tremble = t > 24 ? 0.6f : 0;
@@ -239,7 +240,7 @@ Scene build(float t) {
   // ---------------- the technician: watches the booth, walks to the locker, shows the form, goes to the button
   {
     Look C = techL; Pose tp;
-    V3 p0 = TECH0, p1 = COMP + V3(-1.9f, 0, 3.0f), p2 = CONSOLE + V3(-2.3f, 0, 0.1f);
+    V3 p0 = TECH0, p1 = COMP + V3(-3.3f, 0, 2.7f), p2 = CONSOLE + V3(-2.3f, 0, 0.1f);
     float w1 = prog(t, 17.6f, OPEN), w2 = prog(t, 26.9f, 28.0f);
     tp.pos = mix3(mix3(p0, p1, smooth(w1)), p2, smooth(w2));
     float yb = yawTo(p0, BOOTH), yc = yawTo(p1, COMP + V3(0, 0, 1)), yk = yawTo(p2, CONSOLE);
@@ -248,7 +249,7 @@ Scene build(float t) {
     float form = kf(t, {{20.5f, 0}, {21.0f, 0.5f}, {23.2f, 0.5f}, {23.6f, 1}, {26.6f, 1}, {27.0f, 0}});
     tp.armLp = mixf(-0.3f, -1.35f, form); tp.armLr = 0.15f * form;
     float reach = kf(t, {{28.0f, 0}, {29.2f, 0.85f}, {29.75f, 1}});
-    tp.armRp = mixf(t > OPEN - 0.6f && t < OPEN + 0.4f ? -1.6f : -0.15f, -1.3f, reach); tp.headPitch = reach * 0.5f;
+    tp.armRp = mixf(kf(t, {{OPEN - 0.5f, -.15f}, {OPEN - 0.1f, -1.4f}, {OPEN + .4f, -1.4f}, {OPEN + .9f, -.15f}}), -1.3f, reach); tp.headPitch = reach * 0.5f;
     C.face.browAngle = -0.1f; C.face.lidTop = 0.35f; C.face.mouthCurve = -0.15f; C.face.mouthOpen = talk("L2 L4 L6", t) * 0.7f;
     blinkFace(C.face, t, 11);
     if (t > 27) { C.face.lidTop = 0.45f; C.face.gazeY = -0.6f; }

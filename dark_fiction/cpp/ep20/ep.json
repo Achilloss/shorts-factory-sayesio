@@ -1,0 +1,22 @@
+{
+  "num": 20, "title": "SEEN THIS\\NBEFORE", "file": "SEEN_THIS_BEFORE", "src": "ep20",
+  "cues": {"L1": 0.35, "L0": 2.45, "L2": 5.5, "L3": 10.4, "L4": 23.2, "L5": 26.1},
+  "fade": 31.2, "black": 31.2, "end": 31.2, "reveal": 15.4,
+  "accent": "b8f020",
+  "hook": {"big": "DON'T", "bigAt": [0.1, 1.2], "bigSize": 280, "text": "SHE'S IN A VIDEO|SHE NEVER RECORDED.", "at": [1.9, 5.0]},
+  "names": {"jade": "JADE", "vjade": "JADE (VIDEO)", "vjadeN": "JADE (VIDEO)"},
+  "fx": {"jade": "whisper", "vjade": "phone"},
+  "score": {"root": 82.41, "mode": "locrian", "pad": "drone", "instr": "sine", "motif": [7, 10, 9, 11, 7, 8, 11, 4], "step": 0.52, "octave": 2, "motifStart": 0.6,
+            "ambience": "hum", "reveal": 20.2, "heartbeat": [[8.7, 10.4], [15.4, 20.0], [28.3, 31.0]], "riser": [[17.9, 20.4], [27.6, 29.3]], "bpm": [72, 118], "quiet": [[8.6, 10.2], [22.0, 23.0]]},
+  "sfx": [
+    {"type": "static", "t": 0.0, "d": 0.35, "gain": -2}, {"type": "whoosh", "t": 3.7, "gain": -3},
+    {"type": "static", "t": 5.35, "d": 0.2, "gain": -4},
+    {"type": "knock", "t": 8.95, "gain": 3}, {"type": "knock", "t": 9.3, "gain": 3}, {"type": "knock", "t": 9.65, "gain": 5}, {"type": "gasp", "t": 9.15, "gain": 2},
+    {"type": "vibrate", "t": 15.4, "d": 1.5, "gain": 2}, {"type": "beep", "t": 15.45, "f": 880, "d": 0.18}, {"type": "beep", "t": 15.75, "f": 660, "d": 0.18}, {"type": "beep", "t": 16.25, "f": 880, "d": 0.18}, {"type": "beep", "t": 16.55, "f": 660, "d": 0.18},
+    {"type": "gasp", "t": 16.9}, {"type": "whoosh", "t": 17.05, "gain": 0}, {"type": "thud", "t": 17.5, "gain": 0}, {"type": "static", "t": 17.5, "d": 0.3, "gain": -4},
+    {"type": "creak", "t": 18.3, "d": 1.6, "gain": 3},
+    {"type": "whoosh", "t": 20.1, "gain": 2}, {"type": "gasp", "t": 20.6, "gain": 4}, {"type": "whoosh", "t": 21.0, "gain": 4}, {"type": "thud", "t": 21.95, "gain": 4},
+    {"type": "static", "t": 22.6, "d": 0.4, "gain": -4}, {"type": "tick", "t": 24.6, "gain": 4},
+    {"type": "creak", "t": 28.3, "d": 1.0, "gain": -4}, {"type": "exhale", "t": 29.0, "d": 1.4, "gain": 6}
+  ]
+}

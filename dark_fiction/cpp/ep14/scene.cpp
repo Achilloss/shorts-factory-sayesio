@@ -3,6 +3,8 @@
 #include "meta.hpp"
 #include "lines.hpp"
 #include "../episode.hpp"
+inline Built putB(Scene& S, const char* n, Look L, const Pose& p) { L.face.eyeScale = std::min(L.face.eyeScale, 1.192f); return put(S, n, L, p); }   // above 1.2 the engine drops the brows
+#define put putB
 
 enum { K_PRINT = 100 };
 const V3 POSED(1.75f, 0, 2.0f), POSEM(-1.05f, 0, 1.9f), POSEG(.35f, 0, 3.3f), CAMP(.9f, 0, 7.3f), DCAM(3.5f, 0, 5.1f), LAND(-1.0f, 0, 5.3f);

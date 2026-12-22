@@ -216,7 +216,7 @@ void setupShots() {
   // L3 Walter seated, medium
   SHOTS.push_back({6.4f, 9.2f, [=](float t, const Built& w, const Built& k) {
     V3 h = w.headPos; V3 f = norm(w.head.m * V3(0, 0, 1)); V3 side = norm(cross(V3(0, 1, 0), f));
-    float p = prog(t, 6.4f, 9.2f); return lookCam(h + f * mixf(7.2f, 6.2f, p) - side * 1.6f + V3(0, 0.5f, 0), h + V3(0, -1.4f, 0), 50); }});
+    float p = prog(t, 6.4f, 9.2f); return lookCam(h + f * mixf(4.9f, 4.3f, p) - side * 1.6f + V3(0, 0.5f, 0), h + V3(0, -1.2f, 0), 60); }});
   // L4 side two-shot: his breath fogs, the intruder's never does
   SHOTS.push_back({9.2f, 11.8f, [=](float t, const Built& w, const Built& k) {
     V3 m = (w.headPos + k.headPos) * 0.5f; V3 d = norm(k.headPos - w.headPos); V3 side = norm(cross(V3(0, 1, 0), d));
@@ -233,7 +233,7 @@ void setupShots() {
   // L6 Walter, head tilted
   SHOTS.push_back({14.2f, 16.4f, [=](float t, const Built& w, const Built& k) {
     V3 h = w.headPos; V3 f = norm(w.head.m * V3(0, 0, 1)); V3 side = norm(cross(V3(0, 1, 0), f));
-    return lookCam(h + f * 6.0f + side * 1.8f + V3(0, 0.3f, 0), h + V3(0, -1.0f, 0), 48); }});
+    float p = prog(t, 14.2f, 16.4f); return lookCam(h + f * mixf(4.2f, 3.8f, p) + side * 1.7f + V3(0, 0.3f, 0), h + V3(0, -0.9f, 0), 56); }});
   // L7 slow push on the white eyes
   SHOTS.push_back({16.4f, 18.4f, [=](float t, const Built& w, const Built& k) {
     V3 h = w.headPos; V3 f = norm(w.head.m * V3(0, 0, 1));
@@ -261,8 +261,8 @@ void setupShots() {
     return lookCam(h + f * mixf(4.4f, 3.6f, p) + V3(0, 0.1f, 0), h + V3(0, -0.4f, 0), 40); }});
   // last look at the ghost
   SHOTS.push_back({31.0f, END, [=](float t, const Built& w, const Built& k) {
-    V3 h = k.headPos; V3 f = norm(k.head.m * V3(0, 0, 1)); float p = prog(t, 31.0f, 32.4f);
-    return lookCam(h + f * mixf(3.6f, 2.8f, p) + V3(0, 0.1f, 0), h + V3(0, -0.15f, 0), 38); }});
+    V3 h = k.headPos; V3 f = norm(k.head.m * V3(0, 0, 1)); V3 side = norm(cross(V3(0, 1, 0), f)); float p = prog(t, 31.0f, 32.4f);
+    return lookCam(h + f * mixf(2.2f, 1.7f, p) + side * 0.5f + V3(0, 0.25f, 0), h + V3(0, -0.1f, 0), 56); }});
 }
 
 Scene buildScene(float t, Cam& cam) {

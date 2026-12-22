@@ -3,6 +3,8 @@
 #include "meta.hpp"
 #include "lines.hpp"
 #include "../episode.hpp"
+inline Built putB(Scene& S, const char* n, Look L, const Pose& p) { L.face.eyeScale = std::min(L.face.eyeScale, 1.192f); return put(S, n, L, p); }   // above 1.2 the engine drops the brows
+#define put putB
 
 enum { K_SKY = 100, K_CEIL, K_MINISKY };
 // ---------------------------------------------------------------- the little world (boy scale). Ground at y = 0, dome centre at DC.
@@ -186,7 +188,7 @@ void family(Scene& S, float t) {
     float pt = kf(t, {{2.9f, 0}, {3.25f, 1}, {4.5f, 1}, {4.9f, 0}}); p.armLp = mixf(p.armLp, -2.35f, pt);   // points at the sky
     float wv = kf(t, {{WAVE, 0}, {WAVE + .45f, 1}, {60, 1}}); p.armRp = mixf(p.armRp, -2.95f, wv); p.armRr = wv * (.25f + .32f * std::sin(t * 8.5f)); p.pos.y += .02f * std::sin(t * 2.2f);
     if (t > 10.5f && t < WAVE) p.lean = -.08f;
-    B.face.browRaise = .8f; B.face.browAngle = kf(t, {{0, .3f}, {WAVE - .4f, .6f}, {WAVE + .4f, .15f}}); B.face.eyeScale = kf(t, {{1.4f, 1.f}, {1.8f, 1.22f}, {5.2f, 1.22f}, {5.5f, 1.05f}, {10.4f, 1.05f}, {10.8f, 1.22f}, {WAVE, 1.2f}, {WAVE + .6f, 1.06f}});
+    B.face.browRaise = .1f; B.face.browAngle = kf(t, {{0, .3f}, {WAVE - .4f, .6f}, {WAVE + .4f, .15f}}); B.face.eyeScale = kf(t, {{1.4f, 1.f}, {1.8f, 1.22f}, {5.2f, 1.22f}, {5.5f, 1.05f}, {10.4f, 1.05f}, {10.8f, 1.22f}, {WAVE, 1.2f}, {WAVE + .6f, 1.06f}});
     B.face.mouthCurve = -.25f; B.face.mouthOpen = std::max(talk("L1", t), kf(t, {{10.5f, 0}, {10.9f, .4f}, {WAVE, .3f}, {WAVE + .5f, .1f}})); B.face.gazeY = t > 10 ? .8f : 0; if (t < 1.5f) B.face.lidTop = .1f; blinkFace(B.face, t, 1);
     put(S, "boy", B, p); }
   { Look D = dadL; Pose p; float w1 = prog(t, 3.5f, 5.3f), w2 = prog(t, 6.5f, 7.2f), b = prog(t, 9.2f, 10.2f);
@@ -198,7 +200,7 @@ void family(Scene& S, float t) {
     float guard = kf(t, {{15.3f, 0}, {15.8f, 1}}); p.armLp = mixf(p.armLp, -1.15f, guard); p.armLr = .18f * guard; p.armRp = mixf(p.armRp, -.9f, guard * .6f);   // an arm out over the boy
     if (awe >= 1) { p.pos.x += .012f * std::sin(t * 31); }
     if (t < 6.5f) p.headYaw = .25f * std::sin(t * 1.3f);
-    D.face.mouthCurve = -.3f; D.face.browRaise = kf(t, {{5, .5f}, {9.2f, .4f}, {9.6f, 1.f}}); D.face.browAngle = .7f * awe; D.face.eyeScale = 1 + .24f * awe; D.face.tremble = awe * .8f; D.face.gazeY = awe * .7f;
+    D.face.mouthCurve = -.3f; D.face.browRaise = kf(t, {{5, .3f}, {9.2f, .2f}, {9.6f, .5f}}); D.face.browAngle = .7f * awe; D.face.eyeScale = 1 + .24f * awe; D.face.tremble = awe * .8f; D.face.gazeY = awe * .7f;
     D.face.mouthOpen = std::max(talk("L2", t), awe * .45f); if (t < 9.2f) blinkFace(D.face, t, 6);
     put(S, "dad", D, p); }
 }

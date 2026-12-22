@@ -1,8 +1,8 @@
 **Cast**
 - Victor (prisoner 4471): pale skin, slick black side part, thick brows, goatee, bright orange overall; after 30 seconds bald on top with white hair, bushy white brows and a full white beard
 - Judge: deep brown skin, silver bob, gold round glasses, violet robe with a white collar and gold tie
-- Lily, the first victim: fair freckled skin, ginger pigtails, pink striped pyjamas
-- Lily's mother: long ginger hair, sky blue cardigan, holds the framed photo
+- Lily (28), the first victim: fair freckled skin, long ginger hair, red raincoat, cream scarf
+- Lily's mother (about 60): greying ginger hair, sky blue cardigan, holds the framed photo
 - Guard: tan skin, full brown beard, teal uniform and cap
 - The families: yellow hoodie with a black beard, elderly woman in violet, spiky brown hair in green, afro in a crimson dress, elderly man with glasses and a moustache
 

@@ -3,11 +3,11 @@
 #include "lines.hpp"
 #include "../episode.hpp"
 
-// ---------------------------------------------------------------- places: the court (origin), the child's bedroom (x = 100), the thousand doorways (x = 200)
-const V3 CELL(4.7f, 0, -5.0f), BENCH(-2.6f, 0, -7.0f), DOCK(-.4f, 0, 1.6f), BED(100, 0, 0), MANY(200, 0, 0);
+// ---------------------------------------------------------------- places: the court (origin), a night bus stop (x = 100), the thousand street lamps (x = 200)
+const V3 CELL(4.7f, 0, -5.0f), BENCH(-2.6f, 0, -7.0f), DOCK(-.4f, 0, 1.6f), STOP(100, 0, 0), MANY(200, 0, 0);
 const float C0 = 7.5f, C1 = 15.3f, MA = 8.9f, MAe = 9.9f, MB = 11.2f, MBe = 12.3f, MC = 25.0f, MCe = 26.8f, MD = 28.6f, MDe = 29.55f, SHUT = 37.85f;
 Look youngL, judgeL, guardL, lilyL; struct Fam { Look L; V3 pos; float seed; }; std::vector<Fam> fam;
-enum { SUIT = 100, DOORLIGHT };
+enum { SUIT = 100, LAMPS };
 float secs(float t) { return t < SHUT ? clampf((t - C0) / (C1 - C0)) * 30.f : std::max(0.f, (t - SHUT - .6f) * 1.6f); }
 float ageAt(float t) { return clampf((secs(std::min(t, 20.f)) - 6) / 15.f); }
 
@@ -19,6 +19,9 @@ bool mats(const Scene& S, const Part& pt, const GB& g, V3& out, V3& emis, float&
       float w = s > 0 ? .5f : .75f, cx = s > 0 ? .45f : 0, u = (s * l.x - cx) / (2 * w) * (s > 0 ? 1.25f : 1.f) + .5f, v = (l.y - .42f) / (s > 0 ? .34f : .6f) + .5f;
       if (u > 0 && u < 1 && v > 0 && v < 1) { c = s > 0 ? hex(0xf4f4f4) : c; c = mix3(c, hex(0x141414), textMask("4471", u, v, 2.4f, .08f)); } }
     out = c; return true; }
+  if (pt.kind == LAMPS) {   // wet road with a pool of light under every lamp of the grid
+    V3 p = g.p - MANY; float c = std::round(p.x / 9), k = std::round(-p.z / 9); float dx = p.x - c * 9, dz = p.z + k * 9 - .1f, d = std::hypot(c * 9, k * 9), on = clampf((S.t - (MC + .15f + d * .006f)) / .07f);
+    if (k < -5 || k > 33 || std::fabs(c) > 12 || std::fabs(c * 9) > 26 + k * 3.2f || (k < 0 && S.t < MC + .8f)) on = 0; emis = V3(1.2f, .78f, .33f) * on * std::pow(clampf(1 - std::hypot(dx, dz) / 4.2f), 1.5f); spec = .1f; out = pt.col * (.8f + .3f * hash2(std::floor(p.x * 30), std::floor(p.z * 30))); return true; }
   return false;
 }
 Xf torsoOf(const Pose& p) { M3 m = rotY(p.yaw) * rotX(p.pitch); m.c0 = m.c0 * p.scale; m.c1 = m.c1 * p.scale; m.c2 = m.c2 * p.scale; return TR(p.pos, m) * T(V3(0, 2 - p.kneel * 1.25f, 0)) * R(rotX(p.lean)) * T(V3(0, 1, 0)); }
@@ -33,12 +36,12 @@ void setup() {
   judgeL.top = hex(0x5a2a9a); judgeL.top2 = hex(0xf4f4f4); judgeL.pattern = 4; judgeL.legs = hex(0x3a1a6a);
   // GUARD: teal uniform, cap, full brown beard
   guardL.face.skin = hex(0xc88a5c); guardL.hairStyle = H_BUZZ; guardL.hair = hex(0x3a2010); guardL.beard = B_FULL; guardL.beardCol = hex(0x4a2812); guardL.hat = HAT_CAP; guardL.hatCol = hex(0x0f5a66); guardL.hatCol2 = hex(0x0a3a44); guardL.top = hex(0x147a88); guardL.pattern = 8; guardL.legs = hex(0x10343c);
-  // LILY, the first victim: pigtails, pink pyjamas
-  lilyL.face.skin = hex(0xf6cdb0); lilyL.face.female = true; lilyL.face.freckles = true; lilyL.face.lipCol = hex(0xd8808a); lilyL.hairStyle = H_PIGTAILS; lilyL.hair = hex(0xe08a3a); lilyL.top = hex(0xff8ac0); lilyL.top2 = hex(0xffd0e6); lilyL.pattern = 6; lilyL.legs = hex(0xff8ac0);
+  // LILY, the first victim: a woman of twenty-eight, long ginger hair, red raincoat, cream scarf
+  lilyL.face.skin = hex(0xf6cdb0); lilyL.face.female = true; lilyL.face.freckles = true; lilyL.face.lipCol = hex(0xb84a56); lilyL.face.brow = hex(0x8a4a1a); lilyL.hairStyle = H_LONG; lilyL.hair = hex(0xd8702a); lilyL.hatCol2 = hex(0xfff0d0); lilyL.top = hex(0xd81e30); lilyL.top2 = hex(0xb01424); lilyL.pattern = 5; lilyL.legs = hex(0x28406a); lilyL.shoes = hex(0xf0c040);
   // the families
   auto F = [](uint32_t skin, bool fem, int hs, uint32_t hair, uint32_t top, uint32_t top2, int pat, uint32_t legs, V3 pos, int beard = B_NONE, float age = 0, bool gl = false) {
     Fam f; f.L.face.skin = hex(skin); f.L.face.female = fem; f.L.face.lipCol = hex(0xb83a4a); f.L.hairStyle = hs; f.L.hair = hex(hair); f.L.top = hex(top); f.L.top2 = hex(top2); f.L.pattern = pat; f.L.legs = hex(legs); f.L.beard = beard; f.L.beardCol = hex(hair); f.L.face.age = age; f.L.face.glasses = gl; if (age > 0) f.L.face.brow = hex(0xf0f0f0); f.pos = pos; f.seed = fam.size() * 3.1f + 1; fam.push_back(f); };
-  F(0xf2c4a0, true, H_LONG, 0xd07a30, 0x2a8ae0, 0xf4f4f4, 1, 0x24406a, V3(-.4f, 0, 6.4f));                      // 0: Lily's mother, sky blue cardigan, ginger hair
+  F(0xf2c4a0, true, H_LONG, 0xc48e68, 0x2a8ae0, 0xf4f4f4, 1, 0x24406a, V3(-.4f, 0, 6.4f), B_NONE, .6f);         // 0: Lily's mother, about sixty, greying ginger hair, sky blue cardigan
   F(0x8a5636, false, H_BUZZ, 0x14100e, 0xf0c020, 0xffffff, 2, 0x3a3a44, V3(3.6f, 0, 6.6f), B_FULL);
   F(0xe0a47a, true, H_BUN, 0xf0f0f0, 0x9a3ac0, 0xf0d0ff, 1, 0x3a2a4a, V3(-4.4f, 0, 6.5f), B_NONE, .9f);
   F(0xd8986a, false, H_SPIKY, 0x8a4a1a, 0x20a060, 0xffffff, 3, 0x2a3a5a, V3(1.7f, 0, 8.8f));
@@ -57,9 +60,9 @@ void setup() {
   shot(6.4f, C0, [=](float t) { float p = prog(t, 6.4f, C0); return lookCam(CELL + lerpV(V3(1.0f, 5.4f, 5.2f), V3(.8f, 5.2f, 4.6f), p), CELL + V3(0, 5.0f, 0), 52); });
   auto front = [=](float t, float a, float b, float d0, float d1) { float p = prog(t, a, b); return lookCam(CELL + V3(mixf(-.35f, -.15f, p), 5.6f, mixf(d0, d1, p) + 1.9f), CELL + V3(0, 5.75f, .3f), 52); };
   shot(C0, MA, [=](float t) { return front(t, C0, MA, 7.4f, 6.8f); });
-  shot(MA, MAe, [=](float t) { float p = prog(t, MA, MAe); return lookCam(BED + lerpV(V3(.2f, 3.0f, 5.2f), V3(.1f, 3.0f, 4.7f), p), BED + V3(0, 3.3f, -5), 58); });
+  shot(MA, MAe, [=](float t) { float p = prog(t, MA, MAe); return lookCam(STOP + lerpV(V3(-.1f, 4.75f, 5.4f), V3(-.1f, 4.7f, 5.0f), p), STOP + V3(.2f, 4.3f, -10), 60); });
   shot(MAe, MB, [=](float t) { return front(t, MAe, MB, 6.9f, 6.3f); });
-  shot(MB, MBe, [=](float t) { float p = prog(t, MB, MBe); return lookCam(BED + lerpV(V3(1.4f, 4.2f, -1.4f), V3(1.1f, 3.9f, -.9f), p), BED + V3(0, 2.6f, 4.4f), 54); });
+  shot(MB, MBe, [=](float t) { float p = prog(t, MB, MBe); return lookCam(STOP + lerpV(V3(1.5f, 4.9f, -3.2f), V3(1.2f, 4.8f, -2.4f), p), STOP + V3(0, 4.2f, 4.2f), 56); });
   shot(MBe, 13.8f, [=](float t) { return front(t, MBe, 13.8f, 6.6f, 6.0f); });
   shot(13.8f, 14.7f, [=](float t) { float p = prog(t, 13.8f, 14.7f); return lookCam(lerpV(V3(-2.2f, 8.6f, 10.2f), V3(-1.8f, 8.4f, 9.6f), p), CELL + V3(-1.6f, 3.6f, 1.0f), 56); });
   // out
@@ -69,10 +72,10 @@ void setup() {
   shot(19.8f, 21.15f, [=](float t) { Built v = B("victor"); float p = prog(t, 19.8f, 21.15f); return lookCam(v.headPos + V3(-1.1f, mixf(1.9f, 1.6f, p), mixf(3.6f, 3.1f, p)), v.headPos - V3(0, .3f, 0), 50); });
   shot(21.15f, 22.6f, [=](float t) { float p = prog(t, 21.15f, 22.6f); return lookCam(lerpV(V3(-1.2f, 2.6f, 2.4f), V3(-1.4f, 2.8f, 1.4f), p), BENCH + V3(.2f, 6.1f, 0), 50); });
   shot(22.6f, MC, [=](float t) { Built v = B("victor"); float p = prog(t, 22.6f, MC); return lookCam(v.headPos + V3(-1.7f, .6f, mixf(5.0f, 4.2f, p)), v.headPos + V3(0, -.5f, 0), 52); });
-  // a thousand doorways
-  shot(MC, MCe, [=](float t) { float p = std::pow(prog(t, MC, MCe), 1.4f); return lookCam(MANY + mix3(V3(0, 4.0f, 7.0f), V3(0, 8, 62), p), MANY + V3(0, mixf(3.5f, 7.0f, p), 0), 58); });
+  // a thousand street lamps, the same man under every one
+  shot(MC, MCe, [=](float t) { float p = std::pow(prog(t, MC, MCe), 1.4f); return lookCam(MANY + mix3(V3(1.0f, 4.6f, 11.0f), V3(0, 58, 62), p), MANY + mix3(V3(0, 4.4f, 0), V3(0, 0, -26), p), 60); });
   shot(MCe, MD, [=](float t) { Built v = B("victor"); float p = prog(t, MCe, MD); return lookCam(v.headPos + V3(1.0f, .15f, mixf(3.5f, 3.1f, p)), v.headPos - V3(0, .35f, 0), 48); });
-  shot(MD, MDe, [=](float t) { float p = prog(t, MD, MDe); return lookCam(BED + lerpV(V3(.2f, 2.8f, 4.0f), V3(.1f, 2.9f, 3.4f), p), BED + V3(0, 4.0f, -1.5f), 54); });
+  shot(MD, MDe, [=](float t) { float p = prog(t, MD, MDe); return lookCam(STOP + lerpV(V3(-.1f, 4.7f, 5.2f), V3(-.05f, 4.7f, 4.9f), p), STOP + V3(.2f, 4.0f, -10), 54); });
   shot(MDe, 31.0f, [=](float t) { Built v = B("victor"); float p = prog(t, MDe, 31.0f); return lookCam(v.headPos + V3(-.4f, .1f, mixf(3.1f, 2.6f, p)), v.headPos - V3(0, .25f, 0), 48); });
   // 46 to go
   shot(31.0f, 32.85f, [=](float t) { float p = prog(t, 31.0f, 32.85f); return lookCam(BENCH + lerpV(V3(3.0f, 7.0f, 6.4f), V3(2.6f, 6.9f, 5.8f), p), BENCH + V3(.55f, 6.2f, 0), 54); });
@@ -140,41 +143,57 @@ void tears(std::vector<Part>& o, const Built& b, float t) {
   for (int s = -1; s <= 1; s += 2) { float k = std::fmod(t * .6f + (s > 0 ? .4f : 0), 1.f); float an = s * .42f; Part p = P(V3(.034f, .065f, .03f), .028f, b.head * TR(V3(std::sin(an) * .655f, -.02f - k * .4f, std::cos(an) * .655f), rotY(an)), hex(0xa8d8ff)); p.emis = V3(.15f, .25f, .35f); o.push_back(p);
     Part q = P(V3(.018f, .02f + k * .19f, .012f), .01f, b.head * TR(V3(std::sin(an) * .65f, .02f - k * .19f, std::cos(an) * .65f), rotY(an)), hex(0xc8e8ff)); q.emis = V3(.08f, .14f, .2f); o.push_back(q); }
 }
-// the child's bedroom at night: only the hall light is on, a man stands in the door
-void bedroom(Scene& S, float t, int which) {
-  auto& o = S.parts; RoomOpt R; R.floorKind = FLOOR; R.floor = hex(0x6a4a3a); R.wallKind = WALL; R.wallA = hex(0x5a4a8a); R.wallB = hex(0x6a5a9c); R.wallPattern = 1; R.ceil = hex(0x2a2440); R.door = 0; R.doorW = 3.6f; R.doorH = 7.2f; addRoom(o, BED, 7, 7, 9.5f, R);
-  Part hall = box(BED + V3(0, 4, -9.5f), V3(4, 5, .1f), hex(0xffd890)); hall.emis = V3(1.7f, 1.15f, .5f) * .9f; hall.noShadow = true; o.push_back(hall); o.push_back(box(BED + V3(0, -.1f, -8.4f), V3(3, .1f, 1.3f), hex(0xc09050), WOOD));
-  for (int s = -1; s <= 1; s += 2) o.push_back(box(BED + V3(s * 1.95f, 3.6f, -6.8f), V3(.14f, 3.7f, .14f), hex(0xf0e8f4))); o.push_back(boxR(BED + V3(-3.3f, 3.5f, -5.6f), V3(1.7f, 3.5f, .1f), .9f, hex(0xf0e8f4)));
-  o.push_back(sign(BED + V3(4.3f, 5.6f, -6.75f), V3(1.3f, .6f, .06f), 0, hex(0xffd0e6), hex(0xc02a7a), "LILY"));
-  // bed: foot toward the door
-  o.push_back(box(BED + V3(0, .8f, 3.9f), V3(2.0f, .55f, 2.7f), hex(0xf4f0ff), FABRIC, .2f)); o.push_back(box(BED + V3(0, 1.32f, 2.9f), V3(2.1f, .28f, 1.9f), hex(0xff7ab4), FABRIC, .22f)); o.push_back(box(BED + V3(0, 2.2f, 6.7f), V3(2.2f, 2.1f, .15f), hex(0xf4f0ff), PLAIN, .1f)); o.push_back(box(BED + V3(0, 1.6f, 6.0f), V3(1.3f, .5f, .3f), hex(0xffffff), FABRIC, .25f));
-  Part nl = P(V3(.35f, .35f, .35f), .34f, T(BED + V3(4.4f, 2.6f, 5.0f)), hex(0xffe0a0)); nl.emis = V3(1.2f, .9f, .4f); o.push_back(nl); o.push_back(box(BED + V3(4.4f, 1.1f, 5.0f), V3(.8f, 1.1f, .8f), hex(0xe8dcf4)));
-  { Part q = sign(BED + V3(0, 4.05f, 6.5f), V3(1.1f, .42f, .05f), PI, hex(0xffd0e6), hex(0xc02a7a), "LILY"); o.push_back(q); }
-  // the man in the door: Victor as he was, black coat
-  { Look K = youngL; K.top = hex(0x16161c); K.top2 = hex(0x2a2a32); K.pattern = 5; K.legs = hex(0x14141a); K.shoes = hex(0x080808); K.gloves = true; Pose p; float k = which == 1 ? prog(t, MA, MAe) * .12f : which == 2 ? .45f : .34f + .3f * prog(t, MD, MDe);
-    p.pos = BED + V3(0, 0, mixf(-6.6f, 1.0f, k)); p.legLp = .25f * std::sin(t * 5); p.legRp = -p.legLp; p.armLp = p.armRp = which == 4 ? -.7f - .5f * prog(t, MD, MDe) : -.1f; p.armLr = p.armRr = .1f; p.headPitch = .18f; K.face.browAngle = -.8f; K.face.lidTop = .35f; K.face.mouthCurve = -.4f; put(S, "shade", K, p); }
-  // whoever lies in the bed: her body, his face
-  if (which == 2) { Look K = lilyL; K.face = youngL.face; K.face.eyeScale = 1.26f; K.face.browAngle = 1; K.face.browRaise = .8f; K.face.mouthOpen = .55f; K.face.mouthCurve = -.6f; K.face.tremble = 1; K.hairStyle = H_SIDE; K.hair = youngL.hair; K.beard = B_GOATEE; K.beardCol = youngL.beardCol; K.hands = youngL.face.skin;
-    Pose p; p.scale = .76f; p.pos = BED + V3(0, -.05f, 5.0f); p.sit = 1; p.yaw = PI; p.armLp = p.armRp = -1.15f + .05f * std::sin(t * 25); p.armLr = p.armRr = -.5f; p.lean = -.1f; Built b = put(S, "inlily", K, p); tears(o, b, t); }
-  if (which == 1 || which == 4) for (int s = -1; s <= 1; s += 2) {   // her small hands on the blanket, seen from the pillow
-    float up = which == 4 ? prog(t, MD, MDe) * 1.0f : .15f; Part a = P(V3(.3f, .75f, .3f), .06f, TR(BED + V3(s * .72f, 1.75f + up * .75f, 2.55f), rotX(-1.0f + up * .5f) * rotZ(s * .25f + .02f * std::sin(t * 40))), hex(0xff8ac0), LIMB); a.col2 = lilyL.face.skin; a.skinFrac = .3f; a.xf.m.c1 = a.xf.m.c1 * -1.f; a.xf.m.c0 = a.xf.m.c0 * -1.f; o.push_back(a); }
-  S.hasSpot = true; S.spot.pos = BED + V3(.3f, 6.6f, -9.2f); S.spot.dir = norm(BED + V3(0, 1.4f, 4.0f) - S.spot.pos); S.spot.col = V3(1.9f, 1.25f, .6f) * (which == 2 ? .65f : 1.3f); S.spot.cosIn = std::cos(.5f); S.spot.cosOut = std::cos(.75f); S.beamDen = .02f;
-  S.points.push_back({BED + V3(3.6f, 3.8f, 3.4f), V3(1.1f, .75f, .45f) * (which == 2 ? 1.1f : which == 4 ? 1.5f : .7f), .04f}); if (which != 2) S.points.push_back({BED + V3(-1.0f, 5.5f, 2.0f), V3(.9f, .65f, .5f) * .6f, .03f}); S.points.push_back({BED + V3(-3, 7, 1), V3(.4f, .4f, 1.0f) * .7f, .03f}); if (which == 2) S.points.push_back({BED + V3(1.5f, 4.5f, 1.4f), V3(1.1f, .8f, .5f) * .7f, .06f});
-  S.hemiSky = V3(.07f, .06f, .13f); S.hemiGround = V3(.03f, .025f, .04f); S.fogCol = V3(.02f, .015f, .035f); S.fogDen = .006f; S.exposure = .85f; S.vignette = .8f;
+void scarfOn(std::vector<Part>& o, const Pose& p, float shadow) { Xf tx = torsoOf(p); Part a = P(V3(.72f, .15f, .68f), .12f, tx * T(V3(0, .98f, .02f)), hex(0xfff0d0)); a.shape = 1; a.noShadow = shadow < .5f; o.push_back(a); o.push_back(P(V3(.19f, .4f, .07f), .05f, tx * TR(V3(-.4f, .58f, .54f), rotZ(-.1f)), hex(0xfff0d0))); }
+// the last night of Lily's life: a bus stop, rain, one street lamp, a man under it. Nothing more is ever shown.
+void rain(std::vector<Part>& o, V3 c, float t, int n, float spread, float z0, float z1) {
+  for (int i = 0; i < n; i++) { float x = (hash1(i * 3.7f) - .5f) * spread, z = mixf(z0, z1, hash1(i * 7.9f)), y = 13 - std::fmod(hash1(i * 5.3f) * 13 + t * (24 + 6 * hash1(i * 2.1f)), 13.f); if (z > 1.6f && z < 7 && y < 8.4f) continue;   // dry under the shelter
+    Part p = P(V3(.014f, .42f, .014f), .01f, TR(c + V3(x, y, z), rotZ(.06f)), hex(0x8aa8d0), PLAIN, 1); p.emis = V3(.16f, .21f, .3f); p.alpha = .6f; p.noShadow = true; o.push_back(p); }
+}
+Look shadeLook() { Look K = youngL; K.top = hex(0x1c1e28); K.top2 = hex(0x30323e); K.pattern = 5; K.legs = hex(0x14141a); K.shoes = hex(0x080808); K.gloves = true; K.face.browAngle = -.6f; K.face.lidTop = .35f; K.face.mouthCurve = -.4f; return K; }
+void phone(std::vector<Part>& o, Xf at) { o.push_back(P(V3(.27f, .46f, .045f), .04f, at, hex(0x101218))); Part s = sign(V3(), V3(.235f, .41f, .02f), 0, hex(0x0a0a0a), hex(0xffffff) * 1.2f, "MOM", true, hex(0x1a5a3a)); s.xf = at * T(V3(0, 0, .045f)); o.push_back(s); }
+void busStop(Scene& S, float t, int which) {
+  auto& o = S.parts; const V3 LAMP = STOP + V3(.6f, 0, -10.5f); float fl = which == 4 && t > 29.2f ? (std::sin(t * 70) > .2f ? 1.f : .35f) : 1.f;
+  o.push_back(P(V3(40, .2f, 40), .02f, T(STOP + V3(0, -.42f, 0)), hex(0x2c3444), ASPHALT, 2)); o.push_back(box(STOP + V3(0, -.12f, 5.5f), V3(40, .12f, 6.0f), hex(0x5a6274), CONCRETE)); o.push_back(box(STOP + V3(0, -.12f, -13.0f), V3(40, .12f, 4.4f), hex(0x5a6274), CONCRETE));
+  for (int i = -4; i <= 4; i++) o.push_back(box(STOP + V3(i * 5.0f, -.2f, -4.6f), V3(1.3f, .01f, .12f), hex(0xd8d0a0)));
+  // far side: a dark row of houses, two windows still lit
+  for (int i = -5; i <= 5; i++) { float h = 5.5f + 4 * hash1(i * 3.f + 20); o.push_back(box(STOP + V3(i * 5.6f, h, -20), V3(2.75f, h, 1.5f), mix3(hex(0x2a3450), hex(0x3a2f4a), hash1(i * 9.f + 5)), BRICK)); o.back().col2 = hex(0x1a2030); for (int k = 0; k < 2; k++) { Part w = box(STOP + V3(i * 5.6f - 1.1f + k * 2.2f, h * 1.35f, -18.45f), V3(.55f, .8f, .05f), hex(0x141a28)); if (hash1(i * 5.f + k * 11.f) > .78f) w.emis = V3(1.0f, .6f, .22f) * .7f; o.push_back(w); } }
+  // the lamp and its pool of light
+  Part post = P(V3(.13f, 4.8f, .13f), .04f, T(LAMP + V3(1.7f, 4.8f, 0)), hex(0x3a4456), METAL); post.shape = 1; o.push_back(post); o.push_back(box(LAMP + V3(.8f, 9.5f, 0), V3(1.0f, .09f, .09f), hex(0x3a4456), METAL)); Part bulb = box(LAMP + V3(0, 9.4f, 0), V3(.62f, .13f, .34f), hex(0xffffff), PLAIN, .1f); bulb.emis = V3(2.0f, 1.35f, .6f) * fl; bulb.noShadow = true; o.push_back(bulb);
+  // the stop: sign on a pole, glass shelter, lit timetable
+  o.push_back(box(STOP + V3(-2.75f, 3.6f, -3.2f), V3(.09f, 3.6f, .09f), hex(0x8a94a4), METAL)); o.push_back(sign(STOP + V3(-1.75f, 6.3f, -3.1f), V3(1.05f, .75f, .09f), .16f, hex(0x101010), hex(0xffffff) * 1.2f, "NIGHT|BUS", true, hex(0x0a4ac0)));
+  for (int s = -1; s <= 1; s += 2) for (int k = 0; k < 2; k++) o.push_back(box(STOP + V3(s * 3.9f, 4.1f, 2.2f + k * 4.2f), V3(.09f, 4.1f, .09f), hex(0x9aa6b6), METAL));
+  o.push_back(box(STOP + V3(0, 8.3f, 4.3f), V3(4.2f, .12f, 2.5f), hex(0x3a4456), METAL)); o.push_back(box(STOP + V3(0, 1.45f, 5.9f), V3(2.9f, .1f, .5f), hex(0x9a5a2a), WOOD)); for (int s = -1; s <= 1; s += 2) o.push_back(box(STOP + V3(s * 2.4f, .7f, 5.9f), V3(.1f, .7f, .4f), hex(0x6a7484), METAL));
+  if (which == 2) { Part g = box(STOP + V3(0, 4.6f, 6.45f), V3(3.8f, 2.9f, .04f), hex(0x3a5a78)); g.alpha = .55f; g.noShadow = true; o.push_back(g); o.push_back(sign(STOP + V3(-2.4f, 4.9f, 6.3f), V3(1.15f, 1.5f, .07f), PI, hex(0x101010), hex(0xffffff), "LAST|BUS|23:40", true, hex(0x0a4ac0)));
+    Part st = box(STOP + V3(0, 8.1f, 3.0f), V3(2.6f, .06f, .12f), hex(0xffffff)); st.emis = V3(.8f, 1.0f, 1.2f); st.noShadow = true; o.push_back(st); }
+  // Victor as he was, seen from across the road: he waits, then he starts to walk
+  { Look K = shadeLook(); Pose p; float z = which == 1 ? -10.2f + .5f * prog(t, MA, MAe) : which == 2 ? -7.5f : mixf(-6.6f, -4.4f, prog(t, MD, MDe)); p.pos = STOP + V3(.45f, z > -8.6f ? -.22f : 0, z); if (which == 4) { p.legLp = .35f * std::sin(t * 7); p.legRp = -p.legLp; p.armLp = -.15f * std::sin(t * 7); p.armRp = -p.armLp; } p.headPitch = .06f; blinkFace(K.face, t, 2); put(S, "shade", K, p); }
+  // whoever waits at the stop: her coat, his face
+  if (which == 2) { Look K = lilyL; K.face = youngL.face; K.face.eyeScale = 1.26f; K.face.browAngle = 1; K.face.browRaise = .8f; K.face.mouthOpen = .4f; K.face.mouthCurve = -.6f; K.face.tremble = 1; K.hairStyle = H_SIDE; K.hair = youngL.hair; K.beard = B_GOATEE; K.beardCol = youngL.beardCol;
+    Pose p; p.pos = STOP + V3(0, 0, 4.2f); p.yaw = PI; p.armLp = -.12f; p.armRp = -1.3f + .03f * std::sin(t * 25); p.armRr = -.3f; p.lean = .02f * std::sin(t * 8); p.headYaw = -.1f; Built b = put(S, "inlily", K, p); scarfOn(o, p, 1); tears(o, b, t); phone(o, b.handR * TR(V3(0, -.05f, .05f), rotX(PI / 2 + .25f)) * T(V3(0, .4f, 0)) * R(rotY(PI))); }
+  else { V3 h = STOP + V3(.34f, 3.86f + .02f * std::sin(t * 21), 2.7f); phone(o, TR(h, rotX(-.35f) * rotZ(-.06f))); Part hd = P(V3(.34f, .2f, .28f), .08f, TR(h + V3(.08f, -.42f, .04f), rotX(-.35f)), lilyL.face.skin); hd.emis = lilyL.face.skin * .12f; o.push_back(hd); Part sl = P(V3(.42f, .5f, .38f), .08f, TR(h + V3(.14f, -1.02f, .2f), rotX(-.35f)), lilyL.top); sl.emis = lilyL.top * .12f; o.push_back(sl); }   // her own hand, calling home
+  if (which == 2) rain(o, STOP, t, 60, 10, .2f, 1.6f); else rain(o, STOP, t, 230, 20, -14, 1.6f);
+  S.hasSpot = true; S.spot.pos = LAMP + V3(-.1f, 9.2f, -.3f); S.spot.dir = which == 2 ? norm(STOP + V3(0, 3.0f, 4.2f) - S.spot.pos) : norm(V3(0, -1, .42f)); S.spot.col = V3(1.9f, 1.25f, .6f) * (which == 2 ? .5f : 1.7f) * fl; S.spot.cosIn = std::cos(.6f); S.spot.cosOut = std::cos(.85f); S.beamDen = which == 2 ? .01f : .05f;
+  S.points.push_back({STOP + V3(-1.5f, 7.6f, 2.0f), V3(.55f, .75f, 1.1f) * (which == 2 ? .5f : .7f), .03f}); S.points.push_back({STOP + V3(-3.0f, 6.4f, 1.4f), V3(.15f, .4f, 1.2f) * .8f, .06f});
+  if (which != 2) S.points.push_back({STOP + V3(-.3f, 4.6f, 4.4f), V3(1.0f, .75f, .55f) * .45f, .5f});   // warm light on her own hand
+  if (which == 2) S.points.push_back({STOP + V3(.7f, 4.4f, 1.5f), V3(1.0f, .85f, .75f) * .3f, .08f}); else S.points.push_back({STOP + V3(-1.2f, 6.5f, which == 4 ? 1.5f : -5.0f), V3(.9f, .75f, .65f) * .75f, .025f});
+  S.points.push_back({STOP + V3(0, 14, -4), V3(.3f, .42f, .8f) * .7f, .004f});
+  S.hemiSky = V3(.06f, .085f, .15f); S.hemiGround = V3(.025f, .03f, .045f); S.fogCol = V3(.018f, .028f, .055f); S.fogDen = .01f; S.exposure = .88f; S.vignette = .7f;
 }
 void thousand(Scene& S, float t) {
-  auto& o = S.parts; auto add = [&](Part p) { p.noShadow = true; o.push_back(p); };
-  for (int r = 0; r < 26; r++) for (int c = -9; c <= 9; c++) { float x = c * 5.2f, y = (r - 9) * 8.6f; if (std::fabs(x) > 26 || std::fabs(y - 5) > 48) continue; float d = std::hypot(x, y); float on = prog(t, MC + .1f + d * .018f, MC + .2f + d * .018f); if (on <= 0) continue; V3 q = MANY + V3(x, y, 0);
-    Part l = P(V3(1.7f, 3.4f, .06f), .01f, T(q + V3(0, 3.4f, -.8f)), hex(0xffd890), PLAIN, 1); l.emis = V3(1.6f, 1.0f, .4f) * .85f * on; add(l);
-    Part k = P(V3(1.85f, .12f, .2f), .01f, T(q + V3(0, -.1f, -.4f)), hex(0xc09050), PLAIN, 1); add(k);
-    if (d < 1) { Look K = youngL; K.top = hex(0x16161c); K.top2 = hex(0x2a2a32); K.pattern = 5; K.legs = hex(0x14141a); K.gloves = true; Pose p; p.pos = q; p.headPitch = .1f; K.face.browAngle = -.8f; K.face.lidTop = .35f; K.face.mouthCurve = -.4f; put(S, "shade", K, p); continue; }
-    V3 dk = hex(0x101016); add(P(V3(.96f, 1, .4f), .05f, T(q + V3(0, 1, 0)), dk, PLAIN, 1)); add(P(V3(1.0f, 1, .4f), .05f, T(q + V3(0, 3, 0)), dk, PLAIN, 1)); for (int s = -1; s <= 1; s += 2) add(P(V3(.42f, 1, .4f), .05f, T(q + V3(s * 1.46f, 2.95f, 0)), dk, PLAIN, 1)); add(P(V3(.6f, .6f, .5f), .2f, T(q + V3(0, 4.65f, 0)), dk, PLAIN, 2)); }
-  S.hemiSky = V3(.05f, .05f, .08f); S.points.push_back({MANY + V3(1.5f, 6, 6), V3(1.0f, .7f, .45f) * .9f, .03f}); S.fogCol = V3(.012f, .01f, .02f); S.fogDen = .006f; S.exposure = .85f;
+  auto& o = S.parts; auto add = [&](Part p) { p.noShadow = true; o.push_back(p); }; o.push_back(P(V3(400, .2f, 400), .02f, T(MANY + V3(0, -.2f, -100)), hex(0x222a3a), LAMPS, 2));
+  for (int r = -5; r < 34; r++) for (int c = -12; c <= 12; c++) { float x = c * 9.0f, z = -r * 9.0f; float d = std::hypot(x, z); float on = prog(t, MC + .15f + d * .006f, MC + .22f + d * .006f); if (r < 0 && t < MC + .8f) continue; if (std::fabs(x) > 26 + r * 3.2f) continue; V3 q = MANY + V3(x, 0, z);
+    add(P(V3(.12f, 4.8f, .12f), .03f, T(q + V3(1.8f, 4.8f, -.6f)), hex(0x3a4456), PLAIN, 1)); add(P(V3(.95f, .08f, .08f), .03f, T(q + V3(.95f, 9.5f, -.6f)), hex(0x3a4456), PLAIN, 1));
+    Part b = P(V3(.62f, .13f, .34f), .05f, T(q + V3(0, 9.4f, -.6f)), hex(0x554a3a), PLAIN, 1); b.emis = V3(2.0f, 1.35f, .6f) * on; add(b);
+    if (r == 0 && c == 0) { Look K = shadeLook(); Pose p; p.pos = q; p.headPitch = .06f; put(S, "shade", K, p); continue; }
+    V3 dk = hex(0x1c1e28); add(P(V3(.96f, 1, .42f), .05f, T(q + V3(0, 1, 0)), dk, PLAIN, 1)); add(P(V3(1.0f, 1, .45f), .05f, T(q + V3(0, 3, 0)), dk, PLAIN, 1)); for (int s = -1; s <= 1; s += 2) add(P(V3(.44f, 1, .42f), .05f, T(q + V3(s * 1.48f, 2.95f, 0)), dk, PLAIN, 1)); add(P(V3(.6f, .5f, .6f), .2f, T(q + V3(0, 4.6f, 0)), youngL.face.skin, PLAIN, 2)); add(P(V3(.68f, .16f, .68f), .1f, T(q + V3(0, 5.2f, 0)), youngL.hair, PLAIN, 2)); }
+  rain(o, MANY + V3(0, 0, 4), t, 120, 16, -12, 3);
+  S.hasSpot = true; S.spot.shadow = false; S.spot.pos = MANY + V3(0, 260, 60); S.spot.dir = norm(V3(0, -1, -.5f)); S.spot.col = V3(1.0f, .7f, .42f) * .55f; S.spot.cosIn = std::cos(1.0f); S.spot.cosOut = std::cos(1.2f); S.beamDen = 0;
+  S.hemiSky = V3(.05f, .07f, .12f); S.points.push_back({MANY + V3(-1.0f, 7, 5), V3(1.0f, .75f, .5f) * .9f, .05f}); S.fogCol = V3(.018f, .028f, .055f); S.fogDen = .005f; S.exposure = .88f;
 }
 
 Scene build(float t) {
   Scene S; g_time = t; auto& o = S.parts;
-  if (t >= MA && t < MAe) { bedroom(S, t, 1); return S; } if (t >= MB && t < MBe) { bedroom(S, t, 2); return S; } if (t >= MC && t < MCe) { thousand(S, t); return S; } if (t >= MD && t < MDe) { bedroom(S, t, 4); return S; }
+  if (t >= MA && t < MAe) { busStop(S, t, 1); return S; } if (t >= MB && t < MBe) { busStop(S, t, 2); return S; } if (t >= MC && t < MCe) { thousand(S, t); return S; } if (t >= MD && t < MDe) { busStop(S, t, 4); return S; }
   court(S, t);
   // ---------------- the judge
   {
@@ -233,7 +252,7 @@ Scene build(float t) {
     blinkFace(K.face, t, s * 2 + 1); std::string nm = "fam" + std::to_string(i); Built b = put(S, nm.c_str(), K, p);
     if (i == 0) {     // Lily's picture in her mother's hands
       tears(o, b, t); Xf f = torsoOf(p) * TR(V3(0, .0f, 1.75f), rotX(-.12f)); o.push_back(P(V3(.78f, .9f, .07f), .04f, f, hex(0xe0a83a), METAL)); o.push_back(P(V3(.66f, .78f, .05f), .02f, f * T(V3(0, 0, .04f)), hex(0x9ad8f0)));
-      Look L = lilyL; L.face.mouthCurve = 0; L.face.browRaise = .3f; Pose q; q.scale = .3f; size_t n0 = o.size(); Xf at = f * T(V3(0, -1.02f, .16f)); Built lb = put(S, "photo", L, q); (void)lb; o[n0].alpha = o[n0 + 1].alpha = o[n0 + 3].alpha = o[n0 + 4].alpha = 0; for (size_t k = n0; k < o.size(); k++) { o[k].xf = at * R(M3{V3(1, 0, 0), V3(0, 1, 0), V3(0, 0, .45f)}) * o[k].xf; o[k].noShadow = true; }
+      Look L = lilyL; L.face.mouthCurve = 0; L.face.browRaise = .5f; L.face.browAngle = .35f; L.face.lidTop = .05f; Pose q; q.scale = .3f; size_t n0 = o.size(); Xf at = f * T(V3(0, -1.02f, .16f)); Built lb = put(S, "photo", L, q); (void)lb; scarfOn(o, q, 0); o[n0].alpha = o[n0 + 1].alpha = o[n0 + 3].alpha = o[n0 + 4].alpha = 0; for (size_t k = n0; k < o.size(); k++) { o[k].xf = at * R(M3{V3(1, 0, 0), V3(0, 1, 0), V3(0, 0, .45f)}) * o[k].xf; o[k].noShadow = true; }
       Part n = sign(V3(), V3(.5f, .15f, .03f), 0, hex(0xfff4e0), hex(0x9a2060), "LILY"); n.xf = f * T(V3(0, -.66f, .3f)); o.push_back(n);
     }
   }
