@@ -1,0 +1,17 @@
+{
+  "title": "WOULD YOU DIE FOR ME?",
+  "cast": {
+    "rich": {"head": "h3_10", "voice": "en-US-BrianNeural", "rate": "-4%", "pitch": "+0Hz", "label": "RICHARD"},
+    "wife": {"head": "h5_01", "voice": "en-US-AvaNeural", "rate": "+0%", "pitch": "+0Hz", "label": "CLAIRE"},
+    "doc":  {"head": "h7_01", "voice": "en-GB-ThomasNeural", "rate": "-8%", "pitch": "-4Hz", "label": "DOCTOR"},
+    "son":  {"head": "h8_00", "voice": "en-US-AnaNeural", "rate": "-8%", "pitch": "+0Hz", "label": "LEO", "fx": "child"}
+  },
+  "lines": [
+    ["L1", "doc", "The volunteer takes your disease. Their family receives ten million dollars."],
+    ["L0", "rich", "Where do I sign?"],
+    ["L2", "wife", "I found the money for our son's treatment!"],
+    ["L3", "rich", "How?"],
+    ["L4", "wife", "I took on a billionaire's disease."],
+    ["L6", "son", "Dad? Why is Mom crying?"]
+  ]
+}
