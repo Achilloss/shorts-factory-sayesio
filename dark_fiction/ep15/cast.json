@@ -1,0 +1,24 @@
+{
+  "title": "YOUR SENTENCE: 30 SECONDS",
+  "cast": {
+    "killer": {"head": "h3_12", "voice": "en-GB-RyanNeural", "rate": "-4%", "pitch": "+0Hz", "label": "VICTOR"},
+    "old":    {"head": "h3_12", "voice": "en-GB-RyanNeural", "rate": "-22%", "pitch": "-10Hz", "label": "VICTOR"},
+    "judge":  {"head": "h6_02", "voice": "en-US-EmmaNeural", "rate": "-14%", "pitch": "-6Hz", "label": "JUDGE"},
+    "mom":    {"head": "h5_11"},
+    "dad":    {"head": "h3_10"},
+    "g1":     {"head": "h7_01"},
+    "g2":     {"head": "h8_00"},
+    "guard":  {"head": "h4_01"}
+  },
+  "lines": [
+    ["L1", "judge", "Thirty seconds in prison."],
+    ["L2", "killer", "Are you serious?"],
+    ["L3", "old", "Mommy... leave the hall light on."],
+    ["L4", "old", "How long was it?"],
+    ["L5", "judge", "Thirty seconds."],
+    ["L6", "old", "I lived her life. A thousand times. Every time... I killed me."],
+    ["L7", "judge", "That was for the first victim. Forty-six to go."],
+    ["L8", "old", "Please... just kill me."],
+    ["L9", "judge", "We are not like you."]
+  ]
+}
