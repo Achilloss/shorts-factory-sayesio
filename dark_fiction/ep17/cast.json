@@ -1,0 +1,20 @@
+{
+  "title": "THE LUCKIEST MAN ALIVE",
+  "cast": {
+    "luke":  {"head": "h3_00", "voice": "en-US-ChristopherNeural", "rate": "-2%", "pitch": "+0Hz", "label": "LUKE"},
+    "twin":  {"head": "h3_00", "voice": "en-US-ChristopherNeural", "rate": "-14%", "pitch": "-6Hz", "label": "TWIN", "fx": "ghost"},
+    "twinL": {"head": "h3_00", "voice": "en-US-ChristopherNeural", "rate": "-2%", "pitch": "+0Hz", "label": "TWIN"},
+    "twin2": {"head": "h3_00"},
+    "b1": {"head": "h4_11"}, "b2": {"head": "h5_10"}, "b3": {"head": "h7_11"}, "b4": {"head": "h6_10"}
+  },
+  "lines": [
+    ["L1", "luke", "Ha! Lucky me."],
+    ["L2", "luke", "Who loves me this much?!"],
+    ["L3", "twin", "Me."],
+    ["L4", "luke", "Who are you?"],
+    ["L5", "twin", "At birth, only one of us could live. I gave you my luck."],
+    ["L6", "luke", "Why now?"],
+    ["L7", "twin", "Because luck was a loan. And tonight, it's due."],
+    ["L8", "twinL", "Hey, babe?"]
+  ]
+}
