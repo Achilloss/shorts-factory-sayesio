@@ -10,3 +10,7 @@ deliver/
 covers5/
 renders5/
 renders*/
+dark_fiction/cpp/**/build/
+dark_fiction/cpp/**/stills/
+dark_fiction/cpp/ep01/breath
+*.mp4
