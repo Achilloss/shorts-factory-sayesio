@@ -1,0 +1,16 @@
+{
+  "title": "YOU'VE SEEN THIS VIDEO BEFORE",
+  "cast": {
+    "jade":   {"head": "h5_12", "voice": "en-GB-SoniaNeural", "rate": "-6%", "pitch": "+0Hz", "label": "JADE", "fx": "whisper"},
+    "vjade":  {"head": "h5_12", "voice": "en-GB-SoniaNeural", "rate": "+2%", "pitch": "+0Hz", "label": "JADE (VIDEO)", "fx": "phone"},
+    "vjadeN": {"head": "h5_12", "voice": "en-GB-SoniaNeural", "rate": "-4%", "pitch": "-2Hz", "label": "JADE (VIDEO)"}
+  },
+  "lines": [
+    ["L1", "vjade", "Don't look behind you!"],
+    ["L0", "jade", "That's... me?"],
+    ["L2", "vjade", "You always look! Now someone will knock."],
+    ["L3", "vjade", "Your mom will call. Don't answer. That's not your mom."],
+    ["L4", "vjade", "Didn't work again."],
+    ["L5", "vjadeN", "Oh well. Your turn... Don't look behind you!"]
+  ]
+}
