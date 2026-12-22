@@ -20,7 +20,7 @@ struct Film{
   float pool=max(mA*bell(len((a.p-kA)*V(1,.8f,1))/(U*1.75f)),mB*bell(len((a.p-kB)*V(1,.8f,1))/(U*1.35f)));
   V key=s.key*(sh_*(.05f+.95f*pool));
   if(a.mat==EYE){int w=0;for(int k=1;k<3;k++)if(len(a.p-heads[k])<len(a.p-heads[w]))w=k;
-    return eyeLight(a,pal[w].iris,s.key*(.05f+.95f*pool),dir,s.sky*1.3f+.022f*K,.35f+.65f*sh_,1.2f);}
+    return eyeLight(a,pal[w].iris,s.key*(.05f+.95f*pool),dir,s.sky*1.3f+.022f*K,.35f+.65f*sh_,w==ELENA?1.2f*pos(1-3*mB):1.2f);}
   float rough=.035f,wrap=.05f;V sheen;
   float f1=fnoise(a.u*2.1f,a.v*2.1f),f2=fnoise(a.u*1.24f+132,a.v*1.29f);
   if(a.mat==FACE||a.mat==SKIN||a.mat==SKIN2||a.mat==LIPS){
@@ -62,7 +62,7 @@ struct Film{
   s.contrast=1.10f;s.bloom=.10f;s.grain=2.1f;s.falloff=1.0f;s.ao=.85f;s.bias=1.2f;s.penumbra=7;s.exposure=1.05f;
   s.shoot([&](Surface a,int x,int y){return lit(a,x,y);},[&](int,int){return V(.006f,.008f,.014f);});
   std::vector<float> d(s.w*s.h),c(s.w*s.h);
-  for(size_t i=0;i<d.size();i++){d[i]=s.z[i]>0?1/s.z[i]:1e5f;c[i]=min(24.f,88*pos(abs(1-s.focus/d[i])-.62f*U/d[i]))*s.w/1024.f;}
+  for(size_t i=0;i<d.size();i++){d[i]=s.z[i]>0?1/s.z[i]:1e5f;c[i]=min(d[i]<s.focus?5.f:24.f,88*pos(abs(1-s.focus/d[i])-.62f*U/d[i]))*s.w/1024.f;}
   lensBlur(s.w,s.h,s.color,d,c,s.w*24/1024.f);s.print();
  }
 };
