@@ -54,7 +54,7 @@ void setup() {
   shot(4.3f, 5.8f, [=](float t) { Built g = B("groom"); float p = prog(t, 4.3f, 5.8f); return lookCam(lerpV(V3(5.1f, 5.9f, -9.4f), V3(5.0f, 5.7f, -8.9f), p), g.headPos - V3(0, .8f, 0), 48); });
   // L2: "The bride's."
   shot(5.8f, 7.5f, [=](float t) { Built s = B("str"); return lookCam(s.headPos + V3(-.2f, .5f, mixf(5.4f, 4.7f, prog(t, 5.8f, 7.5f))), s.headPos - V3(0, .8f, 0), 46); });
-  // "I'm her first husband": the two of them, the bride and the cake behind
+  // "I'm her last husband": the two of them, the bride and the cake behind
   shot(7.5f, 9.3f, [=](float t) { float p = prog(t, 7.5f, 9.3f); return lookCam(lerpV(V3(6.9f, 5.6f, 4.2f), V3(6.6f, 5.3f, 3.4f), p), V3(3.35f, 3.1f, -5.0f), 57); });
   // L3
   shot(9.3f, 10.6f, [=](float t) { Built g = B("groom"); float p = prog(t, 9.3f, 10.6f); return lookCam(g.headPos + V3(mixf(3.5f, 3.2f, p), .6f, -.9f), g.headPos - V3(0, .5f, 0), 46); });
