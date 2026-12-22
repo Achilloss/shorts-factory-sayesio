@@ -1,0 +1,18 @@
+{
+  "title": "THE PERFECT MURDER",
+  "cast": {
+    "man":  {"head": "h7_10", "voice": "en-GB-RyanNeural", "rate": "-14%", "pitch": "-8Hz", "label": "MR. HALE"},
+    "det":  {"head": "h4_02", "voice": "en-US-GuyNeural", "rate": "-8%", "pitch": "-4Hz", "label": "DETECTIVE"},
+    "wife": {"head": "h6_12"}
+  },
+  "lines": [
+    ["L1", "man", "I killed my wife."],
+    ["L2", "det", "When?"],
+    ["L3", "man", "Tomorrow night. Eleven fifty-seven. In the kitchen, with the bread knife."],
+    ["L4", "det", "Go home, Mr. Hale. Sleep it off."],
+    ["L5", "man", "I didn't do it! I only saw it!"],
+    ["L6", "det", "How did you know?"],
+    ["L7", "man", "I didn't know. I saw your dream."],
+    ["L8", "man", "I saw the next one too. Yours. Tomorrow night. Eleven fifty-seven."]
+  ]
+}
