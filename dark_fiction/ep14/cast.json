@@ -1,0 +1,15 @@
+{
+  "title": "SMILE FOR THE PHOTO",
+  "cast": {
+    "dad":  {"head": "h4_00", "voice": "en-US-GuyNeural", "rate": "-8%", "pitch": "-4Hz", "label": "DAD"},
+    "girl": {"head": "h8_10", "voice": "en-GB-MaisieNeural", "rate": "-10%", "pitch": "+0Hz", "label": "ROSE"},
+    "mom":  {"head": "h5_01"},
+    "gran": {"head": "h6_11"}
+  },
+  "lines": [
+    ["L1", "girl", "But that's Grandma."],
+    ["L2", "dad", "Grandma died twenty years ago, sweetheart."],
+    ["L3", "girl", "I know. She always stands behind you."],
+    ["L4", "girl", "Grandma says it's your turn."]
+  ]
+}
