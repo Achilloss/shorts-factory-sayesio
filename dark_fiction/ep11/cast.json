@@ -1,27 +1,119 @@
 {
   "title": "THE LIE DETECTOR",
   "cast": {
-    "dad":  {"head": "h4_11", "voice": "en-US-AndrewNeural", "rate": "-8%", "pitch": "-2Hz", "label": "DAD"},
-    "girl": {"head": "h8_12", "voice": "en-US-AnaNeural", "rate": "-12%", "pitch": "+0Hz", "label": "LILY"},
-    "mom":  {"head": "h5_10", "voice": "en-US-AvaNeural", "rate": "-10%", "pitch": "-4Hz", "label": "MOM"},
-    "b1":   {"voice": "en-US-AndrewNeural", "rate": "-30%", "pitch": "-12Hz", "label": "BASEMENT"},
-    "b2":   {"voice": "en-US-AndrewNeural", "rate": "-22%", "pitch": "-6Hz", "label": "BASEMENT"},
-    "b3":   {"voice": "en-US-AndrewNeural", "rate": "-38%", "pitch": "-18Hz", "label": "BASEMENT"}
+    "dad": {
+      "head": "h4_11",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "pitch": "-2Hz",
+      "label": "DAD"
+    },
+    "girl": {
+      "head": "h8_12",
+      "voice": "en-US-AnaNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "label": "LILY"
+    },
+    "mom": {
+      "head": "h5_10",
+      "voice": "en-US-AvaNeural",
+      "rate": "-10%",
+      "pitch": "-4Hz",
+      "label": "MOM"
+    },
+    "b1": {
+      "voice": "en-US-AndrewNeural",
+      "rate": "-30%",
+      "pitch": "-12Hz",
+      "label": "BASEMENT",
+      "fx": "ghost"
+    },
+    "b2": {
+      "voice": "en-US-AndrewNeural",
+      "rate": "-22%",
+      "pitch": "-6Hz",
+      "label": "BASEMENT",
+      "fx": "ghost"
+    },
+    "b3": {
+      "voice": "en-US-AndrewNeural",
+      "rate": "-38%",
+      "pitch": "-18Hz",
+      "label": "BASEMENT",
+      "fx": "ghost"
+    }
   },
   "lines": [
-    ["L1", "girl", "Do you love us?"],
-    ["L2", "dad", "More than anything in the world."],
-    ["L3", "girl", "Are you my real dad?"],
-    ["L4", "dad", "Of course."],
-    ["L5", "dad", "Then... who am I?"],
-    ["L6", "girl", "My fourth dad."],
-    ["L7", "dad", "Where are the others?"],
-    ["L8", "girl", "They asked that question too."],
-    ["L9", "mom", "Is this one broken too?"],
-    ["L10", "girl", "Yes, Mom. His smile isn't like Dad's."],
-    ["L11", "mom", "Order a new one. Tell them to get the smell right this time."],
-    ["L12", "b1", "My daughter..."],
-    ["L13", "b2", "My daughter..."],
-    ["L14", "b3", "My daughter..."]
+    [
+      "L1",
+      "girl",
+      "Do you love us?"
+    ],
+    [
+      "L2",
+      "dad",
+      "More than anything in the world."
+    ],
+    [
+      "L3",
+      "girl",
+      "Are you my real dad?"
+    ],
+    [
+      "L4",
+      "dad",
+      "Of course."
+    ],
+    [
+      "L5",
+      "dad",
+      "Then... who am I?"
+    ],
+    [
+      "L6",
+      "girl",
+      "My fourth dad."
+    ],
+    [
+      "L7",
+      "dad",
+      "Where are the others?"
+    ],
+    [
+      "L8",
+      "girl",
+      "They asked that question too."
+    ],
+    [
+      "L9",
+      "mom",
+      "Is this one broken too?"
+    ],
+    [
+      "L10",
+      "girl",
+      "Yes, Mom. His smile isn't like Dad's."
+    ],
+    [
+      "L11",
+      "mom",
+      "Order a new one. Tell them to get the smell right this time."
+    ],
+    [
+      "L12",
+      "b1",
+      "My daughter..."
+    ],
+    [
+      "L13",
+      "b2",
+      "My daughter..."
+    ],
+    [
+      "L14",
+      "b3",
+      "My daughter..."
+    ]
   ]
 }

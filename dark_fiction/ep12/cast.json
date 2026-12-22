@@ -1,0 +1,49 @@
+{
+  "title": "THE LAST HUMAN",
+  "cast": {
+    "man": {
+      "head": "h3_11",
+      "voice": "en-CA-LiamNeural",
+      "rate": "-12%",
+      "pitch": "-8Hz",
+      "label": "ADAM"
+    },
+    "woman": {
+      "head": "h5_02",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "label": "EVE",
+      "fx": "whisper"
+    },
+    "radio": {
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "label": "RADIO",
+      "fx": "radio"
+    }
+  },
+  "lines": [
+    [
+      "L1",
+      "radio",
+      "I can hear you."
+    ],
+    [
+      "L2",
+      "woman",
+      "Don't cry. They're watching."
+    ],
+    [
+      "L3",
+      "man",
+      "I love you."
+    ],
+    [
+      "L4",
+      "woman",
+      "Me too."
+    ]
+  ]
+}
