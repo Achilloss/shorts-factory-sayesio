@@ -469,7 +469,7 @@ export function makeChar(name, o) {
   if (o.coat) { const cm = std(0xffffff, 0.9); cm.map = fabric(col(o.coat), (o.seed || 1) + 5); rbox(2.06, 0.9, 1.06, 0.12, cm, 0, -0.35, 0, torso); }
   if (o.badge) { const b = new THREE.Mesh(new THREE.CircleGeometry(0.13, 6), std(0xd4af37, 0.25, 0.9)); b.position.set(-0.55, 1.55, front + 0.02); torso.add(b); }
   if (o.earrings) for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), std(col(o.earrings), 0.2, 0.9)); e.position.set(s * (HEAD.w / 2 + 0.06), -0.25, 0.05); head.add(e); }
-  if (o.watch) rbox(0.76, 0.14, 0.76, 0.05, std(0x222222, 0.3, 0.7), 0, -0.62, 0, parts.elbowL);
+  if (o.watch) { rbox(0.76, 0.14, 0.76, 0.05, std(0x222222, 0.3, 0.7), 0, -0.62, 0, parts.elbowL); const wf = cyl(0.2, 0.2, 0.05, std(0xd4af37, 0.25, 0.9), 0, -0.62, 0.4, parts.elbowL, 20); wf.rotation.x = Math.PI / 2; }
   if (o.child) { root.scale.setScalar(0.62); head.scale.setScalar(1.28); }
 
   setJaw(parts, 0);

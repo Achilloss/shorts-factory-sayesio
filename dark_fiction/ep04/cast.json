@@ -1,0 +1,22 @@
+{
+  "title": "FIVE MINUTES",
+  "cast": {
+    "son":    {"head": "h3_02", "voice": "en-US-AndrewNeural", "rate": "-10%", "pitch": "-2Hz", "label": "DANIEL"},
+    "mom":    {"head": "h5_02", "voice": "en-US-AvaNeural", "rate": "-12%", "pitch": "-2Hz", "label": "MOTHER"},
+    "momold": {"head": "h6_02", "voice": "en-US-AvaNeural", "rate": "-20%", "pitch": "-14Hz", "label": "MOTHER"},
+    "owner":  {"head": "h7_01", "voice": "en-GB-ThomasNeural", "rate": "-14%", "pitch": "-6Hz", "label": "SHOPKEEPER"},
+    "p1": {"head": "h7_10"}, "p2": {"head": "h6_00"}, "p3": {"head": "h4_02"},
+    "p4": {"head": "h8_01"}, "p5": {"head": "h6_12"}, "p6": {"head": "h7_12"}
+  },
+  "lines": [
+    ["L1", "son", "I want my mother. Just five minutes."],
+    ["L2", "mom", "This time, eat your dinner. Okay?"],
+    ["L3", "son", "This time?"],
+    ["L4", "mom", "Never mind."],
+    ["L5", "owner", "How many is that now?"],
+    ["L6", "momold", "Forty-seven. He still thinks I'm the dead one."],
+    ["L7", "owner", "Let him. Otherwise he would stop coming."],
+    ["L8", "owner", "You don't have five more minutes, ma'am."],
+    ["L9", "momold", "Then hang my photo next to his."]
+  ]
+}
