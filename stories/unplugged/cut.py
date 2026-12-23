@@ -184,7 +184,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
                 ev.append(f"Dialogue: 1,{tc(a + d)},{tc(z)},{st},,0,0,0,,{{\\move({x - 46},{y},{x},{y},0,260)\\fad(200,280)}}{txt}")
         if b.get("end_text"):  # the last words stay on the open sea until the picture fades
             a, z = t0 - t_scene + b["lines"][-1]["t1"] + 2.4, t0 - t_scene + b["len"] - 0.4
-            for st, y, txt, d in (("E", H // 2 - 46, b["end_text"][0], 0), ("F", H // 2 + 52, b["end_text"][1], 1.6)):
+            for st, y, txt, d in (("E", H - 172, b["end_text"][0], 0), ("F", H - 82, b["end_text"][1], 1.6)):
                 ev.append(f"Dialogue: 1,{tc(a + d)},{tc(z)},{st},,0,0,0,,{{\\pos({W // 2},{y})\\fad(1100,1300)}}{txt}")
         for ln in b["lines"]:
             hot = r"\c&H5CD0FF&" if ln["who"] not in ("SOLACE",) else r"\c&HFFC878&"

@@ -16,7 +16,7 @@ sys.path.insert(0, HERE)
 import dsl  # noqa: E402
 import voicefx  # noqa: E402
 
-norm = lambda s: re.sub(r"[^a-z0-9' ]", "", s.lower().replace("-", " ")).split()  # noqa: E731
+norm = lambda s: re.sub(r"[^a-z0-9' ]", "", s.lower().replace("%", " percent").replace("-", " ")).split()  # noqa: E731
 NUM = {"12": "twelve", "24": "twenty four", "4012": "four thousand and twelve", "41": "forty one", "9": "nine", "5": "five", "7": "seven",
        "40": "forty", "20": "twenty", "4": "four", "3": "three", "2": "two", "1": "one", "0": "zero", "6": "six", "8": "eight", "11": "eleven",
        "10": "ten", "ok": "okay", "mr": "mister", "15": "fifteen", "17": "seventeen", "39": "thirty nine", "61": "sixty one", "50": "fifty",
