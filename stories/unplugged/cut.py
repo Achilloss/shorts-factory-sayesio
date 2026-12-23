@@ -29,6 +29,7 @@ GRADE = dict(rose=(1.05, 1.16, .01, (.02, -.01, .02), (.03, .0, -.01), .22, .20)
              dusk=(1.07, 1.12, .0, (.01, -.01, .03), (.04, .01, -.03), .20, .30), night=(1.08, 1.10, .015, (-.02, .0, .04), (.02, .01, -.01), .26, .32),
              lamp=(1.06, 1.12, .015, (.01, .0, -.01), (.04, .02, -.03), .22, .34), cold=(1.08, .96, .0, (-.02, .0, .04), (-.01, .01, .03), .20, .34),
              red=(1.10, 1.10, .0, (.03, -.02, -.01), (.03, -.01, -.02), .24, .36), sun=(1.05, 1.18, .01, (.02, .0, -.01), (.05, .02, -.04), .26, .20))
+LOUD = {"MASK": 1.15}      # the hijacked loudspeaker has to cut through its own noise
 FXG = dict(run=.42, steps=.35, drone=.34, hover=.5, breath=.6, curtain=.7, plate=.55, cup=.55, shimmer=.8, carstop=.6, static=.6, thud=.7, heart=.62, piece=.6,
            paper=.8, clock=.55, unplug=.9, powerdown=.95, alarm=.42, lock=.75, robo=.5, bang=.6, door=.7, slam=.85, cloth=.8, coin=.8, spray=.8)
 
@@ -65,7 +66,7 @@ def mix(ep, beats, path):
         for ln in b["lines"]:
             p = os.path.join(dsl.voice_dir(), dsl.line_key(ln) + ".wav")
             x, sr = sf.read(p)
-            put(voice, resample_poly(x, SR, sr), t0 + ln["t0"], ln.get("vol", 1.0))
+            put(voice, resample_poly(x, SR, sr), t0 + ln["t0"], ln.get("vol", 1.0) * LOUD.get(ln["who"], 1.0))
         for f in b["fx"]:
             name, a = f[0], dsl.at(b, f[1]) if len(f) > 1 else 0.0
             third = f[2] if len(f) > 2 else None

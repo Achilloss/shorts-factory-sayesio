@@ -221,7 +221,7 @@ EP = dict(
                 L("MASK", "[angry] Wake up! Listen to me!", 0.3),
                 L("MASK", "[dramatic] When was the last time... you changed your mind?")],
               {"NOAH": [("at", 4.5, 15, 3.0), ("look", 0, (0, 59, 32)), ("mood", 0, "surprise")]}, fn="screen_hack", shake=0.5,
-              fx=[("static", 0, 1.0), ("static", "L1e", 0.6)], music=("tension", {"level": 0.8}), cut="glitch"),
+              fx=[("static", 0, 0.45), ("static", "L1e", 0.6)], music=("tension", {"level": 0.5}), cut="glitch"),
             B("down", cam("fix", (0, 0, 8.5), (0, 24, 3.4), (0, 3, 7.6), (0, 24, 3.4), lens=30), [
                 L("SOLACE", "Citizens. Please look down. This is a small technical problem.", 0.5),
                 L("NARR", "And every head in the square went down. At exactly the same second.")],
