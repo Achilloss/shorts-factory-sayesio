@@ -12,13 +12,15 @@ Bu depoda üretilen **bütün videolar** için geçerlidir. Tek soru şudur: *Bu
 
 - **Dolu mekân dolu görünür.** Tribünler saha kenarından çatıya kadar insanla doludur. Kameranın döndüğü her yönde boş koltuk, çıplak duvar ya da siyah boşluk kalmaz.
 - **Yakın planın arkası da sahnedir.** Bulanık bile olsa arkada kalabalık görünür.
+- **Olayın öteki kişileri de oradadır.** Maç sürerken saha boş kalmaz: iki takımın oyuncuları, hakem ve yan hakemler yerlerindedir. Santrada iki takım dizilidir, kontrada savunmacılar koşar, golden sonra biri sevinir, öteki yıkılır.
 - **Mekânın küçük ayrıntıları vardır:** saha kenarında görevliler ve fotoğrafçılar, tribünde bayrak ve kumaşlar, döneme uygun kıyafet.
 - **İnsanlar yaşar:** gol öncesi hareketli, gol sonrası sevinçli ya da donup kalmış.
 
 ## Hareket
 
-- Top yerçekimi, sekme, sürtünme ve dönmeye uyar. Kaleci topun gittiği yöne atlar ve yere düşer. Kimse havada donmaz.
+- Top yerçekimi, sekme, sürtünme ve dönmeye uyar. Kaleci topun gittiği yöne atlar ve yere düşer. Kimse havada donmaz; yere düşen oyuncunun kolu bacağı da yere iner.
 - Zemin dalgalanmaz, çim yamasının kenarı belli olmaz, ayaklar yere basar, nesneler birbirinin içinden geçmez.
+- Gazete, tabela ve reklam panolarında gerçek yazı vardır; fotoğraflarındaki mekân da filmdekiyle aynıdır.
 - Yüzlerde bozulma, kayma ya da boş bakış olmaz.
 
 ## Çizimden önce zorunlu kontrol
