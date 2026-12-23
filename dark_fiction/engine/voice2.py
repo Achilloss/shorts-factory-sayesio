@@ -51,7 +51,7 @@ class Studio:
             self.torch.manual_seed(11 + 7 * i)
             x = trim(np.asarray(self.m.generate(text=f"({direct}){text}", reference_wav_path=ref, cfg_value=2.0, inference_timesteps=9, retry_badcase=False), np.float32).reshape(-1), self.sr)
             h = self.hear(x); p, liv = melody(x, self.sr); d = len(x) / self.sr
-            bad = wer(text, h) * (.5 if n < 3 else 1) + (.5 if p and not rng[0] * .8 <= p <= rng[1] * 1.45 else 0) + (max(0, 2 - liv) * .12 if n > 6 else 0) \
+            bad = wer(text, h) * (.5 if n < 3 else 1) + (.5 if p and not rng[0] * .8 <= p <= rng[1] * (1.12 if ref is None else 1.4) else 0) + (max(0, 2 - liv) * .12 if n > 6 else 0) \
                 + (.4 if d / max(n, 1) < .15 else 0) + max(0, d / room - 1) * 3
             if top is None or bad < top[0]: top = (bad, x, h, p, d)
             if bad < (.12 if n > 6 else .2): break
