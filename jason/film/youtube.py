@@ -8,7 +8,7 @@ COMMON = "jason series, animated series, 3d animation, animated short film, crim
 P = {
 1: dict(title="He Caught His Best Man With His Bride. Then £8 Million Vanished.",
     alt=["The Most Honest Man in London Gets Framed for £8 Million", "His Best Man Wore His Wedding Tie. That Was Only the Start."],
-    text="Jason Hale once chased a cab for three streets to give back £5,000 in cash. On his wedding day he finds his best man in the bride's room, wearing his wedding tie.\n\nBy that night his signature is on an £8 million fraud, his mum's shop is on the news, and everyone he trusts has a price.",
+    text="Jason Hale once chased a cab for three streets to give back £5,000 in cash. On his wedding day he finds his best man in the bride's room, wearing his wedding tie.\n\nBefore long his signature is on an £8 million fraud, his mum's shop is on the news, and everyone he trusts has a price.",
     q="Who would you have suspected first: Mark, Elena, Nina or Ben?",
     tags="wedding betrayal, cheating bride, best man betrayal, framed for a crime, office fraud", hash="#JasonSeries #Animation #CrimeStory"),
 2: dict(title="The First Lie of His Life Cost Everyone Everything",
