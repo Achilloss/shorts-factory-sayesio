@@ -1,0 +1,33 @@
+# Görsel gerçeklik kuralları
+
+Bu depoda üretilen **bütün videolar** için geçerlidir. Tek soru şudur: *Bu an gerçek hayatta yaşansaydı karede ne olurdu, ne eksik kalırdı?*
+
+## Sahneyi kurmadan önce
+
+1. **Olayın gerçeğini yaz:** tarih, saat, mevsim, hava, mekân, kalabalık, kıyafet.
+2. **Tek zaman, tek hava:** Olay gündüzse video baştan sona gündüzdür. Güneşin yönü, rengi ve yüksekliği bütün sahnelerde aynıdır. Akşam ya da gece ancak olayın kendisi öyleyse kullanılır. Renk ayarı da saati değiştirmez: gündüz sahnesinde köşeler karartılmaz, gökyüzü grileştirilmez.
+3. **Tek mekân:** Stadyum, şehir ya da oda her açıdan aynı yerdir. Arka plan sahneden sahneye değişmez.
+
+## Kadrajda bulunması gerekenler
+
+- **Dolu mekân dolu görünür.** Tribünler saha kenarından çatıya kadar insanla doludur. Kameranın döndüğü her yönde boş koltuk, çıplak duvar ya da siyah boşluk kalmaz.
+- **Yakın planın arkası da sahnedir.** Bulanık bile olsa arkada kalabalık görünür.
+- **Mekânın küçük ayrıntıları vardır:** saha kenarında görevliler ve fotoğrafçılar, tribünde bayrak ve kumaşlar, döneme uygun kıyafet.
+- **İnsanlar yaşar:** gol öncesi hareketli, gol sonrası sevinçli ya da donup kalmış.
+
+## Hareket
+
+- Top yerçekimi, sekme, sürtünme ve dönmeye uyar. Kaleci topun gittiği yöne atlar ve yere düşer. Kimse havada donmaz.
+- Zemin dalgalanmaz, çim yamasının kenarı belli olmaz, ayaklar yere basar, nesneler birbirinin içinden geçmez.
+- Yüzlerde bozulma, kayma ya da boş bakış olmaz.
+
+## Çizimden önce zorunlu kontrol
+
+1. Her sahneden **tam kalabalık ve gerçek ışıkla** en az bir deneme karesi çizilir. Hareketli kamerada ilk ve son kareye de bakılır.
+2. Bütün kareler yan yana konur ve şu sorular sorulur:
+   - Hepsi aynı gün, aynı saat, aynı yer mi?
+   - Boş tribün, çıplak duvar, siyah boşluk var mı?
+   - Gerçek hayatta burada olup karede olmayan ne var?
+3. Kusurlu sahne düzelmeden uzun çizim başlatılmaz.
+4. Kullanıcıya yalnız gerçek görünümlü kare gösterilir. Kalabalığı azaltılmış hızlı denemeler gösterilmez.
+5. Bitmiş video da aynı sorularla baştan sona kontrol edilir.
