@@ -81,14 +81,14 @@ Built person(Scene& S, const std::string& name, const Look& L, const Pose& p, in
   Built b = put(S, name.c_str(), L, p); auto& o = S.parts; if (hurt < 0) return b;
   Xf root = TR(p.pos, rotY(p.yaw) * rotX(p.pitch)); Xf ch = root * T(V3(0, 2.0f - p.kneel * 1.25f, 0)) * R(rotX(p.lean)) * T(V3(0, 1.0f, .5f));   // chest
   auto patch = [&](Xf at, float x, float y, float hx, float hy, float rz, V3 c) { Part q = P(V3(hx, hy, .02f), .012f, at * TR(V3(x, y, 0.005f), rotZ(rz)), c, PLAIN, 2); q.spec = .1f; o.push_back(q); };
-  V3 grime = hex(0x5a5046), cof = hex(0x4a2410), blk = hex(0x101014);
+  V3 grime = hex(0xb4b2ac), cof = hex(0xd0a878), blk = hex(0x101014);
   if (hurt == TYRE) { for (int k = 0; k < 7; k++) { patch(ch, -.62f + k * .2f, -.72f + k * .22f, .15f, .05f, .3f, blk); if (k < 6) patch(ch, -.3f + k * .2f, -.86f + k * .22f, .15f, .05f, .3f, blk); } }
   if (hurt == COFFEE) { patch(ch, -.1f, .2f, .5f, .42f, .2f, cof); patch(ch, .1f, -.42f, .3f, .4f, 0, cof); patch(ch, -.35f, -.5f, .08f, .4f, 0, cof); patch(ch, .45f, -.1f, .16f, .2f, 0, cof); }
-  if (hurt == DUSTY) { patch(ch, .3f, .5f, .3f, .2f, .4f, grime); patch(ch, .32f, .1f, .07f, .4f, 0, grime); }
+  if (hurt == DUSTY) { patch(ch, .3f, .45f, .3f, .1f, .4f, grime); patch(ch, .38f, .2f, .2f, .06f, .4f, grime); }
   if (hurt == SLING) { patch(ch, 0, .15f, 1.05f, .12f, .75f, hex(0xe8e0d0)); patch(ch, -.35f, -.3f, .5f, .3f, .1f, hex(0xe8e0d0)); }
   // a plaster / a cut on the face
   Xf hd = b.head * T(V3(0, 0, .0f)); float a = hurt == COFFEE ? -.75f : .72f;
-  o.push_back(P(V3(.17f, .05f, .02f), .012f, hd * R(rotY(a)) * TR(V3(0, -.12f, .645f), rotZ(.5f)), hurt == TYRE || hurt == DUSTY ? grime : hex(0xe8c8a0), PLAIN, 2));
+  o.push_back(P(V3(.17f, .05f, .02f), .012f, hd * R(rotY(a)) * TR(V3(0, -.12f, .645f), rotZ(.5f)), hex(0xe8c8a0), PLAIN, 2));
   if (hurt != COFFEE) { Part bd = P(V3(.665f, .09f, .665f), .03f, hd * TR(V3(0, .36f, 0), rotZ(.08f)), hex(0xeae4d8)); bd.shape = 1; o.push_back(bd); if (hurt != SLING) o.push_back(P(V3(.12f, .07f, .02f), .01f, hd * TR(V3(-.25f, .36f, .63f), rotY(-.38f)), grime, PLAIN, 2)); }
   return b;
 }
