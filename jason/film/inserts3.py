@@ -551,7 +551,7 @@ def i_grave(o, tl, si, sh, a, ep, n, loc):
         S.tube(FABRIC, (-.46, 1.02, .635), (-.475, .85, .640), (-.46, .66, .635), .044, "#d8bf8c")
         for i in range(5):
             S.box(FABRIC, -.462, .98 - i * .07, .672, .042, .008, .006, "#a88a5a", 0, 0, .5)
-    rows = [(960, 120, a["caption"], "o", 96, (250, 240, 220), "mm", 14)] if a.get("caption") else []
+    rows = [(960, 120, a["caption"], "o", 96, (250, 240, 220), "mm", 14)] if a.get("caption") and ep != 31 else []      # chapter 31 is already called that
     S.fx = list(S.fx) + ([overlay(rows, .8)] if rows else [])
     shoot(o, S, n, si, w=2.3, aim=(0, .72, .5), pitch=5, yaw=7, dist=3.2, ep=ep, ap=12)
 
@@ -561,6 +561,6 @@ FATE = {"victor": ("interview", "cold"), "nina": ("balcony", "smile"), "arthur":
 
 def i_fates(o, tl, si, sh, a, ep, n, loc):
     L, e = FATE[a["who"]]
-    rows = [(150, 800, a["title"], "o", 84, (255, 240, 214), "lm", 6), ("rect", 152, 856, 520, 860, (216, 170, 90), 4), (150, 906, a["sub"], "b", 46, (226, 232, 248), "lm", 0)]
+    rows = [(150, 650, a["title"], "o", 84, (255, 240, 214), "lm", 6), ("rect", 152, 706, 520, 710, (216, 170, 90), 4), (150, 756, a["sub"], "b", 46, (226, 232, 248), "lm", 0)]
     # memories: soft, almost without colour
     stage.shot(o, tl, si, dict(sh, loc=L, var="", people=[dict(id=a["who"], pos="C", expr=e, flags=[])], size="ms", move="push"), shift=-.40, fx=[overlay(rows, .5)], drain=.45, phone=False)

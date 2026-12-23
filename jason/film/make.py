@@ -66,6 +66,8 @@ def subs(tl, path):
         for k, (x, y, t) in enumerate(C):
             end = s["start"] + y if k < len(C) - 1 else min(s["start"] + y + .30, nxt - .02)
             E(s["start"] + x, end, "vo" if s["vo"] else "say", t)
+    if tl["part"] == 4:
+        E(tl["total"] - 3.4, tl["total"], "part", r"{\pos(960,150)\fad(900,300)}THE END", 2)
     open(path, "w", encoding="utf8").write("\n".join(out) + "\n")
 
 
