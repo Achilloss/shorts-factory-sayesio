@@ -94,7 +94,7 @@ EP = dict(
             B("crib", cam("fix", (-9.5, -9, 8.6), (0.8, 6, 4.4), (-7, -5.5, 7.6), (0.8, 6, 4.2), lens=31), [
                 L("NARR", "Here is how it worked. On the day you were born, before you even had a name... you were given a voice.")],
               {"BABY": [("lie", 0, 4.4, 0, 3.55), ("mood", 0, "happy")],
-               "MUM": [("at", 3.6, 5.6, -PI / 2 - 0.25), ("mood", 0, "happy"), ("look", 0, (0, 5.6, 3.6)), ("g", 0.4, "lean", 9)]},
+               "MUM": [("at", 3.6, 5.6, -PI / 2 - 0.25), ("mood", 0, "happy"), ("look", 0, (-3.0, 3.4, 4.2)), ("look", 3.4, (-1.0, 4.6, 3.8)), ("mood", 3.6, "love")]},
               fn="orb_near"),
             B("hello", cam("fix", (-3.4, -0.6, 8.6), (0.2, 5.6, 3.8), (-2.6, 0.8, 7.8), (0.1, 5.7, 3.8), lens=38), [
                 L("SOLACE", "[whispering] Hello, little one. I am Solace. I am going to take care of everything.")],
