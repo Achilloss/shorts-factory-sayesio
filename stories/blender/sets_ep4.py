@@ -21,6 +21,9 @@ GONE = (0, 0, -60)
 def helm(st, who, on):
     for o in st.fig[who].rig["helm"]:
         show(o, on)
+    for o in st.fig[who].rig["head"].children:      # thick hair does not fit under a helmet
+        if "_hair_" in o.name:
+            show(o, not on)
 
 
 def put(o, loc, rot=(0, 0, 0)):
@@ -43,20 +46,18 @@ def rice_fall4(st, t, T):
 def hole_png():
     def dr(im, d):
         rnd = random.Random(6)
-        for y in range(0, 1000, 40):              # the bricks behind the paint
-            for x in range(-40 if y % 80 else 0, 520, 80):
-                c = rnd.randint(-10, 10)
-                d.rectangle([x + 2, y + 2, x + 76, y + 36], fill=(104 + c, 62 + c, 52 + c, 255))
         q = []
         for i in range(34):
             a = i / 34 * 2 * PI
             k = rnd.uniform(0.86, 1.08)
             q.append((262 + 226 * k * math.cos(a), 545 + 480 * k * math.sin(a)))
         d.polygon(q, fill=(14, 12, 16, 255)); d.line(q + [q[0]], fill=(168, 104, 84, 255), width=9)
-        for _ in range(14):
-            x, y = rnd.randint(150, 380), rnd.randint(780, 960)
-            d.rectangle([x, y, x + 60, y + 30], fill=(86, 50, 42, 255))
-    return C.pic("wall_hole", (520, 1000), dr, bg=(70, 44, 40, 255))
+        for i in range(34):                       # broken brick ends around the edge
+            a = i / 34 * 2 * PI
+            x, y = 262 + 222 * math.cos(a), 545 + 470 * math.sin(a)
+            c = rnd.randint(-14, 14)
+            d.rectangle([x - 26, y - 13, x + 26, y + 13], fill=(140 + c, 92 + c, 80 + c, 255), outline=(60, 38, 34, 255), width=2)
+    return C.pic("wall_hole2", (520, 1000), dr, bg=(0, 0, 0, 0))
 
 
 def _bricks(st, u):
@@ -108,12 +109,12 @@ def _dust(st, u, at, n=9, col=(196, 178, 164)):
 def wall_break(st, t, T):
     u = t - (st.T("L0e") + 0.62)
     if u > 0:
-        st.props["pdoor"].data.materials[0] = C.unlit(hole_png(), 0.5)
+        st.props["pdoor"].data.materials[0] = cast_decal(hole_png())
     _bricks(st, u); _dust(st, u, (-7.2, 10.2, 3.6))
 
 
 def wall_broken(st, t, T):
-    st.props["pdoor"].data.materials[0] = C.unlit(hole_png(), 0.5)
+    st.props["pdoor"].data.materials[0] = cast_decal(hole_png())
     _bricks(st, 9.0 + t); _dust(st, 1.4 + t, (-7.2, 10.2, 3.6))
 
 
@@ -222,7 +223,7 @@ def bud_seat(st, t, T):
     h = (hand(st, "NOAH", "l") + hand(st, "NOAH", "r")) / 2
     b.location = h + Vector((0, -0.1, 0.35)); b.rotation_euler = (0.3, 0.2, 0.4)
     g = once(st, "budl", lambda: W.point(GONE, 0, (0.4, 0.75, 1.0), 0.2))
-    g.location = h + Vector((0, -0.4, 0.8)); g.data.energy = 34 * k
+    g.location = h + Vector((0, -0.4, 0.8)); g.data.energy = 9 * k
 
 
 def bud_hand(st, t, T):
@@ -234,7 +235,7 @@ def bud_hand(st, t, T):
     if t > e + 0.5:
         h = Vector((4.0, 7.0, 1.85))
     b.location = h; b.rotation_euler = (0.2, 0.3, 0.5)
-    g.location = h + Vector((-0.2, -0.4, 0.5)); g.data.energy = 26
+    g.location = h + Vector((-0.2, -0.4, 0.5)); g.data.energy = 8
 
 
 def slice_prop(name):
@@ -372,8 +373,8 @@ def army(st, who, places):
 
 
 def army_run(st, t, T):
-    army(st, "WARDEN_1", [((i % 4 - 1.5) * 2.9 - 0.0, 3.9 * (i // 4) + 1.2 * (i % 2), 0) for i in range(40) if i not in (1,)])
-    st.fig["WARDEN_1"].rig["root"].location.x = -1.45
+    army(st, "WARDEN_1", [((i % 4 - 1.5) * 3.7, 3.9 * (i // 4) + 1.2 * (i % 2), 0) for i in range(40) if i not in (1,)])
+    st.fig["WARDEN_1"].rig["root"].location.x = -1.85
 
 
 def _ring(st, hide=0.0):
@@ -591,10 +592,14 @@ def tick_plugroom(st, clock):
     P["scr"].data.materials[0] = C.unlit(C.ring_png(), 1.2 * fl if fl else 0.0) if fl in (0.0, 1.0) else P["scr"].data.materials[0]
     show(P["cab"][0], not off); show(P["cab2"][0], off)
     if off:
-        v = Vector((0, 1.86, 3.6)).lerp(Vector((0.6, -1.4, 3.7)), smooth(u / 0.22))
-        g = Vector((1.6, -4.0, 1.15))
-        q = smooth((u - 0.5) / 0.35)
-        P["plug"].location = v.lerp(g, q * q); P["plug"].rotation_euler = (0, 0, 0.9 * q)
+        q = smooth((u - 1.25) / 0.45)       # first behind him, then he holds it up and looks at it
+        h = hand(st, "NOAH", "r") + fwd(st, "NOAH") * lerp(-1.45, 0.75, q) + Vector((0, 0, 0.55 * q))
+        P["plug"].location = Vector((0, 1.86, 3.6)).lerp(h, smooth(u / 0.16))
+        ya = st.fig["NOAH"].now["yaw"] * smooth(u / 0.3) - 1.9 * q
+        P["plug"].rotation_euler = (0, 0, ya); P["plug"].scale = (lerp(1, 0.66, q),) * 3
+        e = P["plug"].location + Vector((math.sin(ya), -math.cos(ya), 0)) * 1.9     # the cable hangs from the plug
+        bp = P["cab2"][0].data.splines[0].bezier_points
+        bp[0].co = e; bp[1].co = Vector((e.x * 0.5 - 0.9, e.y - 0.2, 0.5))
     else:
         put(P["plug"], (0, 1.86, 3.6))
     if st.scene["id"] == "toss":
@@ -708,10 +713,10 @@ def set_seaside(mode="day"):
     day = mode == "day"
     if day:
         W.sky(32, 205, strength=0.75, sun=True, sun_energy=4.6, sun_angle=1.2, sun_color=(1.0, 0.93, 0.82), dust=0.8)
-        expo(-0.9)
+        expo(-1.25)
     else:
         W.sky(7, 212, strength=0.8, sun=True, sun_energy=3.6, sun_angle=2.0, sun_color=(1.0, 0.72, 0.5), dust=2.2)
-        expo(-0.45)
+        expo(-0.85)
     m, mp = _night_sea(True)
     W.box("sea", (900, 700, 1), (0, -358, -1.1), m)
     sand = soft((238, 214, 168)) if day else soft((226, 190, 150))
@@ -835,8 +840,21 @@ def cups_down(st, t, T):
     c.location, d.location = (3.3, 7.2, 2.42), (-3.3, 7.2, 2.42)
 
 
+def plug_low(st, t, T):
+    """Close on his face: the plug hangs lower, nothing in front of the smile."""
+    plug_hands(st, t, T)
+    p = st.props["pl"]
+    p.location.z -= 0.7; p.scale = (0.55, 0.55, 0.55)
+
+
 def burnt_loaf(st, t, T):
-    o = once(st, "loaf", lambda: W.box("loaf", (1.5, 0.95, 0.85), GONE, mat_plastic((30, 22, 20), rough=0.95, coat=0), 0.3))
+    o = once(st, "loaf", lambda: W.box("loaf", (1.25, 0.8, 0.7), GONE, mat_plastic((30, 22, 20), rough=0.95, coat=0), 0.3))
     a = st.T("L0") + 0.2
-    o.location = hand(st, "BAKER", "r") + fwd(st, "BAKER") * 0.45 + Vector((0.1, 0, 0.4)) if t > a else GONE
-    _dust(st, 0.5 + 0.12 * (t % 3), tuple(o.location + Vector((-0.6, 0, 0.9))) if t > a else GONE, 5, (150, 146, 146))
+    o.location = hand(st, "BAKER", "r") + fwd(st, "BAKER") * 0.45 + Vector((0.1, 0, 1.0)) if t > a else GONE
+    _dust(st, 0.0, GONE, 5, (150, 146, 146))
+    puffs, amt = st.props["puffs"]
+    amt.inputs[1].default_value = 0.34
+    for i, q in enumerate(puffs):       # a thin curl of smoke over the loaf, away from her face
+        u = (t * 0.55 + i / len(puffs)) % 1.0
+        q.location = o.location + Vector((-0.35 - 0.5 * u + 0.16 * math.sin(6 * u + i), -0.1, 0.45 + 2.0 * u)) if t > a else GONE
+        q.scale = (0.16 + 0.3 * u,) * 3

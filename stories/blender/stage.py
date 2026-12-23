@@ -137,6 +137,10 @@ def _g(name, t, d, amt):
         return dict(torso=(-0.14, 0, 0), arm_l=(-0.5, -0.2, 0), arm_r=(-0.5, 0.2, 0))
     if name == "grab":
         return dict(arm_r=(-1.5, 0, 0), torso=(0.12, 0, 0.1), snap=0.12)
+    if name == "plugback":    # facing us, one hand behind on the big plug
+        return dict(arm_r=(1.42, 0, -0.06), torso=(0.05, 0, -0.1), snap=0.14)
+    if name == "worried":     # one hand on the temple, the face stays free
+        return dict(arm_l=(-2.5, 0, 0.42), head=(0.16, 0.12, 0))
     if name == "cuffed":
         return dict(arm_l=(0.5, 0, 0.35), arm_r=(0.5, 0, -0.35), head=(0.14, 0, 0))
     if name == "salute":
@@ -574,9 +578,10 @@ class Stage:
             if ln["who"] == "SOLACE" and not ln.get("room") and ln["t0"] <= t <= ln["t1"]:
                 env = ln["v"].get("env") or [0.6]
                 k = 0.35 + env[min(len(env) - 1, int((t - ln["t0"]) * FPS))]
+        gone = (self.scene["set"], self.scene["args"].get("mode")) in (("tower", "off"), ("center", "dark"), ("roof", "blackout"), ("seaside", "dawn"), ("seaside", "day"))
         for f in self.fig.values():
             if f.rig["ear"] and not f.now.get("hidden"):
-                U.set_emit(f.rig["ear"], strength=5.0 + 1.5 * math.sin((t + self.clock) * 2.0) + 26.0 * k)
+                U.set_emit(f.rig["ear"], strength=0.0 if gone else 5.0 + 1.5 * math.sin((t + self.clock) * 2.0) + 26.0 * k)
 
     def update(self, t):
         T = self.beat["len"]

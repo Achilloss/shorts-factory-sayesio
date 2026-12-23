@@ -90,6 +90,8 @@ def hood(who, rig):
                     ("l", (0.16, 1.5, 1.3), (0.7, -0.02, 0.56)), ("r", (0.16, 1.5, 1.3), (-0.7, -0.02, 0.56)),
                     ("brim", (1.4, 0.2, 0.2), (0, -0.74, 1.1))):
         out.append(block(f"{who}_hood_{n}", tuple(v * H for v in s), tuple(v * H for v in l), m, h, 0.06 * H))
+    if who == "LEO_HOOD":       # deep shadow inside the hood: nobody can tell who it is until it comes off
+        out.append(block(f"{who}_hood_dark", (1.27 * H, 0.05 * H, 1.12 * H), (0, -0.66 * H, 0.52 * H), mat_fabric((7, 8, 12)), h, 0.02 * H))
     return out
 
 
@@ -102,6 +104,9 @@ def make(who, base=None, ear=None, visor="blue", helm=None, hooded=None):
     rig["helm"], rig["hood"] = [], []
     if look == "WARDEN" or helm:
         rig["helm"], rig["visor"] = helmet(who, rig, visor)
+        for o in rig["head"].children:          # thick hair does not fit under a helmet
+            if "_hair_" in o.name:
+                o.hide_render = True
     if look.endswith("_HOOD") or hooded:
         rig["hood"] = hood(look, rig)
     if (ear is None and look in EARS) or ear:

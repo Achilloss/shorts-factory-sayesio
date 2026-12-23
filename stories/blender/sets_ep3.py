@@ -547,6 +547,9 @@ def pigeon(st, t, T):
 def helm_off(st, t, T):
     for o in st.fig["NOAH"].rig["helm"]:
         show(o, False)
+    for o in st.fig["NOAH"].rig["head"].children:
+        if "_hair_" in o.name:
+            show(o, True)
 
 
 def jar_gift(st, t, T):

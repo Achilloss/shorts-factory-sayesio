@@ -799,10 +799,11 @@ def set_plaza(mode="day", pink=True):
 def tick_plaza(st, clock):
     P = st.props
     for i, (r, ro) in enumerate(P["dr"]):
-        r.location = (12 * math.sin(clock * 0.25 + i * 2.4), 34 + 9 * math.cos(clock * 0.25 + i * 2.4), 15 + 3 * i + 0.4 * math.sin(clock * 1.5))
+        # beside the big screen, never in front of a face on it
+        r.location = ((-1 if i % 2 else 1) * (37 + 3 * math.sin(clock * 0.3 + i * 2.4)), 40 + 7 * math.cos(clock * 0.3 + i * 2.4), 15 + 4 * i + 0.4 * math.sin(clock * 1.5))
         spin(ro, clock)
     b, wl, wr = P["bird"]
-    b.location = (-34 + (clock * 8 % 80), 48, 22 + math.sin(clock))
+    b.location = (-34 + (clock * 8 % 80), 48, 51 + math.sin(clock))
     f = 0.7 * math.sin(clock * 16)
     wl.rotation_euler, wr.rotation_euler = (-f, 0, 0), (f, 0, 0)
     screen(st, ad_png(), 2.6)
