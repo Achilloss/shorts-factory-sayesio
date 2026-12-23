@@ -23,8 +23,16 @@ NUM = {"12": "twelve", "24": "twenty four", "4012": "four thousand and twelve", 
        "100": "one hundred", "300": "three hundred", "206": "two hundred and six", "94": "ninety four", "900": "nine hundred", "7": "seven", "30": "thirty", "90": "ninety", "14": "fourteen", "16": "sixteen", "13": "thirteen"}
 
 
+def words(n):
+    one = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+    ten = "- - twenty thirty forty fifty sixty seventy eighty ninety".split()
+    return one[n] if n < 20 else ten[n // 10] + (" " + one[n % 10] if n % 10 else "")
+
+
 def flat(ws):
-    ws = " ".join(ws).replace("four 000", "four thousand").split()
+    ws = re.sub(r"\b(\w+) 000\b", r"\1 thousand", " ".join(ws))                 # "48 000" -> 48 thousand
+    ws = re.sub(r"\b(\w+) 0(\d\d)\b", lambda m: f"{m[1]} thousand and {int(m[2])}", ws)
+    ws = re.sub(r"\b[1-9]\d?\b", lambda m: words(int(m[0])), ws).split()
     out = []
     for w in ws:
         w = w.replace(",", "")

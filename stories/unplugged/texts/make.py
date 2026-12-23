@@ -36,7 +36,7 @@ Episode 4: The Man Who Pulled the Plug
 Would you have pressed the button? Be honest.""",
             extra="prison, resistance, rebellion, episode2",
             tt="She never started a war. She just asked us to press YES. 🟢 Episode 2"),
-    3: dict(title="6 Mind Games That Fool an AI | Roblox Story, Episode 3",
+    3: dict(title="9 Mind Games That Fool an AI | Roblox Story, Episode 3",
             text="""A machine knows every move you will ever make. So how do you beat it? You make a move that makes no sense.
 A coin. A handful of rice. A door that is not a door. One polite little word. Noah, Mara, Dax, Juno and Elias find the holes in the machine's own rules, and play with them, one by one.
 
@@ -48,7 +48,7 @@ Episode 4: The Man Who Pulled the Plug
 
 Which trick was your favourite?""",
             extra="heist, tricks, loophole, smart, chess, episode3",
-            tt="6 mind games that fool an AI 🧠🪙 Episode 3"),
+            tt="9 mind games that fool an AI 🧠🪙 Episode 3"),
     4: dict(title="\"It Was Causing Trouble. So I Pulled the Plug.\" | Roblox Story, The Finale",
             text="""She has learned every trick. The army of two hundred is now six. And the man who invented the games has no games left.
 So he walks up to the front door of the tower, all alone, and plays one last game of chess. A game he wants to lose.

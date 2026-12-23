@@ -171,7 +171,7 @@ EP = dict(
             B("take", cam("fix", (-4.2, 0.8, 5.6), (-11.0, 11, 4.2), (-5.0, 1.8, 5.4), (-11.0, 11, 4.2), lens=33), [
                 L("WARDEN", "Unknown feelings are dangerous. Give me the instrument.", 0.2),
                 L("VIOLIN", "[crying] Please... please, no!")],
-              {"VIOLIN": [("mood", 0, "fear"), ("look", 0, "WARDEN_1"), ("g", 0, "hug", "end")], "WARDEN_1": [("at", -5.0, -6, PI), ("walk", 0, [(-9.0, 7.6)], 7, {"face": PI + 0.65}), ("g", "L0+1.4", "grab", "end")],
+              {"VIOLIN": [("mood", 0, "fear"), ("look", 0, "WARDEN_1"), ("g", 0, "hug", "end")], "WARDEN_1": [("at", -1.2, 6.4, -PI / 2), ("walk", 0, [(-7.5, 10.4)], 6, {"face": -PI / 2}), ("g", "L0+1.4", "grab", "end")],
                "WARDEN_2": [("at", -14.4, -8, PI), ("walk", 0, [(-14.6, 6.2)], 7, {"face": PI - 0.5})], "NOAH": [("at", -5.2, 16.6, -1.0), ("mood", 0, "fear")], "MARA": [("at", -3.0, 19, -0.9), ("mood", 0, "angry")]},
               fn="violin", fx=[("robo", 0, 1.8)], music=("uneasy", {"level": 0.8, "seed": 6}), tail=0.2),
             B("why", cam("two", "NOAH", "MARA", d=9.0, lens=38, push=0.14, side=1), [
@@ -282,7 +282,7 @@ EP = dict(
               {"NOAH": [("at", -11.4, 11.6, 0.5), ("mood", 0, "grin"), ("look", 0, (-9, 6.5, 8.6)), ("look", "L0+0.8", "MARA"), ("mood", "L1", "grin")], "MARA": [("at", -8.9, 11.8, 0.1), ("mood", 0, "joy"), ("look", 0, (-9, 6.5, 8.6)), ("g", "L0", "hold", 1.6), ("look", "L2", (-7.4, -4, 5.4))]},
               fn="scan", fx=[("drone", 0, "end")], tail=0.5),
             B("phew", cam("two", "NOAH", "MARA", d=8.6, lens=38, push=0.12, side=1), [
-                L("NOAH", "[whispering] Twelve percent?", 0.5),
+                L("NOAH", "[surprised] Only twelve percent?", 0.5),
                 L("MARA", "[chuckle] Don't let it go to your head.")],
               {"NOAH": [("at", -11.6, 11.6, 1.1), ("mood", 0, "worry"), ("look", 0, "MARA"), ("mood", "L1e", "shy")], "MARA": [("at", -8.0, 11.8, -1.1), ("mood", 0, "neutral"), ("look", 0, "NOAH"), ("mood", "L1", "smug")]}, tail=0.7, music=("spark", {"level": 0.5, "seed": 1})),
         ]),

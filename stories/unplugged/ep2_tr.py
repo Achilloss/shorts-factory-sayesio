@@ -97,7 +97,7 @@ Gülümse. Aptal gibi gülümse. Hemen!
 Sadece âşık, memur bey! Bana!
 İmkânsız. Sadece yüzde on ikisiniz.
 Biliyorum! Korkunç, değil mi?
-Yüzde on iki mi?
+Sadece yüzde on iki mi?
 Hemen havalara girme.
 Ve her gece geldiler. Yürüyüşe çıkan bir kadın için... gidecek bir yeri olmadan.
 Mavi bir at çizen bir çocuk için.
