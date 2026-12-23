@@ -10,6 +10,50 @@ FPS = 24
 TARGET = 510.0
 
 
+def cover(shots, says):
+    """coverage: long takes are cut on the lines, to the person who speaks or to another size of the same scene"""
+    out = []
+    for sh in shots:
+        d = sh["end"] - sh["start"]
+        mine = [s for s in says if sh["start"] - .05 <= s["start"] < sh["end"]]
+        if sh["k"] != "shot" or d < 5.5:
+            out.append(sh)
+            continue
+        ppl = sh["people"]
+        cuts = [(sh["start"], sh)]
+        still = lambda p: {**p, "flags": [f for f in p["flags"] if f != "walk"]}
+        n = 0
+        for s in mine:
+            t = round((s["start"] - .10) * FPS) / FPS
+            if t - cuts[-1][0] < 2.6 or sh["end"] - t < 1.7:
+                continue
+            seen = next((p for p in ppl if p["id"] == s["who"]), None)
+            on = not s["vo"] and not {"phone", "rec", "off"} & set(s["flags"])
+            cur = cuts[-1][1]
+            if len(ppl) > 1:
+                if on and seen:
+                    if len(cur["people"]) == 1 and cur["people"][0]["id"] == s["who"]:
+                        continue
+                    nw = dict(people=[still({**seen, "pos": "C", "side": seen["pos"], "expr": s["expr"]})], size="ms", move="push")
+                elif len(cur["people"]) == 1 or t - cuts[-1][0] > 6:
+                    if len(cur["people"]) == 1:
+                        nw = dict(people=[still(p) for p in ppl], size="two" if sh["size"] != "two" else "wide", move="drift")
+                    else:       # the one who listens to the inner voice, or hears the line
+                        q = next((p for p in ppl if p["id"] == "jason"), ppl[-1])
+                        nw = dict(people=[still({**q, "pos": "C", "side": q["pos"]})], size="ms", move="push")
+                else:
+                    continue
+            else:
+                if t - cuts[-1][0] < 4.2:
+                    continue
+                nw = dict(people=[still(ppl[0])], size={"est": "two", "wide": "ms", "two": "ms", "ms": "two"}.get(cur["size"], "ms"), move=("drift", "push")[n % 2])
+            n += 1
+            cuts.append((t, {**sh, **nw}))
+        for i, (t, q) in enumerate(cuts):
+            out.append({**q, "start": t, "end": cuts[i + 1][0] if i + 1 < len(cuts) else sh["end"]})
+    return out
+
+
 def build(part, eps=None, target=TARGET, strict=True):
     p = script.parse()[part]
     chs = [c for c in p["chapters"] if not eps or c["ep"] in eps]
@@ -75,5 +119,9 @@ def build(part, eps=None, target=TARGET, strict=True):
         a["end"] = round(b["start"] * FPS) / FPS if b else total
     for s in says:
         s["end"] = s["start"] + s["d"]
+    shots = cover(shots, says)
+    for L in (says, sfx):
+        for s in L:
+            s["shot"] = max(i for i, q in enumerate(shots) if q["start"] <= s["start"] + .06 or i == 0)
     return dict(part=part, title=p["title"], total=total, natural=natural, shots=shots, says=says, sfx=sfx, holds=holds, moods=moods,
                 chapters=chapters)

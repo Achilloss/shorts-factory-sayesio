@@ -48,6 +48,7 @@ def shoot(o, S, n, seed, w=.62, aim=(0, .76, 0), pitch=62, yaw=5, dist=1.1, move
     a, b = math.radians(pitch), math.radians(yaw)
     eye = (aim[0] + dist * math.cos(a) * math.sin(b), aim[1] + dist * math.sin(a), aim[2] + dist * math.cos(a) * math.cos(b))
     head = stage.camera_head(n, move, n / FPS, seed, bgk=.95)
+    head[:, 3] = 1 + (head[:, 0] - 1) * 1.0
     head[:, 0] = head[:, 3]                                    # props are in the plate: one layer, one move
     head[:, 1], head[:, 2] = head[:, 4], head[:, 5]
     o.shot(S, dict(eye=eye, aim=aim, w=w, focus=focus or dist, ap=ap, at=(aim[0], 1, 0)), list(cast), n, head, list(curves))
@@ -438,7 +439,8 @@ def i_waves(o, tl, si, sh, a, ep, n, loc):
 def i_recbutton(o, tl, si, sh, a, ep, n, loc):
     S = surface("suite")
     smart(S, tex.phone("rec"), 0, 0, .19, -.10)
-    S.tube(MATTE, (.42, .84, .28), (.12, .92, .18), (-.125, .795, .078), .0135, "#dca27a")
+    S.tube(MATTE, (-.02, .80, .40), (-.07, .86, .22), (-.118, .790, .100), .019, "#dca27a")
+    S.ball(MATTE, -.119, .789, .098, .020, "#dca27a")
     S.fx = ["glow2 -.13 .79 .07 .06 230 50 40 .7 2"]
     S.sun = ((-.55, 1.0, .35), (.30, .26, .24), (.30, .30, .44), 2.2)
     shoot(o, S, n, si, w=.52, ep=ep, pitch=54, yaw=-7)
@@ -447,9 +449,9 @@ def i_recbutton(o, tl, si, sh, a, ep, n, loc):
 def i_coin(o, tl, si, sh, a, ep, n, loc):
     S = surface("boardroom")
     flat(S, tex.doc("CONTRACT OF SALE", "Vale Marina Ltd|all shares;Buyer|J. Hale", "ONE POUND", 0, ""), 0, -.02, .245, .175, .05)
-    S.cyl(METAL, (.05, .764, .075), (.05, .771, .075), .040, "#e8c050")
-    S.ring(METAL, .05, .772, .075, 0, math.pi / 2, .031, .004, "#e8ecf4")
-    flat(S, tex.plate_text("£1", 170, "#6a4a10", "#e8c868", 240, 240), .05, .075, .019, .019, .1, .7725, thick=None)
+    S.cyl(METAL, (-.05, .764, .075), (-.05, .771, .075), .040, "#e8c050")
+    S.ring(METAL, -.05, .772, .075, 0, math.pi / 2, .031, .004, "#e8ecf4")
+    flat(S, tex.plate_text("£1", 170, "#6a4a10", "#e8c868", 240, 240), -.05, .075, .019, .019, .1, .7725, thick=None)
     S.fx = ["twinkle 6 .02 .775 .05 .09 .79 .10 5 1"]
     shoot(o, S, n, si, w=.52, aim=(.02, .76, .02), ep=ep)
 
@@ -541,11 +543,11 @@ def i_grave(o, tl, si, sh, a, ep, n, loc):
     S.quad(tex.headstone(), 0, .62, .606, .40, .48)
     sets.flowers(S, .40, .20, .82, .13, 22, 3, ("#f6eef4", "#e8a0b0", "#f8dcc0"))
     if a.get("tie"):
-        S.tube(FABRIC, (-.27, 1.12, .40), (-.27, 1.27, .55), (-.27, 1.02, .635), .034, "#d8bf8c")
-        S.tube(FABRIC, (-.27, 1.02, .635), (-.285, .85, .640), (-.27, .66, .635), .044, "#d8bf8c")
+        S.tube(FABRIC, (-.46, 1.12, .40), (-.46, 1.27, .55), (-.46, 1.02, .635), .034, "#d8bf8c")
+        S.tube(FABRIC, (-.46, 1.02, .635), (-.475, .85, .640), (-.46, .66, .635), .044, "#d8bf8c")
         for i in range(5):
-            S.box(FABRIC, -.272, .98 - i * .07, .672, .042, .008, .006, "#a88a5a", 0, 0, .5)
-    rows = [(960, 880, a["caption"], "o", 96, (250, 240, 220), "mm", 14)] if a.get("caption") else []
+            S.box(FABRIC, -.462, .98 - i * .07, .672, .042, .008, .006, "#a88a5a", 0, 0, .5)
+    rows = [(960, 120, a["caption"], "o", 96, (250, 240, 220), "mm", 14)] if a.get("caption") else []
     S.fx = list(S.fx) + ([overlay(rows, .8)] if rows else [])
     shoot(o, S, n, si, w=2.3, aim=(0, .72, .5), pitch=5, yaw=7, dist=3.2, ep=ep, ap=12)
 

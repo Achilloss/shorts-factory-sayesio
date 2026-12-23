@@ -74,12 +74,12 @@ def camera_head(n, move, T, seed, bgk=.55):
     """2-D camera: slow, eased, with a breath of handheld. The backdrop moves less than the actors: parallax."""
     u = np.linspace(0, 1, n)
     H = np.zeros((n, 8), np.float32)
-    amt = min(.115, .020 + .011 * T)
-    z = {"push": 1 + amt * sm(u * .95 + .02), "pull": 1 + amt * (1 - sm(u)), "hold": 1 + .012 * u, "drift": 1 + .022 * u}.get(move, 1 + .02 * u)
-    x = {"drift": (.012 * (1 if seed % 2 else -1)) * (u - .5)}.get(move, 0 * u)
+    amt = min(.125, .034 + .015 * T)
+    z = {"push": 1 + amt * sm(u * .95 + .02), "pull": 1 + amt * (1 - sm(u)), "hold": 1 + .024 * u, "drift": 1 + .035 * u}.get(move, 1 + .02 * u)
+    x = {"drift": (min(.060, .018 + .006 * T) * (1 if seed % 2 else -1)) * (u - .5)}.get(move, (.014 if seed % 2 else -.014) * (u - .5))
     t = np.arange(n) / FPS
-    x = x + .0011 * act.wob(t, seed, .8)
-    y = .0010 * act.wob(t, seed + 1, .7)
+    x = x + .0020 * act.wob(t, seed, .8)
+    y = .0018 * act.wob(t, seed + 1, .7)
     H[:, 0], H[:, 1], H[:, 2] = z, x, y
     H[:, 3], H[:, 4], H[:, 5] = 1 + (z - 1) * bgk, x * bgk, y * bgk
     H[:, 6] = 1 + .05 * act.wob(t, seed + 2, 2.4)
@@ -138,7 +138,7 @@ def shot(o, tl, si, sh, mod=None, camfix=None, fx=(), look_ep=None, close=None, 
                         sd = 1 if a["pos"] == "L" else -1
             talk = any(not s["vo"] and s["who"] == cid for s in says)
             other = any(not s["vo"] and s["who"] != cid for s in says)
-            sd = sd or side
+            sd = {"L": 1, "R": -1}.get(p.get("side"), sd) or side
             if talk or other or sd != side:
                 d["yaw"], d["look"] = .42 * sd, (1.15 * sd, eye - .02, 1.9)
             else:                                    # alone with a thought
@@ -172,7 +172,7 @@ def shot(o, tl, si, sh, mod=None, camfix=None, fx=(), look_ep=None, close=None, 
         # a phone at the ear while a voice comes down the line, or while speaking into one
         P.append((d, lk, [s for s in says if s["who"] == cid]))
     far = [s for s in says if "phone" in s["flags"]]
-    if phone and far and single and not {"lie"} & P[0][0]["flags"] and "phone" not in P[0][0]["flags"]:
+    if phone and far and single and sh["loc"] != "bridal" and not {"lie"} & P[0][0]["flags"] and "phone" not in P[0][0]["flags"]:
         P[0][0]["flags"].add("phone")
     # who looks at whom: the listener watches the talker, the talker watches the listener
     cast, curves = [], []

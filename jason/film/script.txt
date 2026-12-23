@@ -582,7 +582,7 @@ VO: The first bucket splits the pier in two, and I'm stood there clapping.
 @ pier/demolition | frank:L=angry, jason:R=cold | two
 frank (angry): Are you mad? Our money was in there! The whole company's going in the river!
 jason (cold): Read the old contract, Frank. Clause nine.
-! doc title="VALE MARINA LTD - 2006 LEASE" rows="Clause 9|If the pier is demolished,;the 20-year right of use of;Eastgate Shipyard passes;to the marina company" sig=0
+! doc title="VALE MARINA LTD - 2006 LEASE" rows="Clause 9:|;If the pier is demolished,|;the 20-year right of use of;Eastgate Shipyard passes;to the marina company" sig=0
 VO: See, when the pier comes down, the old shipyard across the water belongs to the marina company, for twenty years. Victor forgot that, and I didn't. And I own the marina company.
 @ pier/demolition | frank:C=neutral | ms
 frank (neutral): "Provided thirty-seven licensed workers are present on day one." Day one is today, son.

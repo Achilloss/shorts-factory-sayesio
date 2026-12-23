@@ -52,7 +52,7 @@ static vector<shared_ptr<Tex>> bound;
 static const int SM[]={S_MATTE,S_WOOD,S_GLOSS,S_METAL,S_GLASS,S_EMIT,S_FABRIC,S_STONE,S_WATER};
 void build(Stage&d,const vector<Prim>&P,float t){
   for(auto&p:P){auto&a=p.a;int m=SM[p.m];auto g=[&](int i,float def=0){return i<(int)a.size()?a[i]:def;};V c{g(0)*MT,g(1)*MT,g(2)*MT};
-    if(p.k=="box"&&(a[3]>3.f&&a[5]>3.f)){ // ground: finely divided so that the part behind the camera can be dropped
+    if(p.k=="box"&&(a[3]>2.f&&a[5]>1.5f)){ // ground: finely divided so that the part behind the camera can be dropped
       V h{g(3)*MT,g(4)*MT,g(5)*MT};V col{g(6),g(7),g(8)};d.grid(m,40,60,[&](float u,float v){return Vertex{c+V{(2*u-1)*h.x,h.y,(2*v-1)*h.z},col,V{u,v,0},Y};});}
     else if(p.k=="box"){V h{g(3)*MT,g(4)*MT,g(5)*MT};V col{g(6),g(7),g(8)};d.box(m,c,h,col,ry(g(9))*rx(g(10))*rz(g(11)));}
     else if(p.k=="rbox"){V h{g(3)*MT,g(4)*MT,g(5)*MT};V col{g(6),g(7),g(8)};M R=ry(g(9))*rx(g(10))*rz(g(11));float pw=.22f; // soft box

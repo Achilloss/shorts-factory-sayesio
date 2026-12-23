@@ -70,6 +70,7 @@ def subs(tl, path):
 def main():
     part = int(sys.argv[1])
     jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 4
+    only = "--video-only" in sys.argv
     D = os.path.join(ROOT, "cache", "film", f"part{part}")
     os.makedirs(D + "/seg", exist_ok=True)
     binf = os.path.join(ROOT, "cache", "film", "bin", "film")
@@ -129,7 +130,7 @@ def main():
     for f in os.listdir(D + "/seg"):
         if os.path.join(D, "seg", f) not in keep:
             os.remove(os.path.join(D, "seg", f))
-    if "--video-only" in sys.argv:
+    if only:
         return
     subprocess.check_call([TTS, os.path.join(HERE, "score.py"), str(part), D + "/mix.wav"])
     out = os.path.join(ROOT, "out", "film", f"JASON_Part_{part}.mp4")

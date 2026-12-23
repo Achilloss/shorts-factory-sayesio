@@ -129,17 +129,17 @@ def person(t0, n, p, says, partner=None, seed=0):
         A[:, 23] = 1
         yaw = np.full(n, p["yaw"]) + .02 * wob(t, seed)
     else:
-        yaw = np.full(n, p["yaw"]) + .015 * wob(t, seed, .5)
-        x = x + .006 * wob(t, seed + 1, .5)          # weight shifts
+        yaw = np.full(n, p["yaw"]) + .055 * wob(t, seed, .45)
+        x = x + .020 * wob(t, seed + 1, .42) * (0.25 if p["sit"] else 1)          # weight shifts
     A[:, 0], A[:, 2], A[:, 3] = x, z, yaw
     walking = A[:, 23]
     # ---- spine: breath, lean into the words, recoil on shock
     br = np.sin(2 * np.pi * T / (3.4 if p["expr"] not in ("fear", "cry", "angry", "shock") else 2.1) + seed)
     A[:, 30] = br * (1.0 if p["expr"] not in ("fear", "cry") else 1.8)
     lean = {"angry": .10, "fear": -.05, "shock": -.06, "sad": .07, "cry": .10, "cold": .01, "worry": .03}.get(p["expr"], .02)
-    A[:, 4] = lean + .035 * em * speak + .008 * br + .02 * walking + (.06 if p["sit"] else 0)
-    A[:, 5] = .014 * wob(t, seed + 5, .6)
-    A[:, 6] = .03 * wob(t, seed + 6, .5)
+    A[:, 4] = lean + .060 * em * speak + .008 * br + .02 * walking + (.06 if p["sit"] else 0)
+    A[:, 5] = .030 * wob(t, seed + 5, .5)
+    A[:, 6] = .065 * wob(t, seed + 6, .5) + .05 * speak * em * wob(t, seed + 7, 1.1)
     # ---- head and eyes
     look = np.repeat(np.array(p["look"], float)[None], n, 0)
     if partner is not None:
@@ -168,9 +168,9 @@ def person(t0, n, p, says, partner=None, seed=0):
     hd = np.clip(base - yaw, -lim, lim) * p.get("turn", .80) + yaw
     nod = .065 * (em - gf(em, 9)) * 2.2 * speak
     drop = {"sad": .13, "cry": .20, "cold": .045, "angry": .04, "smirk": -.03, "fear": -.03, "shock": -.05, "smile": -.02}.get(p["expr"], .02)
-    A[:, 7] = gf(hd + .10 * away * side + .035 * wob(t, seed + 11, .7) + .02 * speak * wob(t, seed + 12, 2.2), 2.2)
+    A[:, 7] = gf(hd + .10 * away * side + .060 * wob(t, seed + 11, .6) + .045 * speak * wob(t, seed + 12, 1.5), 2.2)
     A[:, 8] = drop + nod + .06 * away * (1 if dn < -.3 else .3) + .016 * wob(t, seed + 13, .9)
-    A[:, 9] = .035 * wob(t, seed + 14, .55) + {"tender": .07, "sad": .05, "smirk": -.05, "worry": .03}.get(p["expr"], 0) * side
+    A[:, 9] = .050 * wob(t, seed + 14, .55) + {"tender": .07, "sad": .05, "smirk": -.05, "worry": .03}.get(p["expr"], 0) * side
     # a disbelieving shake when the news lands
     if p["expr"] == "shock" and n > 30:
         A[:, 7] += .05 * np.sin(T * 5.2) * seg(T, .9, 1.9, .3)
@@ -187,6 +187,12 @@ def person(t0, n, p, says, partner=None, seed=0):
         l = l * (1 - w) + w * (np.array(R[0]) + np.stack([0 * t - .03, .10 * np.abs(sw), .62 * sw], 1))
         rr = rr * (1 - w) + w * (np.array(R[1]) + np.stack([0 * t + .03, .10 * np.abs(sw), -.62 * sw], 1))
     bit = .05 * em * speak
+    ges = gf(speak * np.clip(em * 1.5, 0, 1), 7) * (1 - walking)
+    if pose in ("m", "f", "hip", "pocket", "clasp", "sit", "lap"):
+        s1, s2 = np.clip(.5 + .9 * wob(t, seed + 31, .9), 0, 1), np.clip(.35 + .9 * wob(t, seed + 32, .8), 0, 1)
+        up = .30 if p["sit"] or pose == "clasp" else .62
+        rr += (ges * s1)[:, None] * np.array((-.02, up * .75, up))
+        l += (ges * s2)[:, None] * np.array((.02, up * .75, up))
     l += np.stack([.015 * wob(t, seed + 21), bit + .012 * br, .02 * wob(t, seed + 22)], 1)
     rr += np.stack([.015 * wob(t, seed + 23), bit * .7 + .012 * br, .02 * wob(t, seed + 24)], 1)
     if "phone" in p["flags"]:

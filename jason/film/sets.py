@@ -827,7 +827,7 @@ def mirror(var=""):
     for i in range(20):
         for j in range(5):
             s.box(GLOSS, -4 + i * .42, .2 + j * .29, -1.88, .2, .135, .015, "#6a98a8" if (i + j) % 5 else "#5a8498")
-    s.quad(tex.gradient("#5a7aa8", "#b8c8e0"), 0, 1.95, -1.85, .85, .48)
+    s.quad(tex.gradient("#34507c", "#6a82a8"), 0, 1.95, -1.85, .85, .48)
     for sx in (-1, 1):
         s.box(EMIT, sx * .93, 1.95, -1.82, .025, .48, .02, (320, 330, 370))
     s.light(0, 1.95, -1.4, "#d8e8ff", 1.8, 1.5)

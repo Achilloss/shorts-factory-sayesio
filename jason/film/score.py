@@ -322,3 +322,10 @@ def mix(tl, out, with_laughs=None):
     m = np.clip(m * g[:, None], -c, c)
     sf.write(out, m.astype(np.float32), SR, subtype="PCM_16")
     return m
+
+
+if __name__ == "__main__":
+    import timeline
+    v = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "cache", "film", "voice")
+    L = {(1, "giggle"): "x_giggle.wav", (14, "laugh"): "x_laugh.wav", (23, "laugh"): "x_laughs.wav"}
+    mix(timeline.build(int(sys.argv[1])), sys.argv[2], {k: os.path.join(v, f) for k, f in L.items() if os.path.exists(os.path.join(v, f))})
