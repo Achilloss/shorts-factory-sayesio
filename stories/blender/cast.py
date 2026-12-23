@@ -248,6 +248,20 @@ def face_png(who, mouth="neutral", brows="neutral", eyes="open"):
                 d.arc([(cx - 24) * k, (ey - 8) * k, (cx + 24) * k, (ey + 30) * k], 200, 340, fill=dark, width=int(9 * k))
             else:
                 d.line([(cx - 22) * k, (ey + 8) * k, (cx + 22) * k, (ey + 8) * k], fill=dark, width=int(8 * k))
+        elif eyes == "wide":
+            d.ellipse([(cx - 25) * k, (ey - 26) * k, (cx + 25) * k, (ey + 32) * k], fill=(250, 250, 247, 255))
+            d.ellipse([(cx - 11) * k, (ey - 8) * k, (cx + 11) * k, (ey + 16) * k], fill=(96, 62, 36, 255))
+            d.ellipse([(cx - 6) * k, (ey - 3) * k, (cx + 6) * k, (ey + 11) * k], fill=(20, 14, 12, 255))
+            d.ellipse([(cx - 9) * k, (ey - 6) * k, (cx - 2) * k, (ey + 1) * k], fill=(255, 255, 255, 255))
+        elif eyes in ("lookl", "lookr", "down"):
+            ox, oy = {"lookl": (7, 0), "lookr": (-7, 0), "down": (0, 7)}[eyes]
+            d.rounded_rectangle([(cx - 22) * k, (ey - 20) * k, (cx + 22) * k, (ey + 26) * k], int(14 * k),
+                                fill=(250, 250, 247, 255))
+            d.ellipse([(cx - 14 + ox) * k, (ey - 11 + oy) * k, (cx + 14 + ox) * k, (ey + 19 + oy) * k], fill=(96, 62, 36, 255))
+            d.ellipse([(cx - 7 + ox) * k, (ey - 2 + oy) * k, (cx + 7 + ox) * k, (ey + 13 + oy) * k], fill=(20, 14, 12, 255))
+            if eyes == "down":
+                d.rectangle([(cx - 23) * k, (ey - 22) * k, (cx + 23) * k, (ey - 6) * k], fill=tuple(sp["skin"]) + (255,))
+                d.line([(cx - 22) * k, (ey - 6) * k, (cx + 22) * k, (ey - 6) * k], fill=dark, width=int(4 * k))
         else:
             d.rounded_rectangle([(cx - 22) * k, (ey - 20) * k, (cx + 22) * k, (ey + 26) * k], int(14 * k),
                                 fill=(250, 250, 247, 255))
@@ -282,6 +296,23 @@ def face_png(who, mouth="neutral", brows="neutral", eyes="open"):
         d.ellipse([108 * k, (my - 14) * k, 148 * k, (my + 22) * k], fill=(120, 34, 38, 255))
     elif mouth == "flat":
         d.line([104 * k, (my + 2) * k, 152 * k, (my + 2) * k], fill=mc, width=int(8 * k))
+    elif mouth == "talk1":
+        d.ellipse([106 * k, (my - 6) * k, 150 * k, (my + 12) * k], fill=(120, 34, 38, 255))
+    elif mouth == "talk2":
+        d.rounded_rectangle([100 * k, (my - 14) * k, 156 * k, (my + 22) * k], int(17 * k), fill=(120, 34, 38, 255))
+        d.rounded_rectangle([108 * k, (my - 11) * k, 148 * k, (my - 3) * k], int(3 * k), fill=(250, 250, 250, 255))
+        d.ellipse([112 * k, (my + 8) * k, 144 * k, (my + 21) * k], fill=(214, 96, 96, 255))
+    elif mouth == "shout":
+        d.rounded_rectangle([92 * k, (my - 20) * k, 164 * k, (my + 28) * k], int(16 * k), fill=(110, 28, 32, 255))
+        d.rounded_rectangle([100 * k, (my - 17) * k, 156 * k, (my - 6) * k], int(3 * k), fill=(250, 250, 250, 255))
+        d.rounded_rectangle([104 * k, (my + 17) * k, 152 * k, (my + 25) * k], int(3 * k), fill=(244, 244, 244, 255))
+    elif mouth == "smile1":
+        d.chord([94 * k, (my - 22) * k, 162 * k, (my + 14) * k], 0, 180, fill=(120, 34, 38, 255))
+    elif mouth == "grin":
+        d.rounded_rectangle([92 * k, (my - 10) * k, 164 * k, (my + 12) * k], int(8 * k), fill=(250, 250, 250, 255),
+                            outline=mc, width=int(4 * k))
+        for gx in (110, 128, 146):
+            d.line([gx * k, (my - 8) * k, gx * k, (my + 10) * k], fill=(190, 180, 176, 255), width=int(2 * k))
     else:
         d.arc([106 * k, (my - 18) * k, 150 * k, (my + 8) * k], 30, 150, fill=mc, width=int(7 * k))
     if sp.get("blush"):
@@ -468,6 +499,15 @@ def top_png(who):
             d.ellipse([(x - 5) * k, (y - 4) * k, (x + 6) * k, (y + 5) * k], fill=c + (255,))
     elif kind == "blouse":
         d.ellipse([44 * k, -16 * k, 84 * k, 18 * k], fill=CAST[who]["skin"] + (255,))
+    elif kind == "armor":
+        # a Warden's chest plate: dark seams, one round emblem (an ear-shaped ring)
+        seam = (52, 58, 68, 255)
+        d.polygon([(30 * k, 0), (98 * k, 0), (84 * k, 22 * k), (44 * k, 22 * k)], fill=seam)
+        d.line([(0, 62 * k), (40 * k, 74 * k), (88 * k, 74 * k), (S, 62 * k)], fill=seam, width=int(4 * k))
+        d.line([(64 * k, 74 * k), (64 * k, S)], fill=seam, width=int(4 * k))
+        d.rectangle([0, 112 * k, S, S], fill=seam)
+        d.ellipse([52 * k, 36 * k, 76 * k, 60 * k], outline=(110, 190, 255, 255), width=int(4 * k))
+        d.ellipse([61 * k, 45 * k, 67 * k, 51 * k], fill=(110, 190, 255, 255))
     return _save(im, name)
 
 

@@ -368,7 +368,8 @@ def box(name, size, loc, mat, bevel=0.0, rot=(0, 0, 0), parent=None):
         if parent is not None:
             o.parent = parent
         return o
-    o = block(name, size, loc, mat, parent, bevel)
+    o = block(name, size, (0, 0, 0), mat, parent, bevel)
+    o.location = loc            # keep the pivot in the middle of the box, so it can turn and be moved later
     o.rotation_euler = rot
     if not bevel:
         for p in o.data.polygons:
