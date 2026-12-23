@@ -117,9 +117,9 @@ for key, c in CUES.items():
     sr, a = wavfile.read(os.path.join(SRC, f"{key}.wav")); a = a.astype(np.float64)
     if a.ndim > 1: a = a.mean(1)
     who = WHO[key]
-    if who == "walter": a = lp(a, 7000); wet, pan = .22, -.1
-    elif who == "kyle": a = hp(a, 180); wet, pan = .3, .1                # thinner, more distant: he isn't quite there
-    else: wet, pan = .18, .15
+    if who == "walter": a = lp(a, 7000); wet, pan = .1, -.1
+    elif who == "kyle": a = hp(a, 100); wet, pan = .15, .1                # thinner, more distant: he isn't quite there
+    else: wet, pan = .09, .15
     place(reverb(norm(a, .9), wet, 1.1, seed=len(key)), c, 1.0, vox, pan=pan)
 
 speech = norm(lp(np.abs(vox[:, 0]), 6), 1)

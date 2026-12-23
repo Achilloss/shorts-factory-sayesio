@@ -2,7 +2,8 @@
 # patch.sh epNN first count [first count ...]: re-render only these frame ranges (ascending) of a finished episode and remux
 set -e -o pipefail; cd "$(dirname "$0")/.."; EP=$1; shift
 NAME=$(python3 -c "import json;print(json.load(open('$EP/ep.json'))['file'])")
-g++ -O3 -march=native -std=c++20 -pthread -I$EP -o $EP/scene $EP/scene.cpp
+C=$EP/scene.cpp; [ -f $C ] || C=$EP/breath.cpp   # episode 1 predates the framework
+g++ -O3 -march=native -std=c++20 -pthread -I$EP -o $EP/scene $C
 IN=(-i $EP/build/frames.mp4); F=""; L=""; at=0; n=0; T="setpts=PTS-STARTPTS"
 while [ $# -gt 0 ]; do a=$1; c=$2; shift 2; n=$((n+1)); o=$EP/build/p$a.mp4
   ./$EP/scene 1080 1920 $a $c 2 2>$EP/build/patch.log | ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -c:v libx264 -crf 16 -pix_fmt yuv420p $o

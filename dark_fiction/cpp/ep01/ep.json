@@ -1,0 +1,41 @@
+{
+ "num": 1,
+ "title": "BREATH",
+ "file": "BREATH",
+ "src": "ep01",
+ "titleSize": 150,
+ "cues": {
+  "L1": 1.5,
+  "L2": 5.1,
+  "L3": 6.5,
+  "L4": 9.3,
+  "L5": 13.45,
+  "L6": 14.3,
+  "L7": 16.5,
+  "L8": 27.6,
+  "L9": 29.8
+ },
+ "fade": 31.9,
+ "black": 32.4,
+ "end": 34.6,
+ "accent": "e02a2a",
+ "hook": {
+  "big": "3",
+  "bigSize": 520,
+  "bigAt": [
+   0.12,
+   1.3
+  ],
+  "text": "HE'S BLIND.|HE STILL COUNTED THREE.",
+  "at": [
+   1.3,
+   3.4
+  ]
+ },
+ "names": {
+  "walter": "WALTER",
+  "kyle": "KYLE",
+  "dana": "DANA"
+ },
+ "outro": "Watch again. Whose breath fogs?"
+}

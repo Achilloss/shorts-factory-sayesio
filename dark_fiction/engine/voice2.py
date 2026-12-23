@@ -57,6 +57,14 @@ class Studio:
             if bad < (.12 if n > 6 else .2): break
         sf.write(out, top[1], self.sr)
         print(f"{'ok' if top[0] < .25 else '!!'} {top[0]:.2f} takes {i + 1} {top[4]:.2f}s/{room:.2f} {top[3]:.0f}Hz | {text[:60]} | {top[2][:60]}", flush=True)
+def parts(st, ep, key, ps, ref, rng, room, vid):
+    """The feeling turns inside the line: every part is spoken with its own direction, then joined with a pause.
+    ps: [(direction, text, pause before in s, loudness 0..1), ...]"""
+    n = [max(1, len(norm(p[1]))) for p in ps]; free = max(.5, room - sum(p[2] for p in ps)); out = []
+    for i, (d, say, gap, loud) in enumerate(ps):
+        f = f"{CACHE}/{ep}_{key}_{i}_{h(vid, d, say)}.wav"; st.best(say, d + ", natural everyday speech", ref, rng, f, free * n[i] / sum(n) + .25)
+        x, sr = sf.read(f); out += [np.zeros(int(gap * sr)), x / max(1e-6, np.abs(x).max()) * loud]
+    f = f"{CACHE}/{ep}_{key}_all.wav"; sf.write(f, np.concatenate(out), sr); return f
 def h(*a): return hashlib.sha1(json.dumps(a).encode()).hexdigest()[:14]
 def main():
     st = Studio()
@@ -65,12 +73,18 @@ def main():
         C = json.load(open(f"{DF}/{ep}/cast.json")); E = json.load(open(f"{DF}/cpp/{ep}/ep.json"))
         cs = sorted((t, k) for k, t in E["cues"].items()) + [(E["black"], None)]
         room = {k: cs[i + 1][0] - t - .1 for i, (t, k) in enumerate(cs[:-1])}
+        old = f"{DF}/{ep}/build/old_voice/lines.json"                 # episodes with acting timed to the first voices: stay near their length
+        if int(ep[2:]) < 5 and os.path.exists(old):
+            for k, l in json.load(open(old)).items(): room[k] = min(room.get(k, 99.), l["dur"] * 1.4 + .35)
         meta = {}; os.makedirs(f"{DF}/{ep}/build", exist_ok=True)
         for v, (desc, passage, rng) in voices.items(): st.best(passage, desc, None, rng, f"{CACHE}/ref_{ep}_{h(v, desc, passage)}.wav")
         for key, who, text in C["lines"]:
-            v = spk[who]; desc, passage, rng = voices[v]; d = lines[key]; d, say = d if isinstance(d, tuple) else (d, text)
-            ref = f"{CACHE}/ref_{ep}_{h(v, desc, passage)}.wav"; take = f"{CACHE}/{ep}_{key}_{h(desc, passage, d, say)}.wav"
-            st.best(say, d + ", natural everyday speech", ref, rng, take, min(room.get(key, 99.), 9.))
+            v = spk[who]; desc, passage, rng = voices[v]; d = lines[key]
+            ref = f"{CACHE}/ref_{ep}_{h(v, desc, passage)}.wav"
+            if isinstance(d, list): take = parts(st, ep, key, d, ref, rng, min(room.get(key, 99.), 9.), h(desc, passage))
+            else:
+                d, say = d if isinstance(d, tuple) else (d, text); take = f"{CACHE}/{ep}_{key}_{h(desc, passage, d, say)}.wav"
+                st.best(say, d + ", natural everyday speech", ref, rng, take, min(room.get(key, 99.), 9.))
             x, sr = sf.read(take); tempo = min(1.15, max(1., len(x) / sr / room.get(key, 99.)))
             af = CHAIN + (f",atempo={tempo:.4f}" if tempo > 1 else "")
             raw = subprocess.run(["ffmpeg", "-v", "error", "-i", take, "-af", af, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
