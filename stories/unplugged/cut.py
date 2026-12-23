@@ -238,7 +238,7 @@ def scene_video(ep, sc, bs, src, out):
               f"colorbalance=rs={sh[0]}:gs={sh[1]}:bs={sh[2]}:rh={hi[0]}:gh={hi[1]}:bh={hi[2]},eq=contrast={c}:saturation={s}:brightness={br},"
               f"unsharp=5:5:0.75:3:3:0,vignette=angle={vig}*PI/2,noise=alls=2:allf=t,format=yuv420p,ass={a}{out_f}[v]")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-filter_complex", vf, "-map", "[v]", "-r", "24",
-                        "-c:v", "libx264", "-preset", "veryfast" if src else "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-video_track_timescale", "24000", o + ".tmp.mp4"], check=True)
+                        "-c:v", "libx264", "-preset", "veryfast" if src else "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-video_track_timescale", "24000", o + ".tmp.mp4"], check=True)
         os.replace(o + ".tmp.mp4", o)
     out[sc["id"]] = o
 
@@ -275,7 +275,7 @@ def main():
         list(ex.map(lambda v: scene_video(ep, v[0], v[1], a.draft, vids), by.values()))
     work = os.path.join(dsl.CACHE, "cut")
     ti, en = os.path.join(work, a.ep + "_title.mp4"), os.path.join(work, a.ep + "_end.mp4")
-    enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-video_track_timescale", "24000"]
+    enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-video_track_timescale", "24000"]
     cards.title(ti + ".a.mp4", "THE HUMAN EXPERIMENT", f"Episode {ep['n']}  ·  {ep['title']}", TITLE)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ti + ".a.mp4", *enc, ti], check=True)
     order = []
