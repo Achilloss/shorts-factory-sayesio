@@ -7,10 +7,10 @@
 - Gate agent: fair skin, blonde bun, navy suit.
 
 **YouTube**
-- Title: He Survived Everything. Then Someone Came To Collect. #shorts
+- Title: He Survived Everything. Then Someone Came To Collect. #shorts #darkfiction
 - Description: A bullet, a plane, a car crash. Nothing can touch the luckiest man alive, until he comes home and finds someone sitting in his chair. Watch the crowds.
   #shorts #darkfiction #scarystories #plottwist #animation #horrorshorts
-- Tags: luckiest man alive, dark fiction, scary story, plot twist, animated horror, twin story, creepy shorts, short horror film, 3d animation, twilight zone style
+- Tags: luckiest man alive, dark fiction, scary story, plot twist, animated horror, twin story, creepy shorts, short horror film, 3d animation
 
 **TikTok**
 > He can't die. Did you notice who is in every crowd? #darkfiction #plottwist #scarystory #animation #horrortok #storytime

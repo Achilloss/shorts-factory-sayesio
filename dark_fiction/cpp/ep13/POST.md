@@ -8,7 +8,7 @@
 - Title: He Saved a Stranger. Then His Own Phone Buzzed. #shorts #darkfiction
 - Description: Thirty seconds on the countdown, and only one man runs to help. The crowd claps, the boy is safe, and then a phone starts to ring in the wrong pocket. Watch again: count how many people move.
   #darkfiction #shorts #plottwist #thriller #scarystory #shortfilm
-- Tags: dark fiction, countdown, bridge, moral dilemma, plot twist, short thriller, animated story
+- Tags: dark fiction, countdown, moral dilemma, plot twist, short thriller, animated story
 
 **TikTok**
 > Everyone clapped when he saved him. Nobody told him why they didn't help. ⏳ #darkfiction #plottwist #thriller #storytime #horrortok #fyp
