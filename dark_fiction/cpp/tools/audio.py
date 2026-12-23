@@ -165,14 +165,15 @@ for key, c in E["cues"].items():
     if a.ndim > 1: a = a.mean(1)
     who = LINES[key]["who"]; fx = FX.get(who, "normal"); wet, pan = .2, 0.0
     if fx == "child": a = hp(a, 120); wet = .18
-    elif fx == "thin": a = hp(a, 200); wet = .32
+    elif fx == "thin": a = hp(a, 200 if E["num"] < 5 else 90); wet = .32
     elif fx == "ghost": a = lp(hp(a, 160), 6000); wet = .4
-    elif fx == "whisper": a = hp(a, 300); wet = .15
+    elif fx == "whisper": a = hp(a, 300 if E["num"] < 5 else 110); wet = .15
     elif fx == "phone" or fx == "radio": a = np.tanh(bp(a, 350, 3400, 4) * 3) / 2; wet = .05
     elif fx == "robot": a = a * (.75 + .25 * np.sign(np.sin(2 * np.pi * 70 * np.arange(len(a)) / SR))); wet = .12
     elif fx == "giant": a = lp(a, 3000); wet = .45
     elif fx == "old": a = lp(a, 7000); wet = .22
     if fx == "radio": a = a + .02 * rng.standard_normal(len(a))
+    if E["num"] >= 5: wet *= .45 if fx != "giant" else .8      # directed voices sound close and real with little room
     place(reverb(norm(a, .9), wet, 1.1, seed=len(key)), c, 1.0, vox, pan=pan)
 
 speech = norm(lp(np.abs(vox[:, 0]), 6), 1)
