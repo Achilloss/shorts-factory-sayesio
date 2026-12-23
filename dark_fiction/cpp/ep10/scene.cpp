@@ -146,7 +146,7 @@ void inside(Scene& S, float t) {
     o.push_back(box(IN + V3(0, 2.4f, 0), V3(3.5f, .1f, 2.3f), hex(0xb8703c), WOOD));
     // nail marks: groups of four on the underside of the lid
     const float sx[5] = {-1.5f, -0.6f, -1.1f, 0.2f, -0.1f}, sz[5] = {-0.9f, -0.2f, 0.7f, -1.1f, 0.6f};
-    for (int g = 0; g < 5; g++) for (int k = 0; k < 4; k++) { float L = .3f + .16f * hash1(g * 4 + k); o.push_back(P(V3(L, .012f, .028f), .005f, TR(IN + V3(sx[g] + .06f * k, 2.292f, sz[g] + k * .13f), rotY(.35f * (hash1(g * 3.f) - .5f) + .05f * k)), k % 3 == 1 ? hex(0x6a0c0c) : hex(0x2a1208))); }
+    for (int g = 0; g < 5; g++) for (int k = 0; k < 4; k++) { float L = .3f + .16f * hash1(g * 4 + k); o.push_back(P(V3(L, .012f, .028f), .005f, TR(IN + V3(sx[g] + .06f * k, 2.292f, sz[g] + k * .13f), rotY(.35f * (hash1(g * 3.f) - .5f) + .05f * k)), k % 3 == 1 ? hex(0x3a2412) : hex(0x2a1208))); }
   }
   if (sect) {   // cutaway
     o.push_back(box(IN + V3(0, -3.2f, 0), V3(12, 3.0f, 2.6f), so, SOIL)); for (int s = -1; s <= 1; s += 2) o.push_back(box(IN + V3(s * 8.0f, 2.6f, 0), V3(4.4f, 2.9f, 2.6f), so, SOIL));
