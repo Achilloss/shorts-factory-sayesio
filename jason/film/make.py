@@ -55,8 +55,10 @@ def subs(tl, path):
     E(a + .15, b, "part", r"{\pos(960,222)\fad(450,350)}" + tl["title"].upper(), 2)
     for c in tl["chapters"][1:]:
         s = c["start"] + .25
-        E(s, s + 3.0, "small", r"{\an7\pos(110,96)\fs40\fad(250,350)}" + f"CHAPTER {c['ep']}", 2)
-        E(s, s + 3.0, "chap", r"{\pos(108,146)\fad(300,350)}" + c["title"].upper(), 2)
+        q = next(x for x in tl["shots"] if x["end"] > c["start"] + .3)
+        y = 770 if q.get("name") in ("waves", "statement", "tickets", "thumb") else 0      # papers and screens carry text of their own
+        E(s, s + 3.0, "small", rf"{{\an7\pos(110,{96 + y})\fs40\fad(250,350)}}" + f"CHAPTER {c['ep']}", 2)
+        E(s, s + 3.0, "chap", rf"{{\pos(108,{146 + y})\fad(300,350)}}" + c["title"].upper(), 2)
     says = sorted(tl["says"], key=lambda s: s["start"])
     for i, s in enumerate(says):
         nxt = says[i + 1]["start"] if i + 1 < len(says) else tl["total"]

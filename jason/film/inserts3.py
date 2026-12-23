@@ -495,9 +495,9 @@ def i_card(o, tl, si, sh, a, ep, n, loc):
 def i_black(o, tl, si, sh, a, ep, n, loc):
     S = sets.banquet()
     S.pl = [p[:3] + tuple(c * .06 for c in p[3:6]) + p[6:] for p in S.pl]
-    S.sun = (S.sun[0], (.02, .02, .03), (.045, .05, .09), 14)
+    S.sun = (S.sun[0], (.10, .13, .24), (.17, .20, .36), 14)
     S.p = [p for p in S.p if " 5 " not in p[:9]]
-    S.fx = ["twinkle 14 -3 1 -3 3 1.2 -2 3 .35"]
+    S.fx = ["twinkle 14 -3 1 -3 3 1.2 -2 3 .35"] + [f"glow2 {x} .92 {z} .30 70 100 190 {f} 2" for x, z, f in ((-2.3, -.6, .5), (-.9, .2, .7), (.7, -.2, .4), (2.2, -.7, .6), (1.5, .4, .8))]
     shoot(o, S, n, si, w=6, aim=(0, 1.4, 0), pitch=2, dist=7, ep=ep, ap=6)
 
 
