@@ -150,9 +150,10 @@ def i_phone(o, tl, si, sh, a, ep, n, loc):
 
 
 def i_ring(o, tl, si, sh, a, ep, n, loc):
-    S = desk(top="#3c2c34", m=FABRIC)
+    lone = not int(a.get("envelope", 0))
+    S = desk(top="#c0a888" if lone else "#3c2c34", m=FABRIC)
     for x in (-.32, 0, .32):
-        S.box(FABRIC, x, .761, 0, .004, .003, 1, "#22181e")
+        S.box(FABRIC, x, .761, 0, .004, .003, 1, "#a08a6c" if lone else "#22181e")
     if int(a.get("envelope", 0)):
         S.rbox(MATTE, 0, .775, -.02, .17, .014, .10, "#d8b88a", .12)
         S.quad("-", .02, .7905, -.055, .165, .045, .12, -math.pi / 2, 0, (222, 196, 150))
@@ -552,7 +553,7 @@ def i_grave(o, tl, si, sh, a, ep, n, loc):
     shoot(o, S, n, si, w=2.3, aim=(0, .72, .5), pitch=5, yaw=7, dist=3.2, ep=ep, ap=12)
 
 
-FATE = {"victor": ("interview", "cold"), "nina": ("garden", "smile"), "arthur": ("cafe", "smirk"), "ellis": ("yardoffice", "neutral"), "frank": ("shipyard", "smile"), "celeste": ("yacht", "smile")}
+FATE = {"victor": ("interview", "cold"), "nina": ("balcony", "smile"), "arthur": ("cafe", "smirk"), "ellis": ("yardoffice", "neutral"), "frank": ("shipyard", "smile"), "celeste": ("yacht", "smile")}
 
 
 def i_fates(o, tl, si, sh, a, ep, n, loc):

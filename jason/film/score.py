@@ -325,6 +325,9 @@ def mix(tl, out, with_laughs=None):
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # before engine/, which has a timeline of its own
+    sys.modules.pop("timeline", None)
+    sys.modules.pop("script", None)
     import timeline
     v = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "cache", "film", "voice")
     L = {(1, "giggle"): "x_giggle.wav", (14, "laugh"): "x_laugh.wav", (23, "laugh"): "x_laughs.wav"}

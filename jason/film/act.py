@@ -195,13 +195,15 @@ def person(t0, n, p, says, partner=None, seed=0):
         l += (ges * s2)[:, None] * np.array((.02, up * .75, up))
     l += np.stack([.015 * wob(t, seed + 21), bit + .012 * br, .02 * wob(t, seed + 22)], 1)
     rr += np.stack([.015 * wob(t, seed + 23), bit * .7 + .012 * br, .02 * wob(t, seed + 24)], 1)
+    rel = np.clip(A[:, 7] - yaw, -.8, .8)            # the ears move with the head
+    ear = np.stack([0 * t, 0 * t, np.sin(rel)], 1)
     if "phone" in p["flags"]:
         h = np.array((-.50, .42, .34))
-        rr = rr * 0 + h + np.stack([.01 * wob(t, seed), .01 * wob(t, seed + 1), 0 * t], 1)
+        rr = rr * 0 + h + .30 * ear + np.stack([.01 * wob(t, seed), .01 * wob(t, seed + 1), 0 * t], 1)
         A[:, 32] = .85
     for a, bb in p.get("lies", ()):                  # the tell: left hand to the left ear
         k = seg(t, a, bb, .42)[:, None]
-        l = l * (1 - k) + k * (np.array((.50, .46, .30)) + np.stack([0 * t, .02 * np.sin(T * 9), 0 * t], 1)) + np.array((.22, 0, .30)) * (k * (1 - k) * 4)
+        l = l * (1 - k) + k * (np.array((.50, .46, .30)) - .36 * ear + np.stack([0 * t, .02 * np.sin(T * 9), 0 * t], 1)) + np.array((.22, 0, .30)) * (k * (1 - k) * 4)
         A[:, 31] = np.maximum(A[:, 31], k[:, 0] * .45)
     A[:, 24:27], A[:, 27:30] = l, rr
     A[:, 31] = np.maximum(A[:, 31], .22 + (.5 if p["expr"] == "angry" else 0))
