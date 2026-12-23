@@ -12,9 +12,9 @@ T = os.environ.get("TTSROOT", "/home/user/tts")
 CACHE = os.path.join(DF, "..", "cache", "voice2"); os.makedirs(CACHE, exist_ok=True)
 SR, FPS = 44100, 30
 CHAIN = "highpass=f=70,equalizer=f=200:t=q:w=1:g=1,equalizer=f=3200:t=q:w=1.4:g=1.5,acompressor=threshold=-22dB:ratio=2.2:attack=8:release=160:makeup=2"
-NUM = {"1000": "a thousand", "20": "twenty", "30": "thirty", "46": "fortysix", "11": "eleven", "57": "fiftyseven", "1157": "eleven fiftyseven", "10": "ten", "3": "three", "2": "two", "1": "one", "6": "six"}
+NUM = {"1000": "a thousand", "20": "twenty", "30": "thirty", "46": "fortysix", "47": "fortyseven", "11": "eleven", "57": "fiftyseven", "1157": "eleven fiftyseven", "10": "ten", "3": "three", "2": "two", "1": "one", "6": "six"}
 def norm(s):
-    s = s.lower().replace("mum", "mom").replace("forty-six", "fortysix").replace("fifty-seven", "fiftyseven").replace("11:57", "1157").replace("$10 million", "ten million dollars").replace(",000", "000")
+    s = s.lower().replace("mum", "mom").replace("forty-six", "fortysix").replace("forty-seven", "fortyseven").replace("fifty-seven", "fiftyseven").replace("11:57", "1157").replace("$10 million", "ten million dollars").replace(",000", "000")
     return " ".join(NUM.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[-.]", " ", s)).split()).split()
 def wer(a, b):
     a, b = norm(a), norm(b)
