@@ -166,12 +166,26 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
 Style: C,Inter ExtraBold,46,&H00FFFFFF,&H00FFFFFF,&H00181210,&H90000000,0,0,0,0,100,100,0.4,0,1,3.4,1.2,2,120,120,64,1
+Style: N,Inter ExtraBold,34,&H005CD0FF,&H00FFFFFF,&H00181210,&H90000000,0,0,0,0,100,100,3,0,1,3,1,7,96,96,84,1
+Style: E,Inter ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H00181210,&H90000000,0,0,0,0,100,100,0.6,0,1,3.4,2,5,120,120,60,1
+Style: F,Inter ExtraBold,56,&H00A8E2FF,&H00FFFFFF,&H00181210,&H90000000,0,0,0,0,100,100,0.6,0,1,3,1.6,5,120,120,60,1
+Style: T,Inter ExtraBold,66,&H00FFFFFF,&H00FFFFFF,&H00181210,&H90000000,0,0,0,0,100,100,0.6,0,1,4,1.6,7,94,96,122,1
 
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """
     ev = []
     for b, t0 in beats:
+        if b.get("label"):     # "TRICK 1: THE COIN" slides in at the top left and fades again
+            num, name = (x.strip() for x in b["label"].split(":", 1))
+            a = t0 - t_scene + 0.12
+            z = min(a + 3.0, t0 - t_scene + b["len"] - 0.05)
+            for st, x, y, txt, d in (("N", 96, 84, num, 0), ("T", 94, 122, name, 0.1)):
+                ev.append(f"Dialogue: 1,{tc(a + d)},{tc(z)},{st},,0,0,0,,{{\\move({x - 46},{y},{x},{y},0,260)\\fad(200,280)}}{txt}")
+        if b.get("end_text"):  # the last words stay on the open sea until the picture fades
+            a, z = t0 - t_scene + b["lines"][-1]["t1"] + 2.4, t0 - t_scene + b["len"] - 0.4
+            for st, y, txt, d in (("E", H // 2 - 46, b["end_text"][0], 0), ("F", H // 2 + 52, b["end_text"][1], 1.6)):
+                ev.append(f"Dialogue: 1,{tc(a + d)},{tc(z)},{st},,0,0,0,,{{\\pos({W // 2},{y})\\fad(1100,1300)}}{txt}")
         for ln in b["lines"]:
             hot = r"\c&H5CD0FF&" if ln["who"] not in ("SOLACE",) else r"\c&HFFC878&"
             base = r"\c&HFFFFFF&" if ln["who"] != "SOLACE" else r"\c&HFFEEDC&"
@@ -210,6 +224,8 @@ def scene_video(ep, sc, bs, src, out):
     a = os.path.join(work, f"{ep['id']}_{sc['id']}.ass")
     ass(sc, bs, t_scene, a)
     c, s, br, sh, hi, bloom, vig = GRADE[sc["grade"]]
+    last = bs[-1][0]
+    out_f = f",fade=t=out:st={bs[-1][1] + last['len'] - t_scene - 1.5:.3f}:d=1.4" if last.get("end_text") else ""
     lst = os.path.join(work, f"{ep['id']}_{sc['id']}.txt")
     open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
     k = hashlib.sha1((open(a).read() + open(lst).read() + str(GRADE[sc["grade"]]) + str([os.path.getmtime(f) for f in files]) + "v2").encode()).hexdigest()[:12]
@@ -219,7 +235,7 @@ def scene_video(ep, sc, bs, src, out):
               f"[b]scale={W // 4}:{H // 4}:flags=area,curves=all='0/0 0.62/0 1/0.9',gblur=sigma=12,scale={W}:{H}:flags=bilinear[g];"
               f"[a][g]blend=all_mode=screen:all_opacity={bloom},format=yuv444p,"
               f"colorbalance=rs={sh[0]}:gs={sh[1]}:bs={sh[2]}:rh={hi[0]}:gh={hi[1]}:bh={hi[2]},eq=contrast={c}:saturation={s}:brightness={br},"
-              f"unsharp=5:5:0.75:3:3:0,vignette=angle={vig}*PI/2,noise=alls=2:allf=t,format=yuv420p,ass={a}[v]")
+              f"unsharp=5:5:0.75:3:3:0,vignette=angle={vig}*PI/2,noise=alls=2:allf=t,format=yuv420p,ass={a}{out_f}[v]")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-filter_complex", vf, "-map", "[v]", "-r", "24",
                         "-c:v", "libx264", "-preset", "veryfast" if src else "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-video_track_timescale", "24000", o + ".tmp.mp4"], check=True)
         os.replace(o + ".tmp.mp4", o)
@@ -234,6 +250,8 @@ def main():
     ep = importlib.import_module(a.ep).EP
     ep["id"] = a.ep
     dsl.timeline(ep)
+    if ep.get("end_text"):
+        ep["scenes"][-1]["beats"][-1]["end_text"] = ep["end_text"]
     beats = offsets(ep)
     d = a.out or os.path.join(dsl.ROOT, "deliver", "unplugged")
     os.makedirs(d, exist_ok=True)

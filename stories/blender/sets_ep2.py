@@ -41,7 +41,7 @@ def set_bakery():
     P["dough"].scale = (1.15, 0.85, 0.62)
     W.cyl("pin", 0.2, 2.2, (1.2, 4.3, 3.75), wd, 16, rot=(0, PI / 2, 0.4)); W.cyl("bowl", 0.95, 0.8, (-4.4, 4.9, 3.95), mat_plastic((150, 200, 226), rough=0.3), 28); W.cyl("bowl_f", 0.8, 0.1, (-4.4, 4.9, 4.33), mat_plastic((252, 250, 246), rough=1, coat=0), 28)
     for i in range(4):
-        W.sphere(f"bun{i}", 0.45, (1.2 + i * 0.8, 5.5, 3.75), W.mat_fabric_soft((226, 160, 92)), 2)
+        W.sphere(f"bun{i}", 0.45, (0.55 + i * 0.72, 5.5, 3.75), W.mat_fabric_soft((226, 160, 92)), 2)
     # the shop side: a counter of glass, bread on every shelf
     W.box("cn", (3, 12, 3.8), (6.2, 11, 1.9), W.mat_paint((250, 240, 234), 0.3), 0.1); W.box("cnt", (3.4, 12.4, 0.25), (6.2, 11, 3.9), wd, 0.05); W.box("cng", (2.6, 11, 1.7), (6.2, 11, 4.9), W.mat_glass((240, 246, 250), 0.02), 0.05)
     rnd = random.Random(4)
@@ -130,10 +130,11 @@ headline_1, headline_2, headline_3, headline_4, headline_5 = (_head(i) for i in 
 
 
 # ---------------------------------------------------------------- Kane's tower
-def set_tower():
+def set_tower(mode="on"):
     """The top floor of Solace: glass, dark stone, a model of the city on a table, the ring on the wall."""
-    W.sky(-4, 190, strength=0.32, sun=False, night=True)
-    expo(0.45)
+    on = mode == "on"
+    W.sky(-4, 190, strength=0.7 if on else 0.6, sun=False, night=True)
+    expo(0.95 if on else 1.2)
     fl = mat_plastic((26, 30, 40), rough=0.12, coat=1.0)
     W.box("floor", (46, 40, 1), (0, 0, -0.5), fl); W.box("ceil", (46, 40, 1), (0, 0, 18), mat_plastic((36, 40, 52), rough=0.5))
     dk = mat_plastic((44, 50, 66), rough=0.4)
@@ -142,15 +143,16 @@ def set_tower():
         W.box(f"mu{x}", (0.35, 0.7, 18), (x, 18, 9), W.mat_metal((150, 160, 180), 0.3))
     W.box("sill", (44, 1.2, 0.5), (0, 18, 0.25), W.mat_metal((150, 160, 180), 0.3))
     rnd = random.Random(9)
-    for i in range(46):
-        x, y = rnd.uniform(-260, 260), rnd.uniform(70, 420)
-        C.tower(f"kt{i}", x, y, rnd.uniform(18, 26), 20, rnd.uniform(90, 200), glass(((70, 84, 110), (90, 90, 130), (60, 80, 120))[i % 3], 0.5), z0=-230)
+    for i in range(64):
+        x, y = rnd.uniform(-250, 250), rnd.uniform(90, 420)
+        C.tower(f"kt{i}", x, y, rnd.uniform(18, 28), 20, rnd.uniform(150, 262), glass(((84, 100, 134), (106, 104, 150), (74, 96, 142))[i % 3], 0.5 if on else 0.0), z0=-230)
     W.box("gr", (900, 900, 1), (0, 300, -230), W.mat_asphalt())
     # the ring
-    for r_, d_, m in ((4.4, 0.4, W.mat_emit(BLUE, 5.0)), (3.5, 0.46, dk)):
+    for r_, d_, m in ((4.4, 0.4, W.mat_emit(BLUE, 5.0) if on else mat_plastic((50, 60, 80), rough=0.3)), (3.5, 0.46, dk)):
         W.cyl(f"ring{r_}", r_, d_, (20.3, 6, 9), m, 64, rot=(0, PI / 2, 0))
     P = {"core": W.sphere("core", 0.95, (20.2, 6, 9), W.mat_emit((200, 232, 255), 6.0), 3)}
     C.U.set_emit(P["core"], (200, 232, 255), 6.0)
+    P["on"] = [on]
     # desk, chair, a city under glass
     W.box("dk", (3.6, 11, 0.4), (-13, 4, 3.7), mat_plastic((20, 22, 28), rough=0.15), 0.08)
     for y in (-0.6, 8.6):
@@ -162,15 +164,17 @@ def set_tower():
         if abs(x - 10) < 0.7 and abs(y - 3) < 0.7:
             continue
         W.box(f"mb{i}", (0.55, 0.55, h), (x, y, 2.9 + h / 2), mat_plastic((206, 214, 230), rough=0.4), 0.02)
-    W.box("mbs", (0.8, 0.8, 3.8), (10, 3, 4.8), W.mat_emit(BLUE, 2.4), 0.05)
+    W.box("mbs", (0.8, 0.8, 3.8), (10, 3, 4.8), W.mat_emit(BLUE, 2.4) if on else dk, 0.05)
     for i, (x, y) in enumerate(((-18.6, 14.6), (18.4, 15.2), (18.4, -12), (-18.4, -12))):
         plant(x, y, 7, 120 + i, (50, 56, 70))
     W.box("sofa", (9, 3.6, 1.6), (4, -11, 1.3), W.mat_fabric_soft((60, 66, 84)), 0.4); W.box("sofab", (9, 1.0, 3.4), (4, -13, 2.4), W.mat_fabric_soft((60, 66, 84)), 0.4)
     for i in range(3):
         frame(f"kp{i}", -20.4, -14 + i * 5.6, 9, 4, 5.4, C.art_png(6 + i), PI / 2, (150, 160, 180))
     for x in (-10, 0, 10):
-        W.box(f"cl{x}", (0.4, 26, 0.12), (x, 0, 17.4), W.mat_emit((220, 232, 255), 3.0))
-    W.area((0, -2, 17), (0, 0, 0), 700, 22, (0.85, 0.92, 1.0)); W.area((0, 17, 9), (R(-90), 0, 0), 500, 18, (0.45, 0.6, 1.0)); W.point((18, 6, 9), 420, (0.4, 0.7, 1.0), 2.0)
+        W.box(f"cl{x}", (0.4, 26, 0.12), (x, 0, 17.4), W.mat_emit((220, 232, 255), 3.0) if on else dk)
+    if on:
+        W.area((0, -2, 17), (0, 0, 0), 1000, 22, (0.85, 0.92, 1.0)); W.point((18, 6, 9), 420, (0.4, 0.7, 1.0), 2.0)
+    W.area((0, 17, 9), (R(-90), 0, 0), 500 if on else 900, 18, (0.45, 0.6, 1.0))
     return P
 
 
@@ -180,7 +184,7 @@ def tick_tower(st, clock):
     for ln in st.beat["lines"]:
         if ln["who"] == "SOLACE" and ln["t0"] < t < ln["t1"]:
             k = 1.7 + 0.8 * math.sin(t * 17)
-    C.U.set_emit(st.props["core"], (200, 232, 255), 6.0 * k)
+    C.U.set_emit(st.props["core"], (200, 232, 255) if st.props["on"][0] else (40, 48, 64), 6.0 * k if st.props["on"][0] else 0.0)
 
 
 # ---------------------------------------------------------------- the classroom
@@ -228,14 +232,15 @@ def chalk(st, t, T):
 
 # ---------------------------------------------------------------- the correction room
 def set_center(mode="day"):
+    on = mode == "day"
     """White, quiet, friendly. Chairs with a ring of light; a shelf with everything that was taken from people."""
-    W.sky(20, 0, strength=0.2, sun=False)
-    expo(0.0)
+    W.sky(20, 0, strength=0.2 if on else 0.05, sun=False)
+    expo(0.0 if on else 0.9)
     wh = soft((232, 238, 246))
     W.box("floor", (46, 44, 1), (0, 2, -0.5), mat_plastic((214, 222, 234), rough=0.15, coat=1.0)); W.box("ceil", (46, 44, 1), (0, 2, 15.5), wh)
     W.box("b", (46, 1, 15), (0, 20, 7.5), wh); W.box("l", (1, 44, 15), (-20, 2, 7.5), wh); W.box("r", (1, 44, 15), (20, 2, 7.5), wh); W.box("f", (46, 1, 15), (0, -19, 7.5), wh)
     for y in (4.6, 11.4):
-        W.box(f"st{y}", (40, 0.12, 0.2), (0, 19.4, y), W.mat_emit(BLUE, 4.0))
+        W.box(f"st{y}", (40, 0.12, 0.2), (0, 19.4, y), W.mat_emit(BLUE, 4.0) if on else soft((120, 130, 150)))
     sg = C.pic("better", (1500, 260), lambda im, d: d.text((750, 130), "YOU ARE GETTING BETTER", font=C.font(104), fill=(70, 120, 190, 255), anchor="mm"), bg=(238, 244, 252, 255))
     W.plane("sg", 19, 3.3, (0, 19.35, 8), cast_decal(sg), rot=(PI / 2, 0, 0))
     P = {"halo": []}
@@ -248,7 +253,7 @@ def set_center(mode="day"):
         W.cyl(f"rp{i}", 0.5, 1.8, (0, 0.1, 0.9), W.mat_metal((180, 190, 206), 0.3), 20, parent=r); W.cyl(f"rq{i}", 1.5, 0.15, (0, 0.1, 0.08), W.mat_metal((180, 190, 206), 0.3), 32, parent=r)
         h = empty(f"halo{i}", (x, y, 8.6)); h.rotation_euler = (0, 0, a)
         bpy.ops.mesh.primitive_torus_add(major_radius=1.35, minor_radius=0.13, major_segments=48, minor_segments=10)
-        t = bpy.context.object; t.name = f"tor{i}"; t.data.materials.append(W.mat_emit(BLUE, 5.0)); t.parent = h
+        t = bpy.context.object; t.name = f"tor{i}"; t.data.materials.append(W.mat_emit(BLUE, 5.0) if on else soft((120, 130, 150))); t.parent = h
         W.cyl(f"hp{i}", 0.09, 7, (0, 1.35, 3.5), W.mat_metal((180, 190, 206), 0.3), 10, parent=h)
         P["halo"].append((h, t))
     # the shelf of lost things
@@ -260,10 +265,13 @@ def set_center(mode="day"):
     v = violin_prop("lv"); v.location = (-18.5, 11, 8.5); v.rotation_euler = (0, 0, 1.3)
     for i, (x, y) in enumerate(((17.6, 17), (-17, -6), (17.6, -8))):
         plant(x, y, 6, 140 + i, (226, 232, 240))
-    W.box("desk", (2.4, 7, 3.4), (16.6, 11.6, 1.7), wh, 0.1); W.box("mon", (0.2, 3, 1.9), (16.6, 11.6, 5.0), W.mat_emit((120, 190, 250), 1.6), 0.05)
+    W.box("desk", (2.4, 7, 3.4), (16.6, 11.6, 1.7), wh, 0.1); W.box("mon", (0.2, 3, 1.9), (16.6, 11.6, 5.0), W.mat_emit((120, 190, 250), 1.6) if on else soft((40, 44, 52)), 0.05)
     for x in (-10, 0, 10):
-        W.box(f"cl{x}", (3, 22, 0.12), (x, 3, 14.9), W.mat_emit((240, 246, 255), 3.4))
-    W.area((0, 1, 14.6), (0, 0, 0), 1700, 24, (0.94, 0.97, 1.0))
+        W.box(f"cl{x}", (3, 22, 0.12), (x, 3, 14.9), W.mat_emit((240, 246, 255), 3.4) if on else soft((150, 156, 168)))
+    if on:
+        W.area((0, 1, 14.6), (0, 0, 0), 1700, 24, (0.94, 0.97, 1.0))
+    else:       # the power is gone, the doors are open and the first light comes in
+        W.box("open", (0.2, 7, 11), (19.4, -7, 5.6), W.mat_emit((255, 206, 150), 3.0)); W.area((18.6, -7, 6), (0, R(90), 0), 1500, 9, (1.0, 0.78, 0.52)); W.area((0, 1, 14.6), (0, 0, 0), 150, 24, (0.6, 0.7, 1.0))
     P["key"] = W.point((0, 5.6, 8.2), 0, (0.5, 0.78, 1.0), 0.8)
     return P
 
@@ -372,7 +380,7 @@ def set_dining():
             W.box(f"tl{sx}{sy}", (0.35, 0.35, 3.2), (sx * 3.1, 7.6 + sy * 2.2, 1.6), wd, 0.04)
     W.box("rn", (7.1, 1.3, 0.03), (0, 7.6, 3.47), W.mat_fabric_soft((236, 150, 160)), 0.01)
     for i, (x, y, a) in enumerate(((-4.6, 7.4, 1.0), (4.6, 7.4, -1.0), (-1.6, 11.3, 0.1), (1.8, 11.3, -0.1))):
-        chair(x, y, a + PI, f"dc{i}")
+        chair(x, y, a, f"dc{i}")
     pl = mat_plastic((250, 250, 252), rough=0.15, coat=1.0)
     for i, (x, y) in enumerate(((-2.5, 7.3), (2.5, 7.3), (-1.4, 9.2), (1.5, 9.2))):
         W.cyl(f"pl{i}", 0.72, 0.07, (x, y, 3.5), pl, 28)
@@ -407,5 +415,5 @@ def blue_horse(st, t, T):
     hl, hr = anim.hand_world(f.rig, "arm_l"), anim.hand_world(f.rig, "arm_r")
     m = (hl + hr) / 2
     yaw = f.now["yaw"]
-    P["horse"].location = m + Vector((math.sin(yaw) * 0.55, -math.cos(yaw) * 0.55, 0.15))
+    P["horse"].location = m + Vector((math.sin(yaw) * 0.55, -math.cos(yaw) * 0.55, -0.55)); P["horse"].scale = (0.85, 0.85, 0.85)
     P["horse"].rotation_euler = (PI / 2 - 0.15, 0, yaw)

@@ -653,7 +653,10 @@ def red_room(st, t, T):
 
 # ---------------------------------------------------------------- the pink boulevard
 def set_boulevard(mode="day", pink=True):
-    if mode == "cold":
+    if mode == "night":
+        W.sky(-6, 150, strength=0.34, sun=False, night=True)
+        expo(0.55)
+    elif mode == "cold":
         W.sky(34, 150, strength=0.8, sun=True, sun_energy=2.4, sun_angle=6, sun_color=(0.9, 0.95, 1.0), dust=3.0)
         expo(-0.8)
     else:
@@ -695,6 +698,11 @@ def set_boulevard(mode="day", pink=True):
         tower(f"far{i}", -110 + i * 28, 420 + rnd.uniform(0, 60), 24, 24, rnd.uniform(120, 260), glass(cols[i % 5]))
     tower("solace_t", 0, 520, 40, 40, 330, glass((250, 250, 255)))
     W.cyl("solace_r", 30, 8, (0, 498, 250), W.mat_emit((150, 206, 255), 2.5), 48, rot=(PI / 2, 0, 0))
+    if mode == "night":
+        for y in (6, 42, 78):
+            for s in (-1, 1):
+                W.point((s * 7.2, y, 10.4), 900, (1.0, 0.86, 0.7), 0.8)
+        W.area((0, -20, 30), (R(50), 0, 0), 2600, 30, (0.55, 0.66, 1.0))
     P = {"pods": [pod(f"pod{i}", c) for i, c in enumerate(((250, 180, 200), (250, 250, 252), (160, 206, 240), (252, 220, 170)))],
          "fly": [pod(f"fly{i}", c) for i, c in enumerate(((250, 250, 252), (250, 190, 206), (170, 210, 244)))],
          "dr": [drone("dr0", 1.6), drone("dr1", 1.6)], "bird": W.bird("bi", (250, 250, 252))}
@@ -702,7 +710,8 @@ def set_boulevard(mode="day", pink=True):
         W.box(f"bask{i}", (1.5, 1.5, 0.9), (0, 0, -1.2), W.mat_wood((214, 170, 120), planks=False), 0.1, parent=r)
         for k in range(6):
             W.sphere(f"bf{i}{k}", 0.32, (math.cos(k) * 0.5, math.sin(k) * 0.5, -0.65), mat_plastic(((250, 130, 160), (255, 214, 120), (255, 250, 250))[k % 3], rough=0.6), 2, parent=r)
-    W.area((0, -40, 40), (R(60), 0, 0), 9000, 40, (1.0, 0.9, 0.9))
+    if mode != "night":
+        W.area((0, -40, 40), (R(60), 0, 0), 9000, 40, (1.0, 0.9, 0.9))
     return P
 
 

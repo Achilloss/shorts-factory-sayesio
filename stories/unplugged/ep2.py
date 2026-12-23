@@ -32,7 +32,7 @@ EP = dict(
         ]),
         # ------------------------------------------------------------ the four who live under the city
         S("crew", "base", [NE, "MARA", "ELIAS", "DAX", "JUNO"], music=("heist", {"level": 0.6, "seed": 1}), **BASE, beats=[
-            B("all", cam("fix", (11.0, -11.0, 8.6), (-1.0, 6, 3.6), (7.0, -8.0, 7.2), (-0.8, 6, 3.8), lens=30), [
+            B("all", cam("fix", (2.6, -11.6, 8.8), (0.2, 7, 3.2), (1.4, -8.4, 7.2), (0.4, 7, 3.5), lens=24), [
                 L("NARR", "In a country of nine hundred million people, two hundred and six had taken it out. Four of them lived here.")],
               {"NOAH": [("sit", -13.6, -7.6, PI / 2 + 0.5, 2.0), ("mood", 0, "worry"), ("look", 0, "DAX")], "MARA": [("at", -11.0, 2.6, 2.6), ("mood", 0, "happy"), ("look", 0, (-13.4, 3.7, 4.8)), ("g", 0, "paint", "end")],
                "ELIAS": [("at", -8.6, 14.8, 0), ("mood", 0, "focus"), ("look", 0, (-8.6, 11.6, 3.5))], "DAX": [("at", 3.4, 5.4, -1.2), ("mood", 0, "focus"), ("g", 0, "bang", "end")], "JUNO": [("sit", 11.6, 9.4, 2.7, 2.0), ("g", 0, "type", "end")]}),
@@ -214,11 +214,11 @@ EP = dict(
             B("teen", cam("cu", "TEEN", d=7.8, ang=18, lens=38, push=0.1), [
                 L("TEEN", "Tell her thanks.", 0.3),
                 L("SOLACE", "He says thanks.", 0.25, room=1)],
-              {"TEEN": [("sit", 4.4, 7.4, -1.0, 2.0), ("mood", 0, "neutral"), ("look", 0, (3.4, 5.6, 3.6)), ("g", "L0", "ear", 1.2)]}, tail=0.1),
+              {"TEEN": [("sit", 4.4, 7.4, -1.0, 2.0), ("mood", 0, "neutral"), ("look", 0, (-1.0, 3.6, 3.4)), ("g", "L0", "ear", 1.2)]}, tail=0.1),
             B("metre", cam("fix", (0.4, -5.6, 5.8), (0, 7.4, 4.0), (0.2, -7.6, 6.2), (0, 7.4, 4.0), lens=33), [
                 L("MUM", "[happy] Aww!", 0.35),
                 L("NARR", "He was sitting one metre away.")],
-              {"MUM": [("sit", -4.4, 7.4, 1.0, 2.0), ("mood", 0, "joy"), ("look", 0, (-3, 0, 7)), ("g", "L0", "hold", 1.6)], "TEEN": [("sit", 4.4, 7.4, -1.0, 2.0), ("mood", 0, "blank"), ("look", 0, (3.4, 5.6, 3.6))]}, tail=0.8),
+              {"MUM": [("sit", -4.4, 7.4, 1.0, 2.0), ("mood", 0, "joy"), ("look", 0, (-3, 0, 7)), ("g", "L0", "hold", 1.6)], "TEEN": [("sit", 4.4, 7.4, -1.0, 2.0), ("mood", 0, "blank"), ("look", 0, (1.0, 3.6, 3.2))]}, tail=0.8),
         ]),
         # ------------------------------------------------------------ why?
         S("class", "class", ["TEACHER", ("KID", "KID_C", {}), ("X_k", "KID_D", X), ("X_l", "KID_A", X), ("X_m", "KID_B", X)], grade="cold", amb=[("room", 0.3)], music=("playful", {"level": 0.5, "seed": 4}), beats=[
@@ -240,7 +240,7 @@ EP = dict(
         ]),
         # ------------------------------------------------------------ the sea that never was
         S("sea", "plaza", ["OLDMAN", CAP, "MARA", ("X_a", "PASSER_3", X)], grade="cold", amb=[("city", 0.2)], music=("sorrow", {"level": 0.7, "seed": 1}), beats=[
-            B("swim", cam("fix", (-12.5, 1.5, 5.4), (-20.4, 11.6, 3.6), (-13.8, 3.2, 5.0), (-20.4, 11.6, 3.8), lens=35), [
+            B("swim", cam("fix", (-16.0, -0.4, 5.4), (-19.4, 11.6, 3.8), (-16.6, 1.0, 5.0), (-19.4, 11.6, 3.9), lens=35), [
                 L("OLDMAN", "There was a sea here once. Right there! My father taught me to swim in it.", 0.35),
                 L("SOLACE", "You remember wrongly. There was never a sea.", 0.7, room=1),
                 L("OLDMAN", "[sigh] Oh. ...Then I remember wrongly.")],
@@ -279,7 +279,7 @@ EP = dict(
                 L("MARA", "[happy] He's just in love, officer! With me!", 0.35),
                 L("WARDEN", "Impossible. You are only twelve percent.", 0.35),
                 L("MARA", "[laugh] I know! Isn't it terrible?")],
-              {"NOAH": [("at", -11.4, 11.6, 0.5), ("mood", 0, "grin"), ("look", 0, (-9, 6.5, 8.6)), ("look", "L0+0.8", "MARA"), ("mood", "L1", "grin")], "MARA": [("at", -8.9, 11.8, 0.1), ("mood", 0, "joy"), ("look", 0, (-9, 6.5, 8.6)), ("g", "L0", "hold", 1.6), ("look", "L2", "NOAH")]},
+              {"NOAH": [("at", -11.4, 11.6, 0.5), ("mood", 0, "grin"), ("look", 0, (-9, 6.5, 8.6)), ("look", "L0+0.8", "MARA"), ("mood", "L1", "grin")], "MARA": [("at", -8.9, 11.8, 0.1), ("mood", 0, "joy"), ("look", 0, (-9, 6.5, 8.6)), ("g", "L0", "hold", 1.6), ("look", "L2", (-7.4, -4, 5.4))]},
               fn="scan", fx=[("drone", 0, "end")], tail=0.5),
             B("phew", cam("two", "NOAH", "MARA", d=8.6, lens=38, push=0.12, side=1), [
                 L("NOAH", "[whispering] Twelve percent?", 0.5),
@@ -295,10 +295,10 @@ EP = dict(
             B("horse", cam("fix", (6.4, -3.6, 4.0), (11.0, 8.6, 3.4), (6.8, -2.4, 3.8), (11.0, 8.6, 3.4), lens=33), [
                 L("NARR", "For a boy who drew a blue horse.", 0.6)],
               {"X_k": [("at", 10.6, 8.6, -0.25), ("mood", 0, "worry"), ("look", 0, "WARDEN_1"), ("g", 0, "hold2", "end")], "WARDEN_1": [("at", 14.0, 6.4, -1.9), ("g", 0.6, "grab", "end")], "WARDEN_2": [("hide", 0)], "X_w": [("hide", 0)], "X_m": [("hide", 0)]}, fn="blue_horse"),
-            B("maybe", cam("fix", (-4.4, -4.6, 5.0), (-10.8, 9, 4.3), (-5.4, -3.0, 4.9), (-10.8, 9, 4.3), lens=35), [
+            B("maybe", cam("fix", (-5.4, -10.2, 5.0), (-10.8, 3, 4.3), (-6.4, -8.4, 4.9), (-10.8, 3, 4.3), lens=35), [
                 L("NARR", "For a man who said... maybe.", 0.9),
                 L("NARR", "Quietly. Politely. One by one.")],
-              {"X_m": [("at", -10.8, 9.0, 0.35), ("mood", 0, "sad"), ("look", 0, None), ("g", 0, "droop", "end")], "WARDEN_1": [("at", -14.0, 10.2, 0.7), ("g", 0, "grab", "end")], "WARDEN_2": [("at", -7.4, 11.0, -0.5)], "X_w": [("hide", 0)], "X_k": [("hide", 0)]}, tail=0.8),
+              {"X_m": [("at", -10.8, 3.0, 0.35), ("mood", 0, "sad"), ("look", 0, None), ("g", 0, "droop", "end")], "WARDEN_1": [("at", -14.0, 4.2, 0.7), ("g", 0, "grab", "end")], "WARDEN_2": [("at", -7.4, 5.0, -0.5)], "X_w": [("hide", 0)], "X_k": [("hide", 0)]}, tail=0.8),
         ]),
         # ------------------------------------------------------------ the screen next to the button
         S("desk", "work", [CAP, "LEO", W1, W2, "MARA"], grade="cold", args={"mode": "late"}, amb=[("room", 0.4)], key=(170, (200, 214, 255)), music=("hush", {"level": 0.7, "seed": 8}), beats=[

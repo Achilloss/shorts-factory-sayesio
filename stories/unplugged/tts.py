@@ -21,7 +21,7 @@ sys.path.insert(0, HERE)
 import dsl  # noqa: E402
 
 CHORUS = ["OLD", "ANNA", "BEN", "SOLACE"]
-ALIAS = {"MASK": "DAX", "OLDMAN": "OLD", "KID2": "KID", "BABY": "KID"}
+ALIAS = {"MASK": "DAX", "OLDMAN": "OLD", "KID2": "KID", "BABY": "KID", "HOOD": "LEO", "BROTHER": "PASSER"}
 
 
 def main():

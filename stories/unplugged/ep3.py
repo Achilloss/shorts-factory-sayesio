@@ -215,7 +215,7 @@ EP = dict(
             B("still", cam("fix", (7.4, -9.0, 5.8), (-0.4, 5, 4.4), (5.0, -7.4, 5.4), (0.0, 5, 4.6), lens=32), [
                 L("NARR", "And when there was no time for a plan... they simply stopped moving.", 0.3)],
               {"NOAH": [("at", 1.5, 6.0, -0.55), ("up", 1.3), ("g", 0, "stiff", "end"), ("mood", 0, "blank"), ("look", 0, None)], "MARA": [("at", -1.7, 6.0, 0.5), ("up", 1.3), ("g", 0, "stiff", "end"), ("mood", 0, "blank"), ("look", 0, None)], "X_a": [("at", -5.4, 6.4, 0.3), ("up", 1.3), ("g", 0, "stiff", "end"), ("mood", 0, "blank")], "X_b": [("at", 5.2, 6.4, -0.3), ("up", 1.3), ("g", 0, "stiff", "end"), ("mood", 0, "blank")],
-               "WARDEN_1": [("at", -14, -0.6, PI / 2), ("walk", 0.2, [(0.6, -0.4)], 3.8, {"face": PI - 0.3})]}, fx=[("robo", 0.2, 3.6)], label="TRICK 7: DON'T BLINK"),
+               "WARDEN_1": [("at", -14, -0.6, PI / 2), ("walk", 0.2, [(-3.6, -0.4)], 3.8, {"face": PI - 0.67})]}, fx=[("robo", 0.2, 3.6)], label="TRICK 7: DON'T BLINK"),
             B("look", cam("cu", "NOAH", d=7.0, ang=14, lens=40, push=0.2), [
                 L("WARDEN", "This one looks unhappy.", 1.0)],
               {"NOAH": [("at", 1.5, 6.0, -0.4), ("up", 1.3), ("g", 0, "stiff", "end"), ("mood", 0, "blank"), ("look", 0, None), ("mood", "L0e+0.3", "grin")], "MARA": [("at", -1.7, 6.0, 0.5), ("up", 1.3), ("g", 0, "stiff", "end"), ("mood", 0, "blank")], "WARDEN_1": [("at", 6.4, -1.0, PI)]}, lead=1.2, tail=1.0, fx=[("heart", 0, "end")]),

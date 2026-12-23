@@ -40,6 +40,7 @@ CAST.update({
     "ANNA": dict(CAST["YOUNG_1"], label="Anna", top=(246, 178, 190), top_kind="blouse"),
     "BEN": dict(CAST["YOUNG_2"], label="Ben", top=(120, 170, 200), top_kind="shirt"),
 })
+CAST["BROTHER"] = dict(CAST["DAX"], label="Dax's brother", top=(226, 178, 84), top_kind="shirt", legs=(70, 78, 98), broad=1.0, hair_style="curly")
 CAST["NOAH_HOOD"] = dict(CAST["NOAH"], label="Noah")
 CAST["LEO_HOOD"] = dict(CAST["LEO"], label="Leo", top=CAST["NOAH"]["top"], top_kind="hoodie", legs=CAST["NOAH"]["legs"])
 CAST["NOAH_WARDEN"] = dict(CAST["NOAH"], label="Noah", top=CAST["WARDEN"]["top"], top_kind="armor",

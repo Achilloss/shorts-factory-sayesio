@@ -44,6 +44,8 @@ MOODS = {  # mouth at rest, small talk, big talk, brows, eyes
     "down": ("flat", "talk1", "talk1", "sad", "down"),
     "shy": ("smile", "talk1", "smile1", "soft", "down"),
     "grin": ("grin", "talk1", "grin", "raised", "wide"),
+    "love": ("smile", "talk1", "smile1", "soft", "open"),
+    "calm": ("smile", "talk1", "talk2", "soft", "open"),
 }
 TAG_MOOD = {"happy": "happy", "laugh": "joy", "chuckle": "happy", "angry": "angry", "furious": "furious", "fear": "fear",
             "crying": "cry", "sad": "sad", "whispering": "tense", "surprised": "surprise", "gasp": "surprise",
