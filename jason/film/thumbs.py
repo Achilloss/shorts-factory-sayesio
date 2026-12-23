@@ -123,7 +123,7 @@ def c1():
 
 
 def c2():
-    return cover(2, scene("laundry", "", [("jason", "smirk", (), .17, .30, -.30, -.18, (0, 1.62, 5)), ("elena", "fear", (), -.20, -.12, .25, .22, (.4, 1.6, 2.5))], 11, (0, 1.60, .82, 0), mood((.35, .75, 1.)), sat=1.3), "I KNOW", "EVERYTHING")
+    return cover(2, scene("laundry", "", [("jason", "smirk", (), .0, .30, -.24, -.12, (0, 1.62, 5))], 11, (0, 1.625, .72, 0), mood((.35, .75, 1.)), sat=1.3), "I KNOW", "EVERYTHING")
 
 
 def c3():
