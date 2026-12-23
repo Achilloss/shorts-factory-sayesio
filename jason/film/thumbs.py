@@ -89,38 +89,49 @@ Y, WH, RD = (255, 214, 40), (255, 255, 255), (255, 70, 60)
 
 def badge(im, n, x, y):
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((x, y, x + 190, y + 66), 14, fill=Y)
-    d.text((x + 95, y + 33), f"PART {n}", font=ImageFont.truetype("/root/.fonts/Anton-Regular.ttf", 46), fill=(14, 10, 30), anchor="mm")
+    d.rounded_rectangle((x, y, x + 132, y + 48), 10, fill=Y)
+    d.text((x + 66, y + 24), f"PART {n}", font=ImageFont.truetype("/root/.fonts/Anton-Regular.ttf", 33), fill=(14, 10, 30), anchor="mm")
     return im
 
 
+def mood(rim, key=1.12, fill=.80):
+    """portrait light: a darker room, a coloured edge on the faces"""
+    def f(S):
+        S.key = (S.key[0], tuple(v * key for v in S.key[1]), tuple(v * fill for v in S.key[2]))
+        S.rim = ((-.7, .35, -.7), rim, 2.6)
+    return f
+
+
+def foot(im, k=.80):
+    """darker towards the bottom edge, where the words are"""
+    y = np.clip((np.arange(H) - 470) / 230, 0, 1) ** 1.1 * k
+    a = np.asarray(im, float)
+    return Image.fromarray((a * (1 - y[:, None, None]) + np.array((8, 6, 20)) * y[:, None, None]).astype("uint8"))
+
+
+def cover(n, im, text, word):
+    """one short line, the last words in yellow"""
+    im = foot(im)
+    f = ImageFont.truetype("/root/.fonts/Anton-Regular.ttf", 92)
+    x = 640 - (f.getlength(text + " ") + f.getlength(word)) / 2
+    im = letters(im, [(x, 640, text, 92, WH, "lm"), (x + f.getlength(text + " "), 640, word, 92, Y, "lm")])
+    return badge(im, n, 28, 26)
+
+
 def c1():
-    im = scene("bridal", "", [("jason", "shock", (), -.44, 1.0, .22, .10, (.3, 1.6, 5), .42), ("mark", "smirk", (), .30, -.10, .10, -.14, (-.7, 1.6, 4)), ("elena", "fear", (), .72, -.30, -.25, -.30, (-.6, 1.5, 4))], 1, (.06, 1.43, 1.80, .0))
-    im = letters(im, [(38, 540, "HE'S WEARING", 106, WH, "lm"), (38, 652, "MY TIE", 106, Y, "lm")])
-    return badge(arrow(im, ((345, 652), (640, 690)), (800, 505)), 1, 1064, 26)
+    return cover(1, scene("bridal", "", [("jason", "shock", (), -.18, .30, .30, .16, (.12, 1.62, 5), .34), ("mark", "smirk", (), .215, -.12, -.22, -.20, (-.5, 1.62, 2.5))], 1, (0, 1.615, .82, 0), mood((1., .62, .40))), "HE TRUSTED", "HIM")
 
 
 def c2():
-    im = scene("laundry", "", [("jason", "smirk", ("phone",), .40, .5, -.22, -.12, (-.2, 1.62, 5))], 11, (0, 1.40, 1.62, .0), sat=1.35)
-    im = shade(im, 260, 800, .80)
-    im = letters(im, [(48, 208, "HIS FIRST", 172, WH, "lm"), (48, 440, "LIE", 290, RD, "lm")])
-    return badge(im, 2, 52, 612)
+    return cover(2, scene("laundry", "", [("jason", "smirk", (), .17, .30, -.30, -.18, (0, 1.62, 5)), ("elena", "fear", (), -.20, -.12, .25, .22, (.4, 1.6, 2.5))], 11, (0, 1.60, .82, 0), mood((.35, .75, 1.)), sat=1.3), "I KNOW", "EVERYTHING")
 
 
 def c3():
-    im = scene("pier", "demolition", [("jason", "smirk", (), .42, .5, -.24, -.10, (0, 1.62, 5))], 24, (0, 1.40, 1.66, .0), sat=1.25)
-    im = shade(im, 200, 800, .55)
-    im = letters(im, [(52, 130, "I PAID", 170, WH, "lm"), (40, 415, "\u00a31", 400, Y, "lm")])
-    return badge(im, 3, 52, 636)
+    return cover(3, scene("boardroom", "", [("jason", "cold", (), -.18, .30, .28, .16, (.05, 1.62, 5)), ("victor", "smirk", (), .215, -.12, -.24, -.20, (-.5, 1.62, 2.5))], 21, (0, 1.632, .83, 0), mood((.45, .60, 1.)), sat=1.25), "JUST SIGN", "IT")
 
 
 def c4():
-    def stone(S):
-        S.rbox(sets.STONE, .52, .86, .1, .44, .60, .10, "#b0b4cc", -.16)
-        S.quad(tex.headstone(), .536, 1.02, .206, .36, .43, -.16)
-    im = scene("cemetery", "", [("jason", "sad", (), -.45, .45, .36, .34, (.9, 1.3, 1.6))], 31, (.06, 1.36, 1.85, .0), mod=stone, sat=1.2)
-    im = letters(im, [(860, 92, "20 YEARS", 160, Y, "mm"), (860, 238, "LATER", 124, WH, "mm")])
-    return badge(im, 4, 30, 630)
+    return cover(4, scene("banquet", "", [("jason", "cold", (), .17, .30, -.28, -.16, (0, 1.25, 5)), ("elena", "smirk", (), -.20, -.12, .25, .22, (.4, 1.24, 2.5))], 29, (0, 1.23, .82, 0), mood((1., .45, .35)), sat=1.2), "ONE LAST", "SECRET")
 
 
 if __name__ == "__main__":
