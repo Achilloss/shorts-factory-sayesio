@@ -24,6 +24,7 @@ NUM = {"12": "twelve", "24": "twenty four", "4012": "four thousand and twelve", 
 
 
 def flat(ws):
+    ws = " ".join(ws).replace("four 000", "four thousand").split()
     out = []
     for w in ws:
         w = w.replace(",", "")

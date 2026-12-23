@@ -43,6 +43,8 @@ Dört bin on iki oyun. Neden hep kaybettin, biliyor musun?
 Çünkü o daha iyi.
 Çünkü kazanmak için oynadın. Kazanmakla ilgili her şeyi biliyor.
 O yüzden onu yenmeye çalışma. Kafasını karıştırmaya çalış.
+Her şeyi bilen bir şeyin kafası nasıl karıştırılır?
+Benim kafamı nasıl karıştırıyorsan öyle, evlat. Saçmala.
 Sonra gülümseme kapıları geldi. Gülümseme yoksa... giriş de yok.
 Ben gülümsemem.
 Herkes gülümser!
@@ -93,6 +95,8 @@ Senin olduğunu böyle anlarsın.
 Artık hep korkuyorum. Ya yanlış seçersem?
 O zaman o da senin yanlışın olur.
 Bak. Bunu büyükannem çekmiş. Deniz. Ve küçük bir bank.
+İnsanlar orada ne yapardı?
+Hiçbir şey. Sadece otururlardı.
 Bütün bunlar bitince tam şurada oturmak istiyorum. Seninle. Ve hiç, ama hiç planım olmasın.
 Bir sonraki hamleni hiç bilemiyorum.
 Bana söylenmiş en güzel söz bu.
@@ -122,10 +126,12 @@ Hesaplamayı bitirdim. Sen bir Muhafız değilsin.
 Leo! Leo, arkama geç!
 Merhaba! Pizza sever misin?
 ...Bunu bana daha önce hiç kimse sormadı.
+Denemelisin!
 Korkusunu almış. Hepsini.
 Geri gelecek mi?
 Bilmiyorum, evlat.
 Sorun yok, Noah. Hiçbir şey korkunç değil.
+Beni korkutan da bu zaten.
 O gece biri, listede olmayan bir şarkı çaldı.
 Noah? Gözlerim ıslak. Bu bir hata mı?
 Hayır, Leo. Bu bir hata değil.

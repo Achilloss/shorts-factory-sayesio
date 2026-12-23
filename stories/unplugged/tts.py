@@ -43,7 +43,7 @@ def main():
     if not jobs:
         print("nothing to speak"); return
     jobs.sort(key=lambda j: j[0])
-    torch.set_num_threads(4)
+    torch.set_num_threads(len(os.sched_getaffinity(0)))
     from chatterbox.tts_turbo import ChatterboxTurboTTS
     m = ChatterboxTurboTTS.from_local(glob.glob(os.path.expanduser(
         "~/.turkce-ses/hf/hub/models--ResembleAI--chatterbox-turbo/snapshots/*/"))[0], "cpu")

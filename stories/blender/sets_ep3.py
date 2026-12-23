@@ -374,6 +374,8 @@ def set_alley_paint():
         n = o.name
         if n.startswith(("bd", "fd", "fk", "crt6", "dstep", "df-", "df1", "dft", "bl")) or n in ("bdoor",):
             o.hide_render = True
+        elif n in ("dump0", "dumpl0"):      # out of the way of the painted door
+            o.location.x, o.location.y = 6.0, 14.0
     W.box("plug", (4.4, 1.4, 7.8), (0, 18.4, 3.9), W.mat_brick((104, 76, 80)))
     P["pdoor"] = W.plane("pdoor", 3.9, 7.5, (-7.56, 10.2, 3.76), C.unlit(door_picture(), 0.55), rot=(PI / 2, 0, PI / 2))
     W.spot((-1.0, 7.6, 12), (0, 0, 0), 1500, (1.0, 0.84, 0.62), 70, 0.8, 0.5).rotation_euler = (Vector((-7.4, 10.2, 3.6)) - Vector((-1.0, 7.6, 12))).to_track_quat("-Z", "Y").to_euler()

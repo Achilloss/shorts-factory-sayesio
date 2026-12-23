@@ -113,6 +113,9 @@ def _g(name, t, d, amt):
         return dict(arm_l=(-2.1, 0, -0.3), arm_r=(-2.1, 0, 0.3), torso=(0.2, 0, 0), head=(0.3, 0, 0), hip=-0.12)
     if name == "facepalm":
         return dict(arm_r=(-2.0, 0, 0.45), head=(0.4, 0, 0))
+    if name == "kneel":     # down on both knees, picking small things up one by one
+        k = 0.5 + 0.5 * s(t * 2.6)
+        return dict(leg_l=(1.52, 0, 0), leg_r=(1.52, 0, 0), hip=-1.46, torso=(0.16, 0, 0), head=(0.3 - 0.12 * k, 0, 0), arm_r=(-0.5 - 0.62 * k, 0, 0.12), arm_l=(-0.5 - 0.62 * (1 - k), 0, -0.12))
     if name == "droop":
         return dict(torso=(0.14, 0, 0), head=(0.42, 0, 0), arm_l=(-0.12, 0, 0), arm_r=(-0.12, 0, 0))
     if name == "cheer":
@@ -344,7 +347,7 @@ class Figure:
         r["hip"].location = (0, 0, hip)
         for k, v in P.items():
             r[k].rotation_euler = v
-        if not self.robot and not r["helm"]:
+        if not self.robot and r.get("face"):
             self.set_face(t, tt, mood, lvl if ln else None)
 
     def look_angle(self, t, s, stage):

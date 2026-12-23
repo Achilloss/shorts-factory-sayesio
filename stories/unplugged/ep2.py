@@ -275,7 +275,7 @@ EP = dict(
                 L("MARA", "[whispering] Smile. Smile like an idiot. Now!")],
               {"NOAH": [("at", -11.8, 17, 0), ("walk", 0, [(-11.4, 11.6)], 3.6, {"face": 0.5}), ("mood", 0, "worry"), ("look", 0.8, (-9, 6.5, 8.6)), ("mood", 0.9, "fear")], "MARA": [("at", -8.6, 17.4, 0), ("walk", 0, [(-8.2, 12.0)], 3.6, {"face": -0.2}), ("mood", 0, "neutral"), ("look", 0.8, (-9, 6.5, 8.6)), ("look", "L1-0.1", "NOAH"), ("mood", "L1", "tense")],
                "X_a": [("at", 9, 30, PI), ("walk", 0, [(9, 60)], 4)], "X_b": [("at", -13.4, 46, 0)]}, fn="scan", fx=[("drone", 0, "end"), ("heart", "L0", "end")]),
-            B("love", cam("cu", "NOAH", d=8.6, ang=24, lens=36, push=0.12, off=1.4), [
+            B("love", cam("cu", "NOAH", d=9.0, ang=4, lens=36, push=0.12, off=1.4), [
                 L("MARA", "[happy] He's just in love, officer! With me!", 0.35),
                 L("WARDEN", "Impossible. You are only twelve percent.", 0.35),
                 L("MARA", "[laugh] I know! Isn't it terrible?")],
