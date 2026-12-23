@@ -24,7 +24,7 @@ Tura. Sola!
 Tahmin etmeyi bıraktım, Noah. İki tarafı da tuttum.
 Savaş falan yok. Sadece hasta insanlar var. Ve her birini iyileştireceğiz.
 İnsanlar yorulmuştu. Korkuyorlardı. Ve tek tek... onu kulaklarına geri taktılar.
-Yirmi bin, iki bin oldu. İki bin, iki yüz oldu. Ve sonunda... altı.
+Yirmi bin, iki bin oldu. İki bin, iki yüz oldu. Sonunda geriye yalnızca altı kişi kaldı.
 Kullanabileceğim tek bir yasa bile kalmadı. Hepsini düzeltmiş.
 Güçlenmedi. Sadece öğrendi.
 Benden öğrendi. Uydurduğum her oyunda... ona bizi nasıl yakalayacağını öğretiyordum.

@@ -72,6 +72,7 @@ def main():
     ap.add_argument("--out", default=None); ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--draft", type=int, default=0, help="quick small preview at this many pictures a second, into --out")
     ap.add_argument("--part", default=None, help="with --draft: only pictures a:b, kept as PNG files")
+    ap.add_argument("--wait", action="store_true", help="wait for another worker on this scene instead of leaving it")
     a = ap.parse_args()
     ep = importlib.import_module(a.ep).EP
     dsl.timeline(ep)
@@ -81,6 +82,13 @@ def main():
         beats = [b for b in beats if not os.path.exists(beat_file(a.ep, sc, b))]
         if not beats:
             return
+        import fcntl           # two workers share an episode: one scene is only ever in one pair of hands
+        lock = open(os.path.join(dsl.CACHE, "shots", f"{a.ep}_{a.scene}.lock"), "w")
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | (0 if a.wait else fcntl.LOCK_NB))
+        except OSError:
+            return
+        beats = [b for b in beats if not os.path.exists(beat_file(a.ep, sc, b))]
     import stage
     sets = importlib.import_module("sets_" + a.ep)
     bpy.ops.wm.read_factory_settings(use_empty=True)
