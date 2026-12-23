@@ -131,6 +131,16 @@ def person(t0, n, p, says, partner=None, seed=0):
     else:
         yaw = np.full(n, p["yaw"]) + .055 * wob(t, seed, .45)
         x = x + .020 * wob(t, seed + 1, .42) * (0.25 if p["sit"] else 1)          # weight shifts
+        rs, c, to = np.random.default_rng(seed + 77 + int(t0 * 10)), 0., 0.
+        shift = np.zeros(n)
+        c = rs.uniform(.5, 1.8)
+        while c < n / FPS:                           # from one foot to the other
+            nw = rs.choice([-1, 1]) * rs.uniform(.5, 1)
+            shift += (nw - to) * ease((T - c) / rs.uniform(.55, .9))
+            to = nw
+            c += rs.uniform(1.8, 4.2)
+        x = x + .032 * shift * (.3 if p["sit"] else 1)
+        yaw = yaw + .10 * shift * (.5 if p["sit"] else 1)
     A[:, 0], A[:, 2], A[:, 3] = x, z, yaw
     walking = A[:, 23]
     # ---- spine: breath, lean into the words, recoil on shock
@@ -138,18 +148,25 @@ def person(t0, n, p, says, partner=None, seed=0):
     A[:, 30] = br * (1.0 if p["expr"] not in ("fear", "cry") else 1.8)
     lean = {"angry": .10, "fear": -.05, "shock": -.06, "sad": .07, "cry": .10, "cold": .01, "worry": .03}.get(p["expr"], .02)
     A[:, 4] = lean + .060 * em * speak + .008 * br + .02 * walking + (.06 if p["sit"] else 0)
-    A[:, 5] = .030 * wob(t, seed + 5, .5)
-    A[:, 6] = .065 * wob(t, seed + 6, .5) + .05 * speak * em * wob(t, seed + 7, 1.1)
+    A[:, 5] = .042 * wob(t, seed + 5, .5)
+    A[:, 6] = .085 * wob(t, seed + 6, .5) + .05 * speak * em * wob(t, seed + 7, 1.1)
     # ---- head and eyes
     look = np.repeat(np.array(p["look"], float)[None], n, 0)
     if partner is not None:
         look = partner(t)
     hy = 1.655 * sz - (.372 if p["sit"] else 0)
     away = np.zeros(n)
+    aside = np.zeros(n)                              # signed: the head goes with the eyes
+    listen = np.zeros(n)
     c = r.uniform(1.6, 3.5)
     while c < n / FPS:                               # thinking eyes: a glance down or aside
         d = r.uniform(.5, 1.3)
-        away = np.maximum(away, seg(T, c, c + d, .16) * r.choice([1, .7]))
+        ev = seg(T, c, c + d, .16) * r.choice([1, .7])
+        away = np.maximum(away, ev)
+        aside += seg(T, c - .03, c + d, .34) * r.choice([-1, 1]) * r.uniform(.16, .36)
+        cn = c + d + r.uniform(.5, 1.2)
+        for q2 in (0, .42):                          # a small nod while listening
+            listen += np.exp(-((T - cn - q2) / .15) ** 2) * r.uniform(.4, 1)
         c += d + r.uniform(2.2, 5) * (.6 if p["expr"] in ("sad", "worry", "fear", "cry", "vo") else 1.2)
     side = np.sign(np.sin(seed * 7.7 + .5)) or 1
     # quick saccades keep the eyes alive
@@ -168,8 +185,8 @@ def person(t0, n, p, says, partner=None, seed=0):
     hd = np.clip(base - yaw, -lim, lim) * p.get("turn", .80) + yaw
     nod = .065 * (em - gf(em, 9)) * 2.2 * speak
     drop = {"sad": .13, "cry": .20, "cold": .045, "angry": .04, "smirk": -.03, "fear": -.03, "shock": -.05, "smile": -.02}.get(p["expr"], .02)
-    A[:, 7] = gf(hd + .10 * away * side + .060 * wob(t, seed + 11, .6) + .045 * speak * wob(t, seed + 12, 1.5), 2.2)
-    A[:, 8] = drop + nod + .06 * away * (1 if dn < -.3 else .3) + .016 * wob(t, seed + 13, .9)
+    A[:, 7] = gf(hd + aside * (1 - .45 * speak) + .060 * wob(t, seed + 11, .6) + .045 * speak * wob(t, seed + 12, 1.5), 2.2)
+    A[:, 8] = drop + nod + .06 * away * (1 if dn < -.3 else .3) + .075 * listen * (1 - speak) + .05 * np.abs(aside) + .016 * wob(t, seed + 13, .9)
     A[:, 9] = .050 * wob(t, seed + 14, .55) + {"tender": .07, "sad": .05, "smirk": -.05, "worry": .03}.get(p["expr"], 0) * side
     # a disbelieving shake when the news lands
     if p["expr"] == "shock" and n > 30:

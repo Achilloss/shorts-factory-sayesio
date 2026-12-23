@@ -45,6 +45,9 @@ def flat(S, t, x, z, hw, hh, rot=0., y=.762, emit=False, lift=0., thick="#d8d0c2
 
 def shoot(o, S, n, seed, w=.62, aim=(0, .76, 0), pitch=62, yaw=5, dist=1.1, move="push", ap=7, ep=1, cast=(), curves=(), focus=None):
     stage.grade(S, ep)
+    if pitch > 40:                       # leave the lower edge to the subtitles
+        aim = (aim[0], aim[1], aim[2] + .075 * w)
+        w *= 1.05
     a, b = math.radians(pitch), math.radians(yaw)
     eye = (aim[0] + dist * math.cos(a) * math.sin(b), aim[1] + dist * math.sin(a), aim[2] + dist * math.cos(a) * math.cos(b))
     head = stage.camera_head(n, move, n / FPS, seed, bgk=.95)

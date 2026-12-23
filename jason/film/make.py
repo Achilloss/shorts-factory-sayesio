@@ -45,14 +45,14 @@ def subs(tl, path):
     out = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "ScaledBorderAndShadow: yes", "", "[V4+ Styles]",
            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
            st.format("say", "Inter", 54, "&H00FFFFFF", -1, 0, 0, 3.2, 1.5, 2, 58), st.format("vo", "Inter", 54, "&H00BFE9FF", -1, 0, 0, 3.2, 1.5, 2, 58),
-           st.format("part", "Oswald", 132, "&H00F4FBFF", -1, 0, 8, 4, 3, 5, 0), st.format("small", "Oswald", 50, "&H008CC8F0", -1, 0, 14, 3, 2, 5, 0),
+           st.format("part", "Oswald", 132, "&H00F4FBFF", -1, 0, 8, 4, 3, 5, 0), st.format("small", "Oswald", 50, "&H00A8DCFF", -1, 0, 14, 3, 2, 5, 0),
            st.format("chap", "Oswald", 74, "&H00F4FBFF", -1, 0, 4, 3.4, 2, 7, 0), "", "[Events]",
            "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     E = lambda a, b, s, t, l=0: out.append(f"Dialogue: {l},{ts(a)},{ts(b)},{s},,0,0,0,,{t}")
     first = min(s["start"] for s in tl["says"])
     a, b = .5, max(2.6, min(first + 1.6, 4.4))
-    E(a, b, "small", r"{\pos(960,372)\fad(350,350)}" + f"JASON   PART {tl['part']}", 2)
-    E(a + .15, b, "part", r"{\pos(960,490)\fad(450,350)}" + tl["title"].upper(), 2)
+    E(a, b, "small", r"{\pos(960,110)\fad(350,350)}" + f"JASON   PART {tl['part']}", 2)
+    E(a + .15, b, "part", r"{\pos(960,222)\fad(450,350)}" + tl["title"].upper(), 2)
     for c in tl["chapters"][1:]:
         s = c["start"] + .25
         E(s, s + 3.0, "small", r"{\an7\pos(110,96)\fs40\fad(250,350)}" + f"CHAPTER {c['ep']}", 2)
