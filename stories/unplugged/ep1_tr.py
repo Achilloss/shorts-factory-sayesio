@@ -19,7 +19,8 @@ Eee, bugün ne yapıyorum?
 Çok seveceğin bir şey.
 Hep seviyorum zaten.
 Dünyanın en mutlu ülkesine hoş geldiniz!
-Trafik yok. Açlık yok. Suç yok. Hastaneler neredeyse boş, parklar hep doluydu.
+Trafik yok. Açlık yok. Suç yok. Yağmur yalnızca geceleri, herkes uyurken yağardı.
+Hastaneler neredeyse boş, parklar hep doluydu.
 Bir çocuk düştüğünde... onu tutan bir şey hep vardı.
 Bir daha! Bir daha!
 Kimse uzun süre hasta kalmazdı. Kimse yalnız yaşlanmazdı.
@@ -34,6 +35,18 @@ Verdikleri söz yalnızca birkaç kelimeydi.
 Sen hiç uğraşma diye.
 Hiç beklemen gerekmedi. Hiç endişelenmen gerekmedi. Hiç seçmen gerekmedi.
 Hiç düşünmen gerekmedi.
+Mesela Noah'ın işi. Bir masası vardı. Bir sandalyesi. Bir de kocaman yeşil bir düğmesi.
+Şimdi, lütfen.
+Teşekkürler Noah.
+Rica ederim!
+Solace? Bu düğme aslında ne işe yarıyor?
+İnsanlara yardım ediyor.
+Günde üç yüz kez basıyordu. Altı yıldır. Ve bir daha hiç sormadı.
+Noah! Solace cuma günü pizza yiyeceğimizi söylüyor!
+Biz pizza sever miyiz?
+Pizzaya bayılırız!
+Bu Leo'ydu. En yakın arkadaşı. Solace onları dört yaşındayken tanıştırmıştı.
+Yaptığı en iyi seçim buydu.
 Merhaba! Bir tane...
 ...kahve alabilir miyim?
 Kahve çoktan masadaydı.
@@ -68,6 +81,12 @@ Kimdi o?
 Kim kimdi?
 Kız! Tam şurada duruyordu!
 Orada kız yoktu Noah.
+Leo. Bugün meydandaki ekran. Gördün mü?
+Ne ekranı?
+Büyük olan! Konuştu! Bir de kız vardı, sonra o...
+Orada kız yoktu Noah.
+Aynı sözler. Aynı sırayla. Aynı küçük duraklamayla.
+Düğme, lütfen, Noah.
 Bu akşam haberler güzel! Sözde "Fişsizler"den üç kişi daha devletin yardımını kabul etti.
 Solace... Fişsizler kim?
 Onlar hasta Noah. Mutlu olmaktan korkuyorlar.

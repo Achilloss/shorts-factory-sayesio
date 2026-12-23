@@ -252,7 +252,11 @@ class Rain:
         m, nt, b = W._new_mat("rain")
         e, tr, mx = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeBsdfTransparent"), nt.nodes.new("ShaderNodeMixShader")
         e.inputs[0].default_value, e.inputs[1].default_value = W.lin(col), s
-        mx.inputs[0].default_value = 0.42
+        # drops right in front of the lens would become thick white bars
+        lp, gt, mu = nt.nodes.new("ShaderNodeLightPath"), nt.nodes.new("ShaderNodeMath"), nt.nodes.new("ShaderNodeMath")
+        gt.operation, mu.operation = "GREATER_THAN", "MULTIPLY"
+        gt.inputs[1].default_value, mu.inputs[1].default_value = 8.0, 0.42
+        nt.links.new(lp.outputs["Ray Length"], gt.inputs[0]); nt.links.new(gt.outputs[0], mu.inputs[0]); nt.links.new(mu.outputs[0], mx.inputs[0])
         nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(e.outputs[0], mx.inputs[2])
         nt.links.new(mx.outputs[0], next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL").inputs[0])
         me.materials.append(m)
@@ -649,8 +653,12 @@ def red_room(st, t, T):
 
 # ---------------------------------------------------------------- the pink boulevard
 def set_boulevard(mode="day", pink=True):
-    W.sky(24, 150, strength=0.7, sun=True, sun_energy=4.4, sun_angle=1.6, sun_color=(1.0, 0.86, 0.8), dust=1.6)
-    expo(-0.95)
+    if mode == "cold":
+        W.sky(34, 150, strength=0.8, sun=True, sun_energy=2.4, sun_angle=6, sun_color=(0.9, 0.95, 1.0), dust=3.0)
+        expo(-0.8)
+    else:
+        W.sky(24, 150, strength=0.7, sun=True, sun_energy=4.4, sun_angle=1.6, sun_color=(1.0, 0.86, 0.8), dust=1.6)
+        expo(-0.95)
     W.box("ground", (900, 900, 1), (0, 300, -0.6), W.mat_paving((236, 220, 214), 0.8))
     W.box("road", (11, 700, 0.3), (0, 250, -0.12), W.mat_paint((224, 226, 236), 0.5))
     for s in (-1, 1):
@@ -738,8 +746,12 @@ def bird_pass(st, t, T):
 
 # ---------------------------------------------------------------- the square
 def set_plaza(mode="day", pink=True):
-    W.sky(30, 130, strength=0.75, sun=True, sun_energy=4.0, sun_angle=1.6, sun_color=(1.0, 0.9, 0.84))
-    expo(-0.95)
+    if mode == "news":
+        W.sky(34, 130, strength=0.8, sun=True, sun_energy=2.4, sun_angle=6, sun_color=(0.9, 0.95, 1.0), dust=3.0)
+        expo(-0.8)
+    else:
+        W.sky(30, 130, strength=0.75, sun=True, sun_energy=4.0, sun_angle=1.6, sun_color=(1.0, 0.9, 0.84))
+        expo(-0.95)
     W.box("ground", (900, 900, 1.0), (0, 200, -0.5), W.mat_paving((234, 220, 214), 0.8))
     for i in range(5):
         W.cyl(f"ring{i}", 10 + i * 7, 0.06, (0, 18, 0.01 + 0.012 * (5 - i)), W.mat_paving(((246, 206, 214), (238, 226, 222))[i % 2], 0.8), 64)
@@ -992,7 +1004,7 @@ def crt_png(i):
 def set_base(mode="lamp"):
     """The Unplugged live here: a brick cellar with string lights, books, paintings, old computers. 34 x 34."""
     W.sky(-10, 0, strength=0.03, sun=False, night=True)
-    expo(0.95)
+    expo(1.2)
     br, br2 = W.mat_brick((156, 92, 70)), W.mat_brick((128, 78, 64))
     W.box("floor", (36, 36, 1), (0, 0, -0.5), W.mat_wood((120, 86, 60)))
     W.box("wb", (36, 1, 15), (0, 17.5, 7.5), br); W.box("wf", (36, 1, 15), (0, -17.5, 7.5), br); W.box("wl", (1, 36, 15), (-17.5, 0, 7.5), br2); W.box("wr", (1, 36, 15), (17.5, 0, 7.5), br2)
@@ -1045,13 +1057,75 @@ def set_base(mode="lamp"):
     for i, (x, y) in enumerate(((-0.8, 3.2), (1.0, 4.3), (2.2, 3.0))):
         W.cyl(f"mug{i}", 0.3, 0.6, (x, y, 2.35), mat_plastic(((200, 90, 70), (240, 200, 90), (90, 140, 160))[i], rough=0.4), 18)
     W.box("rad", (1.8, 0.8, 1.1), (0.4, 3.9, 2.6), mat_plastic((120, 60, 46), rough=0.4), 0.12); W.cyl("radk", 0.2, 0.1, (0.9, 3.46, 2.6), W.mat_metal((220, 190, 120), 0.3), 16, rot=(PI / 2, 0, 0))
-    W.cyl("rada", 0.03, 1.8, (-0.3, 3.9, 3.9), W.mat_metal((200, 200, 204), 0.3), 6, rot=(0, 0.3, 0))
-    P = {"alarm": W.area((0, 0, 13.4), (0, 0, 0), 0.0, 20, (1.0, 0.1, 0.06))}
+    P = {"crt": [bpy.data.objects[f"crts{i}"] for i in range(5)], "dot": W.cyl("dot", 0.2, 0.05, (0, 0, -50), mat_plastic((252, 206, 40), rough=0.4), 24),
+         "brush": empty("brush", (0, 0, -50)), "alarm": W.area((0, 0, 13.4), (0, 0, 0), 0.0, 20, (1.0, 0.1, 0.06))}
     return P
+
+
+def tick_base(st, clock):
+    P = st.props
+    P["dot"].location = (0, 0, -50)
+    P["brush"].location = (0, 0, -50)
+    P["alarm"].data.energy = 0.0
+    for i, o in enumerate(P["crt"]):
+        o.data.materials[0] = unlit(crt_png(i), 1.6)
 
 
 def lamps(st, t, T):
     pass
+
+
+def ring_png():
+    def dr(im, d):
+        d.ellipse([90, 50, 230, 190], outline=(120, 200, 255, 255), width=20)
+        d.ellipse([142, 102, 178, 138], fill=(230, 246, 255, 255))
+    return pic("ring", (320, 240), dr, bg=(6, 14, 30, 255))
+
+
+def board_png():
+    """The chess game that is still waiting."""
+    def dr(im, d):
+        s = 28
+        for i in range(8):
+            for j in range(8):
+                d.rectangle([48 + i * s, 8 + j * s, 48 + i * s + s - 1, 8 + j * s + s - 1], fill=(150, 206, 246, 255) if (i + j) % 2 == 0 else (30, 60, 110, 255))
+        for i, j, c in ((0, 6, 1), (1, 6, 1), (3, 4, 1), (4, 7, 1), (6, 6, 1), (2, 1, 0), (5, 2, 0), (4, 0, 0), (3, 3, 0), (7, 1, 0)):
+            x, y = 48 + i * s + s // 2, 8 + j * s + s // 2
+            col = (255, 250, 240, 255) if c else (8, 12, 24, 255)
+            d.ellipse([x - 8, y - 11, x + 8, y + 1], fill=col); d.rectangle([x - 8, y, x + 8, y + 9], fill=col)
+    return pic("board", (320, 240), dr, bg=(6, 14, 30, 255))
+
+
+def screens_on(st, t, T):
+    """Every old screen in the room wakes up at once."""
+    P = st.props
+    on = st.T("L0") - 0.35
+    mv = st.T("L2") - 0.1
+    for i, o in enumerate(P["crt"]):
+        if t < 0.2:
+            continue
+        o.data.materials[0] = unlit(crt_png((i + int(t * 14)) % 5), 2.6 if int(t * 22 + i) % 2 else 0.4) if t < on else unlit(board_png() if t > mv else ring_png(), 2.4)
+    P["alarm"].data.color = (0.2, 0.5, 1.0)
+    P["alarm"].data.energy = 900 * smooth((t - on) / 0.2)
+
+
+def dot(st, t, T):
+    """The brush touches his open hand and leaves one yellow dot."""
+    P = st.props
+    a, b = st.fig["MARA"], st.fig["NOAH"]
+    hm, hn = anim.hand_world(a.rig, "arm_r"), anim.hand_world(b.rig, "arm_l")
+    hit = 1.1
+    if not P["brush"].children:
+        W.cyl("br1", 0.06, 1.5, (0, 0, 0.6), W.mat_wood((190, 140, 90), planks=False), 10, parent=P["brush"])
+        W.cyl("br2", 0.1, 0.34, (0, 0, -0.26), mat_plastic((252, 206, 40), rough=0.5), 12, parent=P["brush"])
+    tip = hn + Vector((0, 0, 0.55))
+    P["brush"].location = hm.lerp(tip, 0.75) + Vector((0, 0, 0.35 - 0.3 * math.exp(-((t - hit) / 0.18) ** 2)))
+    P["brush"].rotation_euler = (0.2, -0.5, 0)
+    if t > hit:
+        P["dot"].location = hn + Vector((0, 0, 0.46))
+        P["dot"].rotation_euler = (0.1, 0, 0)
+    if t > st.T("L0e"):
+        P["brush"].location = hm + Vector((0, 0, 0.5))
 
 
 # ---------------------------------------------------------------- the president's office
@@ -1067,13 +1141,13 @@ def set_office_president(mode="night"):
     for x in (-10.6, 10.6):
         W.box(f"cu{x}", (3.0, 0.7, 17), (x, 17.8, 8.8), W.mat_fabric_soft((150, 40, 48)), 0.25)
     # outside: the company's tower, taller than everything
-    tower("sol", 0, 190, 34, 30, 240, glass((90, 110, 150), lit=0.75), z0=-70); W.cyl("solr", 15, 3, (0, 173, 70), W.mat_emit((120, 200, 255), 7.0), 48, rot=(PI / 2, 0, 0)); W.cyl("solr2", 11.5, 3.3, (0, 172.8, 70), mat_plastic((20, 30, 50)), 48, rot=(PI / 2, 0, 0))
+    tower("sol", 0, 190, 34, 30, 240, glass((90, 110, 150), lit=0.42), z0=-70); W.cyl("solr", 15, 3, (0, 173, 70), W.mat_emit((120, 200, 255), 7.0), 48, rot=(PI / 2, 0, 0)); W.cyl("solr2", 11.5, 3.3, (0, 172.8, 70), mat_plastic((20, 30, 50)), 48, rot=(PI / 2, 0, 0))
     W.sphere("sold", 4, (0, 171, 70), W.mat_emit((190, 230, 255), 9.0), 3)
     rnd = random.Random(3)
     for i in range(12):
         x = -150 + i * 26
         if abs(x) > 24:
-            tower(f"o{i}", x, 210 + rnd.uniform(0, 60), 22, 22, rnd.uniform(60, 130), glass((70, 84, 110), lit=0.5), z0=-70)
+            tower(f"o{i}", x, 210 + rnd.uniform(0, 60), 22, 22, rnd.uniform(60, 130), glass((70, 84, 110), lit=0.28), z0=-70)
     W.box("dk", (13, 4.4, 0.4), (0, 7.4, 3.7), wood, 0.08); W.box("dkf", (12.2, 0.4, 3.4), (0, 5.8, 1.8), wood, 0.05); W.box("dks1", (0.5, 3.6, 3.4), (-6, 7.4, 1.8), wood); W.box("dks2", (0.5, 3.6, 3.4), (6, 7.4, 1.8), wood)
     for i, x in enumerate((-3.6, 0, 3.6)):
         W.box(f"dkp{i}", (2.8, 0.2, 2.2), (x, 5.55, 1.8), W.mat_wood((126, 82, 56), planks=False), 0.05)

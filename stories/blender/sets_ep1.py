@@ -10,9 +10,13 @@ from sets_common import *  # noqa: F401,F403
 from sets_common import BLUE, PI, R, W, blossom, glass, soft, chair, cup, drone, empty, expo, flower_bed, frame, helper, lerp, mat_plastic, planter, plant, show, smooth, spin
 
 
-def set_park_pink():
-    W.sky(26, 210, strength=0.75, sun=True, sun_energy=4.4, sun_angle=1.8, sun_color=(1.0, 0.86, 0.78), dust=1.6)
-    expo(-0.95)
+def set_park_pink(mode="day"):
+    if mode == "cold":
+        W.sky(34, 210, strength=0.8, sun=True, sun_energy=2.4, sun_angle=6, sun_color=(0.9, 0.95, 1.0), dust=3.0)
+        expo(-0.8)
+    else:
+        W.sky(26, 210, strength=0.75, sun=True, sun_energy=4.4, sun_angle=1.8, sun_color=(1.0, 0.86, 0.78), dust=1.6)
+        expo(-0.95)
     W.box("lawn", (600, 600, 1), (0, 150, -0.5), W.mat_grass())
     W.box("path", (90, 6, 0.16), (0, 5.4, 0.02), W.mat_paving((244, 226, 216), 0.6)); W.box("path2", (6, 130, 0.18), (10, 70, 0.02), W.mat_paving((244, 226, 216), 0.6))
     for i, (x, y, h) in enumerate(((-28, 26, 20), (-6, 34, 18), (22, 28, 20), (30, 12, 17), (-34, 8, 18), (2, 48, 22), (-20, 52, 22), (24, 56, 24), (40, 40, 22), (-46, 36, 22), (-28, -14, 18), (30, -12, 18))):
@@ -196,12 +200,12 @@ def coffee_lands(st, t, T):
     """The robot arrives while he is still speaking and sets the cup down before the word is out."""
     P = st.props
     show(P["bot"], True)
-    a, b, c = Vector((-13, 3.0, 5.6)), Vector((-0.6, 4.9, 5.0)), Vector((-12, 1.5, 5.8))
+    a, b, c = Vector((-13, 13.0, 5.8)), Vector((-0.2, 10.3, 5.0)), Vector((-13, 13.5, 6.0))
     land = st.T("L1") - 0.12
     u = smooth((t + 0.6) / (land + 0.3))
     p = a.lerp(b, u) if t < land + 0.45 else b.lerp(c, smooth((t - land - 0.45) / 2.0))
     p.z += 0.1 * math.sin(t * 3)
-    yaw = lerp(PI / 2, PI - 0.1, smooth((t - land + 0.9) / 0.8)) if t < land + 0.45 else lerp(PI - 0.1, 3 * PI / 2, smooth((t - land - 0.45) / 0.8))
+    yaw = lerp(PI / 2, 0.1, smooth((t - land + 0.9) / 0.8)) if t < land + 0.45 else lerp(0.1, -PI / 2, smooth((t - land - 0.45) / 0.8))
     P["bot"].location = p
     P["bot"].rotation_euler = (0, 0, yaw)
     held = p + Vector((math.sin(yaw) * 1.6, -math.cos(yaw) * 1.6, -0.28))
@@ -210,3 +214,99 @@ def coffee_lands(st, t, T):
     q = held.lerp(rest, v)
     q.z += 0.25 * math.sin(PI * v)
     P["cup"].location = q
+
+
+# ---------------------------------------------------------------- the office with the green buttons
+DESKS = (("NOAH", -4.0, 7.4), ("LEO", 4.4, 7.4), ("X_a", -10.0, 15.4), ("X_b", 10.6, 15.4))
+
+
+def set_work(mode="day"):
+    """A bright open office: every desk holds one chair and one large green button."""
+    late = mode == "late"
+    if late:
+        W.sky(-1, 200, strength=0.5, sun=False)
+        expo(0.35)
+    else:
+        W.sky(26, 200, strength=0.7, sun=True, sun_energy=3.2, sun_angle=2.0, sun_color=(1.0, 0.88, 0.82))
+        expo(-0.15)
+    wall = soft((250, 230, 232))
+    W.box("floor", (50, 52, 1), (0, 4, -0.5), W.mat_wood((226, 204, 188))); W.box("ceil", (50, 52, 1), (0, 4, 16.5), soft((252, 246, 246)))
+    W.box("l", (1, 52, 16), (-24, 4, 8), wall); W.box("r", (1, 52, 16), (24, 4, 8), wall); W.box("f", (50, 1, 16), (0, -21, 8), wall)
+    W.box("b1", (50, 1, 2.6), (0, 27, 1.3), wall); W.box("b2", (50, 1, 2.4), (0, 27, 15), wall)
+    for x in range(-24, 25, 6):
+        W.box(f"mu{x}", (0.4, 0.8, 12), (x, 27, 8), mat_plastic((252, 250, 250), rough=0.4))
+    rnd = random.Random(31)
+    for i in range(9):
+        C.tower(f"wt{i}", -120 + i * 30, 170 + rnd.uniform(0, 50), 22, 22, rnd.uniform(60, 130), glass(((250, 206, 216), (214, 224, 246), (252, 232, 214), (228, 214, 244))[i % 4]), z0=-40)
+    W.box("carpet", (34, 26, 0.1), (0, 9, 0.04), W.mat_fabric_soft((232, 214, 232)), 0.02)
+    P = {"btn": {}, "lamp": {}}
+    green = W.mat_emit((18, 170, 70), 1.0)
+    for i, (who, x, y) in enumerate(DESKS + (("e1", -18.5, 7.4), ("e2", 18.5, 15.4), ("e3", 0.4, 22.0))):
+        W.box(f"dt{i}", (7.4, 3.0, 0.25), (x, y - 2.7, 3.45), W.mat_paint((252, 248, 248), 0.25), 0.08)
+        for s in (-1, 1):
+            W.box(f"dl{i}{s}", (0.3, 2.6, 3.3), (x + s * 3.3, y - 2.7, 1.68), W.mat_paint((246, 206, 216), 0.3), 0.05)
+        W.cyl(f"bb{i}", 0.86, 0.3, (x - 1.42, y - 1.95, 3.72), mat_plastic((250, 250, 252), rough=0.25), 36)
+        o = W.cyl(f"bt{i}", 0.66, 0.42, (x - 1.42, y - 1.95, 4.0), green, 36)
+        P["btn"][who] = o
+        C.stool(f"st{i}", x, y, 2.75, (246, 170, 186) if i % 2 else (160, 200, 232))
+        W.box(f"tab{i}", (1.9, 1.3, 0.08), (x + 1.7, y - 2.6, 3.63), mat_plastic((60, 70, 96), rough=0.2), 0.05); W.box(f"tabs{i}", (1.6, 1.0, 0.02), (x + 1.7, y - 2.6, 3.68), W.mat_emit((190, 220, 250), 0.9))
+        cup(f"wc{i}", ((250, 246, 244), (246, 170, 190), (160, 206, 236))[i % 3]).location = (x + 0.6, y - 2.4, 3.58)
+        if i % 2 == 0:
+            W.cyl(f"vs{i}", 0.26, 0.6, (x + 3.2, y - 2.6, 3.9), mat_plastic((240, 200, 120), rough=0.3), 16)
+            for k in range(3):
+                W.sphere(f"vf{i}{k}", 0.24, (x + 3.2 + 0.2 * math.cos(k * 2.1), y - 2.6 + 0.2 * math.sin(k * 2.1), 4.5 + 0.1 * k), mat_plastic(((250, 130, 160), (255, 214, 120), (255, 250, 250))[k], rough=0.6), 2)
+    slogan = C.pic("work_slogan", (900, 420), lambda im, d: [d.text((450, 160), "EVERY PRESS", font=C.font(92), fill=(255, 255, 255, 255), anchor="mm"),
+             d.text((450, 280), "HELPS SOMEBODY", font=C.font(78), fill=(255, 255, 255, 255), anchor="mm")], bg=(236, 132, 160, 255))
+    frame("slog", -23.3, 12, 9.4, 9, 4.2, slogan, PI / 2, (250, 246, 246)); frame("slog2", 23.3, 10, 9.4, 9, 4.2, slogan, -PI / 2, (250, 246, 246))
+    for i, (x, y) in enumerate(((-21.5, 24), (21.5, 24), (-21.5, -3), (21.5, 0), (-8, 24.6), (9, 24.6))):
+        plant(x, y, 6.4, 60 + i)
+    C.shelf(-22.6, 4, 7, 9, PI / 2, 71, (240, 220, 210)); C.shelf(22.6, 20, 6, 9, -PI / 2, 72, (240, 220, 210))
+    for i, (x, y) in enumerate(((-4, 5), (4.4, 5), (-10, 13), (10.6, 13), (0, 20))):
+        W.cyl(f"hl{i}", 1.3, 0.5, (x, y, 12.6), W.mat_emit((255, 240, 230), 2.6), 28); W.cyl(f"hw{i}", 0.03, 3.6, (x, y, 14.6), mat_plastic((120, 110, 110)), 6)
+    if late:
+        W.area((0, 25, 9), (R(-90), 0, 0), 900, 24, (0.5, 0.62, 1.0)); W.area((0, -4, 15.8), (0, 0, 0), 420, 26, (0.75, 0.85, 1.0)); W.point((-2.3, 4.6, 5.2), 40, (0.7, 0.85, 1.0), 0.6)
+    else:
+        W.area((0, 25, 9), (R(-90), 0, 0), 2200, 24, (1.0, 0.9, 0.86)); W.area((0, -4, 15.8), (0, 0, 0), 1900, 26, (1.0, 0.95, 0.93))
+    P["pic"] = W.plane("tabpic", 1.72, 1.08, (-2.3, 4.8, 3.71), C.unlit(collect_png(), 1.1), rot=(0, 0, PI)) if late else None
+    P["bots"] = helper("wbot")
+    return P
+
+
+def collect_png():
+    """What the little screen beside the button has been showing all these years."""
+    def dr(im, d):
+        d.rectangle([0, 0, 1000, 90], fill=(60, 90, 150, 255)); d.text((36, 46), "COLLECTION  No. 657,014", font=C.font(46), fill=(255, 255, 255, 255), anchor="lm")
+        d.rounded_rectangle([60, 330, 400, 600], 26, fill=(236, 226, 206, 255)); d.rounded_rectangle([110, 380, 350, 600], 16, fill=(250, 250, 246, 255))
+        d.rounded_rectangle([110, 150, 350, 350], 34, fill=(224, 176, 138, 255)); d.rounded_rectangle([96, 118, 364, 184], 20, fill=(248, 248, 244, 255)); d.rounded_rectangle([96, 176, 126, 270], 8, fill=(150, 92, 48, 255)); d.rounded_rectangle([334, 176, 364, 270], 8, fill=(150, 92, 48, 255))
+        for x in (180, 280):
+            d.ellipse([x - 22, 212, x + 22, 262], fill=(255, 255, 255, 255)); d.ellipse([x - 11, 224, x + 11, 252], fill=(40, 28, 22, 255))
+        d.arc([180, 246, 280, 316], 20, 160, fill=(120, 50, 44, 255), width=8)
+        d.text((450, 160), "THE BAKER", font=C.font(66), fill=(30, 40, 70, 255), anchor="lm"); d.text((450, 240), "Reason: cinnamon", font=C.font(48, C.MED), fill=(70, 80, 110, 255), anchor="lm")
+        d.text((450, 370), "COLLECT HIM?", font=C.font(64), fill=(30, 40, 70, 255), anchor="lm")
+        d.ellipse([450, 440, 550, 540], fill=(30, 176, 84, 255)); d.text((575, 490), "Press for YES", font=C.font(52), fill=(30, 140, 70, 255), anchor="lm")
+    return C.pic("collect", (1000, 628), dr, bg=(238, 242, 250, 255))
+
+
+def tablet(st, t, T):
+    k = smooth(t / T)
+    st.cam_over = (Vector((-2.3, 4.96, lerp(5.9, 5.55, k))), Vector((-2.3, 4.80, 3.7)))
+
+
+def tick_work(st, clock):
+    if st.props["pic"]:
+        show(st.props["bots"], False)
+    b = st.props["bots"]
+    b.location = (-16 + (clock * 2.2 % 34), 19.2, 5.4 + 0.15 * math.sin(clock * 2.6))
+    b.rotation_euler = (0, 0, PI / 2)
+
+
+def buttons(st, t, T):
+    """Each press pushes the green dome down for a moment."""
+    for who, x, y in DESKS:
+        f, o = st.fig.get(who), st.props["btn"][who]
+        k = 0.0
+        for a in st.beat["acts"].get(who, ()):
+            if a[0] == "g" and a[2] == "press":
+                t0 = st.T(a[1])
+                k = max(k, smooth((t - t0 - 0.13) / 0.06) * (1 - smooth((t - t0 - 0.4) / 0.12)))
+        o.location.z = 4.0 - 0.2 * k

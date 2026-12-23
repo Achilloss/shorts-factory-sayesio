@@ -341,10 +341,24 @@ def sea(dur, seed):
     return s
 
 
-CUES = dict(wonder=wonder, cradle=cradle, playful=playful, uneasy=uneasy, cold=cold, tension=tension, chase=chase, spark=spark, hush=hush,
+def violin(dur, seed):
+    """The lullaby the musician wrote for her little boy. One violin, nobody else; it comes back at the very end."""
+    s = Score(92, 62, MAJ, seed, 3)
+    A = [(4, 2), (3, .5), (2, .5), (4, 2), (7, 1), (6, 1.5), (5, .5), (3, 1), (4, 3), (3, 2), (2, .5), (1, .5), (3, 2), (5, 1), (4, 1.5), (2, .5), (1, 1), (0, 3)]
+    b = 0.0
+    while b < dur * s.bpm / 60 + 3:
+        for d, l in A:
+            s.n(VIOLIN, b, l * 1.02, s.deg(d, 0), 88 + (8 if l >= 2 else 0), 58, .03)
+            if l >= 2:
+                s.n(VIOLIN, b, l, s.deg(d - (2 if d % 7 not in (0, 4) else 4), 0), 60, 58, .02)
+            b += l
+    return s
+
+
+CUES = dict(violin=violin, wonder=wonder, cradle=cradle, playful=playful, uneasy=uneasy, cold=cold, tension=tension, chase=chase, spark=spark, hush=hush,
             boom=boom, heist=heist, sorrow=sorrow, hope=hope, sea=sea)
 # loudness of the finished cue, LUFS-like RMS in dB, so no mood jumps out of the mix
-RMS = dict(chase=-19, tension=-20.5, boom=-19, hope=-20, heist=-21.5, playful=-22.5, wonder=-22, spark=-22.5, sea=-22.5, sorrow=-23, hush=-25, cradle=-24, uneasy=-23.5, cold=-23.5)
+RMS = dict(violin=-22, chase=-19, tension=-20.5, boom=-19, hope=-20, heist=-21.5, playful=-22.5, wonder=-22, spark=-22.5, sea=-22.5, sorrow=-23, hush=-25, cradle=-24, uneasy=-23.5, cold=-23.5)
 
 
 def render(name, dur, seed=0):

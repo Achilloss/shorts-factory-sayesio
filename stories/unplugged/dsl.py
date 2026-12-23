@@ -19,10 +19,10 @@ def S(id, set, cast, beats, music=None, amb=(), grade="day", ver=1, args=None, k
                 args=args or {}, key=key)
 
 
-def B(id, cam, lines=(), acts=None, dur=0.0, lead=0.25, tail=0.35, fx=(), fn=None, key=None, auto=True, ver=1,
-      music=None, cut="cut", shake=0.0):
+def B(id, cam, lines=(), acts=None, dur=0.0, lead=0.3, tail=0.5, fx=(), fn=None, key=None, auto=True, ver=1,
+      music=None, cut="cut", shake=0.0, label=None):
     return dict(id=id, cam=cam, lines=list(lines), acts=acts or {}, dur=dur, lead=lead, tail=tail, fx=list(fx), fn=fn,
-                key=key, auto=auto, ver=ver, music=music, cut=cut, shake=shake)
+                key=key, auto=auto, ver=ver, music=music, cut=cut, shake=shake, label=label)
 
 
 def L(who, text, gap=0.28, **o):

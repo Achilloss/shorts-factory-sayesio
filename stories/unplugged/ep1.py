@@ -15,17 +15,17 @@ EP = dict(
             B("a", cam("fol", "NOAH", (1.5, -15, 2.2), (0, 0, 3.4), (-1.0, -11, 2.0), lens=32), [
                 L("NARR", "[dramatic] In three days, this man will be the most wanted person in the country.")],
               {"NOAH": [("at", 0, 60, 0), ("walk", 0, [(0, -30)], 12.5, {"run": 1}), ("mood", 0, "fear")],
-               "WARDEN_1": [("at", -3.4, 78, 0), ("walk", 0, [(-3.4, -12)], 12.5, {"run": 1})],
-               "WARDEN_2": [("at", 3.6, 81, 0), ("walk", 0, [(3.6, -9)], 12.5, {"run": 1})]}, shake=1.0,
+               "WARDEN_1": [("at", -6.4, 71, 0), ("walk", 0, [(-6.4, -19)], 12.5, {"run": 1})],
+               "WARDEN_2": [("at", 6.0, 75, 0), ("walk", 0, [(6.0, -15)], 12.5, {"run": 1})]}, shake=1.0,
               fx=[("run", 0, "end")]),
-            B("b", cam("fol", "NOAH", (-12, -4, 3.2), (0, 1.5, 3.2), (-10, -6, 3.0), lens=35), [
+            B("b", cam("fol", "NOAH", (-8.4, -5.5, 3.2), (0, 2.6, 3.3), (-7.4, -7.0, 3.0), lens=27), [
                 L("NARR", "Drones will hunt him. Every camera on every street will search for his face.")],
               {"NOAH": [("at", 0, 40, 0), ("walk", -0.6, [(0, -40)], 12.5, {"run": 1})],
-               "WARDEN_1": [("at", 2.6, 55, 0), ("walk", -0.6, [(2.6, -25)], 12.5, {"run": 1})],
-               "WARDEN_2": [("at", 6.0, 59, 0), ("walk", -0.6, [(6.0, -21)], 12.5, {"run": 1})]}, shake=1.0, fn="drone_hunt",
+               "WARDEN_1": [("at", 2.4, 49.5, 0), ("walk", -0.6, [(2.4, -30.5)], 12.5, {"run": 1})],
+               "WARDEN_2": [("at", 5.6, 54, 0), ("walk", -0.6, [(5.6, -26)], 12.5, {"run": 1})]}, shake=1.0, fn="drone_hunt",
               fx=[("run", 0, "end"), ("drone", 0.2, 4)]),
             B("c", cam("cu", "NOAH", d=7.6, ang=-24, push=0.22, lens=40), [
-                L("NARR", "[curious] And his crime?", 0.9),
+                L("NARR", "And his crime?", 0.9),
                 L("NARR", "He took a tiny piece of plastic... out of his ear.")],
               {"NOAH": [("at", -14.0, 12, PI / 2 - 0.5), ("mood", 0, "fear"), ("look", 0, (-2, 17, 5)), ("look", 1.6, (-6, 2, 4.8)),
                         ("g", 0, "back", 3.5)],
@@ -33,7 +33,7 @@ EP = dict(
         ]),
         # ------------------------------------------------------------ morning
         S("morning", "flat", ["NOAH"], grade="rose", music=("wonder", {"level": 0.8}), amb=[("birds", 0.25)], beats=[
-            B("wake", cam("fix", (8, -14, 8.4), (-4.5, 8, 4.2), (4.5, -9, 7.6), (-6, 8, 4.0), lens=30), [
+            B("wake", cam("fix", (3.4, -4.6, 9.4), (-5.6, 8.6, 4.0), (0.6, -1.6, 8.4), (-7.4, 7.6, 3.8), lens=28), [
                 L("NARR", "[happy] But three days earlier, his life was perfect."),
                 L("NARR", "And I really do mean... perfect.")],
               {"NOAH": [("lie", -9.5, 5.4, 0, 3.15), ("mood", 0, "asleep")]}, fn="curtains_open", fx=[("curtain", 0.3)], tail=0.6),
@@ -62,7 +62,8 @@ EP = dict(
           grade="rose", amb=[("city", 0.2), ("birds", 0.25)], beats=[
             B("wide", cam("fix", (-6, -34, 26), (0, 60, 14), (0, -20, 8), (0, 60, 9), lens=26), [
                 L("NARR", "[happy] Welcome to the happiest country on Earth!"),
-                L("NARR", "No traffic. No hunger. No crime. The hospitals were almost empty, and the parks were always full.")],
+                L("NARR", "No traffic. No hunger. No crime. It only ever rained at night, while everyone was asleep.", 0.35),
+                L("NARR", "The hospitals were almost empty, and the parks were always full.")],
               {"X_a": [("at", -9, 26, PI), ("walk", 0, [(-9, 70)], 4.2)], "X_g": [("at", 9, 44, 0), ("walk", 0, [(9, 4)], 3.4)],
                "X_f": [("at", -10, 60, 0), ("walk", 0, [(-10, 14)], 4.0)], "X_k": [("at", -7.6, 60.5, 0), ("walk", 0, [(-7.6, 14.5)], 4.0)]}),
         ]),
@@ -115,6 +116,41 @@ EP = dict(
               {"X_a": [("at", 3, 20, 2.6), ("look", 0, (0, 59, 32)), ("mood", 0, "happy")],
                "X_b": [("at", 6.8, 22, 2.9), ("look", 0, (0, 59, 32)), ("mood", 0, "happy")]}, fn="screen_ad", tail=0.9),
         ]),
+        # ------------------------------------------------------------ the green button
+        S("work", "work", ["NOAH", "LEO", ("X_a", "COWORKER_1", X), ("X_b", "COWORKER_2", X)], grade="rose", amb=[("room", 0.35)],
+          music=("playful", {"level": 0.6, "seed": 1}), beats=[
+            B("desk", cam("fix", (9.5, -13, 8.6), (0, 7, 4.4), (4.5, -8.5, 7.2), (-2.2, 7, 4.2), lens=31), [
+                L("NARR", "Take Noah's job. He had one desk. One chair. And one big green button.")],
+              {"NOAH": [("sit", -4.0, 7.4, 0.12, 2.75), ("mood", 0, "happy"), ("look", 0, (-5.4, 4.9, 3.9)), ("g", 1.2, "press", .5), ("g", 3.4, "press", .5)],
+               "LEO": [("sit", 4.4, 7.4, -0.12, 2.75), ("mood", 0, "happy"), ("look", 0, (3.0, 4.9, 3.9)), ("g", 2.3, "press", .5), ("g", 4.4, "press", .5)],
+               "X_a": [("sit", -10.0, 15.4, 0.1, 2.75), ("g", 1.7, "press", .5)], "X_b": [("sit", 10.6, 15.4, -0.1, 2.75), ("g", 3.0, "press", .5)]},
+              fn="buttons", fx=[("piece", 1.35), ("piece", 2.45, 0.5), ("piece", 3.55), ("piece", 4.55, 0.5)]),
+            B("press", cam("cu", "NOAH", d=8.4, ang=20, lens=37, push=0.08, h=0.5), [
+                L("SOLACE", "Now, please.", 0.75),
+                L("SOLACE", "Thank you, Noah.", 0.2),
+                L("NOAH", "[happy] You're welcome!", 0.5),
+                L("NOAH", "Solace? What does this button actually do?", 0.45),
+                L("SOLACE", "It helps people.")],
+              {"NOAH": [("mood", 0, "happy"), ("look", 0, None), ("look", "L0", (-5.4, 4.9, 3.9)), ("g", "L0e", "press", .5), ("look", "L2", None),
+                        ("mood", "L3-0.2", "worry"), ("look", "L3-0.2", (-5.4, 4.9, 3.9)), ("look", "L3+1.0", (-2, -4, 5.4)), ("mood", "L4e", "happy")]},
+              fn="buttons", fx=[("piece", "L0e+0.15")], tail=0.3),
+            B("times", cam("fix", (-7.8, 1.4, 6.8), (-5.1, 5.4, 4.0), (-7.2, 2.2, 6.3), (-5.1, 5.4, 4.1), lens=36), [
+                L("NARR", "He pressed it three hundred times a day. For six years. And he never asked again.")],
+              {"NOAH": [("g", 0.6, "press", .4), ("g", 1.6, "press", .4), ("g", 2.6, "press", .4), ("g", 3.6, "press", .4), ("g", 4.6, "press", .4),
+                        ("mood", 0, "happy"), ("look", 0, (-5.4, 4.9, 3.9))]},
+              fn="buttons", fx=[("piece", 0.75), ("piece", 1.75), ("piece", 2.75), ("piece", 3.75), ("piece", 4.75)]),
+            B("pizza", cam("fix", (0.8, -5.8, 5.6), (0.2, 7.2, 4.5), (0.4, -4.8, 5.5), (0.2, 7.2, 4.6), lens=32), [
+                L("LEO", "[happy] Noah! Solace says we're having pizza on Friday!", 0.15),
+                L("NOAH", "[happy] Do we like pizza?", 0.1),
+                L("LEO", "[laugh] We love pizza!")],
+              {"NOAH": [("mood", 0, "happy"), ("look", 0, "LEO")], "LEO": [("mood", 0, "happy"), ("look", 0, "NOAH"), ("g", "L0", "open", 1.6), ("g", "L2", "cheer", 1.2)]},
+              fn="buttons", tail=0.4),
+            B("leo", cam("cu", "LEO", d=8.0, ang=-18, lens=38, push=0.12), [
+                L("NARR", "That was Leo. His best friend. Solace had introduced them when they were four years old.", 0.35),
+                L("NARR", "It was the best choice it ever made.")],
+              {"LEO": [("mood", 0, "joy"), ("mood", 1.4, "happy"), ("look", 0, "NOAH"), ("look", 2.6, None), ("g", 3.2, "press", .5), ("g", 5.0, "wave", 1.4)]},
+              fn="buttons", fx=[("piece", 3.35)], tail=0.6),
+        ]),
         # ------------------------------------------------------------ coffee
         S("cafe", "cafe_day", ["NOAH", ("X_a", "COWORKER_2", X), ("X_b", "PASSER_3", X)], grade="rose", amb=[("cafe", 0.35)],
           music=("playful", {"level": 0.6}), beats=[
@@ -145,10 +181,10 @@ EP = dict(
         # ------------------------------------------------------------ the game
         S("game", "boulevard", ["NOAH", ("X_g", "OLDMAN", X), ("X_f", "PASSER_1", X)], grade="day", amb=[("city", 0.25), ("birds", 0.15)],
           music=("playful", {"level": 0.75, "seed": 3}), beats=[
-            B("walk", cam("fol", "NOAH", (2.6, -13, 3.2), (0, 0, 3.4), (2.2, -10, 3.4), lens=34), [
+            B("walk", cam("fol", "NOAH", (-0.9, -13, 3.2), (0.9, 0, 3.4), (-0.6, -10, 3.4), lens=34), [
                 L("NARR", "So he invented a game. He would try to surprise it.")],
-              {"NOAH": [("at", -9, 58, 0), ("walk", 0, [(-9, 20)], 4.6), ("mood", 0, "smug"), ("look", 1.2, (6, 20, 4))],
-               "X_g": [("at", -12.4, 14, PI), ("walk", 0, [(-12.4, 60)], 3.0)], "X_f": [("at", 10, 30, PI), ("walk", 0, [(10, 60)], 3.8)]},
+              {"NOAH": [("at", -11.6, 58, 0), ("walk", 0, [(-11.6, 20)], 4.6), ("mood", 0, "smug"), ("look", 1.2, (6, 20, 4))],
+               "X_g": [("at", -8.6, 34, PI), ("walk", 0, [(-8.6, 80)], 3.0)], "X_f": [("at", 10, 30, PI), ("walk", 0, [(10, 60)], 3.8)]},
               fx=[("steps", 0, "end")]),
             B("left", cam("fix", (13.0, 7.5, 5.6), (-7, 20, 3.4), (12.6, 7.0, 5.2), (4, 18, 3.4), lens=32), [
                 L("NARR", "He would walk straight ahead. Straight ahead. And then...", 0.15),
@@ -204,7 +240,7 @@ EP = dict(
               {"MARA": [("at", 3, -4, 2.75), ("mood", 0, "smug"), ("look", 0, "NOAH"), ("g", 1.3, "hush", 1.5), ("mood", 1.2, "happy")],
                "X_a": [("at", 7.6, -9, 2.6), ("look", 0, (7.4, -7, 0)), ("mood", 0, "blank")]}, dur=4.2,
               music=("spark", {"level": 0.8}), fx=[("heart", 0.2, 4)]),
-            B("leave", cam("ots", "NOAH", "MARA", d=5.0, off=2.6, side=-1, lens=34), [
+            B("leave", cam("ots", "NOAH", "MARA", d=6.0, off=3.4, side=-1, lens=34), [
                 L("NARR", "She had nothing in her ear. Nothing at all.")],
               {"MARA": [("at", 3, -4, 2.75), ("turn", 0.4, 1.4, 0.5), ("walk", 1.0, [(20, -5)], 5.4), ("look", 0.3, None)],
                "NOAH": [("at", -3, 12.5, 0.35), ("look", 0, "MARA")]}),
@@ -216,6 +252,26 @@ EP = dict(
                 L("SOLACE", "There was no girl, Noah.")],
               {"NOAH": [("at", -3, 12.5, 0.35), ("mood", 0, "worry"), ("look", 0, (12, -4, 4.7)), ("g", "L3", "point", 1.8), ("mood", "L4", "fear")]},
               fn="ear_talk", tail=1.0, music=("uneasy", {"level": 0.8, "seed": 5})),
+        ]),
+        # ------------------------------------------------------------ the same words
+        S("ask", "work", ["NOAH", "LEO", ("X_a", "COWORKER_1", X), ("X_b", "COWORKER_2", X)], grade="day", amb=[("room", 0.4)],
+          music=("uneasy", {"level": 0.6, "seed": 5}), beats=[
+            B("did", cam("fix", (-0.6, -5.8, 5.6), (0.2, 7.2, 4.5), (-0.2, -4.6, 5.5), (0.2, 7.2, 4.6), lens=32), [
+                L("NOAH", "[whispering] Leo. The screen in the square today. Did you see it?", 0.3),
+                L("LEO", "[happy] What screen?", 0.3),
+                L("NOAH", "The big one! It spoke! And there was a girl, and she...")],
+              {"NOAH": [("sit", -4.0, 7.4, 0.12, 2.75), ("mood", 0, "worry"), ("look", 0, "LEO"), ("g", "L2", "open", 2.0)],
+               "LEO": [("sit", 4.4, 7.4, -0.12, 2.75), ("mood", 0, "happy"), ("look", 0, (3.0, 4.9, 3.9)), ("g", 1.0, "press", .5), ("look", "L1", "NOAH")],
+               "X_a": [("sit", -10.0, 15.4, 0.1, 2.75), ("g", 1.7, "press", .5)], "X_b": [("sit", 10.6, 15.4, -0.1, 2.75), ("g", 3.0, "press", .5)]},
+              fn="buttons", fx=[("piece", 1.15)], tail=0.15),
+            B("no", cam("cu", "LEO", d=7.0, ang=-40, lens=40, push=0.2), [
+                L("LEO", "There was no girl, Noah.", mood="blank")],
+              {"LEO": [("mood", 0, "blank"), ("look", 0, "NOAH")]}, fn="buttons", lead=0.7, tail=1.1, fx=[("thud", "L0e+0.2", 0.5)]),
+            B("same", cam("cu", "NOAH", d=7.2, ang=34, lens=40, push=0.16), [
+                L("NARR", "The same words. In the same order. With the same little pause.", 0.7),
+                L("SOLACE", "Button, please, Noah.")],
+              {"NOAH": [("mood", 0, "fear"), ("look", 0, "LEO"), ("look", "L1", (-5.4, 4.9, 3.9)), ("mood", "L1", "worry"), ("g", "L1e+0.7", "press", .7)]},
+              fn="buttons", fx=[("piece", "L1e+0.85")], tail=2.0),
         ]),
         # ------------------------------------------------------------ evening
         S("evening", "flat", ["NOAH"], grade="dusk", args={"mode": "evening"}, music=("cold", {"level": 0.6, "seed": 2}), key=(90, (255, 214, 190)), beats=[

@@ -20,7 +20,7 @@ norm = lambda s: re.sub(r"[^a-z0-9' ]", "", s.lower().replace("-", " ")).split()
 NUM = {"12": "twelve", "24": "twenty four", "4012": "four thousand and twelve", "41": "forty one", "9": "nine", "5": "five", "7": "seven",
        "40": "forty", "20": "twenty", "4": "four", "3": "three", "2": "two", "1": "one", "0": "zero", "6": "six", "8": "eight", "11": "eleven",
        "10": "ten", "ok": "okay", "mr": "mister", "15": "fifteen", "17": "seventeen", "39": "thirty nine", "61": "sixty one", "50": "fifty",
-       "100": "one hundred", "30": "thirty", "90": "ninety", "14": "fourteen", "16": "sixteen", "13": "thirteen"}
+       "100": "one hundred", "300": "three hundred", "206": "two hundred and six", "94": "ninety four", "900": "nine hundred", "7": "seven", "30": "thirty", "90": "ninety", "14": "fourteen", "16": "sixteen", "13": "thirteen"}
 
 
 def flat(ws):

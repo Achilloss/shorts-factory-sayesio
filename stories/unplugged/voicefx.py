@@ -2,6 +2,7 @@
 import difflib
 import json
 import re
+import subprocess
 
 import numpy as np
 import soundfile as sf
@@ -10,6 +11,19 @@ import dsl
 
 SR = 24000
 LOUD = {"whispering": 0.55, "angry": 1.18, "furious": 1.25, "fear": 1.12, "crying": 0.85, "sad": 0.85}
+
+
+# how fast each person talks compared with the raw take; pitch stays the same
+TEMPO = {"ELIAS": 0.83, "SOLACE": 0.92, "NARR": 0.955, "NOAH": 0.96, "DAX": 0.93, "HALE": 0.93, "KANE": 0.88, "OLDMAN": 0.93, "MARA": 0.96, "WARDEN": 0.95}
+
+
+def stretch(x, k):
+    """k < 1 is slower."""
+    if abs(k - 1) < 0.005:
+        return x
+    r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={k}", "-f", "f32le", "-"],
+                       input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(r, np.float32).astype(float)
 
 
 def _filt(x, lo=None, hi=None):
@@ -79,6 +93,8 @@ def one(raw, ws):
 
 def finish(ln, res, k):
     parts = [(one(r, ws), ws) for _, ws, r, _ in res]
+    k_ = TEMPO.get(ln["who"], 1.0) * ln.get("speed", 1.0)
+    parts = [((stretch(p[0], k_), p[1]), w) for p, w in parts]
     n = max(len(p[0][0]) for p in parts)
     x = np.zeros(n)
     for i, ((p, _), _) in enumerate(parts):
@@ -104,7 +120,7 @@ def finish(ln, res, k):
     # caption words from the script, timed by the words that were heard
     words = dsl.caption(ln["text"]).split()
     cl = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())  # noqa: E731
-    heard = [(cl(w), max(0, s - off), max(0, e - off)) for w, s, e in ws]
+    heard = [(cl(w), max(0, s - off) / k_, max(0, e - off) / k_) for w, s, e in ws]
     A, H = [cl(w) for w in words], [h_[0] for h_ in heard]
     T = [None] * len(words)
     for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, A, H, autojunk=False).get_opcodes():
@@ -120,4 +136,4 @@ def finish(ln, res, k):
             p = T[i - 1][1] if i and T[i - 1] else 0.0
             nx = next((z[0] for z in T[i + 1:] if z), dur)
             T[i] = [p, max(p + 0.08, min(nx, p + 0.4))]
-    json.dump(dict(dur=dur, env=q, words=[[w, round(min(a, dur), 3), round(min(b, dur), 3)] for w, (a, b) in zip(words, T)]), open(k + ".json", "w"))
+    json.dump(dict(dur=dur, tempo=k_, env=q, words=[[w, round(min(a, dur), 3), round(min(b, dur), 3)] for w, (a, b) in zip(words, T)]), open(k + ".json", "w"))

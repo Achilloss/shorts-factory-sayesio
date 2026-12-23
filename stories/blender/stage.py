@@ -123,6 +123,9 @@ def _g(name, t, d, amt):
         return dict(arm_r=(k, 0, 0), snap=0.1)
     if name == "drink":
         return dict(arm_r=(-1.72, 0, 0.3), head=(-0.08, 0, 0))
+    if name == "press":
+        k = -1.3 if t < 0.12 else lerp(-1.3, -0.98, smooth((t - 0.12) / 0.07))
+        return dict(arm_r=(k, 0, 0), torso=(0.05, 0, 0), snap=0.1)
     if name == "lean":
         return dict(torso=(0.2, 0, 0))
     if name == "back":
@@ -370,7 +373,7 @@ class Figure:
             a = wrap(yaw_to(dx, dy) - s["yaw"])
             if abs(a) > 2.2:
                 a = 0.0
-            return max(-1.15, min(1.15, a)), max(-0.6, min(0.6, -math.atan2(tz - z, math.hypot(dx, dy))))
+            return max(-1.05, min(1.05, a)), max(-0.5, min(0.36, -math.atan2(tz - z, math.hypot(dx, dy))))
         cur = ang(self.start.get("look"))
         for t0, tgt, d in ev:
             if t < t0:

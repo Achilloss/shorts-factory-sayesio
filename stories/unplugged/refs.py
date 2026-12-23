@@ -29,6 +29,11 @@ V = {  # speakers, speed, pitch
     "OLD": ({"bm_lewis": .5, "am_santa": .5}, .86, .98),
     "GRAN": ({"bf_lily": .5, "bf_alice": .5}, .86, .95),
     "BAKER": ({"bm_fable": .5, "am_santa": .5}, .96, 1.0),
+    "CARL": ({"am_puck": .5, "am_eric": .3, "bm_fable": .2}, 1.04, 1.06),
+    "PASSER": ({"af_river": .5, "af_alloy": .5}, 1.0, 1.0),
+    "VIOLIN": ({"ff_siwis": .3, "af_aoede": .4, "bf_emma": .3}, .94, 1.02),
+    "MUM": ({"bf_isabella": .4, "af_sarah": .6}, .98, 1.0),
+    "TEEN": ({"am_puck": .4, "am_echo": .6}, 1.0, 1.13),
     "TEACHER": ({"af_nicole": .2, "bf_alice": .5, "af_sarah": .3}, .95, 1.0),
 }
 TEXT = ("You know, I never really thought about it before. But that morning, everything felt different! I looked out of the "
