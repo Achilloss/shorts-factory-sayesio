@@ -66,6 +66,7 @@ while k < BLACK - 0.4:
         f = notes[i % 8] * (1 + (rng.random() - .5) * 0.012)
         place(reverb(mbox(f), .45, 2.2, seed=i), k, db(-31), music, pan=.3 * np.sin(i))
     k += 0.62; i += 1
+if os.path.exists(os.path.join(OUT, "score.wav")): music[:] = 0
 # heartbeat from the TV to the reveal, speeding up
 def beat():
     d = tt(.32); return np.sin(2 * np.pi * 48 * d * (1 - .5 * d)) * np.exp(-d / .07)
@@ -122,10 +123,19 @@ for key, c in CUES.items():
     else: wet, pan = .09, .15
     place(reverb(norm(a, .9), wet, 1.1, seed=len(key)), c, 1.0, vox, pan=pan)
 
+# composed score (engine/score.py): it replaces the old synthetic bed, sits clearly audible between the lines and dips under speech
+def env_speech(v):
+    m = np.abs(v).max(1); k = np.minimum(1, sosfilt(butter(1, 14, btype="low", fs=SR, output="sos"), m) / .07); n = int(.05 * SR)
+    b = np.array([k[i:i + n].max() for i in range(0, len(k), n)]); hold = np.array([b[max(0, i - 7):i + 5].max() for i in range(len(b))])     # opens 0.2 s before a word, stays 0.35 s after
+    e = np.interp(np.arange(len(k)), np.arange(len(b)) * n + n / 2, np.convolve(np.pad(hold, 2, mode="edge"), np.ones(5) / 5, "valid")); return e
+def score_bed():
+    sr, m = wavfile.read(os.path.join(OUT, "score.wav")); m = np.asarray(m, np.float64)[:N]; m = np.pad(m, ((0, N - len(m)), (0, 0)))
+    g = db(-19.5 - json.load(open(os.path.join(OUT, "score.json")))["lufs"]); sp = env_speech(vox); return m * g * db(-12 * sp)[:, None]
 speech = norm(lp(np.abs(vox[:, 0]), 6), 1)
 duck = 1 / (1 + 1.8 * speech)
 mus = music - 0.5 * bp(music, 900, 3500)
 mix = mus * db(2) * duck[:, None] + sfx * (1 / (1 + 1.2 * speech))[:, None] + vox
+if os.path.exists(os.path.join(OUT, "score.wav")): mix = mus * db(-3) * duck[:, None] + sfx * (1 / (1 + 1.2 * speech))[:, None] + vox + score_bed()
 mix *= np.clip((END - t) / .3, 0, 1)[:, None]
 mix = np.tanh(mix * 1.2) / np.tanh(1.2)
 wavfile.write(os.path.join(OUT, "mix.wav"), SR, (norm(mix, .95) * 32767).astype(np.int16))
