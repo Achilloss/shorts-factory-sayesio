@@ -1,5 +1,5 @@
 """Performance: turns the timeline into per-frame body, face, gaze and hand curves (NP numbers per character per frame)."""
-import functools
+import functools, os
 import numpy as np
 import soundfile as sf
 from scipy.ndimage import gaussian_filter1d as gf
@@ -10,9 +10,9 @@ EXPR = {"neutral": (.05, 0, .05, .05, .05, 0, 0), "smile": (.62, .1, .2, 0, .18,
         "tender": (.32, .05, .15, 0, .12, .28, 0), "worry": (-.15, 0, .30, .22, 0, .7, 0), "fear": (-.25, 0, .72, .1, 0, .9, .07), "shock": (-.1, 0, 1.0, 0, 0, .55, .15),
         "sad": (-.35, 0, .15, .05, .22, .95, 0), "cry": (-.5, 0, .12, .1, .5, 1.1, .03), "angry": (-.3, .15, .05, 1.1, .38, 0, .03), "cold": (-.06, .1, 0, .5, .34, 0, 0),
         "vo": (0, 0, .08, .1, .06, .12, 0)}
-REST = {"m": ((.93, -2.42, .20), (-.93, -2.42, .20)), "f": ((.74, -2.18, .16), (-.74, -2.18, .16)), "back": ((.18, -2.05, -.62), (-.18, -2.12, -.60)),
+REST = {"m": ((.82, -2.42, .20), (-.82, -2.42, .20)), "f": ((.74, -2.18, .16), (-.74, -2.18, .16)), "back": ((.18, -2.05, -.62), (-.18, -2.12, -.60)),
         "clasp": ((.10, -1.78, .66), (-.12, -1.74, .70)), "fold": ((-.40, -1.28, .52), (.42, -1.16, .56)), "sit": ((.40, -1.50, 1.12), (-.42, -1.50, 1.08)),
-        "lap": ((.30, -1.95, .95), (-.30, -1.92, .98)), "hip": ((.86, -1.95, .10), (-.93, -2.42, .20)), "pocket": ((.80, -2.0, .22), (-.93, -2.42, .20))}
+        "lap": ((.30, -1.95, .95), (-.30, -1.92, .98)), "hip": ((.86, -1.95, .10), (-.82, -2.42, .20)), "give": ((.30, -1.45, 1.05), (-.16, -1.36, 1.30)), "pocket": ((.80, -2.0, .22), (-.82, -2.42, .20))}
 STANCE = {"victor": "back", "elena": "clasp", "nina": "fold", "ruth": "clasp", "ellis": "back", "celeste": "clasp", "planner": "clasp", "clerk": "clasp",
           "guard": "clasp", "officer": "back", "leo": "pocket", "arthur": "pocket", "reporter": "clasp"}
 
@@ -20,6 +20,9 @@ STANCE = {"victor": "back", "elena": "clasp", "nina": "fold", "ruth": "clasp", "
 @functools.lru_cache(4096)
 def lips(path):
     """mouth opening and rounding per film frame from the voice itself"""
+    if not os.path.exists(path):          # not voiced yet: babble, for previews only
+        q = np.arange(200)
+        return .45 + .4 * np.sin(q * 1.3), .3 + 0 * q
     x, sr = sf.read(path, dtype="float32")
     if x.ndim > 1:
         x = x.mean(1)
@@ -115,14 +118,14 @@ def person(t0, n, p, says, partner=None, seed=0):
         s = np.where(v * T < L - .22 * v, v * T, L - .22 * v * ease(np.clip(1 - (v * T - (L - .22 * v)) / (.5 * v), 0, 1)))
         x, z = x0 + (x1 - x0) * s / L, z0 + (z1 - z0) * s / L
         amt = ease(rem) * min(1, .55 + .45 * v)
-        A[:, 22] = 2 * np.pi * s / (.90 * min(1, .55 + .45 * v)) + 1
+        A[:, 22] = 2 * np.pi * s / (.784 * min(1, .55 + .45 * v)) + 1
         A[:, 23] = amt
         yw = np.arctan2(x1 - x0, z1 - z0)
         stop = (1 - ease(rem))
         yaw = yw * (1 - stop) + p["yaw"] * stop
     elif wk == "treadmill":
         v = p.get("speed", 1.0)
-        A[:, 22] = 2 * np.pi * v * T / .90
+        A[:, 22] = 2 * np.pi * v * T / .784
         A[:, 23] = 1
         yaw = np.full(n, p["yaw"]) + .02 * wob(t, seed)
     else:
@@ -187,12 +190,12 @@ def person(t0, n, p, says, partner=None, seed=0):
     l += np.stack([.015 * wob(t, seed + 21), bit + .012 * br, .02 * wob(t, seed + 22)], 1)
     rr += np.stack([.015 * wob(t, seed + 23), bit * .7 + .012 * br, .02 * wob(t, seed + 24)], 1)
     if "phone" in p["flags"]:
-        h = np.array((-.40, .60, .22))
+        h = np.array((-.50, .42, .34))
         rr = rr * 0 + h + np.stack([.01 * wob(t, seed), .01 * wob(t, seed + 1), 0 * t], 1)
         A[:, 32] = .85
     for a, bb in p.get("lies", ()):                  # the tell: left hand to the left ear
         k = seg(t, a, bb, .42)[:, None]
-        l = l * (1 - k) + k * (np.array((.43, .56, .20)) + np.stack([0 * t, .02 * np.sin(T * 9), 0 * t], 1)) + np.array((.22, 0, .30)) * (k * (1 - k) * 4)
+        l = l * (1 - k) + k * (np.array((.50, .46, .30)) + np.stack([0 * t, .02 * np.sin(T * 9), 0 * t], 1)) + np.array((.22, 0, .30)) * (k * (1 - k) * 4)
         A[:, 31] = np.maximum(A[:, 31], k[:, 0] * .45)
     A[:, 24:27], A[:, 27:30] = l, rr
     A[:, 31] = np.maximum(A[:, 31], .22 + (.5 if p["expr"] == "angry" else 0))

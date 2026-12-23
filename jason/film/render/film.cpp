@@ -17,7 +17,7 @@ struct Tex{int w=0,h=0;vector<unsigned char>d;V at(float u,float v)const{ // bil
 static map<string,shared_ptr<Tex>> texes;
 shared_ptr<Tex> loadTex(const string&f){auto&t=texes[f];if(t)return t;t=make_shared<Tex>();FILE*fp=fopen(f.c_str(),"rb");if(!fp||fscanf(fp,"P6 %d %d 255",&t->w,&t->h)!=2){fprintf(stderr,"texture %s\n",f.c_str());exit(3);}fgetc(fp);t->d.resize(size_t(t->w)*t->h*3);if(!fread(t->d.data(),1,t->d.size(),fp))exit(3);fclose(fp);return t;}
 struct PL{V p,c;float r;};
-struct Fx{string k;vector<float>a;};
+struct Fx{string k;vector<float>a;shared_ptr<Tex>t;};
 struct Prim{string k;int m=0;vector<float>a;shared_ptr<Tex>t;};
 struct Shot{
   int id=0,n=0;string bin;V eye,aim;float width=2,focus=3,ap=20,roll=0;Lights L;V keydir{.3f,.8f,1};float span=2.4f;V keyat{};
@@ -40,7 +40,7 @@ vector<Shot> load(const char*f){vector<Shot> r;ifstream in(f);string ln;if(!in){
     else if(k=="fog"){c.fog=rv(s);s>>c.f0>>c.f1>>c.fa;}
     else if(k=="pl"){PL p;p.p=rv(s)*MT;p.c=rv(s);s>>p.r;c.pl.push_back(p);}
     else if(k=="grade"){c.grade=rv(s);s>>c.expo>>c.sat_>>c.vig>>c.glowA>>c.mono;}
-    else if(k=="fx"){Fx x;s>>x.k;float q;while(s>>q)x.a.push_back(q);c.fx.push_back(x);}
+    else if(k=="fx"){Fx x;s>>x.k;if(x.k=="ovl"){string f;s>>f;x.t=loadTex(f);}float q;while(s>>q)x.a.push_back(q);c.fx.push_back(x);}
     else if(k=="cast"){Look l;int lay;s>>lay>>l.fem>>l.style>>l.outfit>>l.tie>>l.beard>>l.glasses>>l.earring>>l.lod>>l.chair>>l.jaw>>l.headw>>l.nose>>l.age>>l.brow>>l.stubble>>l.girth>>l.size>>l.tears;
       for(V*v:{&l.skin,&l.flush,&l.hair,&l.hair2,&l.iris,&l.lips,&l.coat,&l.coat2,&l.shirt,&l.tie1,&l.leg,&l.shoe})*v=rv(s);c.cast.push_back(l);c.layer.push_back(lay);}
     else{ // primitives:  [dyn] kind material [tex file] numbers...
@@ -52,7 +52,9 @@ static vector<shared_ptr<Tex>> bound;
 static const int SM[]={S_MATTE,S_WOOD,S_GLOSS,S_METAL,S_GLASS,S_EMIT,S_FABRIC,S_STONE,S_WATER};
 void build(Stage&d,const vector<Prim>&P,float t){
   for(auto&p:P){auto&a=p.a;int m=SM[p.m];auto g=[&](int i,float def=0){return i<(int)a.size()?a[i]:def;};V c{g(0)*MT,g(1)*MT,g(2)*MT};
-    if(p.k=="box"){V h{g(3)*MT,g(4)*MT,g(5)*MT};V col{g(6),g(7),g(8)};d.box(m,c,h,col,ry(g(9))*rx(g(10))*rz(g(11)));}
+    if(p.k=="box"&&(a[3]>3.f&&a[5]>3.f)){ // ground: finely divided so that the part behind the camera can be dropped
+      V h{g(3)*MT,g(4)*MT,g(5)*MT};V col{g(6),g(7),g(8)};d.grid(m,40,60,[&](float u,float v){return Vertex{c+V{(2*u-1)*h.x,h.y,(2*v-1)*h.z},col,V{u,v,0},Y};});}
+    else if(p.k=="box"){V h{g(3)*MT,g(4)*MT,g(5)*MT};V col{g(6),g(7),g(8)};d.box(m,c,h,col,ry(g(9))*rx(g(10))*rz(g(11)));}
     else if(p.k=="rbox"){V h{g(3)*MT,g(4)*MT,g(5)*MT};V col{g(6),g(7),g(8)};M R=ry(g(9))*rx(g(10))*rz(g(11));float pw=.22f; // soft box
       d.globe(m,36,20,[&](V q,float,float){auto f=[&](float x){return copysignf(powf(fabsf(x),pw),x);};V e{f(q.x),f(q.y),f(q.z)};float l=max({fabsf(e.x),fabsf(e.y),fabsf(e.z),.001f});V z=mix(e/l,norm(e),.16f);V o{z.x*h.x,z.y*h.y,z.z*h.z};return Vertex{c+R*o,col,o};});}
     else if(p.k=="cyl"){V b{g(3)*MT,g(4)*MT,g(5)*MT};V col{g(8),g(9),g(10)};d.solid(m,c,b,g(6)*MT,col,g(7)*MT,28);}
@@ -124,7 +126,7 @@ Pose poseOf(const Shot&S,const Look&K,const float*q){Pose P;float k=K.size;
   V hp=B.at(0,hipH-drop+bob,P.sit*-.05f);P.hip=turnTo(hp,q[3]+.10f*P.walk*sinf(P.phase),.02f,.03f*P.walk*cosf(P.phase));
   Fr sp=turnTo(hp,q[3]+q[6],q[4],q[5]);V ne=sp.at(0,2.65f+.012f*q[30],0);
   P.chest=turnTo(ne,q[3]+q[6]-.08f*P.walk*sinf(P.phase),q[4],q[5]);
-  P.head=turnTo(P.chest.at(0,.765f,.05f),q[7],q[8],q[9]);
+  P.head=turnTo(P.chest.at(0,.715f,.05f),q[7],q[8],q[9]);
   P.gaze=V{q[10],q[11],q[12]}*(MT);
   {V g=P.gaze/U;V d=nz(g-P.head.p);float gx=dot(d,P.head.x),gy=dot(d,P.head.y),gz=max(.05f,dot(d,P.head.z));float ax=.50f*tanhf(atan2f(gx,gz)/.50f),ay=.34f*tanhf(atan2f(gy,gz)/.34f);P.gaze=P.head.at(tanf(ax)*4,tanf(ay)*4,4)*U;}
   P.open=q[13];P.round=q[14];P.smile=q[15];P.asym=q[16];P.up=q[17];P.furrow=q[18];P.squint=q[19];P.blink=q[20];P.worry=q[21];
@@ -198,6 +200,8 @@ struct Film{
     finish(S,f);
   }
   template<class Pr>void effect(const Shot&S,const Fx&x,float t,int f,Pr proj){const auto&a=x.a;float px=W/1920.f;auto g=[&](int i,float d=0){return i<(int)a.size()?a[i]:d;};
+    if(x.k=="ovl"){ // printed or on-screen text: white adds light, position and size in frame units, optional fade
+      float X=g(0)*W,Y=g(1)*H,w=g(2,1)*W,h=g(3,1)*H,fi=g(4,0),k=fi>0?sat((f/24.f-g(5))/fi):1;if(k<=0)return;for(int y=max(0,int(Y));y<min(H,int(Y+h));y++)for(int i=max(0,int(X));i<min(W,int(X+w));i++){V c=x.t->at((i+.5f-X)/w,(y+.5f-Y)/h);float m=max({c.x,c.y,c.z})/255*k;V&o=im[size_t(y)*W+i];o=o*(1-m)+c*k;}return;}
     if(x.k=="rain"){int n=g(0);float zn=g(1)*MT,zf=g(2)*MT;V c{g(3),g(4),g(5)};float slant=g(6,.06f);
       for(int i=0;i<n;i++){float dep=rr(i,3),z=mix(zn,zf,dep),sc=1/(1+3*dep),sp=(1.9f+.7f*rr(i,5))*sc*1.6f;float y=frac(rr(i,2)+t*sp)*1.3f-.2f,X=rr(i,1)*1.1f+slant*(y)*1.f;float L=.10f*sc*(.7f+.6f*rr(i,6));
         line(X*W-slant*L*W,(y-L)*H,X*W,y*H,(.5f+.55f*sc)*px,c*(.25f+.75f*sc),z);}}

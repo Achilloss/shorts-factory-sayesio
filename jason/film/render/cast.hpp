@@ -19,17 +19,17 @@ inline Ring ringAt(const Ring*k,int n,float y){
   auto g=[&](float Ring::*m){float a=k[max(0,i-1)].*m,b=k[i].*m,c=k[i+1].*m,d=k[min(n-1,i+2)].*m;
     return b+.5f*t*((c-a)+t*((2*a-5*b+4*c-d)+t*(3*(b-c)+d-a)));};
   return {y,max(.01f,g(&Ring::w)),max(.01f,g(&Ring::d)),g(&Ring::z)};}
-static const Ring maleR[]={{-3.1f,.76f,.46f,0},{-2.6f,.72f,.44f,0},{-1.7f,.75f,.44f,.02f},{-1.0f,.84f,.47f,.04f},{-.55f,.90f,.46f,.03f},{-.26f,.89f,.38f,-.01f},{-.08f,.76f,.30f,-.04f},{.05f,.50f,.245f,-.06f},{.15f,.27f,.205f,-.07f},{.25f,.205f,.19f,-.07f}};
-static const Ring ladyR[]={{-3.1f,.66f,.46f,-.02f},{-2.6f,.64f,.44f,-.01f},{-1.7f,.49f,.34f,.0f},{-1.15f,.53f,.36f,.02f},{-.75f,.60f,.40f,.05f},{-.42f,.66f,.32f,.0f},{-.17f,.665f,.25f,-.04f},{-.02f,.54f,.21f,-.06f},{.08f,.30f,.18f,-.07f},{.17f,.180f,.168f,-.07f},{.27f,.150f,.150f,-.07f}};
+static const Ring maleR[]={{-3.1f,.665f,.43f,0},{-2.6f,.645f,.42f,0},{-1.7f,.625f,.405f,.02f},{-1.0f,.695f,.435f,.04f},{-.55f,.745f,.43f,.03f},{-.26f,.745f,.365f,-.01f},{-.08f,.665f,.295f,-.04f},{.05f,.46f,.245f,-.06f},{.15f,.26f,.205f,-.07f},{.25f,.205f,.19f,-.07f}};
+static const Ring ladyR[]={{-3.1f,.665f,.475f,-.03f},{-2.6f,.655f,.465f,-.03f},{-2.2f,.585f,.41f,-.02f},{-1.7f,.455f,.325f,.0f},{-1.15f,.505f,.35f,.02f},{-.75f,.585f,.39f,.05f},{-.42f,.645f,.32f,.0f},{-.17f,.645f,.25f,-.04f},{-.02f,.52f,.21f,-.06f},{.08f,.29f,.18f,-.07f},{.17f,.175f,.165f,-.07f},{.27f,.148f,.148f,-.07f}};
 struct Body{
   const Look&K;const Pose&P;const Ring*k;int n;bool f;float g;
-  Body(const Look&l,const Pose&p):K(l),P(p),f(l.fem){k=f?ladyR:maleR;n=f?11:10;g=l.girth;}
+  Body(const Look&l,const Pose&p):K(l),P(p),f(l.fem){k=f?ladyR:maleR;n=f?12:10;g=l.girth;}
   Ring R(float y)const{Ring r=ringAt(k,n,y);float b=lrp(g,1,ss(-.5f,.05f,y));r.w*=lrp(1,b,.7f);r.d*=b;if(g>1.05f&&y<-.6f)r.z+=.14f*(g-1)*hump((y+1.7f)/.7f)*2;return r;}
   V place(V q)const{ // the lower torso follows the hips, the upper torso the chest
     V a=P.chest.at(q);if(q.y>-1.f)return a;V b=P.hip.at(q.x,q.y+2.65f,q.z);return lrp(a,b,ss(-1.f,-2.5f,q.y));}
   V on(float a,float y,float off=0)const{
     Ring r=R(y);float sw=sinf(a),cw=cosf(a);float z=r.z+(r.d+off)*cw;
-    if(f&&cw>0)z+=.105f*hump((y+.72f)/.2f)*(hump((r.w*sw-.24f)/.17f)+hump((r.w*sw+.24f)/.17f));
+    if(f&&cw>0)z+=(K.age>.5f?.10f:.150f)*hump((y+.74f)/.24f)*(hump((r.w*sw-.24f)/.19f)+hump((r.w*sw+.24f)/.19f));
     return place({(r.w+off)*sw,y+off*ss(-.3f,.1f,y),z});}
   V onX(float x,float y,float off)const{Ring r=R(y);float q=x/r.w;q=q<-.99f?-.99f:q>.99f?.99f:q;return on(asinf(q),y,off);}
   void neck()const{
@@ -42,8 +42,8 @@ struct Body{
       return MV{q+(x*sinf(h)+z*cosf(h))*(r+cord+adam),K.skin*(1-.10f*v),-9+u,-9+v};},true);}
   // two-bone arms with real wrists; the elbow drops back and out
   struct Arm{V a,e,w;};
-  Arm arm(float s)const{Arm r;r.a=P.chest.at(s*(f?.575f:.76f*(1+.25f*(g-1))),f?-.20f:-.27f,-.02f);r.w=P.chest.at(s<0?P.wr:P.wl);
-    V pole=P.chest.dir(s*.55f,-.55f,-.85f);float A=f?1.12f:1.2f,B=f?1.02f:1.1f;V z=r.w-r.a;float d=len(z);if(d>A+B-.01f){r.w=r.a+z*((A+B-.01f)/d);d=A+B-.01f;}
+  Arm arm(float s)const{Arm r;r.a=P.chest.at(s*(f?.575f:.745f*(1+.25f*(g-1))),f?-.20f:-.27f,-.02f);r.w=P.chest.at(s<0?P.wr:P.wl);
+    float up=ss(-.8f,-.1f,(s<0?P.wr:P.wl).y);V pole=P.chest.dir(s*lrp(.30f,.55f,up),lrp(-.55f,-.8f,up),lrp(-.85f,1.0f,up));float A=f?1.12f:1.2f,B=f?1.02f:1.1f;V z=r.w-r.a;float d=len(z);if(d>A+B-.01f){r.w=r.a+z*((A+B-.01f)/d);d=A+B-.01f;}
     r.e=knuckle2(r.a,r.w,A,B,pole);return r;}
   static V knuckle2(V a,V w,float A,float B,V pole){V z=nz(w-a);V b=nz(pole-z*dot(z,pole));float d=max(.02f,len(w-a)),t=.5f*(d+(A*A-B*B)/d);return a+z*t+b*sqrtf(max(.001f,A*A-t*t));}
   void arms(int q,V col,float cuff,V cuffc)const{
@@ -56,6 +56,8 @@ struct Body{
     float grip=s<0?P.hr:P.hl;V z=nz(m.w-m.e),in=nz(P.chest.dir(-s,0,.25f));in=nz(in-z*dot(in,z));V x=cross(z,in)*s; // x: towards the thumb side (front)
     float k=f?.82f:1;V b=m.w+z*.03f;V c=K.skin;
     ribbon(Q_SKIN,8,14,[&](float v){return b+z*(.40f*k*v)+in*(.02f*v);},[&](float){return in;},[&](float v){return k*(.080f+.062f*ss(0,.5f,v)-.02f*ss(.7f,1,v))*(v>.97f?.5f:1);},.46f,c);
+    if(s<0&&grip>.8f){V o=b+z*.34f+in*.085f;V wx=x*.115f,hz=z*.33f; // phone in the hand
+      mesh(Q_SATIN,4,6,[&](float u,float v){int q=int(u*4+.5f)%4;float e=(v<.01f||v>.99f)?.0f:1;float vv=v<.5f?-1:1;V c4=q==0?wx+in*.018f:q==1?wx-in*.018f:q==2?wx*-1.f-in*.018f:wx*-1.f+in*.018f;return MV{o+hz*(e>0?vv*std::min(1.f,1.2f*fabsf(2*v-1)):vv)+c4*e,V{26,28,44},u,v};},true);}
     if(K.lod){ribbon(Q_SKIN,5,10,[&](float v){return b+z*(k*(.36f+.33f*v))+in*(.12f*v*v+.2f*grip*v);},[&](float){return in;},[&](float v){return k*.115f*sqrtf(max(.02f,1-v*v));},.42f,c);return;}
     for(int i=0;i<4;i++){float o=(i-1.5f)*.062f*k,L=k*(.33f-.035f*fabsf(i-1.2f));V r0=b+z*(.36f*k)-x*o*1.02f;
       ribbon(Q_SKIN,8,8,[&](float v){float a=v*(.35f+1.5f*grip);return r0+(z*cosf(a*.6f)+in*sinf(a*.6f))*(L*v)-x*(o*.12f*v);},[&](float){return x;},[&](float v){return k*.036f*(1-.25f*v)*sqrtf(max(.02f,1-powf(v,6.f)));},1,c);}
@@ -65,10 +67,10 @@ struct Body{
   void legs(bool trousers,float hem)const{
     for(float s:{-1.f,1.f}){V h=P.hip.at(s*(f?.27f:.31f),-.08f,0);float ph=P.phase+(s>0?pi:0),c=cosf(ph),n=sinf(ph);
       float tw=ph/tau;tw-=floorf(tw);float z,lift;if(tw<.5f){z=1-4*tw;lift=0;}else{float q=(tw-.5f)*2;z=-1+2*smooth(q);lift=sinf(pi*q);}(void)c;(void)n;
-      float A=.92f*P.walk;float toe=0;V a;
+      float A=.80f*P.walk;float toe=0;V a;
       Fr B=turnTo(P.root,P.bodyYaw,0,0);
       if(P.sit>.5f)a=B.at(s*.32f,.30f,1.35f);else{a=B.at(s*lrp(.27f,.17f,P.walk),.30f+.42f*lift*P.walk,z*A+.02f);toe=P.walk*(tw>=.5f?.7f*(1-(tw-.5f)*2.6f):-.0f-.45f*ss(.38f,.5f,tw)*-1.f);}
-      V kn=knuckle2(h,a,1.62f,1.55f,B.z+B.x*(s*.08f)+V{0,.3f,0}*P.sit);
+      V kn=knuckle2(h,a,1.53f,1.48f,B.z+B.x*(s*.08f)+V{0,.3f,0}*P.sit);
       auto line=[&](float v){float t=v*2;if(t<.82f)return lrp(h,kn,t);if(t>1.18f)return lrp(kn,a,t-1);float k=(t-.82f)/.36f;V x=lrp(h,kn,.82f),y=lrp(kn,a,.18f);return lrp(lrp(x,kn,k),lrp(kn,y,k),k);};
       if(trousers)ribbon(Q_WOOL,24,18,line,[&](float){return B.x;},[&](float v){return lrp(.335f*(1+.5f*(g-1)),.205f,ss(0,.85f,v))*(1+.025f*sinf(v*40+s*2)*ss(.4f,.6f,v));},1,K.leg);
       else ribbon(Q_SKIN,24,16,line,[&](float){return B.x;},[&](float v){return lrp(.26f,.085f,ss(0,1,v))+.05f*hump((v-.64f)/.12f);},1,K.leg);
@@ -81,7 +83,7 @@ struct Body{
     }
     if(!trousers){ // skirt: one bell round both legs, pushed by the knees
       V a=P.hip.p;Fr B=turnTo(P.root,P.bodyYaw,0,0);(void)a;
-      mesh(Q_WOOL,60,20,[&](float u,float v){float h=u*6.2831853f,y=-2.2f-hem*v;Ring r=R(max(-3.0f,y));float w=r.w*(1+.02f*v),d=r.d*(1+.15f*v);
+      mesh(Q_WOOL,60,20,[&](float u,float v){float h=u*6.2831853f,y0=K.outfit==BLOUSE?-1.72f:-2.2f,y=lrp(y0,-2.2f-hem,v);Ring r=R(max(-3.0f,y));float fl=ss(-2.45f,-3.6f,y),o=K.outfit==BLOUSE?.045f:0,w=r.w*(1+.02f*fl)+o,d=r.d*(1+.20f*fl)+.13f*fl+o;
         float swing=.32f*P.walk*v;V q=P.hip.at(w*sinf(h),y+2.65f,(d+swing*fabsf(cosf(P.phase)))*cosf(h));q=q+P.hip.x*(.02f*sinf(7*h)*v);return MV{q,K.coat2,u*8,v*6};},true);}
   }
   void collar(bool tie,V c)const{
@@ -101,16 +103,16 @@ struct Body{
   V bands(V c,float y)const{ // reflective tape for hi-vis and police
     if(K.outfit==WORK||K.outfit==POLICE){for(float b:{-1.25f,-1.85f})if(fabsf(y-b)<.09f)return V{232,236,240};}return c;}
   void suit()const{
-    bool police=K.outfit==POLICE,work=K.outfit==WORK,hood=K.outfit==HOODIE,coat=K.outfit==COAT;float bot=coat?-4.3f:-3.02f,low=f?-1.15f:-1.42f;bool closed=police||work;
+    bool police=K.outfit==POLICE,work=K.outfit==WORK,hood=K.outfit==HOODIE,coat=K.outfit==COAT;float bot=coat?-4.3f:f?-2.62f:-3.02f,low=f?-1.15f:-1.42f;bool closed=police||work;
     auto open=[&](float y){float b=closed?.13f:.235f;return b*(f?.85f:1)*powf(max(0.f,min(1.f,(y-low)/(.10f-low))),.8f);};
     mesh(Q_WOOL,K.lod?70:120,K.lod?36:60,[&](float u,float v){float a=(u-.5f)*6.2831853f,y=lrp(bot,.10f,v);
       float wr=.006f*sinf(9*a+4*y)*ss(-.5f,-1.4f,y);float off=.03f+wr+(coat||hood||work?.035f:0);float yy=max(y,-3.1f);
-      if(cosf(a)>0&&y>low-.1f){float x=fabsf(sinf(a))*R(yy).w;off=lrp(-.11f,off,ss(open(y),open(y)+.07f,x));}
+      if(cosf(a)>0&&y>low-.1f){float x=fabsf(sinf(a))*R(yy).w;off=lrp(lrp(off,-.11f,ss(low-.02f,low+.16f,y)),off,ss(open(y),open(y)+.07f,x));}
       V q=on(a,yy,off);if(y<-3.1f)q=P.hip.at((R(-3.1f).w+off)*sinf(a)*(1+.10f*(-3.1f-y)),y+2.65f,(R(-3.1f).d+off)*cosf(a)*(1+.25f*(-3.1f-y)));
       V c=bands(K.coat,y);if(!closed&&!hood&&y<low&&cosf(a)>0&&fabsf(sinf(a))<.03f)c=c*.7f;return MV{q,c,u*9,v*9};},true);
     arms(Q_WOOL,K.coat,hood||work?0:1,K.shirt);
     mesh(Q_SHIRT,24,30,[&](float u,float v){float y=lrp(low,.15f,v);return MV{onX((2*u-1)*(open(y)+.05f),y,lrp(.045f,-.035f,ss(-.02f,.14f,y))+.004f*sinf(y*17+u*5)*(1-hump((u-.5f)*7))),K.shirt,u*6,v*6};},false);
-    if(!K.tie&&!hood)mesh(Q_SKIN,14,14,[&](float u,float v){float y=lrp(f?-.55f:-.40f,.19f,v);return MV{onX((2*u-1)*(.012f+.165f*v)*(f?.86f:1),y,lrp(.0515f,-.030f,ss(-.02f,.17f,y))),K.skin*(.98f),-9+u,-9+v};},false);
+    if(!K.tie&&!hood)mesh(Q_SKIN,14,14,[&](float u,float v){float y=lrp(f?-.55f:-.40f,.19f,v);return MV{onX((2*u-1)*(.012f+.165f*v)*(f?.86f:1),y,lrp(.0515f,-.030f,ss(-.02f,.17f,y))),K.skin*(.86f),-9+u,-9+v};},false);
     if(!K.lod)for(float y:{-.72f,-1.02f})ball(Q_SHIRT,onX(0,y,.056f),{.016f,.016f,.012f},K.shirt*.82f,8);
     if(hood){ // hood lying on the back and shoulders, two cords
       ribbon(Q_WOOL,40,12,[&](float t){float a=lrp(-2.75f,2.75f,t)+3.14159f*0;float b=a;V q=P.chest.at(.36f*sinf(b),.10f-.10f*cosf(b)-.0f,-.07f-.02f+.33f*cosf(b));return q;},[&](float){return P.chest.y;},[&](float t){return .085f+.11f*fabsf(2*t-1);},1.1f,K.coat*.94f);
@@ -131,7 +133,7 @@ struct Body{
     arms(blouse?Q_SATIN:Q_SKIN,blouse?K.coat:K.skin,0,K.coat);
     auto top=[&](float a){float x=fabsf(sinf(a));if(blouse)return cosf(a)>0?-.30f+.36f*ss(.10f,.55f,x):.05f;return cosf(a)>0?-.46f+.50f*ss(.22f,.72f,x):-.20f+.2f*ss(.3f,.75f,x);};
     mesh(Q_SATIN,100,40,[&](float u,float v){float a=(u-.5f)*6.2831853f,y=lrp(-2.75f,top(a),v);
-      float fold=.010f*sinf(13*a+3*y)*ss(-.55f,-1.0f,y)+.006f*sinf(22*a*(1+.2f*v)+9*v);return MV{on(a,y,.022f+fold),K.coat,u*8,v*8};},true);
+      float fold=(blouse?ss(-1.9f,-1.6f,y):1.f)*.010f*sinf(13*a+3*y)*ss(-.55f,-1.0f,y)+.006f*sinf(22*a*(1+.2f*v)+9*v);return MV{on(a,y,.022f+fold),K.coat,u*8,v*8};},true);
     if(!blouse)for(float s:{-1.f,1.f}){V a=P.chest.at(s*.575f,-.20f,-.02f);
       mesh(Q_SATIN,24,12,[&](float u,float v){float h=u*6.2831853f,b=lrp(1.45f,-.55f,v);float r=.168f;
         return MV{a+P.chest.dir(sinf(h)*cosf(b)*r+s*.02f+s*.005f*v,sinf(b)*r*1.12f-.05f*v,cosf(h)*cosf(b)*r),K.coat,u*4,v*4};},true);}

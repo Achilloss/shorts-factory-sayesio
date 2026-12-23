@@ -46,7 +46,8 @@ def cloth(cid, ep):
     c = hx(h)
     # black cloth still has to show its folds under moonlight
     k = max(0, (62 - max(c)) / 62)
-    return mix(c, (46, 46, 62), .75 * k)
+    c = mix(c, (46, 46, 62), .75 * k)
+    return tuple(v * (.90 if max(c) > 200 else 1) for v in c)
 
 
 def look(cid, ep, flags=(), loc="", lod=0, tears=0):
@@ -92,12 +93,12 @@ def look(cid, ep, flags=(), loc="", lod=0, tears=0):
         coat, coat2 = mix(acc, (232, 120, 130), .35), (74, 52, 88)
         if ep == 1:
             out, coat, coat2 = DRESS, (250, 236, 232), (246, 230, 226)
-        elif loc in ("banquet", "balcony"):
+        elif loc == "banquet":
             out, coat, coat2 = DRESS, (198, 92, 112), (188, 82, 102)
         elif loc in ("street", "court"):
             out, coat, coat2, shirt = COAT, (150, 82, 96), (172, 100, 112), (240, 226, 222)
-        elif ep == 11:
-            coat = (240, 240, 246)
+        elif ep in (11, 12):                          # his shirt
+            coat = (226, 226, 234)
     elif cid == "nina":
         coat = mix(acc, base, .15)
         coat2 = mul(coat, 1.2)
@@ -121,7 +122,7 @@ def look(cid, ep, flags=(), loc="", lod=0, tears=0):
         tie = 1
         coat, coat2, leg = (98, 106, 132), (118, 127, 154), (72, 78, 100)
     elif cid == "celeste":
-        coat, coat2 = (250, 242, 230), (226, 212, 196)
+        coat, coat2 = (222, 212, 198), (196, 178, 160)
     elif cid == "guard":
         tie, tiec, coat, coat2, leg = 1, (30, 32, 44), (46, 50, 68), (60, 65, 88), (40, 42, 58)
     elif cid in ("planner", "reporter", "anchor", "dispatch"):
@@ -134,7 +135,7 @@ def look(cid, ep, flags=(), loc="", lod=0, tears=0):
     elif cid == "auditor":
         coat, coat2, shirt, leg = (228, 190, 44), (236, 206, 80), (236, 236, 240), (58, 62, 84)
     elif cid == "malta":
-        coat, coat2, shirt, leg = (246, 246, 250), (232, 234, 242), (250, 250, 252), (226, 228, 236)
+        coat, coat2, shirt, leg = (222, 222, 228), (206, 208, 218), (232, 232, 236), (200, 202, 212)
     elif cid == "cabbie":
         coat, coat2, shirt, leg = (222, 160, 62), (196, 136, 50), (240, 234, 226), (56, 62, 92)
     if fem:

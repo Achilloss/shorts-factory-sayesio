@@ -3,6 +3,7 @@ camera on +z looking to -z), lights and weather. Colours are hex strings or tupl
 import math, random
 import tex
 
+SHIFT = 0
 MATTE, WOOD, GLOSS, METAL, GLASS, EMIT, FABRIC, STONE, WATER = range(9)
 
 
@@ -22,6 +23,7 @@ class Set:
         s.rim = ((-.51, .77, -.65), (.41, .611, 1), 1.0)
         s.warm = ((.3, .9, 1.2), (1, .72, .416), .6)
         s.grade = [1, 1, 1, 1.02, 1.06, .62, .24, 0]
+        s.single = False
         s.seat = False          # talk sitting down
         s.top = None
         s.gap = .52             # half distance between two speakers
@@ -168,6 +170,7 @@ def night_street(s, puddles=True, shops=True):
     names = ["CAFE ROSA", "PHARMACY", "BOOKS", "TAILOR", "DELI", "FLOWERS"]
     cols = ["#6a3a52", "#34507a", "#4a3a6e", "#7a4a3e", "#38606a", "#5c3c66"]
     for i, x in enumerate(range(-15, 16, 5)):
+        i += SHIFT
         c = cols[i % 6]
         h = 6 + (i * 37 % 5) * .7
         s.box(STONE, x, h / 2, -5.1, 2.46, h / 2, .6, c)
@@ -547,7 +550,7 @@ def pier(var=""):
         s.rbox(METAL, .6, .9, -7.0, .36, .26, .3, "#3a3a4a")
         for i in range(16):
             s.box(WOOD, .4 + 1.6 * math.sin(i * 2.4), -.45 + .1 * (i % 5), -6.2 - .7 * math.cos(i * 1.7), .55, .03, .09, "#5a4048", i * .7, .2, i * .3)
-        s.fx += ["smoke 22 52 46 50 .6 -.2 -6.6 .3 1.5 2.2 -.8", "embers 30 150 130 110 -2 -.3 -6.8 2.6 2.6 -5.6 .5"]
+        s.fx += ["smoke 10 20 18 21 .6 -.2 -6.6 .3 1.5 2.2 -.8", "embers 30 150 130 110 -2 -.3 -6.8 2.6 2.6 -5.6 .5"]
     return s
 
 
@@ -566,7 +569,7 @@ def interview(var=""):
     s.box(MATTE, -3.1, 2.55, -2.45, .12, .07, .10, "#202640")
     s.ball(EMIT, -3.02, 2.55, -2.33, .02, (340, 40, 40))
     s.seat, s.gap = True, .82
-    s.top = lambda: (s.rbox(METAL, 0, .74, .10, .54, .025, .44, "#8c96b4"), [s.cyl(METAL, (x, 0, .1), (x, .72, .1), .03, "#5a6480") for x in (-.42, .42)],
+    s.top = lambda: (s.rbox(METAL, 0, .74, .10, 1.7 if s.single else .54, .025, .44, "#66708e"), [s.cyl(METAL, (x, 0, .1), (x, .72, .1), .03, "#5a6480") for x in (-.42, .42)],
                        s.rbox(MATTE, -.05, .79, .05, .10, .028, .065, "#1c1c2a", .2), s.ball(EMIT, .0, .822, .08, .008, (360, 40, 40)))
     s.lamp(0, 2.02, .05, "#dfe8ff", 1.5, 2.4, "#28304a")
     s.warm = ((0, 1.9, .3), (.80, .88, 1.0), 1.1)
@@ -799,7 +802,7 @@ def workers(var=""):
     s.seat, s.gap = True, .78
 
     def tb():
-        s.rbox(WOOD, 0, .74, .05, .52, .03, .40, "#b08050")
+        s.rbox(WOOD, 0, .74, .05, 1.5 if s.single else .52, .03, .40, "#b08050")
         s.cyl(METAL, (0, .77, -.1), (0, .98, -.1), .10, "#c0483a", .075)
         s.tube(METAL, (.09, .84, -.1), (.2, .88, -.1), (.2, .97, -.1), .014, "#c0483a")
         for x, c in ((-.28, "#e8e0d0"), (.30, "#4a80b0")):
@@ -915,7 +918,7 @@ def shipyard(var=""):
     s.bg = ("#080e30", "#2c3a78")
     s.fog = ("#2a3870", 6, 28, .6)
     s.fx += ["beam -3.4 4.4 -3.1 -1.6 0 .4 40 300 26 21 13", "beam 3.4 4.4 -3.1 1.6 0 .4 40 300 26 21 13", "rain 110 2 8 95 115 175 .07",
-             "smoke 12 18 21 34 -2 .2 -6 .8 2.6 1.0 2.0", "embers 26 330 190 80 5 .3 -9 7 2.6 -8.5 .4", "twinkle 30 -12 1 -14 12 4 -14 6 .7"]
+             "smoke 5 9 11 18 -2 .2 -6 .8 2.6 1.0 2.0", "embers 26 330 190 80 5 .3 -9 7 2.6 -8.5 .4", "twinkle 30 -12 1 -14 12 4 -14 6 .7"]
     s.warm = ((1.6, 2.8, -.8), (1, .78, .50), .8)
     s.rim = ((-.4, .6, -.8), (.75, .70, .80), 1.5)
     return s
@@ -1071,7 +1074,7 @@ def cemetery(var=""):
         s.light(x, 2.2, -2.4, "#ffc070", 2.2, 1.5)
     s.bg = ("#1a2452", "#6a78a8")
     s.fog = ("#5a689a", 4, 17, .7)
-    s.fx += ["rain 230 1.5 8 120 145 200 .05", "smoke 16 16 19 27 -3 .15 -5 1.0 2.8 .3 2.4", "splash 30 120 150 220 -3 3 -3 1.5"]
+    s.fx += ["rain 230 1.5 8 120 145 200 .05", "smoke 7 9 11 16 -3 .15 -5 1.0 2.8 .3 2.4", "splash 30 120 150 220 -3 3 -3 1.5"]
     return s
 
 

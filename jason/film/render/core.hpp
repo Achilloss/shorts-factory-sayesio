@@ -205,8 +205,10 @@ struct Stage{
   V q=shadowProj(p+N*(1.47f/shadowScale));int x=int(q.x+.5f),y=int(q.y+.5f);
   if(min({x,y,sz-x,sz-y})<30)return 1;
   float z=q.z+.75f/shadowScale;int i=y*sz+x;float nearest=shadow[i]-z;int r0=4,dy=r0*sz;
-  float blocker=max({nearest,shadow[i+dy]-z,shadow[i-dy]-z,shadow[i+r0]-z,shadow[i-r0]-z});
-  if(blocker<0)return 1;
+  float bs=0;int bn=0;(void)nearest;(void)dy;
+  for(int k=0;k<14;k++){V v=taps[k];float R=5+19*(k&1);int j=i+int(v.x*R)+int(v.y*R)*sz;float b=shadow[j]-z-.10f*R/shadowScale;if(b>0){bs+=b;bn++;}}
+  if(!bn){if(nearest<0)return 1;bs=nearest;bn=1;}
+  float blocker=bs/bn;
   float wid=min(24.f,1.15f+softness*shadowScale*blocker),sum=0,bias=z+.19f*wid/shadowScale;
   for(int k=0;k<nt;k++){V v=taps[k];float a=q.x+wid*v.x,b=q.y+wid*v.y;int j=int(a)+int(b)*sz;
     auto vis=[&](int k){return float(shadow[k]<=bias);};
