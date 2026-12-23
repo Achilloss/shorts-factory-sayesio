@@ -370,8 +370,8 @@ def i_video(o, tl, si, sh, a, ep, n, loc):
 
 def i_laptop(o, tl, si, sh, a, ep, n, loc):
     P = [dict(id="mark", pos="C", expr="smirk", flags=[])]
-    rows = [("rect", 60, 1010, 1860, 1022, (90, 100, 140), 12), ("rect", 60, 1010, 1100, 1022, (255, 110, 90), 12), ("dot", 1100, 1016, 18, (255, 240, 230)),
-            (70, 960, a["title"], "m", 40, (240, 244, 255), "lm", 0), (1850, 960, "BACKSTAGE MIC: LIVE", "m", 40, (255, 120, 100), "rm", 0)]
+    rows = [("rect", 60, 116, 1860, 128, (90, 100, 140), 12), ("rect", 60, 116, 1100, 128, (255, 110, 90), 12), ("dot", 1100, 122, 18, (255, 240, 230)),
+            (70, 70, a["title"], "m", 40, (240, 244, 255), "lm", 0), (1850, 70, "BACKSTAGE MIC: LIVE", "m", 40, (255, 120, 100), "rm", 0)]
     stage.shot(o, tl, si, dict(sh, loc="suite", var="", people=P, size="ms", move="hold"), fx=["scan 1.0 1.0 1.05", overlay(rows)], look_ep=1, phone=False)
 
 
