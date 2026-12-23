@@ -24,6 +24,7 @@ import dsl  # noqa: E402
 import world as W  # noqa: E402
 
 RW, RH = 960, 540
+DIM = {"base": 3}      # sets lit by a few lamps need one more sample
 
 
 def beat_key(sc, b):
@@ -68,7 +69,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ep"); ap.add_argument("scene")
     ap.add_argument("--beats"); ap.add_argument("--still", action="store_true"); ap.add_argument("--at", default="0.12,0.75")
-    ap.add_argument("--w", type=int, default=480); ap.add_argument("--samples", type=int, default=2)
+    ap.add_argument("--w", type=int, default=480); ap.add_argument("--samples", type=int, default=0)
     ap.add_argument("--out", default=None); ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--draft", type=int, default=0, help="quick small preview at this many pictures a second, into --out")
     ap.add_argument("--part", default=None, help="with --draft: only pictures a:b, kept as PNG files")
@@ -93,11 +94,11 @@ def main():
     sets = importlib.import_module("sets_" + a.ep)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     small = a.still or a.draft
-    W.setup_render(a.w if small else RW, (a.w * 9 // 16) if small else RH, a.samples)
+    W.setup_render(a.w if small else RW, (a.w * 9 // 16) if small else RH, a.samples or DIM.get(sc["set"], 2))
     st = stage.Stage(sc, sets)
     s = bpy.context.scene
     s.cycles.denoising_quality = "FAST"
-    s.cycles.denoising_prefilter = "FAST"
+    s.cycles.denoising_prefilter = "ACCURATE"      # FAST leaves wrinkles on faces in dim rooms, and takes about as long
     s.cycles.use_light_tree = False
     s.cycles.use_adaptive_sampling = False
     s.cycles.max_bounces, s.cycles.diffuse_bounces = 3, 1       # a third faster, the eye cannot tell
