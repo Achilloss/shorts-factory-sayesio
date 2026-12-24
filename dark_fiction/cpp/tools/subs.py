@@ -45,7 +45,7 @@ for k, c in E["cues"].items():
     ev.append(f"Dialogue: 0,{ts(c)},{ts(e)},Cap,,0,0,0,,{{\\rWho}}{who}\\N{{\\r}}{L[k]['text']}")
 B = E["black"]; END = E["end"]
 ev.append(f"Dialogue: 0,{ts(B + 0.2)},{ts(END)},Title,,0,0,0,,{{\\fad(300,200)\\pos(540,900)}}{E['title']}")
-ev.append(f"Dialogue: 0,{ts(B + 0.5)},{ts(END)},Tag,,0,0,0,,{{\\fad(300,200)\\pos(540,1040)}}DARK FICTION · EP {E['num']}")
+ev.append(f"Dialogue: 0,{ts(B + 0.5)},{ts(END)},Tag,,0,0,0,,{{\\fad(300,200)\\pos(540,1040)}}EP {E['num']}")
 if E.get("outro"): ev.append(f"Dialogue: 0,{ts(B + 0.8)},{ts(END)},Tag,,0,0,0,,{{\\fad(300,200)\\pos(540,1120)\\c&H40D8FF&}}{E['outro']}")
 open(os.path.join(D, "build", "subs.ass"), "w").write(hdr + "\n".join(ev) + "\n")
 print("subs ok")
