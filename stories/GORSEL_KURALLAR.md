@@ -22,6 +22,11 @@ Bu depoda üretilen **bütün videolar** için geçerlidir. Tek soru şudur: *Bu
 - Zemin dalgalanmaz, çim yamasının kenarı belli olmaz, ayaklar yere basar, nesneler birbirinin içinden geçmez.
 - Gazete, tabela ve reklam panolarında gerçek yazı vardır; fotoğraflarındaki mekân da filmdekiyle aynıdır.
 - Yüzlerde bozulma, kayma ya da boş bakış olmaz.
+- Yüzde kopuk saç teli, leke ya da yazı durmaz; altyazı yüzü kapatıyorsa aşağı alınır.
+- Elde tutulan şey (bayrak, kupa) gerçekten kavranır. Direk, tabela gibi nesneler yere oturur; kenardan görünen yarım parçalar havada kalmaz.
+- Golden sonra top kadrajda kalır. Oyuncular birbirinin içinden geçmez.
+- Zemin tribüne kadar kesintisizdir: çim bitip düz renge dönmez, saha ile tribün arasında boşluk kalmaz.
+- Gökyüzü düz gri değildir, bulutu vardır. Pano yazıları ters çıkmaz. Skor ve dakika, o andaki olayla uyuşur.
 
 ## Çizimden önce zorunlu kontrol
 
