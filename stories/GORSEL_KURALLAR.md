@@ -46,3 +46,4 @@ Bu depoda üretilen **bütün videolar** için geçerlidir. Tek soru şudur: *Bu
 - Olay çok eskiyse ve görüntüsü bulunamıyorsa eldeki fotoğraf ve yazılara göre kurulur. Kaynakta olmayan ayrıntı kesin bilgi gibi anlatılmaz.
 - Gerçek yayın görüntüsü yalnızca örnek alınır, videonun içine konmaz (telif). Erişilemiyorsa kullanıcıdan kısa kayıt istenir.
 - Çizimden önce her sahne kaynakla yan yana konup karşılaştırılır.
+- Uzun çizimden önce kullanıcıya **yan yana karşılaştırma** gönderilir: solda orijinal fotoğraf ya da görüntü, sağda yapılan sahne ve karakter. Kullanıcı "olmuş" demeden uzun çizim başlatılmaz. Karakterler olabildiğince benzer, ama animasyon olduğu belli kalır.
