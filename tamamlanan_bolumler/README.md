@@ -1,6 +1,6 @@
 # Tamamlanan bölümler
 
-Dark Fiction serisinin tamamlanan 20 bölümü. Her klasörde şu metinler var:
+Roblox tarzı video serisinin tamamlanan 20 bölümü. Her klasörde şu metinler var:
 
 - `youtube_baslik.txt`: YouTube başlığı
 - `youtube_aciklama.txt`: YouTube açıklaması (hashtag'ler içinde)
