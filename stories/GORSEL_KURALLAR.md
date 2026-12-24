@@ -38,3 +38,11 @@ Bu depoda üretilen **bütün videolar** için geçerlidir. Tek soru şudur: *Bu
 3. Kusurlu sahne düzelmeden uzun çizim başlatılmaz.
 4. Kullanıcıya yalnız gerçek görünümlü kare gösterilir. Kalabalığı azaltılmış hızlı denemeler gösterilmez.
 5. Bitmiş video da aynı sorularla baştan sona kontrol edilir.
+
+## Gerçeğe uygunluk (kullanıcının isteği, bütün bölümler)
+
+- Videoya başlamadan önce olayın gerçek kaynakları toplanır: görüntü, fotoğraf, maç yazısı.
+- Olayın görüntüsü varsa (yeni maçların hepsinde var, örneğin 2022 finali) sahne o görüntüye göre kurulur: pası veren, oyuncuların yeri, topun yolu ve gittiği köşe, kalecinin hareketi, kamera açısı, sevinç, skor, dakika, forma, stat, hava ve saat.
+- Olay çok eskiyse ve görüntüsü bulunamıyorsa eldeki fotoğraf ve yazılara göre kurulur. Kaynakta olmayan ayrıntı kesin bilgi gibi anlatılmaz.
+- Gerçek yayın görüntüsü yalnızca örnek alınır, videonun içine konmaz (telif). Erişilemiyorsa kullanıcıdan kısa kayıt istenir.
+- Çizimden önce her sahne kaynakla yan yana konup karşılaştırılır.
