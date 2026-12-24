@@ -62,6 +62,7 @@ def main():
     for c in CAST:
         shutil.copy(f"{W}/cast/{c[0]}.jpg", f"{S}/c/{c[0]}.jpg")
     shutil.copy(os.path.join(HERE, "index.html"), f"{S}/index.html")
+    shutil.copy(f"{W}/thumb.jpg", f"{S}/thumb.jpg")
     print([(e["n"], e["mb"], len(e["full"])) for e in out], len(CAST))
 
 

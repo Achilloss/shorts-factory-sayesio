@@ -134,7 +134,21 @@ def c4():
     return cover(4, scene("banquet", "", [("jason", "cold", (), .17, .30, -.28, -.16, (0, 1.25, 5)), ("elena", "smirk", (), -.20, -.12, .25, .22, (.4, 1.24, 2.5))], 29, (0, 1.23, .82, 0), mood((1., .45, .35)), sat=1.2), "ONE LAST", "SECRET")
 
 
+def poster():
+    """the picture of the posting page: 1200x630, the title large enough to read on a small card"""
+    im = scene("boardroom", "", [("mark", "smirk", (), -.40, -.35, .26, .22, (.3, 1.62, 2.5)), ("elena", "worry", (), .40, -.35, -.26, -.22, (-.3, 1.6, 2.5)), ("jason", "cold", (), .0, .45, .0, .0, (0, 1.64, 5))],
+               21, (0, 1.545, 1.12, 0), mood((.45, .60, 1.)), sat=1.25)
+    y = np.clip((np.arange(H) - 380) / 300, 0, 1) ** 1.0 * .86
+    a = np.asarray(im, float)
+    im = Image.fromarray((a * (1 - y[:, None, None]) + np.array((8, 14, 50)) * y[:, None, None]).astype("uint8"))
+    im = letters(im, [(640, 566, "JASON", 250, Y, "mm")])
+    return im.crop((0, 24, 1280, 696)).resize((1200, 630), Image.LANCZOS)
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
+    if sys.argv[2:] == ["poster"]:
+        poster().save(f"{out}/thumb.jpg", quality=90)
+        sys.exit()
     for i in map(int, sys.argv[2:] or "1234"):
         globals()[f"c{i}"]().save(f"{out}/JASON_Part_{i}_cover.jpg", quality=94, subsampling=0)
