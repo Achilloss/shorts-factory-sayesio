@@ -96,11 +96,11 @@ EP = dict(
             B("yellow", cam("cu", "MARA", d=6.4, ang=-12, lens=42, push=0.22), [
                 L("MARA", "[crying] Because you said yellow.")],
               {"MARA": [("at", -2.0, 8.6, 0.7), ("mood", 0, "angry"), ("look", 0, "NOAH"), ("mood", 0.5, "cry")], "NOAH": [("at", 2.2, 7.0, -1.1)], "JUNO": [("hide", 0)], "VIOLIN": [("hide", 0)], "ELIAS": [("at", -7.0, 13.6, 0.6), ("mood", 0, "sad"), ("look", 0, "MARA")]}, lead=0.9, tail=1.4, music=("sorrow", {"level": 0.8, "seed": 6})),
-            B("song", cam("fix", (-8.6, -4.6, 5.4), (1.0, 9.6, 4.2), (-6.8, -2.8, 5.2), (1.0, 9.6, 4.3), lens=33), [
+            B("song", cam("fix", (-1.4, -6.4, 6.0), (1.2, 9.6, 4.2), (-0.6, -4.4, 5.6), (1.2, 9.6, 4.3), lens=32), [
                 L("SOLACE", "Line Seven. I had forgotten how pretty it was.", 0.25, room=1),
                 L("JUNO", "[fear] How did she find us?!", 0.25),
                 L("SOLACE", "Somebody played a song that was not on the list.", room=1)],
-              {"MARA": [("at", -2.0, 8.6, 0.6), ("mood", 0, "fear"), ("look", 0, (4, 6, 12))], "NOAH": [("at", 2.2, 8.8, -0.5), ("mood", 0, "fear"), ("look", 0, (4, 6, 12)), ("look", "L2+1.4", "MARA")], "JUNO": [("at", 5.4, 9.6, -0.5), ("mood", 0, "fear"), ("look", 0, (4, 6, 12)), ("look", "L1", "NOAH")], "VIOLIN": [("at", 8.4, 12.4, -0.6), ("mood", 0, "worry"), ("mood", "L2+0.8", "cry"), ("g", "L2+1.2", "facepalm", "end")], "ELIAS": [("at", -5.6, 12.6, 0.5), ("mood", 0, "fear"), ("look", 0, (4, 6, 12))], "LEO": [("sit", -9.6, 10.4, 0.7, 2.0), ("mood", 0, "blank")]}, fn="metro_alarm", fx=[("static", 0, 0.5), ("robo", "L2", 2.5)], tail=0.3, music=("chase", {"level": 0.8, "seed": 11})),
+              {"MARA": [("at", -2.0, 8.6, 0.6), ("mood", 0, "fear"), ("look", 0, (4, 6, 12))], "NOAH": [("at", 2.2, 8.8, -0.5), ("mood", 0, "fear"), ("look", 0, (4, 6, 12)), ("look", "L2+1.4", "MARA")], "JUNO": [("at", 0.2, 12.6, 0.0), ("mood", 0, "fear"), ("look", 0, (4, 6, 12)), ("look", "L1", "NOAH")], "VIOLIN": [("at", 8.4, 12.4, -0.6), ("mood", 0, "worry"), ("mood", "L2+0.8", "cry"), ("g", "L2+1.2", "facepalm", "end")], "ELIAS": [("at", -5.6, 12.6, 0.5), ("mood", 0, "fear"), ("look", 0, (4, 6, 12))], "LEO": [("sit", -9.6, 10.4, 0.7, 2.0), ("mood", 0, "blank")]}, fn="metro_alarm", fx=[("static", 0, 0.5), ("robo", "L2", 2.5)], tail=0.3, music=("chase", {"level": 0.8, "seed": 11})),
         ]),
         # ------------------------------------------------------------ the gate between them
         S("bars", "tunnel", [NE, "MARA", ("X_e", "ELIAS", X), ("X_j", "JUNO", X), ("X_l", "LEO", X)], grade="night", key=(150, (255, 206, 160)), amb=[("room", 0.6)], music=("chase", {"level": 0.8, "seed": 11, "join": 1}), beats=[
@@ -359,7 +359,7 @@ EP = dict(
                 L("NOAH", "It's so quiet in the mornings now. Nobody tells me who I am.", 0.5),
                 L("MARA", "And? Who are you?", 0.5),
                 L("NOAH", "[happy] Still thinking.")],
-              {"NOAH": [("sit", 1.5, 7.4, -0.2, 2.42), ("mood", 0, "happy"), ("look", 0, (3, -20, 3)), ("look", "L1", "MARA"), ("mood", "L2", "grin"), ("g", 0, "hold", "L0e+0.3"), ("g", "L0e+0.4", "drink", 1.5), ("g", "L2", "hold", "end")], "MARA": [("sit", -1.6, 7.4, 0.3, 2.42)], "OLDMAN": [("hide", 0)], "KID": [("hide", 0)], "X_a": [("at", 12, 27, -1.4), ("walk", 0, [(-14, 27)], 5.4, {"run": 1}), ("mood", 0, "joy")], "X_b": [("at", 16, 25.4, -1.4), ("walk", 0, [(-10, 25.4)], 5.4, {"run": 1}), ("mood", 0, "joy")], "X_p": [("at", -9, 15, PI / 2), ("walk", 0, [(20, 15)], 2.6)], "X_q": [("hide", 0)], "X_w": [("hide", 0)], "X_l": [("hide", 0)]}, fn="two_cups4", tail=0.3),
+              {"NOAH": [("sit", 1.5, 7.4, -0.2, 2.42), ("mood", 0, "happy"), ("look", 0, (3, -20, 3)), ("look", "L1", "MARA"), ("mood", "L2", "grin"), ("g", 0, "hold", "end")], "MARA": [("sit", -1.6, 7.4, 0.3, 2.42)], "OLDMAN": [("hide", 0)], "KID": [("hide", 0)], "X_a": [("at", 12, 27, -1.4), ("walk", 0, [(-14, 27)], 5.4, {"run": 1}), ("mood", 0, "joy")], "X_b": [("at", 16, 25.4, -1.4), ("walk", 0, [(-10, 25.4)], 5.4, {"run": 1}), ("mood", 0, "joy")], "X_p": [("at", -9, 15, PI / 2), ("walk", 0, [(20, 15)], 2.6)], "X_q": [("hide", 0)], "X_w": [("hide", 0)], "X_l": [("hide", 0)]}, fn="two_cups4", tail=0.3),
             B("twelve", cam("two", "MARA", "NOAH", d=8.2, lens=40, push=0.16), [
                 L("NOAH", "What do you think our number is?", 0.35),
                 L("MARA", "[happy] Twelve percent.", 0.3),

@@ -70,11 +70,11 @@ EP = dict(
               {"HALE": [("sit", 0, 10.5, 0, 2.6), ("mood", 0, "happy"), ("mood", "L4e+0.3", "grin"), ("look", 0, None), ("g", "L1", "open", 1.4), ("g", "L3", "hold", 1.4)]}, tail=1.5),
         ]),
         S("eleven", "base", [NE, "MARA", "ELIAS", "DAX", "JUNO"], music=("uneasy", {"level": 0.7, "seed": 4}), **BASE, beats=[
-            B("noah", cam("cu", "NOAH", d=7.0, ang=-16, lens=40, push=0.14), [
+            B("noah", cam("two", "ELIAS", "NOAH", d=9.6, lens=38, push=0.16, side=1), [
                 L("NOAH", "He's... he's just repeating it.", 0.3),
                 L("ELIAS", "Every word. For eleven years.", 0.4),
                 L("NOAH", "How could you know that?")],
-              {"NOAH": [("at", 6.6, 7.4, 2.4), ("mood", 0, "surprise"), ("look", 0, (12.4, 12, 6.4)), ("look", "L1", "ELIAS"), ("mood", "L2", "worry")], "ELIAS": [("at", 1.6, 6.8, 0.6), ("mood", 0, "sad")],
+              {"NOAH": [("at", 6.4, 7.2, 0.1), ("mood", 0, "surprise"), ("look", 0, (12.4, 0, 6.4)), ("look", "L1", "ELIAS"), ("turn", "L1", -0.7, 0.6), ("mood", "L2", "worry")], "ELIAS": [("at", 1.6, 6.8, 0.6), ("mood", 0, "sad"), ("look", 0, "NOAH")],
                "MARA": [("at", 2.8, 11.6, 0.8)], "DAX": [("at", -4, 11, 0.6)], "JUNO": [("sit", 11.6, 9.4, 0.4, 2.0)]}),
             B("built", cam("cu", "ELIAS", d=6.8, ang=14, lens=41, push=0.2), [
                 L("ELIAS", "[sigh] Because I built her.")],
@@ -144,7 +144,7 @@ EP = dict(
         # ------------------------------------------------------------ rules
         S("rules", "boulevard", [CAP, "MARA", ("BEN", "PASSER_2", {}), ("ANNA", "FAM_MUM", {}), W1, ("X_a", "PASSER_1", X), ("X_b", "COWORKER_1", X)], grade="cold", args={"mode": "cold"}, amb=[("city", 0.25)],
           music=("uneasy", {"level": 0.6, "seed": 9}), beats=[
-            B("walk", cam("fol", "NOAH", (3.2, -13, 2.6), (0.8, 0, 3.4), (2.4, -10.5, 2.4), lens=34), [
+            B("walk", cam("fol", "NOAH", (0.9, -13, 2.6), (1.3, 0, 3.4), (1.2, -10.5, 2.4), lens=34), [
                 L("MARA", "How fast you walk. How long you sleep. When you laugh. She has a rule for all of it.", 0.3),
                 L("NOAH", "I never noticed any rules.", 0.25),
                 L("MARA", "You don't notice a wall... until you walk the other way.")],
@@ -177,8 +177,8 @@ EP = dict(
             B("why", cam("two", "NOAH", "MARA", d=9.0, lens=38, push=0.14, side=1), [
                 L("NOAH", "[whispering] It was just a song!", 0.2),
                 L("MARA", "[whispering] It was a surprise. She hates surprises.")],
-              {"NOAH": [("at", -7.0, 30, 0.9), ("mood", 0, "fear"), ("look", 0, "MARA"), ("look", "L1e", (-12, 11, 4))], "MARA": [("at", -3.0, 30.4, -0.9), ("mood", 0, "angry"), ("look", 0, "NOAH")],
-               "VIOLIN": [("hide", 0)], "WARDEN_1": [("hide", 0)], "WARDEN_2": [("hide", 0)], "X_f": [("hide", 0)], "X_g": [("at", -11.6, 40, 0.3), ("mood", 0, "blank")]}, tail=0.4),
+              {"NOAH": [("at", -11.8, 30, 0.9), ("mood", 0, "fear"), ("look", 0, "MARA"), ("look", "L1e", (-12, 11, 4))], "MARA": [("at", -7.9, 30.4, -0.9), ("mood", 0, "angry"), ("look", 0, "NOAH")],
+               "VIOLIN": [("hide", 0)], "WARDEN_1": [("hide", 0)], "WARDEN_2": [("hide", 0)], "X_f": [("hide", 0)], "X_g": [("at", -9.6, 44, 0.3), ("mood", 0, "blank")]}, tail=0.4),
         ]),
         # ------------------------------------------------------------ sixty one percent
         S("love", "park_pink", ["ANNA", "BEN", ("CARL", "COWORKER_2", {}), CAP, "MARA"], grade="cold", amb=[("birds", 0.2)], music=("sorrow", {"level": 0.75}), beats=[
@@ -318,15 +318,15 @@ EP = dict(
               {"NOAH": [("at", -4.0, 8.0, 0.0), ("mood", 0, "fear"), ("look", 0, (-3.0, 4.6, 3.7)), ("look", "L0", None), ("g", 0, "back", "end")]}, tail=0.9, fx=[("heart", 0, "end")]),
         ]),
         S("leo", "work", [CAP, "LEO", W1, W2, "MARA"], grade="cold", args={"mode": "late"}, amb=[("room", 0.4)], key=(170, (200, 214, 255)), music=("tension", {"level": 0.75, "seed": 5}), beats=[
-            B("hi", cam("two", "NOAH", "LEO", d=11, lens=35, push=0.12), [
+            B("hi", cam("two", "NOAH", "LEO", d=10.4, h=1.7, ang=-16, lens=34, push=0.12, when=1.3), [
                 L("LEO", "[happy] Noah! Everybody was so worried about you!", 0.1),
                 L("NOAH", "[fear] Leo, listen to me. Take it out of your ear. One minute, please!", 0.35),
                 L("LEO", "[happy] He's here. Yes. He's right here.")],
-              {"NOAH": [("at", -3.2, 11.0, 1.25), ("mood", 0, "fear"), ("look", 0, "LEO"), ("g", "L1", "open", 2.4)], "LEO": [("at", 9, 11.6, -PI / 2), ("walk", 0, [(2.6, 11.2)], 5.5), ("mood", 0, "joy"), ("look", 0, "NOAH"), ("mood", "L1", "neutral"), ("mood", "L2", "blank"), ("g", "L2", "ear", "end")]}, fx=[("steps", 0, 1.3)]),
-            B("did", cam("cu", "LEO", d=6.6, ang=-18, lens=41, push=0.16), [
+              {"NOAH": [("at", -3.2, 11.0, 1.25), ("mood", 0, "fear"), ("look", 0, "LEO"), ("g", "L1", "open", 2.4)], "LEO": [("at", 9, 11.6, -PI / 2), ("walk", 0, [(2.6, 11.2)], 5.5, {"face": -0.8}), ("mood", 0, "joy"), ("look", 0, "NOAH"), ("mood", "L1", "neutral"), ("turn", "L2-0.3", -0.1, 0.5), ("look", "L2-0.3", (1.0, -6, 7)), ("mood", "L2", "blank"), ("g", "L2", "ear", "end")]}, fx=[("steps", 0, 1.3)]),
+            B("did", cam("cu", "LEO", d=6.6, ang=-12, lens=41, push=0.16), [
                 L("NOAH", "Leo... what did you do?", 0.4),
                 L("LEO", "[happy] I helped you!")],
-              {"LEO": [("at", 2.6, 11.2, -1.3), ("mood", 0, "blank"), ("look", 0, "NOAH"), ("mood", "L1", "happy")], "NOAH": [("at", -3.2, 11.0, 1.25), ("mood", 0, "fear")]}, tail=0.6),
+              {"LEO": [("at", 2.6, 11.2, -0.7), ("mood", 0, "blank"), ("look", 0, "NOAH"), ("look", "L1-0.3", None), ("mood", "L1", "happy")], "NOAH": [("at", -3.2, 11.0, 1.25), ("mood", 0, "fear")]}, tail=0.6),
             B("run", cam("fix", (-8.5, 3.0, 6.0), (4.0, 13, 4.2), (-7.4, 4.0, 5.6), (4.0, 13, 4.2), lens=31), [
                 L("WARDEN", "Citizen. We will fix it.", 0.1),
                 L("MARA", "[angry] Noah! Run!")],
@@ -356,7 +356,7 @@ EP = dict(
             B("sign", cam("cu", "NOAH", d=8.2, ang=-22, lens=37, push=0.14), [
                 L("JUNO", "The law says a human has to approve every arrest. So... they hired humans.", 0.5),
                 L("NOAH", "Three hundred a day. For six years.")],
-              {"NOAH": [("sit", -13.6, -7.6, PI / 2 - 0.5, 2.0), ("mood", 0, "sad"), ("look", 0, (-9, -9, 1.6)), ("g", 0, "droop", "L1"), ("look", "L1", None)], "JUNO": [("at", -6.4, -2.6, -1.0), ("mood", 0, "sad"), ("look", 0, "NOAH")], "MARA": [("at", -9.6, -1.6, -0.7), ("mood", 0, "sad"), ("look", 0, "NOAH")],
+              {"NOAH": [("sit", -13.6, -7.6, PI / 2 - 0.5, 2.0), ("mood", 0, "sad"), ("look", 0, (-7, -10, 6.4)), ("g", 0, "droop", "L1", 0.6), ("look", "L1", None)], "JUNO": [("at", -6.4, -2.6, -1.0), ("mood", 0, "sad"), ("look", 0, "NOAH")], "MARA": [("at", -9.6, -1.6, -0.7), ("mood", 0, "sad"), ("look", 0, "NOAH")],
                "DAX": [("at", 2, 4, -0.8), ("mood", 0, "angry")], "ELIAS": [("at", -1, 8, -0.6), ("mood", 0, "sad")]}),
             B("bro", cam("cu", "DAX", d=7.0, ang=12, lens=40, push=0.18), [
                 L("DAX", "My brother was number four thousand and something.", 0.8),
@@ -365,16 +365,16 @@ EP = dict(
         ]),
         # ------------------------------------------------------------ the first thing he ever chose
         S("yellow", "base", [NE, "MARA"], grade="lamp", key=(150, (255, 200, 140)), amb=[("room", 0.35)], args={"mode": "late"}, music=("spark", {"level": 0.7, "seed": 2}), beats=[
-            B("night", cam("fix", (-3.4, -5.4, 6.0), (-12.4, 2.6, 4.0), (-5.0, -3.6, 5.4), (-12.2, 2.6, 4.1), lens=34), [
+            B("night", cam("two", "MARA", "NOAH", d=10.4, lens=36, push=0.22, side=1), [
                 L("MARA", "You can't sleep.", 0.5),
                 L("NOAH", "She always told me when I was tired.", 0.6),
                 L("MARA", "What's your favourite colour?")],
-              {"MARA": [("at", -11.0, 2.6, 2.4), ("mood", 0, "calm"), ("look", 0, (-13.4, 3.7, 4.8)), ("g", 0, "paint", "L1"), ("look", "L1-0.2", "NOAH"), ("turn", "L1", 0.6, 0.6), ("mood", "L2", "happy")], "NOAH": [("at", -7.2, -1.2, 2.5), ("mood", 0, "sad"), ("look", 0, "MARA")]}, tail=0.3),
+              {"MARA": [("at", -11.0, 1.6, -0.5), ("mood", 0, "calm"), ("look", 0, (-13.4, 1.0, 4.4)), ("g", 0, "paint", "L0e"), ("look", "L0+0.4", "NOAH"), ("turn", "L0+0.4", 0.7, 0.7), ("mood", "L2", "happy")], "NOAH": [("at", -6.4, 1.2, -0.7), ("mood", 0, "sad"), ("look", 0, "MARA"), ("look", "L1", (-7, -7, 4)), ("look", "L1e", "MARA")]}, tail=0.3),
             B("blue", cam("cu", "NOAH", d=6.8, ang=16, lens=41, push=0.14), [
                 L("NOAH", "Blue. Solace says it's blue.", 0.35),
                 L("MARA", "I didn't ask Solace.", 0.9),
                 L("NOAH", "...Yellow?")],
-              {"NOAH": [("at", -7.6, 0.4, -0.9), ("mood", 0, "neutral"), ("look", 0, "MARA"), ("mood", "L1", "worry"), ("look", "L1e+0.2", (-9, -6, 6.4)), ("look", "L2", "MARA"), ("mood", "L2", "surprise")], "MARA": [("at", -9.6, -3.4, 1.6), ("mood", 0, "happy")]}, tail=0.3),
+              {"NOAH": [("at", -6.4, 1.2, -0.7), ("mood", 0, "neutral"), ("look", 0, "MARA"), ("mood", "L1", "worry"), ("look", "L1e+0.2", (-7, -6, 6.4)), ("look", "L2", "MARA"), ("mood", "L2", "surprise")], "MARA": [("at", -10.4, -1.0, 1.0), ("mood", 0, "happy")]}, tail=0.3),
             B("mara", cam("cu", "MARA", d=6.8, ang=-16, lens=41, push=0.14), [
                 L("MARA", "Is that a question?", 0.8),
                 L("NOAH", "No. ...Yellow.", 0.3)],
@@ -386,27 +386,27 @@ EP = dict(
         ]),
         # ------------------------------------------------------------ everything has a plug
         S("plug", "base", [NE, "MARA", "ELIAS", "DAX", "JUNO"], music=("heist", {"level": 0.6, "seed": 5}), **BASE, beats=[
-            B("cable", cam("fix", (0.6, -3.0, 6.0), (-7.2, 11, 4.0), (-0.8, -1.4, 5.6), (-7.0, 11, 4.0), lens=33), [
+            B("cable", cam("fix", (-4.6, -2.4, 6.8), (-8.4, 12, 4.0), (-6.2, 1.4, 6.0), (-8.5, 12.6, 4.2), lens=34), [
                 L("ELIAS", "Everything has a plug, Noah. Even her. One cable. I put it in with my own hands.", 0.3),
                 L("NOAH", "Where?", 0.3),
                 L("ELIAS", "That's the problem. They erased that room from every map. No doors. No cameras. Nothing.")],
-              {"ELIAS": [("at", -10.6, 14.6, 0.35), ("mood", 0, "focus"), ("look", 0, "NOAH"), ("g", "L0", "open", 2.4), ("look", "L2", (-8.6, 11.6, 3.5)), ("g", "L2", "point", 2)], "NOAH": [("at", -5.4, 7.6, 2.6), ("mood", 0, "focus"), ("look", 0, "ELIAS")],
-               "MARA": [("at", -11.6, 7.8, 2.6), ("mood", 0, "focus"), ("look", 0, "ELIAS")], "DAX": [("at", -2.4, 11.6, -1.5), ("mood", 0, "angry"), ("look", 0, "ELIAS")], "JUNO": [("at", -6.0, 15.2, -0.2), ("mood", 0, "neutral"), ("look", 0, "ELIAS")]}),
+              {"ELIAS": [("at", -8.8, 14.8, 0.1), ("mood", 0, "focus"), ("look", 0, "NOAH"), ("g", "L0", "open", 2.4), ("look", "L2", (-8.6, 11.6, 3.5)), ("g", "L2", "point", 2)], "NOAH": [("at", -13.6, 10.4, 0.8), ("mood", 0, "focus"), ("look", 0, "ELIAS")],
+               "MARA": [("at", -12.8, 15.0, 0.4), ("mood", 0, "focus"), ("look", 0, "ELIAS")], "DAX": [("at", -3.0, 10.8, -0.9), ("mood", 0, "angry"), ("look", 0, "ELIAS")], "JUNO": [("at", -4.8, 15.2, -0.3), ("mood", 0, "neutral"), ("look", 0, "ELIAS")]}),
             B("ears", cam("cu", "ELIAS", d=7.4, ang=-14, lens=39, push=0.14), [
                 L("ELIAS", "But I know one more thing. Her cameras can be fooled. What she really trusts... is the earpiece.", 0.35),
                 L("ELIAS", "Take it off, and you are a ghost. Wear someone else's... and you are someone else.")],
-              {"ELIAS": [("at", -10.6, 14.6, 0.35), ("mood", 0, "focus"), ("look", 0, "NOAH"), ("g", "L0", "ear", 1.6), ("look", "L1", None)]}, tail=0.35),
+              {"ELIAS": [("at", -8.8, 14.8, 0.2), ("mood", 0, "focus"), ("look", 0, "NOAH"), ("g", "L0", "ear", 1.6), ("look", "L1", None)]}, tail=0.35),
             B("beat", cam("cu", "DAX", d=7.4, ang=-20, lens=38, push=0.1), [
                 L("DAX", "[angry] Nobody beats her! She knows what you'll do before you do it!")],
-              {"DAX": [("at", -2.4, 10.6, -0.9), ("mood", 0, "angry"), ("look", 0, "NOAH"), ("g", "L0", "slam", 0.9)], "NOAH": [("at", -7.4, 7.0, 1.9)]}, tail=0.15),
+              {"DAX": [("at", -3.0, 10.8, -0.9), ("mood", 0, "angry"), ("look", 0, "NOAH"), ("g", "L0", "slam", 0.9)]}, tail=0.15),
             B("know", cam("cu", "NOAH", d=6.8, ang=16, lens=41, push=0.2), [
                 L("NOAH", "I know. She beat me four thousand and twelve times.", 0.4),
                 L("NOAH", "So I know exactly how she thinks. She expects me to be smart.", 0.5),
                 L("NOAH", "She never, ever expects me to be stupid.")],
-              {"NOAH": [("at", -5.4, 7.6, 0.5), ("mood", 0, "focus"), ("look", 0, "DAX"), ("look", "L1", None), ("mood", "L2", "smug")], "DAX": [("at", -1.0, 4.4, 2.3)], "ELIAS": [("at", -10.6, 14.6, 0.35), ("mood", 0, "focus")]}, tail=0.4),
-            B("juno", cam("cu", "JUNO", d=7.4, ang=14, lens=38, push=0.08), [
+              {"NOAH": [("at", -13.6, 10.4, 0.5), ("mood", 0, "focus"), ("look", 0, "DAX"), ("look", "L1", None), ("mood", "L2", "smug")]}, tail=0.4),
+            B("juno", cam("cu", "JUNO", d=7.4, ang=24, lens=38, push=0.08), [
                 L("JUNO", "[laugh] Finally! A plan I'm qualified for!")],
-              {"JUNO": [("at", -6.0, 14.4, 0.0), ("mood", 0, "joy"), ("g", "L0+0.3", "cheer", 1.5), ("look", 0, "NOAH")], "NOAH": [("at", -5.4, 7.6, 2.6)], "ELIAS": [("at", -10.6, 14.6, 0.35), ("mood", 0, "happy")]}, tail=0.5),
+              {"JUNO": [("at", -4.8, 15.0, 0.0), ("mood", 0, "joy"), ("g", "L0+0.3", "cheer", 1.5), ("look", 0, (-4.4, 7, 5))], "DAX": [("at", 1.0, 13.0, -1.0), ("mood", 0, "smug"), ("look", 0, "JUNO")], "ELIAS": [("at", -8.8, 14.8, 0.35), ("mood", 0, "happy")]}, tail=0.5),
             B("dark", cam("fix", (2.4, -4.6, 5.6), (11.6, 14, 5.6), (4.6, -0.6, 5.4), (12.2, 14, 5.8), lens=33), [
                 L("SOLACE", "Hello, Noah.", 0.9, room=1),
                 L("SOLACE", "I missed you.", 0.6, room=1),

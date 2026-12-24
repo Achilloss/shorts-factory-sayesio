@@ -53,9 +53,9 @@ EP = dict(
               {"WARDEN_1": [("at", 0.6, 8.6, PI - 0.3), ("g", "L0", "nod", 1), ("turn", "L0e", -0.1, 0.6)], "NOAH": [("at", 2.6, 13.0, -0.6), ("mood", 0, "happy"), ("look", 0, "WARDEN_1")], "DAX": [("at", -1.6, 14.4, 0.3), ("mood", 0, "surprise"), ("look", 0, "WARDEN_1"), ("look", "L1", None)], "MARA": [("at", 5.0, 15.0, -0.7), ("mood", 0, "grin"), ("look", 0, "WARDEN_1")], "JUNO": [("hide", 0)], "ELIAS": [("hide", 0)]}, fn="door_stay", tail=0.3),
         ]),
         S("coin", "street_night", CREW, grade="night", key=(260, (190, 210, 255)), args={"ears": 0}, amb=[("rain", 0.5)], music=("chase", {"level": 0.85, "seed": 4, "join": 1}), beats=[
-            B("run", cam("fol", "NOAH", (3.0, -14, 3.4), (-0.6, 0, 3.4), (1.4, -11, 3.0), lens=31), [
+            B("run", cam("fol", "NOAH", (2.0, -14, 3.4), (-0.9, 0, 3.4), (0.2, -11, 3.0), lens=30), [
                 L("JUNO", "[fear] Left or right? Noah, left or right?!", 0.15)],
-              {"NOAH": [("at", -0.6, 44, 0), ("walk", 0, [(-0.6, 12)], 11, {"run": 1}), ("mood", 0, "fear")], "MARA": [("at", 2.8, 47, 0), ("walk", 0, [(2.8, 15)], 11, {"run": 1}), ("mood", 0, "fear")], "JUNO": [("at", -4.0, 47.5, 0), ("walk", 0, [(-4.0, 15.5)], 11, {"run": 1}), ("mood", 0, "fear")],
+              {"NOAH": [("at", -0.6, 44, 0), ("walk", 0, [(-0.6, 12)], 11, {"run": 1}), ("mood", 0, "fear"), ("look", 0, None)], "MARA": [("at", 2.8, 47, 0), ("walk", 0, [(2.8, 15)], 11, {"run": 1}), ("mood", 0, "fear")], "JUNO": [("at", -5.0, 45.0, 0), ("walk", 0, [(-5.0, 13.0)], 11, {"run": 1}), ("mood", 0, "fear")],
                "DAX": [("at", -2.0, 52, 0), ("walk", 0, [(-2.0, 20)], 11, {"run": 1}), ("mood", 0, "angry")], "ELIAS": [("at", 4.4, 53, 0), ("walk", 0, [(4.4, 21)], 11, {"run": 1}), ("mood", 0, "worry")]}, fx=[("run", 0, "end")], shake=0.8, fn="drones_far"),
             B("choose", cam("cu", "NOAH", d=7.4, ang=-14, lens=39, push=0.16), [
                 L("NOAH", "If I choose, she'll know. She knows how I choose.", 0.4),
@@ -150,7 +150,7 @@ EP = dict(
                 L("DAX", "Oops.", 0.8),
                 L("WARDEN", "Allow me to help you, citizen.", 0.3)],
               {"DAX": [("at", -12.8, 11.6, 0.9), ("mood", 0, "neutral"), ("look", 0, "WARDEN_1"), ("g", 0, "hold", "L0"), ("look", "L0", None), ("mood", "L0", "grin"), ("g", "L0", "shrug", 1.4)], "WARDEN_1": [("at", -8.0, 13.6, -0.9), ("look", 0, "DAX"), ("look", "L0+0.5", (-10.2, 9.8, 0)), ("g", "L1", "lean", "end")], "NOAH": [("at", -14.6, 16, 0.6), ("mood", 0, "neutral"), ("look", 0, "DAX")], "X_a": [("at", -9, 40, 0), ("walk", 0, [(-8.8, 24)], 3)]}, fn="rice_fall", fx=[("spray", "L0+0.1", 1.0)], label="TRICK 3: THE RICE", tail=0.2),
-            B("count", cam("fix", (-6.4, 0.6, 7.6), (-9.8, 10.4, 1.4), (-7.2, 2.6, 6.6), (-9.8, 10.8, 1.6), lens=35), [
+            B("count", cam("fix", (-5.4, 0.8, 6.0), (-9.6, 10.4, 1.7), (-6.3, 3.0, 5.6), (-9.8, 10.8, 1.8), lens=34), [
                 L("WARDEN", "One. Two. Three.", 0.5),
                 L("NARR", "There were fifty thousand grains in that bag.")],
               {"WARDEN_1": [("at", -10.0, 12.4, 0.1), ("look", 0, (-9.6, 7.4, 0.6)), ("g", 0, "kneel", "end")], "DAX": [("at", -13.4, 18, PI + 0.4), ("walk", 0.4, [(-13.4, 50)], 4)], "NOAH": [("at", -11.2, 19, PI), ("walk", 0.4, [(-11.2, 50)], 4)], "X_a": [("hide", 0)]}, fn="rice_fall", tail=0.5),
@@ -375,7 +375,7 @@ EP = dict(
             B("back", cam("fix", (9.0, -6.4, 7.4), (-0.6, 8.6, 5.0), (7.4, -4.8, 6.8), (-1.8, 8.4, 4.9), lens=31), [
                 L("KANE", "Put it back in your ear, Mister President.", 0.8),
                 L("HALE", "No. I don't think I will.")],
-              {"HALE": [("sit", 0, 10.5, 0, 2.6), ("mood", 0, "worry"), ("look", 0, "KANE"), ("mood", "L1", "focus")], "KANE": [("at", -13, 2, 1.3), ("walk", 0, [(-5.4, 6.0)], 4, {"face": 2.0}), ("mood", 0, "smug"), ("look", 0, "HALE"), ("g", "L0+0.3", "hold", 1.8)], "WARDEN_1": [("at", -14.5, -2, 1.3), ("walk", 0.3, [(-9.6, 2.6)], 4, {"face": 2.0})]}, fx=[("steps", 0, 1.8)]),
+              {"HALE": [("sit", 0, 10.5, 0, 2.6), ("mood", 0, "worry"), ("look", 0, "KANE"), ("mood", "L1", "focus"), ("look", "L1+0.2", (4, -6, 5.6), 0.6)], "KANE": [("at", -13, 2, 1.3), ("walk", 0, [(-5.4, 6.0)], 4, {"face": 2.0}), ("mood", 0, "smug"), ("look", 0, "HALE"), ("g", "L0+0.3", "hold", 1.8)], "WARDEN_1": [("at", -14.5, -2, 1.3), ("walk", 0.3, [(-9.6, 2.6)], 4, {"face": 2.0})]}, fx=[("steps", 0, 1.8)]),
             B("need", cam("cu", "KANE", d=7.2, ang=-14, lens=40, push=0.16), [
                 L("KANE", "Then she doesn't need you any more.", 0.9),
                 L("KANE", "And neither do I.")],
