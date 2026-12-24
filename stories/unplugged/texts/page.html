@@ -106,7 +106,7 @@ function chips(L,A,on,set){if(shown!==L){shown=L;$('chips').textContent='';L.for
  [...$('chips').children].forEach((b,i)=>{b.setAttribute('aria-pressed',L[i][0]===on);b.textContent=L[i][1]+' '+A.filter(L[i][2]).length})}
 function paint(){document.querySelectorAll('.mark').forEach(b=>b.setAttribute('aria-pressed',get(b.dataset.n,b.dataset.k)));
  if(inCast()){chips(KF,C,kf,v=>kf=v);$('sum').textContent=C.length+' karakter, dört bölümden.';const f=KF.find(x=>x[0]===kf)[2];[...$('who').children].forEach((x,i)=>x.hidden=!f(C[i]));return}
- chips(EF,D,ef,v=>ef=v);$('sum').textContent=D.length+' video hazır. '+D.filter(e=>get(e.n,'down')).length+' indirildi, '+D.filter(e=>get(e.n,'up')).length+" YouTube'a yüklendi.";
+ chips(EF,D,ef,v=>ef=v);$('sum').textContent=D.filter(e=>e.mb).length+' video hazır. '+D.filter(e=>get(e.n,'down')).length+' indirildi, '+D.filter(e=>get(e.n,'up')).length+" YouTube'a yüklendi.";
  const f=EF.find(x=>x[0]===ef)[2];let s=0;[...$('list').children].forEach((c,i)=>{const v=f(D[i]);c.hidden=!v;s+=v;c.classList.toggle('done',get(D[i].n,'down')&&get(D[i].n,'up'))});$('empty').hidden=s>0}
 function route(){const h=location.hash,e=D.find(x=>h==='#bolum-'+x.n),k=C.find(x=>h==='#karakter-'+x.id),kc=inCast();$('home').hidden=!!e||kc;$('cast').hidden=!kc||!!k;$('one').hidden=!e&&!k;$('chips').hidden=!!e||!!k;$('sum').hidden=!!e||!!k;
  [['t1',!kc],['t2',kc]].forEach(([i,v])=>v?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current'));if(e)episode(e);else if(k)person(k);else $('one').textContent='';paint();scrollTo(0,0)}
