@@ -3,6 +3,7 @@
 import json, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); FILM = os.path.join(HERE, ".."); ROOT = os.path.join(FILM, "..", "..")
 W = os.path.join(ROOT, "out", "film", "web"); S = os.path.join(W, "site"); CUT = 31_000_000
+BLOBS = json.load(open(os.path.join(HERE, "blobs.json")))
 A, B = "Ana", "Yan"
 CAST = [
 # id, name, kind, parts, role, look, wear, nature, story, line
@@ -51,6 +52,8 @@ def main():
                 f = f"v/part{n}-hd-{k // CUT + 1}.mp4"
                 open(f"{S}/{f}", "wb").write(raw[k:k + CUT]); parts.append(f)
         size = os.path.getsize(full) if parts else 0
+        if len(BLOBS.get(f"part{n}", [])) == len(parts):            # the pieces are stored as assets of the artifact
+            parts = ["/_blob/" + b for b in BLOBS[f"part{n}"]]
         out.append(dict(n=n, name=LINK[n], file=f"JASON_Part_{n}.mp4", src=f"v/part{n}.mp4", full=parts, size=size, mb=round(size / 1e6), len="8 dk 30 sn",
                         title=d["title"], alts=d["alt"], desc=d["desc"], tags=d["tags"], pin=d["pin"], ch=d["chapters"]))
     json.dump(out, open(f"{S}/bolumler.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
