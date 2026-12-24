@@ -210,7 +210,7 @@ def set_class():
     n = 0
     for y in (3.4, -1.6, -6.6):
         for x in (-9.6, -4.6, 0.6, 5.6, 10.8):
-            yy, xx = y, (-1.6 if (y == -1.6 and x == 0.6) else x)
+            yy, xx = y, ({0.6: -1.6, -4.6: -5.5}.get(x, x) if y == -1.6 else x)
             W.box(f"de{n}", (3.6, 1.9, 0.2), (xx, yy + 2.2, 2.75), wd, 0.05)
             for s in (-1, 1):
                 W.box(f"del{n}{s}", (0.18, 1.5, 2.7), (xx + s * 1.6, yy + 2.2, 1.35), ml)

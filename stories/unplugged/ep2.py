@@ -223,11 +223,13 @@ EP = dict(
         # ------------------------------------------------------------ why?
         S("class", "class", ["TEACHER", ("KID", "KID_C", {}), ("X_k", "KID_D", X), ("X_l", "KID_A", X), ("X_m", "KID_B", X)], grade="cold", amb=[("room", 0.3)], music=("playful", {"level": 0.5, "seed": 4}), beats=[
             B("why", cam("fix", (-8.5, -5.5, 6.6), (1.0, 6.5, 3.6), (-6.4, -3.6, 5.8), (1.0, 6.5, 3.6), lens=31), [
-                L("TEACHER", "[happy] And the answer is seven. Because Solace says so!", 0.3),
+                L("TEACHER", "[happy] And the answer is seven. Because Solace says so!", 0.3)],
+              {"TEACHER": [("at", 1.0, 13.0, 0), ("mood", 0, "happy"), ("look", 0, None), ("g", "L0", "pointup", 2)],
+               "KID": [("sit", 0.6, 3.4, PI, 1.7), ("mood", 0, "happy"), ("look", 0, "TEACHER"), ("g", "end-0.5", "pointup", "end")],
+               "X_k": [("sit", -4.6, 3.4, PI, 1.7)], "X_l": [("sit", 5.6, 3.4, PI, 1.7)], "X_m": [("sit", -1.6, -1.6, PI, 1.7)]}, fn="chalk", tail=0.0),
+            B("but", cam("cu", "KID", d=8.6, ang=18, lens=36, push=0.1), [
                 L("KID", "[happy] But why?")],
-              {"TEACHER": [("at", 1.0, 13.0, 0), ("mood", 0, "happy"), ("look", 0, None), ("g", "L0", "pointup", 2), ("look", "L1", "KID"), ("mood", "L1e", "fear")],
-               "KID": [("sit", 0.6, 3.4, PI, 1.7), ("mood", 0, "happy"), ("look", 0, "TEACHER"), ("g", "L1-0.3", "pointup", 1.6)],
-               "X_k": [("sit", -4.6, 3.4, PI, 1.7)], "X_l": [("sit", 5.6, 3.4, PI, 1.7)], "X_m": [("sit", -1.6, -1.6, PI, 1.7)]}, fn="chalk", tail=0.2),
+              {"KID": [("sit", 0.6, 3.4, PI, 1.7), ("mood", 0, "happy"), ("look", 0, (1.0, 13, 5)), ("g", 0, "pointup", "L0e")], "TEACHER": [("at", 6.4, 14.6, 0)]}, lead=0.15, tail=0.35),
             B("heads", cam("fix", (1.6, 12.4, 4.6), (0.6, 2.6, 3.2), (1.3, 11.0, 4.4), (0.6, 2.8, 3.3), lens=33), [
                 L("TEACHER", "[whispering] Sweetheart... we don't use that word.")],
               {"KID": [("mood", 0, "neutral"), ("look", 0, (1.6, 14, 5)), ("mood", 1.4, "worry"), ("look", 1.5, "X_l"), ("look", 2.4, (1.6, 14, 5))],
@@ -333,11 +335,11 @@ EP = dict(
               {"WARDEN_1": [("at", 18, 13, -PI / 2), ("walk", 0, [(8.0, 12.6)], 6)], "WARDEN_2": [("at", 21, 10, -PI / 2), ("walk", 0, [(10.4, 9.8)], 6)],
                "NOAH": [("at", -3.2, 11.0, 1.25), ("mood", 0, "fear"), ("look", 0, "WARDEN_1"), ("g", 0, "back", "L1"), ("walk", "L1+0.25", [(-12, 18), (-22, 19)], 11, {"run": 1})], "MARA": [("at", -14, 19.5, 1.4), ("mood", 0, "angry"), ("look", 0, "NOAH"), ("g", "L1", "wave", 1), ("walk", "L1e", [(-23, 19.5)], 11, {"run": 1})],
                "LEO": [("at", 2.6, 11.2, -1.3), ("mood", 0, "blank"), ("look", 0, "NOAH")]}, fx=[("robo", 0, 1.8), ("run", "L1+0.3", "end")], tail=0.9, music=("chase", {"level": 0.85, "seed": 1})),
-            B("four", cam("fix", (-2.8, 3.0, 5.4), (3.8, 11.8, 4.3), (-2.0, 3.8, 5.2), (3.8, 11.8, 4.3), lens=35), [
+            B("four", cam("fix", (-3.6, 5.8, 5.6), (3.4, 11.8, 4.3), (-2.8, 6.4, 5.4), (3.4, 11.8, 4.3), lens=32), [
                 L("WARDEN", "You too. You waited four seconds before you called us.", 0.2),
                 L("LEO", "But... I did what you said! I always do what you say!", 0.1),
                 L("LEO", "[fear] Noah! Noah!")],
-              {"LEO": [("at", 2.6, 11.2, 0.5), ("mood", 0, "worry"), ("look", 0, "WARDEN_1"), ("mood", "L1", "fear"), ("look", "L2", (-20, 19, 5)), ("g", "L2", "hold", "end")], "NOAH": [("hide", 0)], "MARA": [("hide", 0)],
+              {"LEO": [("at", 2.6, 11.2, 0.5), ("mood", 0, "worry"), ("look", 0, (-3, 3, 5.6)), ("look", "L0+0.5", "WARDEN_1"), ("mood", "L1", "fear"), ("look", "L1", (0.4, -2, 5.6)), ("look", "L2", (-12, 6, 5)), ("g", "L2", "hold", "end")], "NOAH": [("hide", 0)], "MARA": [("hide", 0)],
                "WARDEN_1": [("at", 6.2, 12.6, -1.4), ("g", "L0+1.0", "grab", "end")], "WARDEN_2": [("at", 0.6, 15.0, 0.6), ("walk", "L0", [(-0.6, 12.6)], 3, {"face": 1.2}), ("g", "L1", "grab", "end")]}, tail=0.6, shake=0.3, music=("sorrow", {"level": 0.8, "seed": 2})),
         ]),
         # ------------------------------------------------------------ the chair
