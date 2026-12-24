@@ -16,13 +16,13 @@ scaryroblox scaryminecraft blockyanimation""".split()
 COMMON = """shorts horrorstory creepystory horror horrorshorts storytime shortstory twistending mystery thriller
 animation 3danimation animatedstory animatedshort shortfilm originalstory watchtillend viralshorts""".split()
 FIELD = """roblox story, minecraft story, roblox animation, minecraft animation, roblox horror story,
-minecraft horror story, scary story, plot twist, dark fiction, animated horror story, roblox style, minecraft style,
+minecraft horror story, scary story, plot twist, animated horror story, roblox style, minecraft style,
 horror shorts, creepy story, 3d animation, twist ending""".replace("\n", " ").split(", ")
 
 STYLE = ("🧱 ABOUT THE STYLE\nAn original blocky 3D animation for everyone who loves Roblox-style and Minecraft-style "
          "story videos. Every character, voice and piece of music belongs to this series. It was not made in Roblox or "
          "Minecraft and is not connected to either of them.")
-SERIES = ("🎬 ABOUT THE SERIES\nDark Fiction is a set of 20 short stories with a twist at the end. Every episode has "
+SERIES = ("🎬 ABOUT THE SERIES\nThis is a set of 20 short stories with a twist at the end. Every episode has "
           "new characters, a new world and at least one clue hidden in plain sight. No episode needs another one, so "
           "you can start anywhere.\n\n🔔 Subscribe so you don't miss the next story, and send this one to a friend who "
           "always guesses the ending.")
@@ -243,10 +243,10 @@ def field(extra):
 
 def build(n):
     title, story, clue, ask, tags, words, tik, fifth = P[n]
-    hashes = list(dict.fromkeys(["darkfiction", "scarystories", "plottwist"] + BLOCK + tags.split() + COMMON))
+    hashes = list(dict.fromkeys(["roblox", "scarystories", "plottwist"] + BLOCK + tags.split() + COMMON))
     line = " ".join("#" + h for h in hashes)
     desc = f"{story}\n\n🔁 WATCH IT TWICE\n{clue}\n\n💬 TELL ME IN THE COMMENTS\n{ask}\n\n{STYLE}\n\n{SERIES}\n\n{line}"
-    full = f"{title} #shorts #darkfiction"
+    full = f"{title} #shorts #roblox"
     tiktok = f"{tik}\n\n#roblox #minecraft #scarystory #plottwist #{fifth}"
     assert len(full) <= 100 and len(desc) <= 5000 and len(hashes) <= 55 and len(tiktok) <= 2200, n
     assert not re.search(r"[<>]", desc + full) and tiktok.count("#") == 5 and desc.count("#") == len(hashes), n
