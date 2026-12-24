@@ -2,7 +2,8 @@
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import timeline
+import json
+import timeline, script, posts
 
 COMMON = "jason series, animated series, 3d animation, animated short film, crime story, betrayal story, revenge story, plot twist, storytime, crime drama, animated story, full story"
 P = {
@@ -27,6 +28,7 @@ P = {
     q="Was Jason still a good man at the end? Tell me why.",
     tags="series finale, ending explained, emotional ending, courtroom drama, detective story", hash="#JasonSeries #SeriesFinale #Animation"),
 }
+J = []
 O = ["JASON: 4 FILMS FOR YOUTUBE", "Copy each field into the same field in YouTube Studio.", ""]
 for p, d in P.items():
     tl = timeline.build(p)
@@ -36,13 +38,21 @@ for p, d in P.items():
     link = {1: "Watch Part 2 next: [PART 2 LINK]", 2: "Start from Part 1: [PART 1 LINK]\nWatch Part 3 next: [PART 3 LINK]",
             3: "Start from Part 1: [PART 1 LINK]\nWatch the final part: [PART 4 LINK]", 4: "Start from Part 1: [PART 1 LINK]"}[p]
     name = tl["title"].title().replace(" In ", " in ")
-    desc = f"{d['text']}\n\nJASON, Part {p} of 4: {name}\n{link}\n\nCHAPTERS\n{ch}\n\nThis is a fictional animated story. All characters and companies are invented.\n\n{d['hash']}"
+    seen = {q["id"] for x in tl["shots"] if x["k"] == "shot" for q in x["people"]}
+    if p == 1:
+        seen -= {"celeste"}
+    who = "\n".join(v for k, v in posts.ROLE.items() if k in seen)
+    desc = f"{posts.body(p)}\n\nJASON, Part {p} of 4: {name}\n{link}\n\nCHAPTERS\n{ch}\n\nCHARACTERS\n{who}\n\nThis is a fictional animated story. All characters and companies are invented, and all voices are digitally created.\n\n{posts.hashtags(p)}"
+    assert "<" not in desc and ">" not in desc
+    J.append(dict(n=p, chapters=[[a, x.split(" ", 1)[1]] for a, x in zip(st, ch.split("\n"))], name=name, title=f"{d['title']} | JASON Part {p}", alt=[f"{t} | JASON Part {p}" for t in d["alt"]], desc=desc, pin=d["q"], cast=[k for k in posts.ROLE if k in seen]))
     tags = d["tags"] + ", " + COMMON
+    J[-1]["tags"] = tags + ","
     for t in [d["title"]] + d["alt"]:
         assert len(t + f" | JASON Part {p}") <= 100, t
-    assert len(tags) <= 480 and len(desc) < 5000
+    assert len(tags) <= 480 and len(desc.encode()) < 5000
     print(p, "title", len(d["title"]), "tags", len(tags), "desc", len(desc))
     O += ["=" * 70, f"PART {p}   (file: JASON_Part_{p}.mp4)", "=" * 70, "", "--- TITLE ---", f"{d['title']} | JASON Part {p}", "", "--- OTHER TITLES ---",
           *[f"{t} | JASON Part {p}" for t in d["alt"]], "", "--- DESCRIPTION ---", desc, "", "--- TAGS ---", tags + ",", "", "--- PINNED COMMENT ---", d["q"], ""]
 out = os.path.join(HERE, "JASON_YouTube_4_parts.txt")
 open(out, "w", encoding="utf8").write("\n".join(O))
+json.dump(J, open(os.path.join(HERE, "posts.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)

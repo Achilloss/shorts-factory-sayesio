@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>JASON bölümleri</title>
+<meta name="claude:search" content="JASON animasyon suç dizisinin video arşivi: dört film izlenir, 1080p indirilir, indirildi ve YouTube'a yüklendi diye işaretlenir. Her bölümün İngilizce başlığı, uzun açıklaması, hashtagleri, etiketleri ve sabit yorumu kopyalanmaya hazırdır. Karakterler sekmesinde oyuncu kadrosu portreleri ve hikâyeleriyle durur. Mavi sayfa, sarı düğmeler. Video library, episode tracker, YouTube upload checklist.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16307a;--dark:#0c1c50;--panel:#20409a;--btn:#2f55b8;--ink:#fff;--soft:#cbd8fb;--hot:#ffd628;--ok:#fff0a8;--line:#3c60c0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding-inline:16px}
+header{background:var(--dark);padding:22px 0 18px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.1;margin:0}h1{font-size:36px}h2{font-size:clamp(30px,5vw,46px)}
+h3{font-size:18px;line-height:1.3;margin:0}
+nav{display:flex;gap:22px;margin-bottom:14px}
+nav a{font:400 20px/1.2 Anton,Impact,sans-serif;color:var(--soft);text-decoration:none;min-height:44px;display:flex;align-items:center;border-bottom:4px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--hot)}
+header p{margin:0 0 14px;color:var(--soft)}
+.chips,.bar{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:44px;padding:0 15px;border:0;border-radius:6px;background:var(--btn);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button:disabled{opacity:.45;cursor:default}
+:is(button,a,input):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.chips button{background:var(--panel)}.chips [aria-pressed=true]{background:var(--ink);color:var(--dark)}
+.hot{background:var(--hot);color:var(--dark);font-weight:700}
+.mark::before{content:"";width:18px;height:18px;border:2px solid currentColor;border-radius:4px;margin-right:9px;flex:none}
+.mark[aria-pressed=true]{background:var(--ok);color:var(--dark)}.mark[aria-pressed=true]::before{background:currentColor;box-shadow:inset 0 0 0 3px var(--ok)}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;padding-block:20px 56px}
+.card{background:var(--panel);border-radius:8px;overflow:hidden}
+.pic{display:block;width:100%;padding:0;border-radius:0;position:relative;background:var(--dark)}
+.pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pic::after{content:"";position:absolute;left:50%;top:44%;border:solid transparent;border-width:20px 0 20px 34px;border-left-color:var(--ink);transform:translate(-40%,-50%);filter:drop-shadow(0 2px 6px #000)}
+.in{padding:14px;display:grid;gap:8px}.in p{margin:0 0 4px;color:var(--soft);font-size:15px}.in button{width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.done .pic img{opacity:.5}
+.empty{padding:30px 0;color:var(--soft)}
+#one{padding-block:20px 60px}.bar{margin-bottom:18px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.person{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;display:block}
+.note{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.act{display:grid;gap:8px;margin-top:12px}
+.ch{list-style:none;margin:8px 0 0;padding:0}.ch button{width:100%;justify-content:flex-start;background:none;border-top:1px solid var(--line);border-radius:0;padding:0 4px;font-weight:400;text-align:left}.ch b{width:58px;flex:none;color:var(--hot)}
+.left h3{margin-top:24px}
+.f{background:var(--panel);border-radius:8px;padding:16px;margin-top:14px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.r button{flex:none}
+.t{white-space:pre-wrap;overflow-wrap:anywhere;max-width:72ch}.big{font-size:20px;font-weight:700;line-height:1.35}
+#who,.cast{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr))}#who{padding-block:20px 56px}.cast{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));margin-top:10px}
+.k{display:block;background:var(--panel);border-radius:8px;overflow:hidden;color:var(--ink);text-decoration:none}
+.k img,.face{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--dark)}.face{border-radius:8px}
+.k div{padding:10px 12px 12px}.k b{display:block;font-size:17px;line-height:1.25}.k span{display:block;color:var(--soft);font-size:14px;line-height:1.4;margin-top:3px}
+.sub{margin:6px 0 0;color:var(--soft)}
+dl{margin:16px 0 0}dl div{padding:12px 0;border-top:1px solid var(--line)}dt{color:var(--hot);font-size:14px;font-weight:600}dd{margin:2px 0 0;max-width:62ch}
+input{display:block;width:100%;max-width:420px;min-height:44px;margin-top:10px;padding:0 14px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:400 16px Figtree,sans-serif}input::placeholder{color:var(--soft)}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;background:var(--ink);color:var(--dark);border-radius:8px;padding:13px 16px;font-weight:600;box-shadow:0 6px 24px #0008}
+@media(max-width:820px){.pair{grid-template-columns:minmax(0,1fr)}.person .left{max-width:300px}}
+</style></head><body>
+<header><div class="w"><h1>JASON bölümleri</h1>
+<nav aria-label="Sayfa"><a href="#bolumler" id="t1">Bölümler</a><a href="#karakterler" id="t2">Karakterler</a></nav>
+<p id="sum">Bölümler açılıyor…</p><div class="chips" id="chips" role="group" aria-label="Süz"></div>
+<input id="q" type="search" placeholder="Karakter ara" aria-label="Karakter ara" hidden></div></header>
+<main class="w"><div id="home"><div id="list"></div><p class="empty" id="empty" hidden>Burada bölüm kalmadı.</p></div>
+<div id="cast" hidden><div id="who"></div><p class="empty" id="none" hidden>Bu aramaya uyan karakter yok.</p></div>
+<div id="one" hidden></div></main>
+<div id="msg" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),KEY='jason-marks';
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const btn=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.onclick=()=>f(b);return b};
+let D=[],C=[],M={},db=null,dl=null,ready=false,filter='all',kind='all',busy=false,timer;
+try{M=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch{}};
+const get=(n,k)=>!!(M['ep'+n]&&M['ep'+n][k]),low=s=>s.toLocaleLowerCase('tr');
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' ve '+a[a.length-1];
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function say(t,ms=6000){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('msg').hidden=true,ms)}
+
+// işaretler: indirdim, yükledim
+async function mark(n,k,v){const id='ep'+n,old=M[id];M={...M,[id]:{down:get(n,'down'),up:get(n,'up'),[k]:v}};paint();keep();
+  if(db)try{await db.doc('marks/'+id).set(M[id])}catch{M={...M,[id]:old};keep();paint();say('İşaret kaydedilemedi. Bağlantını kontrol edip bir daha dene.')}}
+function markBtn(n,k,t){const b=btn('mark',t,()=>mark(n,k,!get(n,k)));b.dataset.n=n;b.dataset.k=k;return b}
+
+// indirme: video parçalar hâlinde alınır, tek dosya olarak kaydedilir
+const why=x=>{const c=x&&x.code;return c==='declined'?'İndirme iptal edildi.':c==='rate_limited'?'Çok sık denendi. Biraz bekleyip yeniden dene.':c?'Bu ekrandan indirilemiyor. Sayfayı tarayıcıda açıp yeniden dene.':'Dosya alınamadı. Bağlantını kontrol edip bir daha dene.'};
+async function save(e,b){if(busy)return say('Önce süren indirme bitsin.');busy=true;const t=b.textContent;
+  try{if(!dl){if(!ready)throw{code:'rate_limited'};throw{code:'unavailable'}}
+    const bits=[];let got=0;
+    for(const u of e.full){const r=await fetch(u);if(!r.ok)throw 0;const rd=r.body.getReader();for(;;){const x=await rd.read();if(x.done)break;bits.push(x.value);got+=x.value.length;b.textContent='Hazırlanıyor %'+Math.min(99,Math.floor(got/e.size*100))}}
+    if(got!==e.size)throw 0;
+    b.textContent='Onayını bekliyor';await dl.save({filename:e.file,data:new Blob(bits,{type:'video/mp4'})});
+    await mark(e.n,'down',true);say(e.n+'. bölüm indirildi olarak işaretlendi.')}
+  catch(x){say(why(x),9000)}
+  b.textContent=t;busy=false}
+async function savePic(u,name,b){b.disabled=true;try{const r=await fetch(u);if(!r.ok)throw 0;if(!dl)throw{code:ready?'unavailable':'rate_limited'};await dl.save({filename:name,data:await r.blob()});say('Resim kaydedildi.')}catch(x){say(why(x))}b.disabled=false}
+const dlBtn=e=>{const b=btn('hot',e.full.length?'İndir ('+e.mb+' MB)':'İndirme hazırlanıyor',b=>save(e,b));b.disabled=!e.full.length;return b};
+
+// üstteki süzgeçler
+const EF=[['all','Hepsi',()=>true],['nd','İndirmediklerim',e=>!get(e.n,'down')],['nu','Yüklemediklerim',e=>!get(e.n,'up')]];
+const KF=[['all','Hepsi',()=>true],['Ana','Ana karakterler',c=>c.kind==='Ana'],['Yan','Yan karakterler',c=>c.kind==='Yan']];
+let shown;
+function chips(F,A,on,pick){if(shown!==F){shown=F;$('chips').replaceChildren(...F.map(f=>btn('','',()=>{pick(f[0]);paint()})))}
+  F.forEach((f,i)=>{const b=$('chips').children[i];b.textContent=f[1]+' '+A.filter(f[2]).length;b.setAttribute('aria-pressed',f[0]===on)})}
+const view=()=>{const h=location.hash,m=/^#(bolum|karakter)-(.+)$/.exec(h);
+  const e=m&&m[1]==='bolum'&&D.find(x=>x.n==m[2]),k=m&&m[1]==='karakter'&&C.find(x=>x.id===m[2]);
+  return{e,k,cast:h==='#karakterler'||!!k}};
+function paint(){const v=view();
+  if(v.cast){chips(KF,C,kind,x=>kind=x);$('sum').textContent=C.length+' karakter, dört bölümde.';
+    const q=low($('q').value.trim()),ok=KF.find(f=>f[0]===kind)[2];let s=0;
+    C.forEach((c,i)=>{const y=ok(c)&&(!q||low([c.name,c.role,c.look,c.wear].join(' ')).includes(q));$('who').children[i].hidden=!y;s+=y});$('none').hidden=s>0}
+  else{chips(EF,D,filter,x=>filter=x);$('sum').textContent=D.length+' video hazır. '+D.filter(e=>get(e.n,'down')).length+' indirildi, '+D.filter(e=>get(e.n,'up')).length+" YouTube'a yüklendi.";
+    const ok=EF.find(f=>f[0]===filter)[2];let s=0;
+    D.forEach((e,i)=>{const c=$('list').children[i],y=ok(e);c.hidden=!y;s+=y;c.classList.toggle('done',get(e.n,'down')&&get(e.n,'up'))});$('empty').hidden=s>0}
+  document.querySelectorAll('.mark').forEach(b=>b.setAttribute('aria-pressed',get(b.dataset.n,b.dataset.k)))}
+
+// bölüm ve karakter sayfaları
+function field(name,text,big){const s=el('section','f'),r=el('div','r'),t=el('div','t'+(big?' big':''),text);t.lang='en';
+  r.append(el('h3','',name),btn('','Kopyala',async b=>{let ok=true;try{await navigator.clipboard.writeText(text)}catch{ok=false;getSelection().selectAllChildren(t)}b.textContent=ok?'Kopyalandı':'Seçildi';setTimeout(()=>b.textContent='Kopyala',1600)}));s.append(r,t);return s}
+function tile(c,small){const a=el('a','k'),im=el('img'),d=el('div');a.href='#karakter-'+c.id;im.src='c/'+c.id+'.jpg';im.alt='';im.loading='lazy';
+  d.append(el('b','',c.name),el('span','',c.role));if(!small)d.append(el('span','',list(c.parts)+'. bölüm'));a.append(im,d);return a}
+function bar(all,to,A,i,id){const b=el('div','bar'),go=(t,x)=>{const n=btn('',t,()=>location.hash=x);n.disabled=!x;b.append(n)};
+  go(all,to);go('Önceki',i?id(A[i-1]):'');go('Sonraki',i<A.length-1?id(A[i+1]):'');return b}
+function episode(e){const p=el('div','pair'),l=el('div','left'),r=el('div'),v=el('video'),a=el('div','act'),w=el('div','two'),ch=el('ul','ch'),g=el('div','cast');
+  v.controls=v.playsInline=true;v.preload='none';v.poster='p/'+e.n+'.jpg';v.src=e.src;
+  w.append(markBtn(e.n,'down','İndirdim'),markBtn(e.n,'up','Yükledim'));a.append(dlBtn(e),btn('','Kapağı indir',b=>savePic('p/'+e.n+'.jpg','JASON_Part_'+e.n+'_cover.jpg',b)),w);
+  e.ch.forEach(([s,t])=>{const li=el('li'),b=btn('','',()=>{const jump=()=>{v.currentTime=s;v.play().catch(()=>{})};if(v.readyState)jump();else{v.addEventListener('loadedmetadata',jump,{once:true});v.preload='metadata';v.load()}v.scrollIntoView({block:'nearest'})});b.append(el('b','',mmss(s)),el('span','',t));li.append(b);ch.append(li)});
+  C.filter(c=>c.parts.includes(e.n)).forEach(c=>g.append(tile(c,true)));
+  l.append(v,el('p','note','Burada küçük boyutlu izleme kopyası oynar. İndirilen dosya 1080p’dir.'),a,el('h3','','Sahneler'),ch,el('h3','','Oyuncu kadrosu'),g);
+  r.append(el('h2','',e.n+'. '+e.name),field('Başlık',e.title,true),field('Yedek başlıklar',e.alts.join('\n')),field('Açıklama ve hashtagler',e.desc),field('Etiketler',e.tags),field('Sabit yorum',e.pin));
+  p.append(l,r);$('one').replaceChildren(bar('Bütün bölümler','bolumler',D,D.indexOf(e),x=>'bolum-'+x.n),p)}
+function person(c){const p=el('div','pair person'),l=el('div','left'),r=el('div'),im=el('img','face'),a=el('div','act'),x=el('dl');im.src='c/'+c.id+'.jpg';im.alt=c.name;
+  c.parts.forEach((n,i)=>a.append(btn(i?'':'hot',n+'. bölümü aç',()=>location.hash='bolum-'+n)));a.append(btn('','Resmi indir',b=>savePic('c/'+c.id+'.jpg','JASON_'+c.id+'.jpg',b)));l.append(im,a);
+  [['Görünüş',c.look],['Kıyafet',c.wear],['Kişilik',c.nature],['Hikâyesi (sürprizleri açık eder)',c.story]].forEach(([k,t])=>{const d=el('div');d.append(el('dt','',k),el('dd','',t));x.append(d)});
+  r.append(el('h2','',c.name),el('p','sub',c.role+' · '+list(c.parts)+'. bölüm'),x,field('Sözü',c.line,true));
+  p.append(l,r);$('one').replaceChildren(bar('Bütün karakterler','karakterler',C,C.indexOf(c),y=>'karakter-'+y.id),p)}
+function route(){const v=view(),one=v.e||v.k;$('home').hidden=!!one||v.cast;$('cast').hidden=!v.cast||!!one;$('one').hidden=!one;$('chips').hidden=!!one;$('q').hidden=!v.cast||!!one;
+  [['t1',!v.cast],['t2',v.cast]].forEach(([i,y])=>y?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current'));
+  if(v.e)episode(v.e);else if(v.k)person(v.k);else $('one').replaceChildren();paint();scrollTo(0,0)}
+function start(){D.forEach(e=>{const c=el('article','card'),b=btn('pic','',()=>location.hash='bolum-'+e.n),im=el('img'),d=el('div','in'),w=el('div','two');
+    im.src='p/'+e.n+'.jpg';im.alt='';b.setAttribute('aria-label',e.n+'. bölümü aç');b.append(im);
+    w.append(markBtn(e.n,'down','İndirdim'),markBtn(e.n,'up','Yükledim'));
+    d.append(el('h3','',e.n+'. '+e.name),el('p','',e.len),dlBtn(e),btn('','İzle ve metinleri kopyala',b.onclick),w);c.append(b,d);$('list').append(c)});
+  C.forEach(c=>$('who').append(tile(c)));$('q').oninput=paint;addEventListener('hashchange',route);route()}
+Promise.all(['bolumler.json','karakterler.json'].map(u=>fetch(u).then(r=>r.json()))).then(([a,b])=>{D=a;C=b;start()}).catch(()=>{$('sum').textContent='Liste açılamadı. Sayfayı yenile.'});
+if(window.claude&&claude.use){
+  claude.use('downloads').then(x=>dl=x).catch(()=>{}).finally(()=>ready=true);
+  claude.use('db').then(x=>{db=x;if(db)db.collection('marks').onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());M=m;keep();if(D.length)paint()},()=>{})}).catch(()=>{})
+}else ready=true;
+}</script></body></html>
