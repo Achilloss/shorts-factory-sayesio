@@ -95,7 +95,7 @@ def main(art, media=None):
     eps = []
     for n, e in EN.EP.items():
         x = texts(n)
-        eps.append(dict(n=n, name=e["name"], tr=TR.EP[n]["name"], len=e["length"], file=f"Unplugged-Bolum-{n}.mp4", pin=PIN[n], **media[str(n)], **x))
+        eps.append(dict(n=n, name=e["name"], tr=TR.EP[n]["name"], len=e["length"], file=f"Roblox-Dizi-Bolum-{n}.mp4", pin=PIN[n], **media[str(n)], **x))
         print(n, "titles", [len(s) for s in x["titles"]], "desc", len(x["desc"]), "tags in it", x["k"], "| box", len(x["box"]), "| pool", x["npool"], "| tiktok", len(x["tik"]), "| tr", len(x["trt"]), len(x["trd"]))
     keys = "id name g role eps look wear nature story line lineEp".split()
     cast = [dict(zip(keys, p)) for p in PEOPLE]

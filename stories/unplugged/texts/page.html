@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><title>Unplugged bölümleri</title>
-<meta name="claude:search" content="Unplugged dizisinin video arşivi: sekizer dakikalık dört bölüm izlenir, indirilir, indirildi ve YouTube'a yüklendi diye işaretlenir. Her bölümün İngilizce başlıkları, sahne dakikalı çok uzun açıklaması, Roblox ve Minecraft etiketleri, sabit yorumu, TikTok metni ve Türkçe çevirisi kopyalanmaya hazırdır. Karakterler sekmesinde kadronun portresi, kıyafeti, kişiliği ve hikâyesi vardır. Koyu bordo sayfa. Video library, cast, upload checklist.">
+<html lang="tr"><head><meta charset="utf-8"><title>Roblox Dizi</title>
+<meta name="claude:search" content="Roblox tarzı dört bölümlük dizinin (Unplugged) video arşivi: sekizer dakikalık dört bölüm izlenir, indirilir, indirildi ve YouTube'a yüklendi diye işaretlenir. Her bölümün İngilizce başlıkları, sahne dakikalı çok uzun açıklaması, Roblox ve Minecraft etiketleri, sabit yorumu, TikTok metni ve Türkçe çevirisi kopyalanmaya hazırdır. Karakterler sekmesinde kadronun portresi, kıyafeti, kişiliği ve hikâyesi vardır. Koyu bordo sayfa. Video library, cast, upload checklist.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +54,7 @@ dl{margin:16px 0}dl div{padding:12px 0;border-top:1px solid #6a2d3e}dt{color:var
 .note{color:var(--soft);font-size:14px;padding-bottom:40px;margin:0}
 @media(max-width:760px){.top,.pair,.fields{grid-template-columns:minmax(0,1fr)}.pair .face{max-width:300px}}
 </style></head><body>
-<header><div class="w"><h1>Unplugged bölümleri</h1><nav aria-label="Sayfa"><a href="#" id="t1">Bölümler</a><a href="#karakterler" id="t2">Karakterler</a></nav><p id="sum">Dört bölüm, tek hikâye.</p><div class="chips" id="chips" role="group" aria-label="Süz"></div></div></header>
+<header><div class="w"><h1>Roblox Dizi</h1><nav aria-label="Sayfa"><a href="#" id="t1">Bölümler</a><a href="#karakterler" id="t2">Karakterler</a></nav><p id="sum">Dört bölüm, tek hikâye.</p><div class="chips" id="chips" role="group" aria-label="Süz"></div></div></header>
 <main class="w"><div id="home"><div id="list"></div><p id="empty" hidden>Burada bölüm kalmadı.</p></div>
 <div id="cast" hidden><div id="who"></div><p class="note">Bütün sesler bilgisayarda üretildi, hiçbiri gerçek bir kişinin sesi değil.</p></div><div id="one" hidden></div></main>
 <div id="msg" role="status" hidden></div>
@@ -95,7 +95,7 @@ function episode(e){const o=$('one');o.textContent='';bar(o,'Bütün bölümler'
   field('Uzun etiket listesi',e.npool+' etiket. Hepsini aynı videoya koyma, aralarından seç.',e.pool),field('TikTok metni','TikTok bir gönderide 5 etikete izin veriyor.',e.tik),
   field('Türkçe başlık','Türkçe altyazıyla birlikte, çeviri bölümüne. '+e.trt.length+' karakter.',e.trt,{lang:'tr',wide:1,big:1}),field('Türkçe açıklama',nf(e.trd.length)+' karakter.',e.trd,{lang:'tr',wide:1}));
  const g=el('div','cast');C.filter(c=>c.eps.includes(e.n)).forEach(c=>g.append(tile(c,1)));const h=el('h3','','Bu bölümdeki karakterler');h.style.marginTop='28px';o.append(top,f,h,g)}
-async function savePic(c,b){const t=b.textContent;b.disabled=true;try{const p=await part('c/'+c.id+'.jpg');if(!dl)throw{code:'unavailable'};await dl.save({filename:'unplugged-'+c.id+'.jpg',data:p});say('Resim kaydedildi.')}catch(x){const k=x&&x.code;say(k==='declined'?'İndirme iptal edildi.':k?'Bu ekrandan indirilemiyor. Sayfayı tarayıcıda aç ve yeniden dene.':'Resim alınamadı. Bağlantını kontrol edip bir daha dene.')}b.disabled=false;b.textContent=t}
+async function savePic(c,b){const t=b.textContent;b.disabled=true;try{const p=await part('c/'+c.id+'.jpg');if(!dl)throw{code:'unavailable'};await dl.save({filename:'roblox-dizi-'+c.id+'.jpg',data:p});say('Resim kaydedildi.')}catch(x){const k=x&&x.code;say(k==='declined'?'İndirme iptal edildi.':k?'Bu ekrandan indirilemiyor. Sayfayı tarayıcıda aç ve yeniden dene.':'Resim alınamadı. Bağlantını kontrol edip bir daha dene.')}b.disabled=false;b.textContent=t}
 function person(c){const o=$('one');o.textContent='';bar(o,'Bütün karakterler','karakterler',C.map(x=>x.id),C.indexOf(c),'karakter-');
  const p=el('div','pair'),l=el('div'),r=el('div'),im=el('img','face'),a=el('div','act'),d=el('dl'),s=btn('','Resmi indir',()=>savePic(c,s));im.src='c/'+c.id+'.jpg';im.alt=c.name;a.append(s);l.append(im,a);
  r.append(el('h2','',c.name),el('p','sub',c.role+'. '+where(c)+'.'));[['Görünüş',c.look],['Kıyafet',c.wear],['Kişilik',c.nature],['Hikâyesi',c.story]].forEach(([k,v])=>{const x=el('div');x.append(el('dt','',k),el('dd','',v));d.append(x)});
