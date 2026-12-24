@@ -104,10 +104,12 @@ EP = dict(
         ]),
         # ------------------------------------------------------------ the gate between them
         S("bars", "tunnel", [NE, "MARA", ("X_e", "ELIAS", X), ("X_j", "JUNO", X), ("X_l", "LEO", X)], grade="night", key=(150, (255, 206, 160)), amb=[("room", 0.6)], music=("chase", {"level": 0.8, "seed": 11, "join": 1}), beats=[
-            B("close", cam("fix", (6.0, -4.4, 5.4), (-0.4, 7.0, 4.2), (5.0, -3.0, 5.2), (0.0, 7.4, 4.2), lens=33), [
-                L("NOAH", "[fear] Mara! What are you doing? Open it!", 0.3),
+            B("close", cam("fix", (5.4, 14.6, 5.5), (-0.6, 6.2, 4.3), (4.7, 13.2, 5.2), (-0.6, 5.8, 4.4), lens=35), [
+                L("NOAH", "[fear] Mara! What are you doing? Open it!", 0.3)],
+              {"MARA": [("at", 0.8, 13.6, 0), ("walk", 0, [(0.2, 10.4)], 7, {"run": 1}), ("mood", 0, "focus"), ("look", 0, "NOAH"), ("g", 0.4, "slam", 0.8)], "NOAH": [("at", -0.8, 2.4, PI), ("walk", 0.1, [(-0.8, 5.6)], 6, {"face": PI - 0.35}), ("mood", 0, "fear"), ("look", 0, "MARA"), ("g", "L0+0.6", "bang", 1.6)], "X_j": [("at", -5.0, 0.6, 0.4), ("walk", 0, [(-5.6, -14)], 7, {"run": 1})], "X_e": [("hide", 0)], "X_l": [("hide", 0)]}, fn="bars_shut", fx=[("slam", 0.45), ("run", 0, 0.7)], lead=0.8, tail=0.1),
+            B("five", cam("fix", (6.0, -4.4, 5.4), (-0.4, 7.0, 4.2), (5.0, -3.0, 5.2), (0.0, 7.4, 4.2), lens=33), [
                 L("MARA", "If this stays shut, they need ten minutes. You only need five.")],
-              {"MARA": [("at", 0.8, 13.6, 0), ("walk", 0, [(0.4, 10.4)], 7, {"run": 1}), ("mood", 0, "focus"), ("look", 0, "NOAH"), ("g", 0.4, "slam", 0.8)], "NOAH": [("at", -0.6, 3.0, PI), ("walk", 0.1, [(-0.6, 5.6)], 6, {"face": PI - 0.7}), ("mood", 0, "fear"), ("look", 0, "MARA"), ("g", "L0+0.6", "bang", 1.6)], "X_j": [("at", -5.0, 0.6, 0.4), ("walk", 0, [(-5.6, -14)], 7, {"run": 1})], "X_e": [("hide", 0)], "X_l": [("hide", 0)]}, fn="bars_shut", fx=[("slam", 0.45), ("run", 0, 0.7)], lead=0.8, tail=0.2),
+              {"MARA": [("at", 0.2, 10.4, 0.1), ("mood", 0, "focus"), ("look", 0, "NOAH")], "NOAH": [("at", -0.8, 5.6, PI - 0.7), ("mood", 0, "fear"), ("look", 0, "MARA")]}, fn="bars_open", lead=0.1, tail=0.2),
             B("photo", cam("cu", "MARA", d=7.6, ang=-10, lens=40, push=0.16), [
                 L("NOAH", "[crying] No. No, no, no. Mara, please!", 0.4),
                 L("MARA", "Keep it for me.", 0.7),
@@ -138,7 +140,7 @@ EP = dict(
                 L("WARDEN", "Citizens.", 0.2),
                 L("JUNO", "[fear] Noah! Behind you!", 0.4),
                 L("WARDEN", "I have a question. What is pizza?")],
-              {"SEVEN": [("at", 13.4, 7.4, -0.5), ("look", 0, "NOAH"), ("walk", 0, [(12.0, 6.0)], 2.4), ("g", "L2", "open", 1.6)], "JUNO": [("at", 7.4, 5.0, 1.2), ("mood", 0, "fear"), ("look", 0, "SEVEN"), ("g", "L1", "back", 1.6), ("mood", "L2+1.0", "surprise")], "NOAH": [("hide", 0)], "LEO": [("hide", 0)], "ELIAS": [("at", 16.6, 2.6, -1.4), ("mood", 0, "fear"), ("look", 0, "SEVEN"), ("mood", "L2+1.0", "surprise")]}, fx=[("robo", 0, 1.2), ("thud", 0)], lead=0.6, tail=0.6),
+              {"SEVEN": [("at", 13.4, 7.4, -0.5), ("look", 0, "NOAH"), ("walk", 0, [(12.0, 6.0)], 2.4), ("g", "L2", "open", 1.6)], "JUNO": [("at", 7.4, 5.0, 0.7), ("mood", 0, "fear"), ("look", 0, "SEVEN"), ("look", "L1-0.25", (4.6, -4, 4.6), 0.25), ("g", "L1", "back", 1.6), ("look", "L1e+0.3", "SEVEN"), ("mood", "L2+1.0", "surprise")], "NOAH": [("hide", 0)], "LEO": [("hide", 0)], "ELIAS": [("at", 16.6, 2.6, -1.4), ("mood", 0, "fear"), ("look", 0, "SEVEN"), ("mood", "L2+1.0", "surprise")]}, fx=[("robo", 0, 1.2), ("thud", 0)], lead=0.6, tail=0.6),
             B("forty", cam("cu", "NOAH", d=7.0, ang=-14, lens=40, push=0.2), [
                 L("LEO", "[happy] You came!", 0.4),
                 L("NOAH", "Elias. How many Wardens does she have?", 0.3),
@@ -294,10 +296,10 @@ EP = dict(
         ]),
         # ------------------------------------------------------------ the line
         S("line", "seaside", [SUIT, "MARA", "DAX", "JUNO", "ELIAS", "LEO"], args={"mode": "dawn"}, grade="sun", key=(110, (255, 220, 180)), amb=[("sea", 0.5)], music=("hope", {"level": 0.75, "seed": 34}), beats=[
-            B("hug", cam("fix", (6.6, -7.0, 5.0), (-0.4, 5.0, 4.0), (5.4, -5.6, 4.9), (-0.4, 5.0, 4.1), lens=35), [
+            B("hug", cam("fix", (-1.6, -8.4, 5.0), (0.2, 5.0, 4.0), (-1.2, -6.4, 4.9), (0.0, 5.0, 4.1), lens=34), [
                 L("NOAH", "[happy] Mara!", 1.3),
                 L("JUNO", "[laugh] That is way more than three seconds!")],
-              {"MARA": [("at", -11, 8.0, 1.2), ("walk", 0, [(-1.5, 5.2)], 9, {"run": 1}), ("mood", 0, "joy"), ("look", 0, "NOAH"), ("g", "L0e", "hug", "end"), ("mood", "L0e+0.4", "love")], "NOAH": [("at", 0.9, 5.0, -1.3), ("mood", 0, "surprise"), ("look", 0, "MARA"), ("mood", "L0", "joy"), ("g", "L0e", "hug", "end"), ("mood", "L0e+0.4", "love")], "JUNO": [("at", 6.4, 9.4, -0.9), ("mood", 0, "joy"), ("look", 0, "NOAH")], "DAX": [("at", 9.4, 11.2, -0.8), ("mood", 0, "grin"), ("look", 0, "NOAH")], "ELIAS": [("at", -6.0, 11.4, 0.7), ("mood", 0, "happy"), ("look", 0, "NOAH")], "LEO": [("at", 3.8, 12.4, -0.3), ("mood", 0, "happy"), ("look", 0, "NOAH")]}, fn="helm_gone", fx=[("run", 0, 1.1)], tail=0.7),
+              {"MARA": [("at", -11, 3.0, 1.4), ("walk", 0, [(-1.5, 4.8)], 9, {"run": 1}), ("mood", 0, "joy"), ("look", 0, "NOAH"), ("g", "L0e", "hug", "end"), ("mood", "L0e+0.4", "love")], "NOAH": [("at", 0.9, 5.0, -0.9), ("mood", 0, "surprise"), ("look", 0, "MARA"), ("turn", "L0e-0.2", -1.3, 0.4), ("mood", "L0", "joy"), ("g", "L0e", "hug", "end"), ("mood", "L0e+0.4", "love")], "JUNO": [("at", 6.4, 9.4, -0.9), ("mood", 0, "joy"), ("look", 0, "NOAH")], "DAX": [("at", 9.4, 11.2, -0.8), ("mood", 0, "grin"), ("look", 0, "NOAH")], "ELIAS": [("at", -6.0, 11.4, 0.7), ("mood", 0, "happy"), ("look", 0, "NOAH")], "LEO": [("at", 3.8, 12.4, -0.3), ("mood", 0, "happy"), ("look", 0, "NOAH")]}, fn="helm_gone", fx=[("run", 0, 1.1)], tail=0.7),
             B("what", cam("two", "JUNO", "NOAH", d=9.2, lens=38, push=0.12), [
                 L("JUNO", "[surprised] But Noah... the lights, the drones, the Wardens! What did you do?!")],
               {"JUNO": [("at", -2.2, 5.0, 1.1), ("mood", 0, "surprise"), ("look", 0, "NOAH"), ("g", 0.5, "open", 2.6)], "NOAH": [("at", 2.2, 5.0, -1.0), ("mood", 0, "happy"), ("look", 0, "JUNO"), ("g", 0, "hold2", "end")], "MARA": [("at", 4.8, 7.8, -0.6), ("mood", 0, "happy"), ("look", 0, "NOAH")], "DAX": [("at", -5.6, 9.0, 0.7), ("mood", 0, "worry"), ("look", 0, "NOAH")], "ELIAS": [("at", -1.0, 11.0, 0.2), ("mood", 0, "happy"), ("look", 0, "NOAH")], "LEO": [("at", 8.2, 10.0, -0.7), ("mood", 0, "happy"), ("look", 0, "NOAH")]}, fn="plug_hands", tail=0.3),

@@ -191,6 +191,11 @@ def bars_shut(st, t, T):
     P["pic"].location = GONE
 
 
+def bars_open(st, t, T):
+    st.props["gate"].rotation_euler = (0, 0, 0)
+    st.props["pic"].location = GONE
+
+
 def bars_photo(st, t, T):
     P = st.props
     P["gate"].rotation_euler = (0, 0, 0)
