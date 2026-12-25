@@ -4,7 +4,7 @@ import json, os, re, subprocess, sys
 from people import GROUPS, PEOPLE
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, "..", ".."); D = os.path.join(R, "deliver"); OUT = os.path.join(D, "shorts_page")
 DIRS = "honest_man_realistic calm_man man_from_1026 light_years no_one_dies equally_rich last_day never_alone sold_memories last_human".split()
-COVER = [3, 50.4, 64, 24, 65, 53, 22, 42, 52, 42]
+COVER = [3, 50.4, 64, 24, 65, 51.5, 22, 42, 52, 42]
 FIVE = "#roblox #minecraft #robloxstory #storytime #animation"
 def video(n): return os.path.join(D, DIRS[n - 1], f"human_experiment_{n:02d}.mp4")
 def ff(*a): subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *map(str, a)], check=True)
