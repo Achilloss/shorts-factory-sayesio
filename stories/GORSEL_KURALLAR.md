@@ -20,6 +20,11 @@ Bu depoda üretilen **bütün videolar** için geçerlidir. Tek soru şudur: *Bu
 
 - Top yerçekimi, sekme, sürtünme ve dönmeye uyar. Kaleci topun gittiği yöne atlar ve yere düşer. Kimse havada donmaz; yere düşen oyuncunun kolu bacağı da yere iner.
 - **Oyuncular tahta gibi hareket etmez.** Koşu, şut, göğüs kontrolü, düşme ve sevinç, mümkün olduğunca gerçek insan hareket kayıtlarından alınır; kayıt yoksa gerçek görüntüye bakılarak kurulur.
+  - **Bundan sonraki bütün bölümler bu hareket formatıyla yapılır** (kullanıcının isteği): koşu, yürüyüş, şut, top sürme ve kaleci hareketi `araclar/hareket/` içindeki ortak dosyadan gelir; elle kurulmuş koşu döngüsü kullanılmaz.
+  - Koşu hızı, adım boyu ve bacak temposu birbirine uyar; ayak çimde kaymaz. Arka plandaki oyuncular da aynı kayıtlarla koşar ve yürür, kimse birebir aynı kolu sallamaz.
+  - Top sürerken ayak topa adımla uyumlu dokunur; top önden gider, çimde yavaşlar, oyuncu ona yetişip yeniden dokunur.
+  - Takımlar sahaya çıkarken hakem öndedir ve topu eliyle, kolunun altında taşır; top yerde ya da havada durmaz.
+  - Kaleci şut çekilmeden atlamaz. Top gol oluyorsa gövdesinin içinden geçmez; kurtarıyorsa eli topa gerçekten değer.
   - Şutta destek ayağı topun yanına basar ve dizi esner, vuran bacağın dizi geride kırılır ve vuruşta açılır, gövde ile kollar dengeyi sağlar, vuruştan sonra adım tamamlanır.
   - Göğüs kontrolünde dizler yumuşar, göğüs geri çekilir, top ayağa düşerken oyuncu ona göre yerleşir.
   - Kaleci her topa iki kolunu uzatmaz: uzak topa tek elle, yakın topa iki elle uzanır; önce adım atıp tek bacağından iter. Yere değince kolları bükülür, yan tarafına düşer, yuvarlanır ya da kalkmaya çalışır.

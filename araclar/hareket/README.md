@@ -1,0 +1,14 @@
+# Doğal hareket araçları
+
+Bütün bölümlerin oyuncu hareketleri buradan gelir. Blender (`bpy`) sahne dosyaları `kosu.py` dosyasını kendi hareket fonksiyonlarından sonra çalıştırır.
+
+| Dosya | İş |
+|---|---|
+| `kosu.py` | koşu, yürüyüş, şut, top sürme (`dribble`), topu elde taşıma (`carry`), kaleci (`goalkeep`) |
+| `kaleci.py` | kaleci dalışının adımları: adım, itiş, uçuş, yan düşüş, doğrulma |
+| `mpose.py` | kaydı doğrudan karaktere aktarır |
+| `bvh.py`, `glb.py` | kayıt okuyucular |
+| `indir.py`, `dongu.py` | kayıtları indirir, kesintisiz koşu ve yürüyüş döngüsü çıkarır (`dongu.pkl`) |
+| `yama.py` | 5. ve 6. bölümün eski sahne dosyalarını yeni harekete geçirdi |
+
+Kayıtlar: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu). Ürünlerde kullanılabilir, kayıtların kendisi satılamaz; bu yüzden ham kayıtlar depoya konmadı. Yollar çalışma klasörüne göredir, yeni ortamda güncellenmesi gerekir.
