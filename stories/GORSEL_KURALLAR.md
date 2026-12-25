@@ -19,6 +19,10 @@ Bu depoda üretilen **bütün videolar** için geçerlidir. Tek soru şudur: *Bu
 ## Hareket
 
 - Top yerçekimi, sekme, sürtünme ve dönmeye uyar. Kaleci topun gittiği yöne atlar ve yere düşer. Kimse havada donmaz; yere düşen oyuncunun kolu bacağı da yere iner.
+- **Oyuncular tahta gibi hareket etmez.** Koşu, şut, göğüs kontrolü, düşme ve sevinç, mümkün olduğunca gerçek insan hareket kayıtlarından alınır; kayıt yoksa gerçek görüntüye bakılarak kurulur.
+  - Şutta destek ayağı topun yanına basar ve dizi esner, vuran bacağın dizi geride kırılır ve vuruşta açılır, gövde ile kollar dengeyi sağlar, vuruştan sonra adım tamamlanır.
+  - Göğüs kontrolünde dizler yumuşar, göğüs geri çekilir, top ayağa düşerken oyuncu ona göre yerleşir.
+  - Kaleci her topa iki kolunu uzatmaz: uzak topa tek elle, yakın topa iki elle uzanır; önce adım atıp tek bacağından iter. Yere değince kolları bükülür, yan tarafına düşer, yuvarlanır ya da kalkmaya çalışır.
 - Zemin dalgalanmaz, çim yamasının kenarı belli olmaz, ayaklar yere basar, nesneler birbirinin içinden geçmez.
 - Gazete, tabela ve reklam panolarında gerçek yazı vardır; fotoğraflarındaki mekân da filmdekiyle aynıdır.
 - Yüzlerde bozulma, kayma ya da boş bakış olmaz.
@@ -47,3 +51,5 @@ Bu depoda üretilen **bütün videolar** için geçerlidir. Tek soru şudur: *Bu
 - Gerçek yayın görüntüsü yalnızca örnek alınır, videonun içine konmaz (telif). Erişilemiyorsa kullanıcıdan kısa kayıt istenir.
 - Çizimden önce her sahne kaynakla yan yana konup karşılaştırılır.
 - Uzun çizimden önce kullanıcıya **yan yana karşılaştırma** gönderilir: solda orijinal fotoğraf ya da görüntü, sağda yapılan sahne ve karakter. Kullanıcı "olmuş" demeden uzun çizim başlatılmaz. Karakterler olabildiğince benzer, ama animasyon olduğu belli kalır.
+- Çizimden önce kaynakla tek tek karşılaştırılır: gol pozisyonu ve oyuncuların yeri, **iki takımın da** forma, şort, çorap renkleri, taraftarın kıyafeti ve bayrakları, statın biçimi (çatı, tribün, pist, reklam panosu, skorbord), hava ve saat.
+- Kaynağın söylemediği boşluk tahminle doldurulduysa kullanıcıya "burası tahmin" diye açıkça yazılır.
