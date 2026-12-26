@@ -58,6 +58,6 @@ Bu depoda üretilen **bütün videolar** için geçerlidir. Tek soru şudur: *Bu
 - Olay çok eskiyse ve görüntüsü bulunamıyorsa eldeki fotoğraf ve yazılara göre kurulur. Kaynakta olmayan ayrıntı kesin bilgi gibi anlatılmaz.
 - Gerçek yayın görüntüsü yalnızca örnek alınır, videonun içine konmaz (telif). Erişilemiyorsa kullanıcıdan kısa kayıt istenir.
 - Çizimden önce her sahne kaynakla yan yana konup karşılaştırılır.
-- Uzun çizimden önce kullanıcıya **yan yana karşılaştırma** gönderilir: solda orijinal fotoğraf ya da görüntü, sağda yapılan sahne ve karakter. Kullanıcı "olmuş" demeden uzun çizim başlatılmaz. Karakterler olabildiğince benzer, ama animasyon olduğu belli kalır.
+- Uzun çizimden önce kullanıcıya **yan yana karşılaştırma** gönderilir: solda orijinal fotoğraf ya da görüntü, sağda yapılan sahne ve karakter. Kullanıcı 26 Aralık 2026'da "onay bekleme, sürekli devam et" dedi: karşılaştırma yine gönderilir, ama onay beklenmeden çizim başlatılır. Karakterler olabildiğince benzer, ama animasyon olduğu belli kalır.
 - Çizimden önce kaynakla tek tek karşılaştırılır: gol pozisyonu ve oyuncuların yeri, **iki takımın da** forma, şort, çorap renkleri, taraftarın kıyafeti ve bayrakları, statın biçimi (çatı, tribün, pist, reklam panosu, skorbord), hava ve saat.
 - Kaynağın söylemediği boşluk tahminle doldurulduysa kullanıcıya "burası tahmin" diye açıkça yazılır.
