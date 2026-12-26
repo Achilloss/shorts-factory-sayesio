@@ -33,6 +33,9 @@ Bu depoda üretilen **bütün videolar** için geçerlidir. Tek soru şudur: *Bu
 - Yüzlerde bozulma, kayma ya da boş bakış olmaz.
 - Yüzde kopuk saç teli, leke ya da yazı durmaz; altyazı yüzü kapatıyorsa aşağı alınır.
 - Elde tutulan şey (bayrak, kupa) gerçekten kavranır. Direk, tabela gibi nesneler yere oturur; kenardan görünen yarım parçalar havada kalmaz.
+- Kamera döndüğünde açılan tribün de doludur; kamera hareketinin son karesine de bakılır.
+- Vuruştan sonra oyuncu donup kalmaz, koşusunu sürdürür. Oyuncu topu gerçekte hangi ayağıyla sürüyorsa o ayakla sürer (Maradona: sol).
+- Bitmiş kareler `araclar/hareket/tara.py` ile taranır; kameranın kendi etrafında döndüğü bulanık kare kalmaz.
 - Golden sonra top kadrajda kalır. Oyuncular birbirinin içinden geçmez.
 - Zemin tribüne kadar kesintisizdir: çim bitip düz renge dönmez, saha ile tribün arasında boşluk kalmaz.
 - Gökyüzü düz gri değildir, bulutu vardır. Pano yazıları ters çıkmaz. Skor ve dakika, o andaki olayla uyuşur.

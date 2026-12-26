@@ -56,18 +56,21 @@ def stroll(fig,ph,loc,head,sad=1):
     who=sum(map(ord,fig.a.name));c=_WK[who%len(_WK)];L,Q=_cyc(c,ph/(2*pi));H=_hz(fig);tw=Q['tw']
     R=fist({'spine05':(-1,0,0),'spine03':(-3*sad-1,0,tw*.5),'spine01':(-5*sad,0,tw*.5),'neck01':(-10*sad,0,-tw*.5),'head':(-14*sad,0,-tw*.4)},32);fig.pose({k:tuple(v) for k,v in L.items()},R,loc,head,z=_drop(L,H)-H[3])
 # ---- dribbling: the ball is nudged by the right boot once every stride, runs ahead, slows on the grass and is met again
-def _touch(fig,lean,amp):
+def _touch(fig,lean,amp,foot='R'):
     H=_hz(fig);best=None
     for i in range(48):
-        c=grab(fig,lambda:run(fig,i/48*2*pi,(0,0),0,lean=lean,amp=amp));L=c['L'];v=sum(np.array(unitv(np.array(L[n+'.R'])))*l for n,l in(('upperleg01',H[0]),('lowerleg01',H[1]),('foot',H[2])));z=H[3]+c['z']+v[2];s=-v[1]-2.2*max(0,z-.05)
-        if best is None or s>best[0]: best=(s,i/48*2*pi,-v[1],v[0]-.10)
+        c=grab(fig,lambda:run(fig,i/48*2*pi,(0,0),0,lean=lean,amp=amp));L=c['L'];v=sum(np.array(unitv(np.array(L[n+'.'+foot])))*l for n,l in(('upperleg01',H[0]),('lowerleg01',H[1]),('foot',H[2])));z=H[3]+c['z']+v[2];s=-v[1]-2.2*max(0,z-.05)
+        if best is None or s>best[0]: best=(s,i/48*2*pi,-v[1],v[0]+(-.10 if foot=='R' else .10))
     return best[1:]
 _TC={}
-def dribble(fig,t,w,p0,pos,hd,lean=15,amp=1,look_=(-12,0,0),brake=3.2,every=1,side=0):
-    """w,p0: stride phase = w*t+p0 ; pos(t): runner on the grass ; hd: heading (number or function)"""
-    h=hd if callable(hd) else (lambda q:hd);key=(fig.a.name,round(lean),round(amp,1))
-    if key not in _TC: _TC[key]=_touch(fig,lean,amp)
-    p_,fw,sd=_TC[key];per=2*pi*every/w;k=math.floor((t-(p_-p0)/w)/per);ta=(p_-p0)/w+k*per
+def touch(fig,lean=15,amp=1,foot='R'):   # (stride phase of the touch, reach ahead, reach to the side)
+    key=(fig.a.name,round(lean),round(amp,1),foot)
+    if key not in _TC: _TC[key]=_touch(fig,lean,amp,foot)
+    return _TC[key]
+def dribble(fig,t,w,p0,pos,hd,lean=15,amp=1,look_=(-12,0,0),brake=3.2,every=1,side=0,foot='R',tt=None):
+    """foot: the boot that plays the ball; tt: a moment at which it is touched (replaces p0)
+    w,p0: stride phase = w*t+p0 ; pos(t): runner on the grass ; hd: heading (number or function)"""
+    h=hd if callable(hd) else (lambda q:hd);p_,fw,sd=touch(fig,lean,amp,foot);p0=p0 if tt is None else p_-w*tt;per=2*pi*every/w;k=math.floor((t-(p_-p0)/w)/per);ta=(p_-p0)/w+k*per
     def at(q): a=h(q);x,y=pos(q);return np.array([x+math.sin(a)*(fw+.09)+math.cos(a)*(sd+side),y-math.cos(a)*(fw+.09)+math.sin(a)*(sd+side)])
     A,B_=at(ta),at(ta+per);D_=np.linalg.norm(B_-A);u=(t-ta)/per;v0=D_/per+brake*per/2;s=(v0*(u*per)-brake*(u*per)**2/2)/max(D_,1e-6);p=A+(B_-A)*s;d=(B_-A)/max(D_,1e-6)
     run(fig,w*t+p0,tuple(pos(t)),h(t),lean=lean,amp=amp,look_=look_);roll=(k*D_+s*D_)/.112
