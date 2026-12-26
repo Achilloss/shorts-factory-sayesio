@@ -61,3 +61,11 @@ Bu depoda üretilen **bütün videolar** için geçerlidir. Tek soru şudur: *Bu
 - Uzun çizimden önce kullanıcıya **yan yana karşılaştırma** gönderilir: solda orijinal fotoğraf ya da görüntü, sağda yapılan sahne ve karakter. Kullanıcı 26 Aralık 2026'da "onay bekleme, sürekli devam et" dedi: karşılaştırma yine gönderilir, ama onay beklenmeden çizim başlatılır. Karakterler olabildiğince benzer, ama animasyon olduğu belli kalır.
 - Çizimden önce kaynakla tek tek karşılaştırılır: gol pozisyonu ve oyuncuların yeri, **iki takımın da** forma, şort, çorap renkleri, taraftarın kıyafeti ve bayrakları, statın biçimi (çatı, tribün, pist, reklam panosu, skorbord), hava ve saat.
 - Kaynağın söylemediği boşluk tahminle doldurulduysa kullanıcıya "burası tahmin" diye açıkça yazılır.
+
+## Yüzler (kullanıcının isteği, bütün bölümler)
+
+- Her oyuncunun kendi yüzü olur. Aynı yüz iki kişide kullanılmaz; arka plandaki oyuncular da buna dahildir, onlar da kadrodaki gerçek bir oyuncudur.
+- Yüz gerçek fotoğrafa bakılarak yapılır: önce o yılın fotoğrafı, yoksa başka yıldan fotoğraf aranır. Saç biçimi ve rengi, kaş, sakal, yüz biçimi, ten rengi tek tek karşılaştırılır.
+- Fotoğrafı bulunamayan oyuncu kullanıcıya adıyla "tahmin" diye yazılır.
+- Benzerlik çizilmiş karakter düzeyinde kalır, gerçek insan görüntüsü gibi yapılmaz.
+- Fotoğraf bulununca forma da yeniden denetlenir: kaleci forması, şort numarası, omuz ve yaka rengi.
