@@ -24,3 +24,5 @@ Kayıtlar: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu). Ürünle
 - `canli.py`: bekleyen oyuncular nefes alır, basan ayak yerinde kalır (`BAS`), eller çimin üstünde durur (`yer_el`).
 - `ara.py`: 24 kareden 48 kareye ara kare üretir (RIFE modeli, onnxruntime). `akici.py`: birleştirme adımını 48 kareye çevirir.
 - Dosyalardaki `/tmp/...` yolları çalışma klasörüne aittir, yeni ortamda değiştirilir.
+- `ara_ciz.sh`: çok hızlı anlarda (tekme, yumruk) ara kareyi yapay üretmek yerine gerçekten çizer.
+- `canli.py` ayrıca göz kırpma ve gövde salınımı ekler; sahne dosyasında `CANLI_TAK(Fig);KIRP_TAK(Fig)` çağrılır.

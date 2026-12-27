@@ -50,6 +50,8 @@ Bu depoda üretilen **bütün videolar** için geçerlidir. Tek soru şudur: *Bu
 - **Ölçüler:** El ve ayak çimin içine girmez, üstünde asılı kalmaz. Basan ayak yerinde durur.
 - **Arkadaki ve yandaki kişiler de işini yapar:** hakem, polis ve öteki oyuncular olaya uyan sade bir hareket içindedir.
 - **Videolar saniyede 48 karedir.** Ara kareler `araclar/hareket/ara.py` ile üretilir; hızlı hareketlerin ara karelerine bakılır, bozulan varsa o kare gerçekten çizilir.
+- **Kimse heykel gibi durmaz:** Bekleyen herkes nefes alır, ağırlık değiştirir, bakışını gezdirir ve göz kırpar.
+- **Düşen oyuncu kadrajda kalır:** Kamera darbeyi alanı yere oturana kadar izler.
 - **Çekim çeşitlenir:** aynı bölümde geniş plan, omuz arkası, yere yakın kamera, yandan takip ve yüz yakın planı birlikte kullanılır. Önemli anda kamera yavaşça yaklaşır. Kamera eylemi açıkça gösteren tarafta durur: yumruk ve tekme yandan görünür.
 - **Hareket gerçek örneğe bakılarak kurulur:** Olayın görüntüsü ya da benzer hareketin görüntüsü bulunursa zamanlama, vücut duruşu, yer ve kamera açısı ondan alınır. Görüntünün kendisi ve başkasının çizimi videoya konmaz.
 
