@@ -26,6 +26,8 @@ Bu depoda üretilen **bütün videolar** için geçerlidir. Tek soru şudur: *Bu
   - Takımlar sahaya çıkarken hakem öndedir ve topu eliyle, kolunun altında taşır; top yerde ya da havada durmaz.
   - Kaleci şut çekilmeden atlamaz. Top gol oluyorsa gövdesinin içinden geçmez; kurtarıyorsa eli topa gerçekten değer.
   - Şutta destek ayağı topun yanına basar ve dizi esner, vuran bacağın dizi geride kırılır ve vuruşta açılır, gövde ile kollar dengeyi sağlar, vuruştan sonra adım tamamlanır.
+  - Kısa pasta (kaleciye geri pas dahil) destek ayağı topun yanına basar, diz yumuşakça kırılır, vuran ayak dışa döner ve topa iç yüzüyle değer, bacak doğal uzanıp yere iner. **Ayak bileği baldıra sabit durmaz:** diz kırılınca ayak ucu aşağı bakıp kazma gibi kalmaz, yere basan taban düz basar.
+  - Kaleci yerden gelen topu alırken iki ayağı yerdedir: dizlerini kırar, gövdesini eğer, topu iki eliyle alır, göğsüne çekerek doğrulur. Top gelirken eğilmeye başlar, topa bakar. Bu hareket gerçek insan kaydından alınır.
   - Göğüs kontrolünde dizler yumuşar, göğüs geri çekilir, top ayağa düşerken oyuncu ona göre yerleşir.
   - Kaleci her topa iki kolunu uzatmaz: uzak topa tek elle, yakın topa iki elle uzanır; önce adım atıp tek bacağından iter. Yere değince kolları bükülür, yan tarafına düşer, yuvarlanır ya da kalkmaya çalışır.
 - Zemin dalgalanmaz, çim yamasının kenarı belli olmaz, ayaklar yere basar, nesneler birbirinin içinden geçmez.
