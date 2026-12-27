@@ -42,6 +42,17 @@ Bu depoda üretilen **bütün videolar** için geçerlidir. Tek soru şudur: *Bu
 - Zemin tribüne kadar kesintisizdir: çim bitip düz renge dönmez, saha ile tribün arasında boşluk kalmaz.
 - Gökyüzü düz gri değildir, bulutu vardır. Pano yazıları ters çıkmaz. Skor ve dakika, o andaki olayla uyuşur.
 
+## Fizik ve akıcılık (kullanıcının isteği, 27 Aralık 2026, bütün bölümler)
+
+- **Her sahne çizimden önce ölçülür:** `araclar/hareket/fizik.py` ayak kayması, çime gömülme, havada asılı kalma, yerçekiminden hızlı düşme, bir anda sıçrayan kol ve bacak, kendi kendine yön değiştiren top, iç içe geçen ve donup kalan oyuncu arar. Bulduğu kusur ya düzeltilir ya da karesine bakılıp gerçekten sorun olmadığı görülür. Ölçüm gözle kontrolün yerini tutmaz, ikisi de yapılır.
+- **Temas gerçek olur:** Yumruk, tekme, kafa ve şut değdiği yere gerçekten değer ve değdiği an görünür. Darbeyi alan gövde darbenin yönünde tepki verir. Tek vuruş tek harekettir, bilek ve bacak tekrar tekrar sallanmaz.
+- **Düşüş sırayla olur:** önce denge bozulur, sonra diz çözülür, gövde ağırlığıyla iner, yere önce hangi yer gelecekse o değer (diz, el, kalça, yan), gövde yaylanıp oturur. Yerdeki oyuncu anlamsız kol bacak hareketi yapmaz; canı yanan yerini tutar.
+- **Ölçüler:** El ve ayak çimin içine girmez, üstünde asılı kalmaz. Basan ayak yerinde durur.
+- **Arkadaki ve yandaki kişiler de işini yapar:** hakem, polis ve öteki oyuncular olaya uyan sade bir hareket içindedir.
+- **Videolar saniyede 48 karedir.** Ara kareler `araclar/hareket/ara.py` ile üretilir; hızlı hareketlerin ara karelerine bakılır, bozulan varsa o kare gerçekten çizilir.
+- **Çekim çeşitlenir:** aynı bölümde geniş plan, omuz arkası, yere yakın kamera, yandan takip ve yüz yakın planı birlikte kullanılır. Önemli anda kamera yavaşça yaklaşır. Kamera eylemi açıkça gösteren tarafta durur: yumruk ve tekme yandan görünür.
+- **Hareket gerçek örneğe bakılarak kurulur:** Olayın görüntüsü ya da benzer hareketin görüntüsü bulunursa zamanlama, vücut duruşu, yer ve kamera açısı ondan alınır. Görüntünün kendisi ve başkasının çizimi videoya konmaz.
+
 ## Çizimden önce zorunlu kontrol
 
 1. Her sahneden **tam kalabalık ve gerçek ışıkla** en az bir deneme karesi çizilir. Hareketli kamerada ilk ve son kareye de bakılır.

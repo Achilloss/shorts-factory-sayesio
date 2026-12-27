@@ -16,3 +16,11 @@ Bütün bölümlerin oyuncu hareketleri buradan gelir. Blender (`bpy`) sahne dos
 | `yama.py` | 5. ve 6. bölümün eski sahne dosyalarını yeni harekete geçirdi |
 
 Kayıtlar: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu). Ürünlerde kullanılabilir, kayıtların kendisi satılamaz; bu yüzden ham kayıtlar depoya konmadı. Yollar çalışma klasörüne göredir, yeni ortamda güncellenmesi gerekir.
+
+## Fizik denetimi ve akıcılık
+
+- `fizik.py`, `fizik.sh`: çizimden önce sahneyi ölçer (ayak kayması, gömülme, asılı kalma, hızlı düşme, kendi kendine dönen top, iç içe geçme, donma). `fizik.sh BÖLÜM scene.py SAHNE...`
+- `kayit.py`: gerçek hareket kaydını oyuncuya uygular.
+- `canli.py`: bekleyen oyuncular nefes alır, basan ayak yerinde kalır (`BAS`), eller çimin üstünde durur (`yer_el`).
+- `ara.py`: 24 kareden 48 kareye ara kare üretir (RIFE modeli, onnxruntime). `akici.py`: birleştirme adımını 48 kareye çevirir.
+- Dosyalardaki `/tmp/...` yolları çalışma klasörüne aittir, yeni ortamda değiştirilir.
