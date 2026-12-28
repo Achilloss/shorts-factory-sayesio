@@ -1,0 +1,2299 @@
+[
+ {
+  "no": 1,
+  "slug": "maracanazo",
+  "year": "1950",
+  "title_en": "The Goal That Silenced 200,000 People",
+  "title_tr": "Maracanã'yı susturan gol",
+  "styles": [
+   "Arşiv kolajı",
+   "Taktik tahtası"
+  ],
+  "hook_text": "BRAZIL ONLY NEEDED A DRAW",
+  "seconds_en": 35.2,
+  "seconds_tr": 37.4,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 4,
+    "en": "This goal made almost two hundred thousand people go silent.",
+    "tr": "Bu gol, iki yüz bine yakın insanı aynı anda susturdu.",
+    "visual": "Dev tribün, ses bir anda kesilir"
+   },
+   {
+    "start": 4,
+    "end": 18,
+    "en": "Brazil, 1950. They only need a draw to win the World Cup, at home, in the biggest stadium on Earth. A newspaper has already printed their photo with the words: these are the world champions.",
+    "tr": "Yıl 1950. Brezilya'ya kendi evinde, dünyanın en büyük stadında beraberlik bile yetiyor. Bir gazete takımın fotoğrafını çoktan basmış: İşte dünya şampiyonları.",
+    "visual": "Gazete manşeti damgalanır, \"1 PUAN YETER\""
+   },
+   {
+    "start": 18,
+    "end": 28,
+    "en": "Brazil score first. Uruguay equalise. Then, with eleven minutes left, Alcides Ghiggia runs down the right and shoots low at the near post. Two one.",
+    "tr": "İlk golü Brezilya atıyor. Uruguay eşitliyor. Bitime on bir dakika kala Ghiggia sağdan dalıyor ve yakın köşeye vuruyor. İki bir.",
+    "visual": "Sahada sağ kanattan koşu çizgisi, skor 1-2"
+   },
+   {
+    "start": 28,
+    "end": 35,
+    "en": "Silence. Ghiggia later said only three people ever silenced the Maracanã: the Pope, Frank Sinatra, and me.",
+    "tr": "Stat buz kesiyor. Ghiggia yıllar sonra şöyle dedi: Maracanã'yı sadece üç kişi susturdu. Papa, Frank Sinatra ve ben.",
+    "visual": "Boş tribün, üç siluet"
+   }
+  ],
+  "category": "Dünya Kupası efsaneleri",
+  "check": ""
+ },
+ {
+  "no": 2,
+  "slug": "miracle_of_bern",
+  "year": "1954",
+  "title_en": "They Lost 8-3, Then Won The Final",
+  "title_tr": "Bern Mucizesi",
+  "styles": [
+   "Taktik tahtası",
+   "Arşiv kolajı"
+  ],
+  "hook_text": "8-3 LOSERS. WORLD CHAMPIONS.",
+  "seconds_en": 38.3,
+  "seconds_tr": 40.6,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 7,
+    "en": "They lost eight three to this team. Two weeks later, they beat them in the World Cup final.",
+    "tr": "Bu takıma sekiz üç yenildiler. İki hafta sonra Dünya Kupası finalinde onları devirdiler.",
+    "visual": "Skor tabelası 8-3, sonra 3-2'ye döner"
+   },
+   {
+    "start": 7,
+    "end": 15,
+    "en": "Hungary, 1954. Unbeaten in thirty one matches, led by Ferenc Puskás. In the group stage they destroy West Germany.",
+    "tr": "1954 Macaristan'ı: Puskás'lı kadro, otuz bir maçtır yenilmiyor. Grupta Batı Almanya'yı darmadağın ediyorlar.",
+    "visual": "31 maçlık seri sayacı"
+   },
+   {
+    "start": 15,
+    "end": 30,
+    "en": "The final, in pouring rain. After eight minutes Hungary lead two nil. It looks over. Ten minutes later, it is two two. And six minutes from time, Helmut Rahn shoots from the edge of the box. Three two.",
+    "tr": "Final günü, bardaktan boşanırcasına yağmur. Sekizinci dakikada Macaristan iki sıfır önde. Bitti derken on dakika içinde skor iki iki. Bitime altı dakika kala Helmut Rahn ceza sahası çizgisinden vuruyor. Üç iki.",
+    "visual": "Yağmurlu saha, dakika çubuğu 8', 18', 84'"
+   },
+   {
+    "start": 30,
+    "end": 38,
+    "en": "Puskás scores again, but the flag is up. Offside. The best team in the world went home without the cup.",
+    "tr": "Puskás bir gol daha atıyor ama bayrak havada. Ofsayt. Dünyanın en iyi takımı eve kupasız döndü.",
+    "visual": "Kalkan ofsayt bayrağı, kupa uzaklaşır"
+   }
+  ],
+  "category": "Dünya Kupası efsaneleri",
+  "check": "Puskás'ın son dakikalardaki ofsayt golü"
+ },
+ {
+  "no": 3,
+  "slug": "pele_17",
+  "year": "1958",
+  "title_en": "Too Childish For The World Cup",
+  "title_tr": "\"Fazla çocuksu\" denen çocuk",
+  "styles": [
+   "3B çizgi film",
+   "Arşiv kolajı"
+  ],
+  "hook_text": "\"TOO CHILDISH TO PLAY\"",
+  "seconds_en": 37.2,
+  "seconds_tr": 38.7,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 5,
+    "en": "A psychologist said this kid was too childish to play at the World Cup.",
+    "tr": "Psikolog raporu netti: Bu çocuk Dünya Kupası için fazla çocuksu.",
+    "visual": "Rapora basılan kırmızı \"HAYIR\" damgası"
+   },
+   {
+    "start": 5,
+    "end": 16,
+    "en": "Sweden, 1958. Brazil's team psychologist calls the seventeen year old infantile, and advises the coach not to pick him. He is also injured, and misses the first two games.",
+    "tr": "1958, İsveç. Brezilya'nın takım psikoloğu, on yedi yaşındaki oyuncunun oynatılmamasını istiyor. Üstelik çocuk sakat, ilk iki maçı da kaçırıyor.",
+    "visual": "Yedek kulübesinde küçük bir figür"
+   },
+   {
+    "start": 16,
+    "end": 31,
+    "en": "The coach picks him anyway. He scores the winner in the quarter final. A hat trick in the semi final. In the final, he lifts the ball over a defender and volleys it in. Then he scores again.",
+    "tr": "Hoca yine de onu sahaya sürüyor. Çeyrek finalde galibiyet golü. Yarı finalde üç gol. Finalde topu savunmacının üstünden aşırıp gelişine vuruyor. Sonra bir tane daha.",
+    "visual": "Gol sayacı 1, 4, 6; top savunmacının üstünden aşar"
+   },
+   {
+    "start": 31,
+    "end": 37,
+    "en": "Five two. Brazil's first World Cup. And that childish kid? The world would call him Pelé.",
+    "tr": "Beş iki. Brezilya'nın ilk Dünya Kupası. O çocuksu denen oyuncuyu dünya Pelé diye tanıyacaktı.",
+    "visual": "Kupa ve 17 rakamı"
+   }
+  ],
+  "category": "Dünya Kupası efsaneleri",
+  "check": ""
+ },
+ {
+  "no": 4,
+  "slug": "ghost_goal_1966",
+  "year": "1966",
+  "title_en": "Did It Ever Cross The Line?",
+  "title_tr": "Çizgiyi geçti mi?",
+  "styles": [
+   "Taktik tahtası",
+   "Low-poly 3B"
+  ],
+  "hook_text": "GOAL OR NO GOAL?",
+  "seconds_en": 40.2,
+  "seconds_tr": 43.2,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 4,
+    "en": "England's most famous goal may never have crossed the line.",
+    "tr": "İngiltere'nin en ünlü golü belki de hiç gol olmadı.",
+    "visual": "Çizgide donmuş top, soru işareti"
+   },
+   {
+    "start": 4,
+    "end": 11,
+    "en": "Wembley, 1966. The World Cup final against West Germany is two two, in extra time.",
+    "tr": "1966, Wembley. Dünya Kupası finali, Batı Almanya karşısında iki iki. Uzatmalar oynanıyor.",
+    "visual": "Skor 2-2, uzatma saati"
+   },
+   {
+    "start": 11,
+    "end": 26,
+    "en": "Geoff Hurst turns and shoots. The ball hits the bar, bounces down, and spins out. Goal? The referee does not know. He runs to his linesman, Tofiq Bahramov, from Azerbaijan. Bahramov nods. Goal.",
+    "tr": "Geoff Hurst dönüp vuruyor. Top üst direğe çarpıyor, yere iniyor ve geri çıkıyor. Gol mü? Hakem de emin değil. Azerbaycanlı yan hakem Tofik Behramov'a koşuyor. Behramov başını sallıyor: Gol.",
+    "visual": "Şutun 3B yörüngesi: direk, yer, dışarı; yan hakem başını sallar"
+   },
+   {
+    "start": 26,
+    "end": 40,
+    "en": "England win four two, and Hurst has a hat trick. Decades later, engineers at Oxford studied the film. Their answer: the whole ball never crossed the line. So, what do you see?",
+    "tr": "İngiltere dört iki kazanıyor, Hurst üç gol atıyor. Yıllar sonra Oxford'daki mühendisler görüntüleri inceledi. Sonuç: Top çizgiyi tamamen geçmedi. Peki sence?",
+    "visual": "Kuşbakışı çizgi, top yarım kalır"
+   }
+  ],
+  "category": "Dünya Kupası efsaneleri",
+  "check": ""
+ },
+ {
+  "no": 5,
+  "slug": "north_korea_italy",
+  "year": "1966",
+  "title_en": "The Biggest Shock Nobody Saw Coming",
+  "title_tr": "Kuzey Kore İtalya'yı eliyor",
+  "styles": [
+   "Taktik tahtası",
+   "Piksel oyun"
+  ],
+  "hook_text": "NORTH KOREA 1-0 ITALY",
+  "seconds_en": 40.1,
+  "seconds_tr": 47.5,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "Italy called them clowns. Then they knocked Italy out of the World Cup.",
+    "tr": "İtalyanlar onlara palyaço dedi. Sonra o palyaçolar İtalya'yı Dünya Kupası'ndan eledi.",
+    "visual": "Bahis tahtası, dev ve küçük figür"
+   },
+   {
+    "start": 6,
+    "end": 18,
+    "en": "England, 1966. North Korea are complete unknowns. Italy are two time world champions, and only need a draw. An Italian coach describes the Koreans as a team of clowns.",
+    "tr": "1966, İngiltere. Kuzey Kore'yi kimse tanımıyor. İtalya ise iki kez dünya şampiyonu ve beraberlik bile yetiyor. İtalyan yardımcı antrenör rakibi palyaço takımı diye tarif ediyor.",
+    "visual": "İki yıldızlı mavi forma karşısında isimsiz kırmızı forma"
+   },
+   {
+    "start": 18,
+    "end": 31,
+    "en": "Italy's captain gets injured. No substitutes in those days, so they are down to ten. Just before half time, Pak Doo-ik shoots across the keeper. One nil. It stays that way.",
+    "tr": "İtalya'nın kaptanı sakatlanıyor. O yıllarda oyuncu değişikliği yok, on kişi kalıyorlar. Devre bitmeden Pak Doo-ik çapraza vuruyor. Bir sıfır. Skor bir daha değişmiyor.",
+    "visual": "11 oyuncudan biri söner, çapraz şut çizgisi"
+   },
+   {
+    "start": 31,
+    "end": 40,
+    "en": "Italy fly home to furious fans. North Korea reach the quarter finals, and lead Portugal three nil, until Eusébio scores four.",
+    "tr": "İtalya evinde öfkeli taraftarla karşılaşıyor. Kuzey Kore ise çeyrek finalde Portekiz'e karşı üç sıfır öne geçiyor. Ta ki Eusébio dört gol atana kadar.",
+    "visual": "Skor 3-0'dan 3-5'e döner"
+   }
+  ],
+  "category": "Dünya Kupası efsaneleri",
+  "check": ""
+ },
+ {
+  "no": 6,
+  "slug": "game_of_the_century",
+  "year": "1970",
+  "title_en": "The Match With Its Own Monument",
+  "title_tr": "Yüzyılın Maçı",
+  "styles": [
+   "Taktik tahtası",
+   "Arşiv kolajı"
+  ],
+  "hook_text": "5 GOALS IN EXTRA TIME",
+  "seconds_en": 44.6,
+  "seconds_tr": 45.2,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 7,
+    "en": "This match was so good, they put up a monument to it outside the stadium.",
+    "tr": "Bu maç o kadar iyiydi ki stadın önüne anıtını diktiler.",
+    "visual": "Stat önündeki plaket"
+   },
+   {
+    "start": 7,
+    "end": 21,
+    "en": "Mexico City, 1970. World Cup semi final. Italy lead West Germany one nil, into stoppage time. Then the defender Karl-Heinz Schnellinger equalises. His only goal in forty seven games for his country.",
+    "tr": "1970, Meksiko. Dünya Kupası yarı finali. İtalya, Batı Almanya karşısında uzatma dakikalarına bir sıfır önde giriyor. Sonra savunmacı Schnellinger eşitliyor. Kırk yedi milli maçtaki tek golü.",
+    "visual": "Dakika 90+, \"47 maç, 1 gol\""
+   },
+   {
+    "start": 21,
+    "end": 34,
+    "en": "Extra time goes mad. Two one Germany. Two two. Three two Italy. Three three. And Franz Beckenbauer is playing with a dislocated shoulder, his arm strapped to his chest.",
+    "tr": "Uzatmalarda ortalık karışıyor. İki bir Almanya. İki iki. Üç iki İtalya. Üç üç. Beckenbauer omzu çıkmış halde, kolu göğsüne bağlı oynuyor.",
+    "visual": "Skor tabelası hızla döner; kolu askıda figür"
+   },
+   {
+    "start": 34,
+    "end": 45,
+    "en": "One minute after the equaliser, Gianni Rivera scores. Four three, Italy. Five goals in thirty minutes. They called it the Game of the Century.",
+    "tr": "Eşitlikten bir dakika sonra Rivera sahneye çıkıyor. Dört üç, İtalya. Otuz dakikada beş gol. Adı hâlâ Yüzyılın Maçı.",
+    "visual": "4-3'te donar, plakete geri dönüş"
+   }
+  ],
+  "category": "Dünya Kupası efsaneleri",
+  "check": ""
+ },
+ {
+  "no": 7,
+  "slug": "goal_of_the_century",
+  "year": "1986",
+  "title_en": "60 Yards. 10 Seconds. One Man.",
+  "title_tr": "10 saniyede yüzyılın golü",
+  "styles": [
+   "Taktik tahtası",
+   "Low-poly 3B"
+  ],
+  "hook_text": "60 YARDS. 10 SECONDS.",
+  "seconds_en": 41.8,
+  "seconds_tr": 45.5,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 4,
+    "en": "Ten seconds. Sixty yards. Half the England team. Watch.",
+    "tr": "On saniye. Elli beş metre. İngiltere'nin yarısı yerde. İzle.",
+    "visual": "10 saniyelik geri sayım"
+   },
+   {
+    "start": 4,
+    "end": 18,
+    "en": "Mexico, 1986. Quarter final against England. Four minutes earlier, Diego Maradona scored with his hand. Now he gets the ball in his own half, with his back to goal.",
+    "tr": "1986, Meksika. Çeyrek final, rakip İngiltere. Maradona dört dakika önce eliyle gol atmış. Şimdi topu kendi yarı sahasında, sırtı kaleye dönük alıyor.",
+    "visual": "Orta sahada top, \"4 DK ÖNCE: EL\""
+   },
+   {
+    "start": 18,
+    "end": 31,
+    "en": "He spins away from two players. One defender, gone. Another, gone. Into the box. The last defender slides, the goalkeeper comes out, and Maradona goes round him too. Goal.",
+    "tr": "İki kişinin arasından dönüp çıkıyor. Bir savunmacı geride. Bir tane daha. Ceza sahasında. Son savunmacı kayıyor, kaleci açılıyor, Maradona onu da geçiyor. Gol.",
+    "visual": "Kesintisiz slalom, geçilen her rakip düşer"
+   },
+   {
+    "start": 31,
+    "end": 42,
+    "en": "Four minutes between the most hated goal in football, and the greatest. In 2002, fans voted it the Goal of the Century.",
+    "tr": "Futbolun en çok tartışılan golüyle en güzel golü arasında sadece dört dakika var. 2002'de taraftarlar onu Yüzyılın Golü seçti.",
+    "visual": "İki gol yan yana, 51' ve 55'"
+   }
+  ],
+  "category": "Dünya Kupası efsaneleri",
+  "check": "2002 FIFA internet oylaması"
+ },
+ {
+  "no": 8,
+  "slug": "sukur_11_seconds",
+  "year": "2002",
+  "title_en": "10.8 Seconds: The Fastest World Cup Goal",
+  "title_tr": "10,8 saniyede gol",
+  "styles": [
+   "Taktik tahtası",
+   "Piksel oyun"
+  ],
+  "hook_text": "10.8 SECONDS",
+  "seconds_en": 34.2,
+  "seconds_tr": 39.4,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 4,
+    "en": "People were still finding their seats when Hakan Şükür scored.",
+    "tr": "Seyirci daha yerini ararken Hakan Şükür golü atmıştı bile.",
+    "visual": "Gerçek zamanlı 10,8 sn kronometre"
+   },
+   {
+    "start": 4,
+    "end": 14,
+    "en": "2002. Turkey against South Korea, for third place at the World Cup. Şükür is Turkey's biggest star, and he has not scored all tournament.",
+    "tr": "2002, Dünya Kupası üçüncülük maçı. Türkiye, ev sahibi Güney Kore karşısında. Takımın en büyük yıldızı Hakan Şükür turnuvada hâlâ gol atamamış.",
+    "visual": "\"0 GOL\" yazan kart"
+   },
+   {
+    "start": 14,
+    "end": 29,
+    "en": "South Korea kick off. They pass it back. İlhan Mansız steals the ball, it breaks to Şükür, and he finishes. Ten point eight seconds. South Korea started with the ball, and were losing eleven seconds later.",
+    "tr": "Santrayı Kore yapıyor. Top geriye oynanıyor. İlhan Mansız araya giriyor, top Hakan'a kalıyor ve bitiriyor. On virgül sekiz saniye. Maça topla başlayan Kore, on bir saniye sonra geride.",
+    "visual": "Santra, geri pas, top kapma, şut; kronometre durur"
+   },
+   {
+    "start": 29,
+    "end": 34,
+    "en": "Turkey won three two, their best World Cup ever. The record? Still standing.",
+    "tr": "Türkiye üç iki kazandı ve tarihinin en iyi Dünya Kupası derecesini aldı. Rekor mu? Hâlâ kırılamadı.",
+    "visual": "Bronz madalya, kırılmamış rekor damgası"
+   }
+  ],
+  "category": "Dünya Kupası efsaneleri",
+  "check": "santrayı Kore'nin yapması ve İlhan Mansız'ın top kapması; rekorun hâlâ geçerli olduğu"
+ },
+ {
+  "no": 9,
+  "slug": "seven_one",
+  "year": "2014",
+  "title_en": "Six Minutes That Broke Brazil",
+  "title_tr": "6 dakikada 4 gol",
+  "styles": [
+   "Taktik tahtası",
+   "Arşiv kolajı"
+  ],
+  "hook_text": "4 GOALS. 6 MINUTES.",
+  "seconds_en": 44.0,
+  "seconds_tr": 47.0,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "Go and make a coffee, come back, and Brazil have conceded four goals.",
+    "tr": "Mutfağa gidip kahve koyun. Döndüğünüzde Brezilya dört gol yemiş olacak.",
+    "visual": "Kahve fincanı ve hızla artan skor"
+   },
+   {
+    "start": 6,
+    "end": 19,
+    "en": "Belo Horizonte, 2014. World Cup semi final. Brazil have not lost a competitive match at home for thirty nine years. But Neymar is injured, and the captain is suspended.",
+    "tr": "2014, Belo Horizonte. Dünya Kupası yarı finali. Brezilya otuz dokuz yıldır evinde resmi maç kaybetmemiş. Ama Neymar sakat, kaptan cezalı.",
+    "visual": "\"39 YIL\" sayacı, boş 10 numara"
+   },
+   {
+    "start": 19,
+    "end": 33,
+    "en": "Müller scores. Then, from the twenty third minute, it becomes unreal. Klose. Kroos. Kroos again. Khedira. Four goals in six minutes. Five nil, and not even half an hour played.",
+    "tr": "Müller atıyor. Yirmi üçüncü dakikadan sonrası gerçek dışı. Klose. Kroos. Yine Kroos. Khedira. Altı dakikada dört gol. Daha yarım saat dolmadan beş sıfır.",
+    "visual": "23', 24', 26', 29' damgaları arka arkaya"
+   },
+   {
+    "start": 33,
+    "end": 44,
+    "en": "It ended seven one. And Klose's goal broke the World Cup scoring record, which belonged to a Brazilian. Ronaldo. He was in the stadium.",
+    "tr": "Maç yedi bir bitti. Klose o golle Dünya Kupası gol rekorunu da kırdı. Rekorun eski sahibi bir Brezilyalıydı: Ronaldo. O da stattaydı.",
+    "visual": "7-1, rekor çizgisi 15'ten 16'ya"
+   }
+  ],
+  "category": "Dünya Kupası efsaneleri",
+  "check": ""
+ },
+ {
+  "no": 10,
+  "slug": "messi_2022",
+  "year": "2022",
+  "title_en": "97 Seconds That Nearly Broke Messi",
+  "title_tr": "97 saniyede altüst olan final",
+  "styles": [
+   "Taktik tahtası",
+   "Low-poly 3B"
+  ],
+  "hook_text": "97 SECONDS FROM DISASTER",
+  "seconds_en": 41.0,
+  "seconds_tr": 44.1,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "Messi was ten minutes from the World Cup. Then came ninety seven seconds.",
+    "tr": "Messi kupaya on dakika uzaktaydı. Sonra o doksan yedi saniye geldi.",
+    "visual": "97'den geri sayan saat"
+   },
+   {
+    "start": 6,
+    "end": 18,
+    "en": "Qatar, 2022. Argentina lead France two nil. France have not had a single shot on goal. Messi is thirty five, and this is his last chance.",
+    "tr": "2022, Katar. Arjantin, Fransa karşısında iki sıfır önde. Fransa henüz kaleyi bulan şut bile çekememiş. Messi otuz beş yaşında ve bu son şansı.",
+    "visual": "Skor 2-0, \"35 YAŞ, SON ŞANS\""
+   },
+   {
+    "start": 18,
+    "end": 37,
+    "en": "Eightieth minute, penalty, Mbappé. Ninety seven seconds later, Mbappé again. Two two. In extra time Messi scores. Mbappé answers, a hat trick. Then, in the last seconds, France are through on goal, and Emiliano Martínez saves it with his left leg.",
+    "tr": "Dakika seksen, penaltı, Mbappé. Doksan yedi saniye sonra yine Mbappé. İki iki. Uzatmada Messi atıyor, Mbappé üçüncü golüyle cevap veriyor. Son saniyelerde Fransa kaleciyle karşı karşıya ve Emiliano Martínez sol bacağıyla kurtarıyor.",
+    "visual": "Gol nabız çizgisi: 80', 81', 108', 118', 120+3' kurtarış"
+   },
+   {
+    "start": 37,
+    "end": 41,
+    "en": "Penalties. Four two. The only trophy he was missing.",
+    "tr": "Penaltılar. Dört iki. Eksik olan tek kupa da artık onun.",
+    "visual": "Boş vitrine yerleşen kupa"
+   }
+  ],
+  "category": "Dünya Kupası efsaneleri",
+  "check": ""
+ },
+ {
+  "no": 11,
+  "slug": "battle_of_santiago",
+  "year": "1962",
+  "title_en": "The Brutal Match Behind Red Cards",
+  "title_tr": "Kartların doğduğu savaş",
+  "styles": [
+   "Çöp adam",
+   "Piksel oyun"
+  ],
+  "hook_text": "FIRST FOUL: 12 SECONDS",
+  "seconds_en": 39.5,
+  "seconds_tr": 42.9,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "The man who invented red and yellow cards had to referee this match first.",
+    "tr": "Sarı ve kırmızı kartı icat eden adam, önce bu maçı yönetti.",
+    "visual": "Trafik ışığı, kart siluetleri"
+   },
+   {
+    "start": 6,
+    "end": 16,
+    "en": "1962, Chile against Italy. Italian journalists have insulted the host country, and the players are furious. The first foul comes after twelve seconds.",
+    "tr": "1962, Şili İtalya'ya karşı. İtalyan gazeteciler ev sahibi ülkeyi aşağılamış, oyuncular öfkeli. İlk faul on ikinci saniyede geliyor.",
+    "visual": "Yırtılan gazete, \"12. SANİYE\""
+   },
+   {
+    "start": 16,
+    "end": 30,
+    "en": "An Italian is sent off, but refuses to leave. Police drag him away. A Chilean breaks an opponent's nose with a left hook. The referee misses it. Police have to step in four times.",
+    "tr": "Bir İtalyan atılıyor ama çıkmayı reddediyor. Polis onu sürükleyerek götürüyor. Bir Şilili sol kroşeyle rakibinin burnunu kırıyor. Hakem görmüyor. Polis sahaya dört kez giriyor.",
+    "visual": "Toz bulutu içinde kavga, polis sayacı 1-4"
+   },
+   {
+    "start": 30,
+    "end": 40,
+    "en": "Chile win two nil. The referee's name was Ken Aston. Years later, sitting at a traffic light, he had an idea. Yellow. Red.",
+    "tr": "Şili iki sıfır kazanıyor. Hakemin adı Ken Aston. Yıllar sonra trafik ışığında beklerken aklına bir fikir geldi. Sarı. Kırmızı.",
+    "visual": "Trafik ışığı karta dönüşür"
+   }
+  ],
+  "category": "Skandallar ve olay anlar",
+  "check": "trafik ışığı anekdotu ve İtalyan gazetecilerin yazıları"
+ },
+ {
+  "no": 12,
+  "slug": "kuwait_prince",
+  "year": "1982",
+  "title_en": "The Prince Who Cancelled A Goal",
+  "title_tr": "Prens sahaya indi, gol iptal",
+  "styles": [
+   "Çöp adam",
+   "3B çizgi film"
+  ],
+  "hook_text": "A PRINCE CANCELLED THIS GOAL",
+  "seconds_en": 41.2,
+  "seconds_tr": 45.0,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "This is the only goal in World Cup history cancelled by a prince.",
+    "tr": "Dünya Kupası tarihinde bir prensin iptal ettirdiği tek gol bu.",
+    "visual": "Gol yazısının üstüne çarpı"
+   },
+   {
+    "start": 6,
+    "end": 17,
+    "en": "Spain, 1982. France lead Kuwait three one. A whistle blows, in the crowd. Kuwait's players hear it, and stop. France do not stop. Alain Giresse scores.",
+    "tr": "1982, İspanya. Fransa, Kuveyt karşısında üç bir önde. Tribünden bir düdük sesi geliyor. Kuveytli oyuncular duyup duruyor. Fransa durmuyor. Giresse golü atıyor.",
+    "visual": "Tribünde düdük, donan savunma"
+   },
+   {
+    "start": 17,
+    "end": 31,
+    "en": "The goal is given. Then a man in robes walks down from the stands, and onto the pitch. Sheikh Fahad, brother of Kuwait's ruler, and head of its football association. He argues with the referee.",
+    "tr": "Hakem golü veriyor. Derken tribünden cübbeli bir adam iniyor ve sahaya giriyor. Şeyh Fahad: Kuveyt emirinin kardeşi ve federasyon başkanı. Hakemle tartışıyor.",
+    "visual": "Merdivenden inen cübbeli siluet, donan hakem"
+   },
+   {
+    "start": 31,
+    "end": 41,
+    "en": "And the referee changes his mind. No goal. France shrugged, scored another one, and won four one anyway. The prince got a fine.",
+    "tr": "Ve hakem kararını değiştiriyor. Gol yok. Fransa omuz silkip bir tane daha attı ve maçı yine dört bir kazandı. Prense de para cezası kaldı.",
+    "visual": "Skor 3-1, sonra 4-1; ceza makbuzu"
+   }
+  ],
+  "category": "Skandallar ve olay anlar",
+  "check": "para cezası (tek kaynak)"
+ },
+ {
+  "no": 13,
+  "slug": "disgrace_of_gijon",
+  "year": "1982",
+  "title_en": "80 Minutes Of Nothing",
+  "title_tr": "Gijón Utancı",
+  "styles": [
+   "Taktik tahtası",
+   "Çöp adam"
+  ],
+  "hook_text": "BOTH TEAMS WANTED 1-0",
+  "seconds_en": 41.7,
+  "seconds_tr": 44.9,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 5,
+    "en": "Two teams stopped playing football, because the score suited both of them.",
+    "tr": "İki takım top oynamayı bıraktı, çünkü skor ikisinin de işine geliyordu.",
+    "visual": "İki takım sahada donar"
+   },
+   {
+    "start": 5,
+    "end": 20,
+    "en": "1982. Algeria have shocked West Germany, and finished their group games a day early. Now West Germany play Austria, and both know the maths. A small German win sends both through, and Algeria home.",
+    "tr": "1982. Cezayir, Batı Almanya'yı devirmiş ve grup maçlarını bir gün önce bitirmiş. Şimdi Batı Almanya ile Avusturya oynuyor ve hesap belli: Az farklı Alman galibiyeti ikisini de tura taşıyor, Cezayir eleniyor.",
+    "visual": "Puan tablosu ve hesap"
+   },
+   {
+    "start": 20,
+    "end": 30,
+    "en": "Germany score after ten minutes. Then nothing. Eighty minutes of passing sideways. No tackles, no shots that matter. Algerian fans wave banknotes at the players.",
+    "tr": "Almanya onuncu dakikada atıyor. Sonrası hiçlik. Seksen dakika yan pas. Ne ikili mücadele var ne de ciddi bir şut. Cezayirli taraftarlar oyunculara banknot sallıyor.",
+    "visual": "Yan pas döngüsü, hızla akan saat, banknotlar"
+   },
+   {
+    "start": 30,
+    "end": 42,
+    "en": "One nil. Algeria are out. No rule was broken, so FIFA changed the rules. That is why final group games now kick off at the same time.",
+    "tr": "Bir sıfır bitiyor, Cezayir gidiyor. Kural çiğnenmediği için FIFA kuralı değiştirdi. Grupların son maçları işte bu yüzden aynı saatte başlıyor.",
+    "visual": "Aynı anda başlayan iki saat"
+   }
+  ],
+  "category": "Skandallar ve olay anlar",
+  "check": "tribünde sallanan banknotlar"
+ },
+ {
+  "no": 14,
+  "slug": "hand_of_god",
+  "year": "1986",
+  "title_en": "The Referee Who Got Rich From A Mistake",
+  "title_tr": "Topu hakem sakladı",
+  "styles": [
+   "Arşiv kolajı",
+   "3B çizgi film"
+  ],
+  "hook_text": "HE MISSED IT. THEN SOLD THE BALL.",
+  "seconds_en": 36.7,
+  "seconds_tr": 39.7,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 5,
+    "en": "The referee who missed the most famous handball ever made a fortune from it.",
+    "tr": "Tarihin en ünlü el golünü göremeyen hakem, o maçtan bir servet kazandı.",
+    "visual": "Müzayede çekici ve top"
+   },
+   {
+    "start": 5,
+    "end": 14,
+    "en": "Mexico, 1986. Argentina against England. A ball loops up in the box. The goalkeeper, Peter Shilton, is twenty centimetres taller than Diego Maradona.",
+    "tr": "1986, Meksika. Arjantin İngiltere'ye karşı. Top ceza sahasında havalanıyor. Kaleci Peter Shilton, Maradona'dan yirmi santim uzun.",
+    "visual": "Boy karşılaştırma cetveli"
+   },
+   {
+    "start": 14,
+    "end": 30,
+    "en": "Maradona gets there first, with his left fist. The referee, Ali Bin Nasser, looks at his linesman, and gives the goal. Afterwards Maradona says it was a little with his head, and a little with the hand of God.",
+    "tr": "Ama topa önce Maradona yetişiyor. Sol yumruğuyla. Hakem Ali Bin Nasser yan hakeme bakıyor ve golü veriyor. Maradona maçtan sonra şöyle diyor: Biraz Maradona'nın kafası, biraz Tanrı'nın eli.",
+    "visual": "Havada yumruk, donmuş kare"
+   },
+   {
+    "start": 30,
+    "end": 37,
+    "en": "Bin Nasser kept the match ball for thirty six years. In 2022, it sold for two million pounds.",
+    "tr": "Bin Nasser o maçın topunu otuz altı yıl sakladı. 2022'de iki milyon sterline satıldı.",
+    "visual": "Sandıktaki top, £2.000.000 etiketi"
+   }
+  ],
+  "category": "Skandallar ve olay anlar",
+  "check": ""
+ },
+ {
+  "no": 15,
+  "slug": "rojas_flare",
+  "year": "1989",
+  "title_en": "The Goalkeeper Who Faked It",
+  "title_tr": "Eldivendeki jilet",
+  "styles": [
+   "Arşiv kolajı",
+   "3B çizgi film"
+  ],
+  "hook_text": "THE BLOOD WAS REAL. THE STORY WASN'T.",
+  "seconds_en": 38.4,
+  "seconds_tr": 41.4,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 4,
+    "en": "This goalkeeper hid a razor blade in his glove.",
+    "tr": "Bu kaleci eldiveninin içine jilet saklamıştı.",
+    "visual": "Yakın plan eldiven, kan gösterilmez"
+   },
+   {
+    "start": 4,
+    "end": 17,
+    "en": "Rio, 1989. Chile must beat Brazil to stay in the race for the World Cup. They are losing one nil. A flare flies from the crowd, and Roberto Rojas goes down, covered in blood.",
+    "tr": "1989, Rio. Şili'nin Dünya Kupası yarışında kalması için Brezilya'yı yenmesi gerekiyor ama bir sıfır gerideler. Tribünden bir işaret fişeği uçuyor ve kaleci Roberto Rojas kanlar içinde yere yığılıyor.",
+    "visual": "Dumanlı ceza sahası"
+   },
+   {
+    "start": 17,
+    "end": 31,
+    "en": "His teammates carry him off, and refuse to come back. If Brazil are blamed, Chile could go through. But photographs and video show the flare never touched him. FIFA finds the truth. He cut himself.",
+    "tr": "Arkadaşları onu taşıyıp götürüyor ve sahaya dönmüyor. Brezilya suçlu bulunursa Şili kurtulabilir. Ama fotoğraf ve görüntüler fişeğin ona hiç değmediğini gösteriyor. FIFA gerçeği buluyor: Kendini kesmiş.",
+    "visual": "Fişek ile kaleci arasındaki mesafe çizgisi"
+   },
+   {
+    "start": 31,
+    "end": 38,
+    "en": "Rojas was banned for life. Chile were banned from the next World Cup. FIFA only lifted his ban in 2001.",
+    "tr": "Rojas ömür boyu men edildi. Şili sonraki Dünya Kupası'na alınmadı. Ceza ancak 2001'de kalktı.",
+    "visual": "Dosyaya \"ÖMÜR BOYU\" damgası, 2001'de açılan kapı"
+   }
+  ],
+  "category": "Skandallar ve olay anlar",
+  "check": "fişeğin değmediğini gösteren fotoğraflar"
+ },
+ {
+  "no": 16,
+  "slug": "ronaldo_1998",
+  "year": "1998",
+  "title_en": "72 Minutes Before The Final, He Vanished",
+  "title_tr": "Finalin kayıp yıldızı",
+  "styles": [
+   "Arşiv kolajı",
+   "3B çizgi film"
+  ],
+  "hook_text": "WHY WAS HIS NAME MISSING?",
+  "seconds_en": 36.3,
+  "seconds_tr": 38.9,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 7,
+    "en": "Seventy two minutes before the World Cup final, the best player in the world disappears from the team sheet.",
+    "tr": "Dünya Kupası finaline yetmiş iki dakika kala, dünyanın en iyi oyuncusu kadrodan kayboluyor.",
+    "visual": "Kadro listesinden silinen isim"
+   },
+   {
+    "start": 7,
+    "end": 16,
+    "en": "Paris, 1998. Brazil against France. Ronaldo is twenty one, and unstoppable. But reporters read the line up, and his name is not there.",
+    "tr": "1998, Paris. Brezilya Fransa'ya karşı. Ronaldo yirmi bir yaşında ve durdurulamıyor. Ama gazeteciler listeye bakıyor, adı yok.",
+    "visual": "Şaşkın basın odası, saat 19:48"
+   },
+   {
+    "start": 16,
+    "end": 27,
+    "en": "Half an hour later, a new sheet arrives. Ronaldo is back. Only later does the world learn that he had a convulsive fit that afternoon, and was taken to hospital.",
+    "tr": "Yarım saat sonra yeni bir liste geliyor. Ronaldo geri dönmüş. O gün öğleden sonra nöbet geçirdiği ve hastaneye götürüldüğü ancak sonradan öğreniliyor.",
+    "visual": "İkinci liste, saat 20:18"
+   },
+   {
+    "start": 27,
+    "end": 36,
+    "en": "He played like a ghost. France won three nil. Four years later, he came back to a World Cup final, and scored both goals.",
+    "tr": "Sahada bir hayalet gibiydi. Fransa üç sıfır kazandı. Dört yıl sonra yeniden finale çıktı ve iki golü de o attı.",
+    "visual": "Soluk figür, sonra 2002'de iki gol"
+   }
+  ],
+  "category": "Skandallar ve olay anlar",
+  "check": ""
+ },
+ {
+  "no": 17,
+  "slug": "cantona_kick",
+  "year": "1995",
+  "title_en": "The Kick, The Ban, The Comeback",
+  "title_tr": "Tribüne uçan tekme",
+  "styles": [
+   "Çöp adam",
+   "Piksel oyun"
+  ],
+  "hook_text": "HE KICKED A FAN. THEN CAME BACK.",
+  "seconds_en": 37.0,
+  "seconds_tr": 41.1,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 5,
+    "en": "Eric Cantona kicked a fan, and it was not the end of his story.",
+    "tr": "Eric Cantona bir taraftara tekme attı ve hikâyesi orada bitmedi.",
+    "visual": "Havada donmuş çizgi figür"
+   },
+   {
+    "start": 5,
+    "end": 14,
+    "en": "January 1995. Manchester United's star is sent off at Crystal Palace. As he walks away, a man runs down to the front, shouting abuse.",
+    "tr": "Ocak 1995. Manchester United'ın yıldızı, Crystal Palace deplasmanında kırmızı kart görüyor. Çıkarken bir adam tribünün önüne koşup ona hakaret ediyor.",
+    "visual": "Kırmızı kart, koridor"
+   },
+   {
+    "start": 14,
+    "end": 28,
+    "en": "Cantona jumps the barrier, feet first. The whole world sees it. He is banned for eight months. A court gives him community service. At a press conference, he says one sentence about seagulls and a trawler, and leaves.",
+    "tr": "Cantona bariyerin üstünden ayaklarıyla dalıyor. Bütün dünya izliyor. Sekiz ay men cezası. Mahkemeden kamu hizmeti. Basın toplantısında martılar ve balıkçı teknesi üzerine tek cümle kurup gidiyor.",
+    "visual": "Takvimden düşen 8 ay, martılar ve tekne"
+   },
+   {
+    "start": 28,
+    "end": 37,
+    "en": "He came back in October, and scored. By May he was captain, scored the winner in the cup final, and won the double.",
+    "tr": "Ekimde döndü ve golünü attı. Mayısta kaptandı, kupa finalinde galibiyet golünü attı ve çifte kupayı kaldırdı.",
+    "visual": "Yakası kalkık siluet, iki kupa"
+   }
+  ],
+  "category": "Skandallar ve olay anlar",
+  "check": "1996 kupa finalindeki gol ve kaptanlık"
+ },
+ {
+  "no": 18,
+  "slug": "figo_pigs_head",
+  "year": "2002",
+  "title_en": "The Most Hated Corner Kick Ever",
+  "title_tr": "Camp Nou'ya atılan domuz kafası",
+  "styles": [
+   "Çöp adam",
+   "3B çizgi film"
+  ],
+  "hook_text": "THEY THREW A PIG'S HEAD",
+  "seconds_en": 38.0,
+  "seconds_tr": 39.3,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "Somebody brought a pig's head to a football match, and threw it at one man.",
+    "tr": "Birisi maça domuz kafası getirdi ve tek bir adama fırlattı.",
+    "visual": "Korner bayrağı, düşen gölge"
+   },
+   {
+    "start": 6,
+    "end": 16,
+    "en": "In 2000, Luís Figo is the hero of Barcelona. Then he does the unthinkable. He joins Real Madrid, for a world record fee.",
+    "tr": "2000 yılında Luís Figo, Barcelona'nın kahramanı. Sonra akıl almaz olanı yapıyor: Rekor bonservisle Real Madrid'e gidiyor.",
+    "visual": "Bordo-mavi formadan beyaza geçiş"
+   },
+   {
+    "start": 16,
+    "end": 34,
+    "en": "November 2002, he returns to the Camp Nou. Every time he goes to take a corner, it rains. Coins. Bottles. Lighters. And then, a pig's head lands beside the flag. The referee takes the players off for more than ten minutes.",
+    "tr": "Kasım 2002, yeniden Camp Nou'da. Ne zaman korner atmaya gitse üstüne yağmur yağıyor. Bozuk para. Şişe. Çakmak. Ve sonra bayrağın dibine bir domuz kafası düşüyor. Hakem oyunu on dakikadan uzun süre durduruyor.",
+    "visual": "Yağan nesneler, çizgi film tarzında kafa"
+   },
+   {
+    "start": 34,
+    "end": 38,
+    "en": "Nil nil. Nobody remembers the football. Everybody remembers the pig.",
+    "tr": "Maç sıfır sıfır bitti. Futbolu hatırlayan yok. O kafayı herkes hatırlıyor.",
+    "visual": "0-0 tabelası, bayrak dibinde \"?\" işareti"
+   }
+  ],
+  "category": "Skandallar ve olay anlar",
+  "check": "oyunun durma süresi (kaynaklar 12 ile 20 dakika arasında değişiyor) ve bonservisin rekor olması"
+ },
+ {
+  "no": 19,
+  "slug": "zidane_headbutt",
+  "year": "2006",
+  "title_en": "The Last Thing Zidane Ever Did",
+  "title_tr": "Kariyerin son hareketi",
+  "styles": [
+   "3B çizgi film",
+   "Arşiv kolajı"
+  ],
+  "hook_text": "HIS FINAL ACT IN FOOTBALL",
+  "seconds_en": 40.4,
+  "seconds_tr": 43.8,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 7,
+    "en": "The last thing Zinedine Zidane did in football was this walk, past the World Cup trophy.",
+    "tr": "Zidane'ın futboldaki son görüntüsü bu: Kupanın yanından geçip giden bir adam.",
+    "visual": "Kupa ve yanından geçen siluet"
+   },
+   {
+    "start": 7,
+    "end": 20,
+    "en": "Berlin, 2006. The final. Zidane has already said he will retire after this match. After seven minutes he chips a penalty in, off the bar. Materazzi equalises for Italy.",
+    "tr": "2006, Berlin. Final. Zidane bu maçtan sonra bırakacağını açıklamış. Yedinci dakikada penaltıyı aşırtarak atıyor, top direkten içeri giriyor. Materazzi İtalya adına eşitliyor.",
+    "visual": "Aşırtma penaltının yayı, 7'"
+   },
+   {
+    "start": 20,
+    "end": 31,
+    "en": "Extra time. Ten minutes left. The two exchange words. Zidane walks away, stops, turns around, and drives his head into Materazzi's chest. Red card.",
+    "tr": "Uzatmalar. On dakika kalmış. İkisi arasında birkaç söz geçiyor. Zidane uzaklaşıyor, duruyor, dönüyor ve kafasını Materazzi'nin göğsüne indiriyor. Kırmızı kart.",
+    "visual": "İki siluet, durma, dönüş; çarpma anında kırmızı ekran"
+   },
+   {
+    "start": 31,
+    "end": 40,
+    "en": "Italy win on penalties. Zidane was still named the best player of the tournament. Genius and disaster, in the same match.",
+    "tr": "İtalya penaltılarla kazandı. Zidane yine de turnuvanın en iyi oyuncusu seçildi. Deha ve felaket aynı maçta.",
+    "visual": "Altın Top ve boş soyunma odası"
+   }
+  ],
+  "category": "Skandallar ve olay anlar",
+  "check": ""
+ },
+ {
+  "no": 20,
+  "slug": "suarez_handball",
+  "year": "2010",
+  "title_en": "The Handball That Broke Africa",
+  "title_tr": "Çizgideki eller",
+  "styles": [
+   "Taktik tahtası",
+   "3B çizgi film"
+  ],
+  "hook_text": "HERO OR CHEAT?",
+  "seconds_en": 41.5,
+  "seconds_tr": 43.7,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "One illegal save kept Africa out of a World Cup semi final.",
+    "tr": "Kurala aykırı tek bir kurtarış, Afrika'yı Dünya Kupası yarı finalinden etti.",
+    "visual": "Çizgide iki el"
+   },
+   {
+    "start": 6,
+    "end": 17,
+    "en": "South Africa, 2010. Ghana against Uruguay. One one, the last seconds of extra time. No African team has ever reached the semi finals.",
+    "tr": "2010, Güney Afrika. Gana Uruguay'a karşı. Skor bir bir, uzatmanın son saniyeleri. Daha önce hiçbir Afrika takımı yarı final görmemiş.",
+    "visual": "Afrika haritası, 120'"
+   },
+   {
+    "start": 17,
+    "end": 33,
+    "en": "A header flies towards the empty net. Luis Suárez, a striker, punches it off the line. Red card. Penalty. The last kick. Asamoah Gyan steps up, and hits the crossbar. Suárez, in the tunnel, celebrates.",
+    "tr": "Kafa vuruşu boş kaleye gidiyor. Forvet Luis Suárez topu çizgiden eliyle çıkarıyor. Kırmızı kart. Penaltı. Son vuruş. Asamoah Gyan geliyor ve üst direğe vuruyor. Suárez tünelde seviniyor.",
+    "visual": "Kafa, el, kart, direk; dört hızlı kare"
+   },
+   {
+    "start": 33,
+    "end": 42,
+    "en": "Uruguay win the shoot out. Africa waited twelve more years, until Morocco. So tell me: hero, or cheat?",
+    "tr": "Uruguay penaltılarla geçti. Afrika on iki yıl daha bekledi, ta ki Fas'a kadar. Sence kahraman mı, hileci mi?",
+    "visual": "Harita Fas'ta aydınlanır, anket kutusu"
+   }
+  ],
+  "category": "Skandallar ve olay anlar",
+  "check": "Suárez'in tünelde sevinmesi"
+ },
+ {
+  "no": 21,
+  "slug": "lisbon_lions",
+  "year": "1967",
+  "title_en": "11 Local Boys Beat Europe's Best",
+  "title_tr": "Hepsi aynı mahalleden",
+  "styles": [
+   "Arşiv kolajı",
+   "Taktik tahtası"
+  ],
+  "hook_text": "ALL BORN WITHIN 30 MILES",
+  "seconds_en": 39.1,
+  "seconds_tr": 42.9,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "Eleven boys, all born within thirty miles of one stadium, became champions of Europe.",
+    "tr": "Aynı stadın elli kilometre çevresinde doğan on bir çocuk Avrupa şampiyonu oldu.",
+    "visual": "Glasgow haritasında 11 nokta"
+   },
+   {
+    "start": 6,
+    "end": 16,
+    "en": "Lisbon, 1967. Celtic, from Glasgow, face Inter Milan, champions of Europe twice in the last three years, with the hardest defence in the world.",
+    "tr": "1967, Lizbon. Glasgow'dan Celtic, son üç yılda iki kez Avrupa şampiyonu olmuş Inter'in karşısında. Rakipte dünyanın en sert savunması var.",
+    "visual": "Duvar gibi mavi-siyah savunma"
+   },
+   {
+    "start": 16,
+    "end": 34,
+    "en": "Inter score a penalty after seven minutes, and lock the door. Celtic attack, and attack, and attack. They hit the bar twice. After an hour, Tommy Gemmell smashes one in. With six minutes left, Stevie Chalmers turns in the winner.",
+    "tr": "Inter yedinci dakikada penaltıyla öne geçip kapıyı kilitliyor. Celtic saldırıyor, saldırıyor, yine saldırıyor. İki kez direkten dönüyor. Bir saat dolunca Gemmell füzeyi gönderiyor. Bitime altı dakika kala Chalmers galibiyeti getiriyor.",
+    "visual": "Şut yağmuru, 63' ve 84'"
+   },
+   {
+    "start": 34,
+    "end": 39,
+    "en": "Two one. The first British champions of Europe. Their name? The Lisbon Lions.",
+    "tr": "İki bir. Britanya'nın ilk Avrupa şampiyonu. Onlara Lizbon Aslanları dediler.",
+    "visual": "Kupayı kaldıran siluetler"
+   }
+  ],
+  "category": "Mucizeler ve geri dönüşler",
+  "check": "iki kez direkten dönen top"
+ },
+ {
+  "no": 22,
+  "slug": "duckadam",
+  "year": "1986",
+  "title_en": "He Saved Every Single Penalty",
+  "title_tr": "4 penaltı, 4 kurtarış",
+  "styles": [
+   "Piksel oyun",
+   "Taktik tahtası"
+  ],
+  "hook_text": "4 PENALTIES. 4 SAVES.",
+  "seconds_en": 45.0,
+  "seconds_tr": 52.1,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "He faced four penalties in a European Cup final. He saved all four.",
+    "tr": "Avrupa Kupası finalinde dört penaltıyla karşılaştı. Dördünü de kurtardı.",
+    "visual": "Dört boş kutu"
+   },
+   {
+    "start": 6,
+    "end": 17,
+    "en": "Seville, 1986. Barcelona against Steaua Bucharest, almost a home game for Barcelona. No team from Eastern Europe has ever won this cup.",
+    "tr": "1986, Sevilla. Barcelona, Steaua Bükreş'e karşı ve tribünler neredeyse tamamen Barcelonalı. Doğu Avrupa'dan bu kupayı kazanan takım henüz yok.",
+    "visual": "Tribün renk oranı grafiği"
+   },
+   {
+    "start": 17,
+    "end": 31,
+    "en": "Nil nil after two hours. Penalties. Helmuth Duckadam dives right. Saved. Right again. Saved. Right again. Saved. The fourth taker thinks he must change now. He goes left. Saved.",
+    "tr": "İki saat sonunda sıfır sıfır. Penaltılar. Helmuth Duckadam sağına atlıyor. Kurtardı. Yine sağ. Kurtardı. Yine sağ. Kurtardı. Dördüncü oyuncu bu kez değiştirir diye düşünüyor. Duckadam soluna gidiyor. Kurtardı.",
+    "visual": "Her atışta kutuya onay işareti: sağ, sağ, sağ, sol"
+   },
+   {
+    "start": 31,
+    "end": 45,
+    "en": "Steaua are champions of Europe. Soon after, a blood clot in his arm ended his time at the top. His last big match was the greatest a goalkeeper ever had.",
+    "tr": "Steaua Avrupa şampiyonu. Kısa süre sonra kolundaki pıhtı onu zirveden kopardı. Son büyük maçı, belki de bir kalecinin oynadığı en iyi maçtı.",
+    "visual": "Parlayan eldiven, kapanan ışık"
+   }
+  ],
+  "category": "Mucizeler ve geri dönüşler",
+  "check": "atladığı yönler ve kolundaki pıhtı"
+ },
+ {
+  "no": 23,
+  "slug": "denmark_92",
+  "year": "1992",
+  "title_en": "They Didn't Qualify. They Won.",
+  "title_tr": "Davetsiz şampiyon",
+  "styles": [
+   "3B çizgi film",
+   "Çöp adam"
+  ],
+  "hook_text": "THEY DIDN'T EVEN QUALIFY",
+  "seconds_en": 39.1,
+  "seconds_tr": 41.1,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 5,
+    "en": "Denmark did not qualify for Euro 92. Denmark won Euro 92.",
+    "tr": "Danimarka Euro 92'ye katılma hakkı kazanamadı. Danimarka Euro 92'yi kazandı.",
+    "visual": "\"ELENDİ\" damgasının üstüne \"ŞAMPİYON\""
+   },
+   {
+    "start": 5,
+    "end": 15,
+    "en": "Ten days before the tournament, Yugoslavia are banned because of war. Denmark finished second in that group, so the phone rings. Pack your bags.",
+    "tr": "Turnuvaya yaklaşık on gün kala Yugoslavya savaş nedeniyle men ediliyor. Grubun ikincisi Danimarka'ydı ve telefon çalıyor: Bavulları toplayın.",
+    "visual": "Çalan telefon, bavul"
+   },
+   {
+    "start": 15,
+    "end": 36,
+    "en": "They scrape through. In the semi final, Peter Schmeichel saves a penalty from Marco van Basten, and the champions are out. In the final, against Germany, John Jensen, who almost never scores, scores. Then Kim Vilfort, who had been leaving the camp to be with his sick daughter, makes it two nil.",
+    "tr": "Gruptan zar zor çıkıyorlar. Yarı finalde Schmeichel, Van Basten'in penaltısını kurtarıyor ve son şampiyon gidiyor. Finalde rakip Almanya. Neredeyse hiç gol atmayan Jensen atıyor. Sonra hasta kızının yanına gidip gelen Kim Vilfort skoru iki sıfır yapıyor.",
+    "visual": "Penaltı kurtarışı, iki gol; Vilfort anı sakin tonda"
+   },
+   {
+    "start": 36,
+    "end": 39,
+    "en": "No preparation. No pressure. Champions of Europe.",
+    "tr": "Hazırlık yok, baskı yok. Avrupa şampiyonu Danimarka.",
+    "visual": "Sırt çantasıyla kupa"
+   }
+  ],
+  "category": "Mucizeler ve geri dönüşler",
+  "check": ""
+ },
+ {
+  "no": 24,
+  "slug": "camp_nou_99",
+  "year": "1999",
+  "title_en": "The Winners Were Crying",
+  "title_tr": "Uzatmada gelen kupa",
+  "styles": [
+   "Taktik tahtası",
+   "Low-poly 3B"
+  ],
+  "hook_text": "LOSING AT 90:00. CHAMPIONS AT 93:00.",
+  "seconds_en": 44.0,
+  "seconds_tr": 47.7,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "The clock says ninety minutes. Manchester United are losing the Champions League final.",
+    "tr": "Saat doksanı gösteriyor. Manchester United, Şampiyonlar Ligi finalini kaybediyor.",
+    "visual": "90:00 saati"
+   },
+   {
+    "start": 6,
+    "end": 18,
+    "en": "Barcelona, 1999. Bayern Munich have led since the sixth minute. They have hit the post, and the bar. Their fans are already singing.",
+    "tr": "1999, Barcelona. Bayern Münih altıncı dakikadan beri önde. Bir kez yan direğe, bir kez üst direğe vurmuşlar. Taraftarları şarkıya başlamış.",
+    "visual": "6' golü ve iki direk sesi"
+   },
+   {
+    "start": 18,
+    "end": 33,
+    "en": "Stoppage time. Corner, Beckham. Even the goalkeeper goes up. Sheringham, one one. Two minutes later, another corner from Beckham. Sheringham heads it on, and Solskjær sticks out a foot. Two one.",
+    "tr": "Uzatmalar. Korner, Beckham. Kaleci bile ileride. Sheringham, bir bir. İki dakika sonra yine Beckham'ın korneri. Sheringham indiriyor, Solskjær ayağını uzatıyor. İki bir.",
+    "visual": "İki korner aynı açıdan, 90+1 ve 90+3"
+   },
+   {
+    "start": 33,
+    "end": 44,
+    "en": "Two substitutes, two corners, one trophy. Bayern's players lay on the grass. Their manager, Alex Ferguson, found the only words: football, bloody hell.",
+    "tr": "İki yedek, iki korner, bir kupa. Bayernliler çimlere yığıldı. United'ın hocası Ferguson ancak şunu diyebildi: Futbol, lanet olası futbol.",
+    "visual": "Yerde kırmızı formalar, altyazıda Ferguson sözü"
+   }
+  ],
+  "category": "Mucizeler ve geri dönüşler",
+  "check": "Bayern'in direkten dönen iki topu ve Ferguson'ın sözü"
+ },
+ {
+  "no": 25,
+  "slug": "galatasaray_2000",
+  "year": "2000",
+  "title_en": "10 Men, One Night, Turkey's First Cup",
+  "title_tr": "Kopenhag gecesi",
+  "styles": [
+   "Taktik tahtası",
+   "Arşiv kolajı"
+  ],
+  "hook_text": "TURKEY'S FIRST EUROPEAN TROPHY",
+  "seconds_en": 44.3,
+  "seconds_tr": 45.6,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 7,
+    "en": "Ten men. No captain. And a whole country waiting for its first European trophy.",
+    "tr": "On kişi kaldılar. Kaptan yok. Ve bütün bir ülke ilk Avrupa kupasını bekliyor.",
+    "visual": "10 ışık yanar, biri söner"
+   },
+   {
+    "start": 7,
+    "end": 18,
+    "en": "Copenhagen, May 2000. Galatasaray against Arsenal, in the UEFA Cup final. Henry, Bergkamp, Vieira. Galatasaray have not lost one game in this cup.",
+    "tr": "Mayıs 2000, Kopenhag. Galatasaray, UEFA Kupası finalinde Arsenal'in karşısında. Henry, Bergkamp, Vieira. Galatasaray bu kupada tek maç kaybetmemiş.",
+    "visual": "Arsenal yıldız kartları karşısında yenilmezlik serisi"
+   },
+   {
+    "start": 18,
+    "end": 34,
+    "en": "In extra time, their captain, Gheorghe Hagi, is sent off. Thierry Henry heads towards goal, and Cláudio Taffarel flies across to save it. Nil nil. Penalties. Šuker hits the post. Vieira hits the bar.",
+    "tr": "Uzatmalarda kaptan Hagi kırmızı kart görüyor. Henry kafayı vuruyor, Taffarel uçup çıkarıyor. Sıfır sıfır. Penaltılar. Šuker direğe takılıyor. Vieira üst direğe.",
+    "visual": "Kırmızı kart, uçan kaleci, iki direk"
+   },
+   {
+    "start": 34,
+    "end": 44,
+    "en": "Then Gheorghe Popescu walks up. If he scores, it is over. He scores. No Turkish club had ever done it before.",
+    "tr": "Sonra topun başına Popescu geçiyor. Atarsa bitecek. Attı. Daha önce hiçbir Türk kulübü bunu başaramamıştı.",
+    "visual": "Popescu'nun yürüyüşü, sarı-kırmızı gökyüzü"
+   }
+  ],
+  "category": "Mucizeler ve geri dönüşler",
+  "check": "Taffarel'in Henry'nin kafasını çıkarması; Šuker ve Vieira'nın hangi direğe vurduğu"
+ },
+ {
+  "no": 26,
+  "slug": "greece_2004",
+  "year": "2004",
+  "title_en": "The 150-1 Champions Of Europe",
+  "title_tr": "150'ye 1 verilen şampiyon",
+  "styles": [
+   "Taktik tahtası",
+   "Çöp adam"
+  ],
+  "hook_text": "150 TO 1",
+  "seconds_en": 43.4,
+  "seconds_tr": 44.6,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "Before this tournament, Greece had never won a single match at a major finals.",
+    "tr": "Bu turnuvadan önce Yunanistan büyük bir şampiyonada tek maç bile kazanmamıştı.",
+    "visual": "Bahis fişi 150/1"
+   },
+   {
+    "start": 6,
+    "end": 20,
+    "en": "Portugal, Euro 2004. The bookmakers offer a hundred and fifty to one. The coach is a sixty five year old German, Otto Rehhagel. His plan is simple. Nobody gets through.",
+    "tr": "Euro 2004, Portekiz. Bahisçiler şampiyonluklarına yüz ellide bir veriyor. Başlarında altmış beş yaşında bir Alman var: Otto Rehhagel. Plan basit. Kimse geçemeyecek.",
+    "visual": "Taş duvara dönüşen savunma"
+   },
+   {
+    "start": 20,
+    "end": 37,
+    "en": "They beat the hosts on day one. Everybody laughs it off. Then they beat France, the champions, one nil. The Czechs, one nil. And in the final, Portugal again. One corner, one header, Angelos Charisteas. One nil.",
+    "tr": "İlk gün ev sahibini yeniyorlar. Herkes tesadüf diyor. Sonra son şampiyon Fransa: bir sıfır. Çekya: bir sıfır. Finalde yine Portekiz. Bir korner, bir kafa, Charisteas. Bir sıfır.",
+    "visual": "1-0, 1-0, 1-0 damgaları"
+   },
+   {
+    "start": 37,
+    "end": 43,
+    "en": "Three knockout games. Three one nil wins. The least likely champions Europe has ever seen.",
+    "tr": "Üç eleme maçı, üç bir sıfırlık galibiyet. Avrupa'nın gördüğü en beklenmedik şampiyon.",
+    "visual": "Fişe basılan \"KAZANDI\""
+   }
+  ],
+  "category": "Mucizeler ve geri dönüşler",
+  "check": ""
+ },
+ {
+  "no": 27,
+  "slug": "istanbul_2005",
+  "year": "2005",
+  "title_en": "6 Minutes In Istanbul",
+  "title_tr": "İstanbul Mucizesi",
+  "styles": [
+   "Taktik tahtası",
+   "Low-poly 3B"
+  ],
+  "hook_text": "3-0 DOWN AT HALF-TIME",
+  "seconds_en": 46.6,
+  "seconds_tr": 47.6,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 7,
+    "en": "Three nil down at half time, in a Champions League final. Would you have stayed?",
+    "tr": "Şampiyonlar Ligi finalinde devre arasında üç sıfır geridesin. Sen olsan statta kalır mıydın?",
+    "visual": "3-0 tabelası, boşalan koltuk"
+   },
+   {
+    "start": 7,
+    "end": 22,
+    "en": "Istanbul, 2005. Milan have Maldini, Pirlo, Kaká, Shevchenko. They score in the first minute, and add two more. Liverpool look finished. But at half time, their fans start to sing.",
+    "tr": "2005, İstanbul. Milan'da Maldini, Pirlo, Kaká ve Shevchenko var. İlk dakikada atıyorlar, sonra iki tane daha. Liverpool bitmiş görünüyor. Ama devre arasında taraftarlar şarkıya başlıyor.",
+    "visual": "Yıldız kartları, tribünden yükselen ses dalgası"
+   },
+   {
+    "start": 22,
+    "end": 38,
+    "en": "Fifty four minutes, Gerrard. Fifty six, Šmicer. Sixty, Alonso, on the rebound from his own penalty. Six minutes. Three three. In extra time, Jerzy Dudek somehow stops Shevchenko twice from point blank range.",
+    "tr": "Elli dört, Gerrard. Elli altı, Šmicer. Altmış, kendi kaçırdığı penaltıyı tamamlayan Alonso. Altı dakikada üç üç. Uzatmada Dudek, burnunun dibindeki Shevchenko'yu iki kez durduruyor.",
+    "visual": "54', 56', 60'; çift kurtarış ağır çekim"
+   },
+   {
+    "start": 38,
+    "end": 47,
+    "en": "Then he saves Shevchenko's penalty too. Liverpool, champions of Europe. They still call it the Miracle of Istanbul.",
+    "tr": "Sonra onun penaltısını da kurtarıyor. Avrupa şampiyonu Liverpool. O gecenin adı hâlâ İstanbul Mucizesi.",
+    "visual": "Boğaz silueti ve kupa"
+   }
+  ],
+  "category": "Mucizeler ve geri dönüşler",
+  "check": ""
+ },
+ {
+  "no": 28,
+  "slug": "aguero_9320",
+  "year": "2012",
+  "title_en": "93:20",
+  "title_tr": "93:20",
+  "styles": [
+   "Taktik tahtası",
+   "Piksel oyun"
+  ],
+  "hook_text": "93:20",
+  "seconds_en": 45.3,
+  "seconds_tr": 46.6,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 8,
+    "en": "Ninety three minutes and twenty seconds. That is how long Manchester City waited, after forty four years.",
+    "tr": "Doksan üç dakika yirmi saniye. Manchester City, kırk dört yılın üstüne bir de bu kadar bekledi.",
+    "visual": "93:20'de duran saat"
+   },
+   {
+    "start": 8,
+    "end": 23,
+    "en": "May 2012, the last day of the season. City and United are level on points. City must match United's result. United win. City are losing two one at home, to ten men.",
+    "tr": "Mayıs 2012, sezonun son günü. City ile United aynı puanda. City'nin United'dan geri kalmaması lazım. United kazanıyor. City ise evinde on kişilik rakibe iki bir yenik.",
+    "visual": "Bölünmüş ekran: iki stat, iki skor"
+   },
+   {
+    "start": 23,
+    "end": 38,
+    "en": "Stoppage time. Edin Džeko heads one in. Two two. Not enough. United's players are waiting on the pitch in Sunderland. Then Balotelli, falling over, pokes it to Sergio Agüero. One touch. Shoot.",
+    "tr": "Uzatmalar. Džeko kafayla atıyor. İki iki. Yetmiyor. United oyuncuları Sunderland'de sahada bekliyor. Sonra Balotelli düşerken topu Agüero'ya itiyor. Bir dokunuş. Şut.",
+    "visual": "Pas, dokunuş, şut; piksel yavaş çekim"
+   },
+   {
+    "start": 38,
+    "end": 45,
+    "en": "Three two. Champions, on goal difference. The closest finish the Premier League has ever had.",
+    "tr": "Üç iki. Averajla şampiyon. Premier Lig'in gördüğü en dar final.",
+    "visual": "Puan tablosu: 89-89, averaj parlar"
+   }
+  ],
+  "category": "Mucizeler ve geri dönüşler",
+  "check": ""
+ },
+ {
+  "no": 29,
+  "slug": "leicester_5000",
+  "year": "2016",
+  "title_en": "5,000 To 1",
+  "title_tr": "5000'e 1",
+  "styles": [
+   "Çöp adam",
+   "3B çizgi film"
+  ],
+  "hook_text": "ODDS: 5,000 TO 1",
+  "seconds_en": 35.9,
+  "seconds_tr": 39.6,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "Bookmakers gave Leicester City the kind of odds you give to impossible things. Five thousand to one.",
+    "tr": "Bahisçiler Leicester City'ye imkânsız şeylere verilen oranı verdi. Beş bine bir.",
+    "visual": "Bahis fişi 5000/1"
+   },
+   {
+    "start": 6,
+    "end": 17,
+    "en": "A year earlier, they were bottom of the Premier League at Christmas, and only just survived. Their striker, Jamie Vardy, had been playing non league football four years before.",
+    "tr": "Bir yıl önce Noel'e ligin dibinde girmiş, kümede son anda kalmışlardı. Forvetleri Jamie Vardy birkaç yıl öncesine kadar amatör liglerde oynuyordu.",
+    "visual": "Fabrikadan sahaya giden çizgi karakter"
+   },
+   {
+    "start": 17,
+    "end": 28,
+    "en": "Then they start winning. And they do not stop. Vardy scores in eleven games in a row. Everyone waits for them to collapse. They finish ten points clear.",
+    "tr": "Sonra kazanmaya başlıyorlar. Ve durmuyorlar. Vardy üst üste on bir maçta gol atıyor. Herkes çökmelerini bekliyor. Ligi on puan farkla bitiriyorlar.",
+    "visual": "Yükselen tablo, 11 maçlık seri"
+   },
+   {
+    "start": 28,
+    "end": 36,
+    "en": "They became champions on a sofa, at a party in Vardy's house, watching Tottenham draw at Chelsea. Five thousand to one.",
+    "tr": "Şampiyon olduklarında sahada değillerdi. Vardy'nin evinde, televizyonda Chelsea-Tottenham beraberliğini izliyorlardı. Beş bine bir.",
+    "visual": "Kanepe, televizyon, patlayan sevinç"
+   }
+  ],
+  "category": "Mucizeler ve geri dönüşler",
+  "check": "Noel'de ligin son sırası (kulüp sitesi 20. sıra diyor, doğru görünüyor)"
+ },
+ {
+  "no": 30,
+  "slug": "remontada",
+  "year": "2017",
+  "title_en": "3 Goals In 7 Minutes",
+  "title_tr": "La Remontada",
+  "styles": [
+   "Taktik tahtası",
+   "Low-poly 3B"
+  ],
+  "hook_text": "88 MINUTES. 3 GOALS NEEDED.",
+  "seconds_en": 44.4,
+  "seconds_tr": 46.9,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 4,
+    "en": "Eighty eight minutes played. Barcelona still need three goals.",
+    "tr": "Dakika seksen sekiz. Barcelona'ya hâlâ üç gol lazım.",
+    "visual": "\"3 GOL LAZIM\" sayacı"
+   },
+   {
+    "start": 4,
+    "end": 21,
+    "en": "March 2017. Paris Saint Germain won the first leg four nil. Nobody has ever come back from that in the Champions League. Barcelona get to three nil. Then Cavani scores for Paris, and the stadium dies.",
+    "tr": "Mart 2017. Paris Saint Germain ilk maçı dört sıfır kazanmış. Şampiyonlar Ligi'nde bundan dönen takım yok. Barcelona skoru üç sıfır yapıyor. Sonra Cavani atıyor ve stat ölüyor.",
+    "visual": "4-0'lık dağ, tırmanış, Cavani ile düşüş"
+   },
+   {
+    "start": 21,
+    "end": 34,
+    "en": "Neymar, free kick. Four one. Neymar, penalty. Five one. The ninety fifth minute. Neymar lifts one last ball into the box, and Sergi Roberto stretches. Six one.",
+    "tr": "Neymar, serbest vuruş. Dört bir. Neymar, penaltı. Beş bir. Doksan beşinci dakika. Neymar son topu ceza sahasına aşırıyor ve Sergi Roberto uzanıyor. Altı bir.",
+    "visual": "88', 90+1', 90+5'; sayaç sıfırlanır"
+   },
+   {
+    "start": 34,
+    "end": 44,
+    "en": "Six five on aggregate. And that summer, Paris bought the man who broke them. Neymar, for two hundred and twenty two million euros.",
+    "tr": "Toplamda altı beş. O yaz Paris kendisini yıkan adamı satın aldı. Neymar, iki yüz yirmi iki milyon avro.",
+    "visual": "222M fiyat etiketi"
+   }
+  ],
+  "category": "Mucizeler ve geri dönüşler",
+  "check": ""
+ },
+ {
+  "no": 31,
+  "slug": "cruyff_turn",
+  "year": "1974",
+  "title_en": "The Move He Invented On Live TV",
+  "title_tr": "Bir çalım, bir isim",
+  "styles": [
+   "Taktik tahtası",
+   "Low-poly 3B"
+  ],
+  "hook_text": "ONE SECOND. FOREVER HIS NAME.",
+  "seconds_en": 36.8,
+  "seconds_tr": 43.9,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 5,
+    "en": "One second of football, and every child in the world has copied it since.",
+    "tr": "Bir saniyelik hareket. O günden beri dünyadaki her çocuk onu deniyor.",
+    "visual": "Aynı hareketi yapan çocuk siluetleri"
+   },
+   {
+    "start": 5,
+    "end": 15,
+    "en": "West Germany, 1974. The Netherlands against Sweden. Johan Cruyff has the ball near the corner of the box. Defender Jan Olsson is tight behind him.",
+    "tr": "1974, Batı Almanya. Hollanda İsveç'e karşı. Johan Cruyff ceza sahasının köşesinde topla. Savunmacı Jan Olsson sırtına yapışmış.",
+    "visual": "Turuncu ve sarı figür, köşe"
+   },
+   {
+    "start": 15,
+    "end": 28,
+    "en": "Cruyff shapes to cross. Olsson lunges to block. But the foot goes over the ball, drags it back behind his own leg, and Cruyff is gone. Olsson is left looking for him.",
+    "tr": "Cruyff orta yapacak gibi hazırlanıyor. Olsson bloka atlıyor. Ama ayak topun üstünden geçiyor, topu kendi bacağının arkasından çekiyor ve Cruyff çoktan gitmiş. Olsson hâlâ onu arıyor.",
+    "visual": "4 adımlı ayak diyagramı, ağır çekim"
+   },
+   {
+    "start": 28,
+    "end": 37,
+    "en": "The match ended nil nil. Nobody cared. Olsson later called it the proudest moment of his career. He was beaten by a genius.",
+    "tr": "Maç sıfır sıfır bitti, kimsenin umurunda olmadı. Olsson yıllar sonra o anı kariyerinin en gurur verici anı diye anlattı. Onu bir deha geçmişti.",
+    "visual": "Gülümseyen savunmacı"
+   }
+  ],
+  "category": "İkonik anlar",
+  "check": ""
+ },
+ {
+  "no": 32,
+  "slug": "panenka",
+  "year": "1976",
+  "title_en": "The Penalty That Started With A Bet",
+  "title_tr": "Çikolatasına penaltı",
+  "styles": [
+   "Çöp adam",
+   "Piksel oyun"
+  ],
+  "hook_text": "HE BET CHOCOLATE ON THIS",
+  "seconds_en": 43.0,
+  "seconds_tr": 44.6,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "The cheekiest penalty in history started as a bet for chocolate and beer.",
+    "tr": "Tarihin en küstah penaltısı çikolata ve bira iddiasıyla başladı.",
+    "visual": "Çikolata ve bira, iddia defteri"
+   },
+   {
+    "start": 6,
+    "end": 21,
+    "en": "Antonín Panenka stays after training, taking penalties against his own goalkeeper. He keeps losing. So he starts to think. Keepers always dive early. What if I just chip it down the middle?",
+    "tr": "Antonín Panenka antrenmandan sonra kalıp kendi kalecisine penaltı atıyor. Sürekli kaybediyor. Sonra aklına geliyor: Kaleciler hep erken atlıyor. Ya topu ortaya aşırtsam?",
+    "visual": "Kenarda düşünen figür, düşünce balonu"
+   },
+   {
+    "start": 21,
+    "end": 38,
+    "en": "Belgrade, 1976. The European Championship final, against West Germany. Penalties. Hoeness blasts his over the bar. If Panenka scores, it is over. He runs up fast. Sepp Maier dives. And the ball floats, softly, into the middle.",
+    "tr": "1976, Belgrad. Avrupa Şampiyonası finali, rakip Batı Almanya. Penaltılar. Hoeness topu dışarı dikiyor. Panenka atarsa bitecek. Hızla koşuyor. Sepp Maier atlıyor. Top usulca ortadan süzülüyor.",
+    "visual": "Koşu, atlayan kaleci, süzülen top; ses kesilir"
+   },
+   {
+    "start": 38,
+    "end": 43,
+    "en": "Czechoslovakia are champions. And that penalty has his name forever.",
+    "tr": "Çekoslovakya şampiyon. O penaltı ise sonsuza dek onun adıyla anılıyor.",
+    "visual": "İmza gibi beliren \"PANENKA\""
+   }
+  ],
+  "category": "İkonik anlar",
+  "check": ""
+ },
+ {
+  "no": 33,
+  "slug": "van_basten_88",
+  "year": "1988",
+  "title_en": "The Impossible Angle",
+  "title_tr": "İmkânsız açıdan vole",
+  "styles": [
+   "Taktik tahtası",
+   "Low-poly 3B"
+  ],
+  "hook_text": "NOBODY SHOOTS FROM HERE",
+  "seconds_en": 43.4,
+  "seconds_tr": 46.8,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 5,
+    "en": "From this angle, nobody shoots. Marco van Basten did, in a final.",
+    "tr": "Bu açıdan kimse şut çekmez. Van Basten çekti. Hem de finalde.",
+    "visual": "Açı ölçer: dar açı kırmızı"
+   },
+   {
+    "start": 5,
+    "end": 17,
+    "en": "Munich, 1988. The European Championship final, the Netherlands against the Soviet Union. One nil to the Dutch. In goal, Rinat Dasayev, one of the best keepers in the world.",
+    "tr": "1988, Münih. Avrupa Şampiyonası finali, Hollanda Sovyetler Birliği'ne karşı. Hollanda bir sıfır önde. Kalede dönemin en iyilerinden Rinat Dasayev.",
+    "visual": "Turuncu ve beyaz figürler, kaleci kartı"
+   },
+   {
+    "start": 17,
+    "end": 34,
+    "en": "A long, high cross from Arnold Mühren. Van Basten is wide on the right, almost out of space, and he is tired. So he does not control it. He just hits it, first time, over Dasayev, into the far corner.",
+    "tr": "Arnold Mühren'den uzun, yüksek bir orta. Van Basten sağda, alanı bitmiş ve yorgun. Topu kontrol etmiyor. Gelişine vuruyor. Top Dasayev'in üstünden uzak köşeye iniyor.",
+    "visual": "3B top yayı, kaleci bakakalır"
+   },
+   {
+    "start": 34,
+    "end": 43,
+    "en": "Two nil. Their first major trophy. His ankles gave out young. His last match came at twenty eight. This is what we lost.",
+    "tr": "İki sıfır. Hollanda'nın ilk büyük kupası. Bilekleri onu erken bıraktı, son maçına yirmi sekiz yaşında çıktı. Kaybettiğimiz şey buydu.",
+    "visual": "Aynı yay yıldız kaymasına dönüşür"
+   }
+  ],
+  "category": "İkonik anlar",
+  "check": ""
+ },
+ {
+  "no": 34,
+  "slug": "baggio_1994",
+  "year": "1994",
+  "title_en": "He Carried Italy. Then This.",
+  "title_tr": "Ayakta ölen adam",
+  "styles": [
+   "3B çizgi film",
+   "Arşiv kolajı"
+  ],
+  "hook_text": "ONE KICK. ONE LIFETIME.",
+  "seconds_en": 43.4,
+  "seconds_tr": 49.1,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 7,
+    "en": "He carried a country to the World Cup final. The world only remembers this kick.",
+    "tr": "Bir ülkeyi Dünya Kupası finaline taşıdı. Dünya sadece bu vuruşu hatırlıyor.",
+    "visual": "Beyaz noktada başı öne eğik siluet"
+   },
+   {
+    "start": 7,
+    "end": 20,
+    "en": "USA, 1994. Italy are two minutes from going out against Nigeria. Roberto Baggio equalises, then wins it. He scores against Spain. Twice against Bulgaria. Five goals in three knockout games.",
+    "tr": "1994, Amerika. İtalya, Nijerya karşısında elenmeye iki dakika uzakta. Roberto Baggio eşitliyor, sonra maçı kazandırıyor. İspanya'ya atıyor. Bulgaristan'a iki tane. Üç eleme maçında beş gol.",
+    "visual": "Gol merdiveni 1-5"
+   },
+   {
+    "start": 20,
+    "end": 30,
+    "en": "The final, against Brazil. Nil nil. Penalties. Baggio is injured and exhausted. He has to score. The ball flies over the bar.",
+    "tr": "Final, rakip Brezilya. Sıfır sıfır. Penaltılar. Baggio sakat ve bitkin. Atmak zorunda. Top üstten uçuyor.",
+    "visual": "Sessizlik, uçan top"
+   },
+   {
+    "start": 30,
+    "end": 43,
+    "en": "But two teammates had already missed, and even if he scored, Brazil had one kick left. He said later: only those who have the courage to take a penalty miss one.",
+    "tr": "Oysa iki arkadaşı zaten kaçırmıştı. Baggio atsa bile Brezilya'nın bir hakkı daha vardı. Sonradan şöyle dedi: Penaltıyı ancak atmaya cesaret edenler kaçırır.",
+    "visual": "Penaltı tablosu: üç kaçan işaret, alıntı"
+   }
+  ],
+  "category": "İkonik anlar",
+  "check": "eleme turu gollerinin dağılımı"
+ },
+ {
+  "no": 35,
+  "slug": "higuita_scorpion",
+  "year": "1995",
+  "title_en": "The Save Nobody Needed",
+  "title_tr": "Akrep vuruşu",
+  "styles": [
+   "Çöp adam",
+   "Low-poly 3B"
+  ],
+  "hook_text": "WHY NOT JUST CATCH IT?",
+  "seconds_en": 38.2,
+  "seconds_tr": 43.4,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 4,
+    "en": "He could have simply caught it. He did this instead.",
+    "tr": "Topu rahatça tutabilirdi. O bunu yaptı.",
+    "visual": "Kolay top, \"TUT\" yazısı"
+   },
+   {
+    "start": 4,
+    "end": 13,
+    "en": "Wembley, 1995. England against Colombia, a quiet friendly. In goal for Colombia is René Higuita, nicknamed El Loco. The Madman.",
+    "tr": "1995, Wembley. İngiltere Kolombiya'ya karşı, sakin bir hazırlık maçı. Kolombiya kalesinde René Higuita var. Lakabı El Loco. Yani Deli.",
+    "visual": "\"EL LOCO\" kartı"
+   },
+   {
+    "start": 13,
+    "end": 30,
+    "en": "Jamie Redknapp tries a cross, and gets it wrong. The ball floats gently towards the goal. An easy catch. Higuita lets it go over his head, dives forward, and kicks it off the line, with his heels, behind his own back.",
+    "tr": "Jamie Redknapp orta yapmak isterken topa kötü vuruyor. Top süzülerek kaleye geliyor. Kolay top. Higuita topun başının üstünden geçmesine izin veriyor, öne atlıyor ve topukları sırtının arkasındayken çizgiden çıkarıyor.",
+    "visual": "Akrep silueti figürle üst üste, ağır çekim"
+   },
+   {
+    "start": 30,
+    "end": 38,
+    "en": "The best part? The linesman had already flagged for offside. The most famous save in football did not even count.",
+    "tr": "İşin en güzel yanı ne mi? Yan hakem bayrağı çoktan kaldırmıştı. Futbolun en ünlü kurtarışı aslında sayılmıyordu bile.",
+    "visual": "Havada ofsayt bayrağı"
+   }
+  ],
+  "category": "İkonik anlar",
+  "check": "\"El Loco\" lakabı"
+ },
+ {
+  "no": 36,
+  "slug": "roberto_carlos_fk",
+  "year": "1997",
+  "title_en": "The Free Kick Scientists Had To Study",
+  "title_tr": "Fizikçilerin incelediği frikik",
+  "styles": [
+   "Taktik tahtası",
+   "Low-poly 3B"
+  ],
+  "hook_text": "PHYSICISTS STUDIED THIS KICK",
+  "seconds_en": 39.7,
+  "seconds_tr": 42.9,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 5,
+    "en": "This free kick was so strange that physicists wrote a paper about it.",
+    "tr": "Bu frikik o kadar tuhaftı ki fizikçiler hakkında makale yazdı.",
+    "visual": "Formüllerle kaplı top"
+   },
+   {
+    "start": 5,
+    "end": 16,
+    "en": "Lyon, 1997. Brazil against France. Thirty five metres from goal. Roberto Carlos takes a very long run up, and hits it with the outside of his left foot.",
+    "tr": "1997, Lyon. Brezilya Fransa'ya karşı. Mesafe otuz beş metre. Roberto Carlos upuzun bir koşu alıyor ve sol ayağının dışıyla vuruyor.",
+    "visual": "35 m ölçü çizgisi, uzun koşu"
+   },
+   {
+    "start": 16,
+    "end": 29,
+    "en": "The ball starts so wide of the wall that it looks like it is going into the crowd. Fabien Barthez does not move. Then it bends. And bends. Post, and in.",
+    "tr": "Top barajın o kadar dışından çıkıyor ki tribüne gidiyor sanıyorsun. Fabien Barthez kıpırdamıyor. Sonra top dönüyor. Dönüyor. Direk ve gol.",
+    "visual": "Kuşbakışı kavisli yörünge, donmuş kaleci"
+   },
+   {
+    "start": 29,
+    "end": 40,
+    "en": "In 2010, French scientists explained it. With enough spin, and enough distance, a ball starts to follow a spiral. It was no fluke. But good luck repeating it.",
+    "tr": "2010'da Fransız bilim insanları açıkladı: Yeterli dönüş ve yeterli mesafe olunca top sarmal çizmeye başlıyor. Yani şans değildi. Ama tekrar etmek isteyene kolay gelsin.",
+    "visual": "Sarmal diyagram, dönen top"
+   }
+  ],
+  "category": "İkonik anlar",
+  "check": "Barthez'in kıpırdamaması ve topun direkten girmesi"
+ },
+ {
+  "no": 37,
+  "slug": "jimmy_glass",
+  "year": "1999",
+  "title_en": "10 Seconds. A Goalkeeper. A Miracle.",
+  "title_tr": "Ligi kurtaran kaleci",
+  "styles": [
+   "3B çizgi film",
+   "Piksel oyun"
+  ],
+  "hook_text": "10 SECONDS TO SAVE A CLUB",
+  "seconds_en": 40.9,
+  "seconds_tr": 43.2,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 8,
+    "en": "Ten seconds left. If nobody scores, this club drops out of the Football League. So the goalkeeper runs forward.",
+    "tr": "On saniye kaldı. Gol olmazsa bu kulüp profesyonel ligden düşüyor. Kaleci ileri koşuyor.",
+    "visual": "10'dan geri sayım, koşan kaleci"
+   },
+   {
+    "start": 8,
+    "end": 23,
+    "en": "Carlisle, 1999, the last day of the season. It is one one, and that is not enough. In goal is Jimmy Glass, a loan player. It is only his third game for the club.",
+    "tr": "1999, Carlisle, sezonun son günü. Skor bir bir ve yetmiyor. Kalede kiralık oyuncu Jimmy Glass var. Takımla daha üçüncü maçı.",
+    "visual": "Kiralık sözleşmesi, \"3. MAÇ\""
+   },
+   {
+    "start": 23,
+    "end": 33,
+    "en": "A corner. Glass sprints into the box. A header. The keeper saves. The ball drops, right in front of the other goalkeeper. Jimmy Glass.",
+    "tr": "Korner. Glass ceza sahasına depar atıyor. Kafa vuruşu. Kaleci çıkarıyor. Top öteki kalecinin önüne düşüyor. Jimmy Glass'ın.",
+    "visual": "Korner, kafa, dönen top, vole"
+   },
+   {
+    "start": 33,
+    "end": 41,
+    "en": "Goal. The fans flood the pitch. Glass never played for Carlisle again. His boots are now in a museum.",
+    "tr": "Gol. Taraftar sahaya akıyor. Glass bir daha Carlisle formasıyla oynamadı. O kramponlar bugün müzede.",
+    "visual": "Müze vitrininde krampon"
+   }
+  ],
+  "category": "İkonik anlar",
+  "check": "takımla üçüncü maçı olması"
+ },
+ {
+  "no": 38,
+  "slug": "pickles",
+  "year": "1966",
+  "title_en": "The Dog Who Saved The World Cup",
+  "title_tr": "Kupayı bulan köpek",
+  "styles": [
+   "3B çizgi film",
+   "Çöp adam"
+  ],
+  "hook_text": "THE WORLD CUP WAS STOLEN",
+  "seconds_en": 39.2,
+  "seconds_tr": 42.0,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 5,
+    "en": "Four months before the 1966 World Cup, somebody stole the World Cup.",
+    "tr": "1966 Dünya Kupası'na dört ay kala birisi Dünya Kupası'nı çaldı.",
+    "visual": "Boş vitrin, \"ÇALINDI\""
+   },
+   {
+    "start": 5,
+    "end": 15,
+    "en": "The trophy was on show in London, at a stamp exhibition. The guards look away. It is gone. The police search for a week, and find nothing.",
+    "tr": "Kupa Londra'da bir pul sergisinde duruyordu. Bekçilerin gözü bir an kayıyor ve kupa yok. Polis bir hafta arıyor, hiçbir şey bulamıyor.",
+    "visual": "Gece bekçisi, büyüteçli polisler"
+   },
+   {
+    "start": 15,
+    "end": 29,
+    "en": "Then a man called David Corbett takes his dog for a walk. The dog, Pickles, starts sniffing at a parcel under a hedge, wrapped in newspaper. Inside is a golden woman with wings. The World Cup.",
+    "tr": "Sonra David Corbett adında bir adam köpeğini gezdirmeye çıkıyor. Köpeğin adı Pickles. Çalının dibinde gazeteye sarılı bir paketi kokluyor. Paketin içinde kanatlı altın bir kadın var. Dünya Kupası.",
+    "visual": "Koklayan köpek, açılan gazete, altın parıltı"
+   },
+   {
+    "start": 29,
+    "end": 39,
+    "en": "England won it that summer, and Pickles was invited to the party. In 1983 the same trophy was stolen again, in Brazil. This time, there was no Pickles.",
+    "tr": "O yaz kupayı İngiltere kazandı, Pickles da kutlamaya davet edildi. Aynı kupa 1983'te Brezilya'da yine çalındı. Bu kez Pickles yoktu.",
+    "visual": "Kemik ödülü, 1983'te yine boş vitrin"
+   }
+  ],
+  "category": "Tuhaf ama gerçek",
+  "check": "1983'teki ikinci hırsızlık"
+ },
+ {
+  "no": 39,
+  "slug": "coin_toss_1968",
+  "year": "1968",
+  "title_en": "A Coin Decided Who Played The Final",
+  "title_tr": "Yazı mı, tura mı?",
+  "styles": [
+   "3B çizgi film",
+   "Çöp adam"
+  ],
+  "hook_text": "HEADS OR TAILS FOR A FINAL",
+  "seconds_en": 42.1,
+  "seconds_tr": 44.6,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "A place in a European Championship final was once decided by flipping a coin.",
+    "tr": "Bir zamanlar Avrupa Şampiyonası finaline kimin çıkacağına yazı tura karar verdi.",
+    "visual": "Havada dönen para"
+   },
+   {
+    "start": 6,
+    "end": 18,
+    "en": "Naples, 1968. Italy against the Soviet Union, in the semi final. Heavy rain. Two hours of football, and no goals. Penalty shoot outs do not exist yet.",
+    "tr": "1968, Napoli. Yarı finalde İtalya Sovyetler Birliği'ne karşı. Sağanak yağmur. İki saat futbol, sıfır gol. Seri penaltı atışları henüz icat edilmemiş.",
+    "visual": "Yağmur, 0-0, 120 dakika"
+   },
+   {
+    "start": 18,
+    "end": 29,
+    "en": "So the referee calls the two captains together, and takes out a coin. The whole stadium waits. Italy's captain, Giacinto Facchetti, makes his call. Tails.",
+    "tr": "Hakem iki kaptanı çağırıyor ve cebinden bir madeni para çıkarıyor. Bütün stat bekliyor. İtalya kaptanı Facchetti seçimini yapıyor: Yazı.",
+    "visual": "İki kaptan ve hakem, ağır çekim para"
+   },
+   {
+    "start": 29,
+    "end": 42,
+    "en": "The coin lands. Tails. Italy are in the final. It ended in a draw too, but this time they replayed it, and Italy became champions of Europe. Because of a coin.",
+    "tr": "Para düşüyor. Yazı. İtalya finalde. Final de berabere bitti ama bu kez maç tekrarlandı ve İtalya Avrupa şampiyonu oldu. Bir madeni para sayesinde.",
+    "visual": "Kupanın üstünde duran para"
+   }
+  ],
+  "category": "Tuhaf ama gerçek",
+  "check": "seçimi kimin yaptığı (kaynaklar çelişiyor)"
+ },
+ {
+  "no": 40,
+  "slug": "zaire_free_kick",
+  "year": "1974",
+  "title_en": "You Laughed At This. You Shouldn't Have.",
+  "title_tr": "En çok yanlış anlaşılan frikik",
+  "styles": [
+   "3B çizgi film",
+   "Arşiv kolajı"
+  ],
+  "hook_text": "YOU WERE WRONG ABOUT THIS",
+  "seconds_en": 40.2,
+  "seconds_tr": 45.5,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "For decades, the world laughed at this man. Nobody asked him why he did it.",
+    "tr": "Dünya bu adama yıllarca güldü. Kimse neden yaptığını sormadı.",
+    "visual": "Kahkaha efekti aniden kesilir"
+   },
+   {
+    "start": 6,
+    "end": 21,
+    "en": "World Cup, 1974. Brazil line up a free kick against Zaire. The whistle goes. And defender Mwepu Ilunga runs out of the wall, and boots the ball away. The commentators laugh. He does not know the rules, they say.",
+    "tr": "1974 Dünya Kupası. Brezilya, Zaire'ye karşı frikik kullanacak. Düdük çalıyor. Savunmacı Mwepu Ilunga barajdan fırlayıp topu uzaklaştırıyor. Spikerler gülüyor. Kuralları bilmiyor diyorlar.",
+    "visual": "Baraj, fırlayan figür"
+   },
+   {
+    "start": 21,
+    "end": 32,
+    "en": "He knew them perfectly. His team had not been paid. They had just lost nine nil, and players later spoke of threats from the regime at home.",
+    "tr": "Gayet iyi biliyordu. Takımın parası ödenmemişti. Bir önceki maçı dokuz sıfır kaybetmişlerdi ve oyuncular sonradan ülkelerindeki rejimin tehditlerini anlattı.",
+    "visual": "Boş maaş zarfı, 9-0, gölgeli saray"
+   },
+   {
+    "start": 32,
+    "end": 40,
+    "en": "Ilunga said he wanted a red card. It was a protest. The referee only showed him yellow. And the world kept laughing.",
+    "tr": "Ilunga kırmızı kart görmek istediğini söyledi. Bu bir protestoydu. Hakem sadece sarı gösterdi. Dünya da gülmeye devam etti.",
+    "visual": "Sarı kart, ciddi yakın plan"
+   }
+  ],
+  "category": "Tuhaf ama gerçek",
+  "check": "rejim tehditlerinin ayrıntısı"
+ },
+ {
+  "no": 41,
+  "slug": "barbados_grenada",
+  "year": "1994",
+  "title_en": "They Scored An Own Goal To Win",
+  "title_tr": "Kendi kalesine atıp kazandılar",
+  "styles": [
+   "Taktik tahtası",
+   "Piksel oyun"
+  ],
+  "hook_text": "OWN GOAL = GENIUS",
+  "seconds_en": 46.2,
+  "seconds_tr": 50.0,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 8,
+    "en": "This team scored an own goal, on purpose, and it was the smartest thing they could do.",
+    "tr": "Bu takım bilerek kendi kalesine attı ve yapabileceği en zekice şey buydu.",
+    "visual": "Ters yöne dönen oyuncu"
+   },
+   {
+    "start": 8,
+    "end": 17,
+    "en": "Caribbean Cup, 1994. Barbados must beat Grenada by two goals. They lead two nil. Then Grenada score. Two one, minutes left.",
+    "tr": "1994 Karayip Kupası. Barbados'un Grenada'yı iki farkla yenmesi lazım. İki sıfır öndeler. Sonra Grenada atıyor. İki bir, dakikalar kalmış.",
+    "visual": "\"+2 FARK\" hedef çubuğu"
+   },
+   {
+    "start": 17,
+    "end": 39,
+    "en": "But there is a strange rule. A golden goal in extra time counts double. So Barbados turn around, and score in their own net. Two two. Now Grenada understand. One goal, at either end, sends them through. So they attack both goals, and Barbados have to defend both.",
+    "tr": "Ama garip bir kural var: Uzatmada atılan altın gol iki sayılıyor. Barbadoslular dönüp kendi kalelerine atıyor. İki iki. Grenada durumu anlıyor. Hangi kaleye olursa olsun tek gol onlara yetiyor. İki kaleye birden saldırıyorlar, Barbados iki kaleyi birden savunuyor.",
+    "visual": "İki kale de hedef: kuşbakışı oklar iki yana"
+   },
+   {
+    "start": 39,
+    "end": 46,
+    "en": "Extra time. Barbados score. It counts as two. Four two. The tournament never used that rule again.",
+    "tr": "Uzatma. Barbados atıyor. Gol iki sayılıyor. Dört iki. Turnuva bu kuralı bir daha kullanmadı.",
+    "visual": "Golün yanında \"x2\""
+   }
+  ],
+  "category": "Tuhaf ama gerçek",
+  "check": "gol dakikaları (senaryoda kullanılmadı)"
+ },
+ {
+  "no": 42,
+  "slug": "ali_dia",
+  "year": "1996",
+  "title_en": "One Phone Call Got Him A Premier League Game",
+  "title_tr": "Telefonla transfer olan sahtekâr",
+  "styles": [
+   "3B çizgi film",
+   "Çöp adam"
+  ],
+  "hook_text": "ONE FAKE PHONE CALL",
+  "seconds_en": 41.3,
+  "seconds_tr": 45.3,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 5,
+    "en": "One fake phone call got this man into the Premier League.",
+    "tr": "Tek bir sahte telefon bu adamı Premier Lig'e soktu.",
+    "visual": "Ahizede gölgeli yüz"
+   },
+   {
+    "start": 5,
+    "end": 19,
+    "en": "November 1996. Southampton have injuries everywhere. The manager, Graeme Souness, gets a call. Hello, this is George Weah, the best player in the world. My cousin is a great striker. You should sign him.",
+    "tr": "Kasım 1996. Southampton'da herkes sakat. Teknik direktör Graeme Souness'ın telefonu çalıyor. Alo, ben George Weah, dünyanın en iyi oyuncusu. Kuzenim harika bir forvet. Onu alın.",
+    "visual": "Sakat listesi, çalan telefon"
+   },
+   {
+    "start": 19,
+    "end": 35,
+    "en": "It was not George Weah. There was no cousin. But Ali Dia gets a contract, and days later he comes on for the club's biggest star, Matt Le Tissier. It is obvious very quickly. He runs everywhere, and nowhere.",
+    "tr": "Arayan George Weah değildi. Kuzen de yoktu. Ama Ali Dia sözleşmeyi kapıyor ve günler sonra kulübün en büyük yıldızı Le Tissier'nin yerine oyuna giriyor. Durum çabuk anlaşılıyor. Her yere koşuyor ama hiçbir yere varamıyor.",
+    "visual": "Sahada karalama gibi koşu haritası"
+   },
+   {
+    "start": 35,
+    "end": 41,
+    "en": "Souness takes him off again. The substitute, substituted. He never played in the league again.",
+    "tr": "Souness onu geri çıkarıyor. Yedek, yedekle değiştiriliyor. Ligde bir daha hiç oynamadı.",
+    "visual": "Değişiklik tabelası iki kez döner"
+   }
+  ],
+  "category": "Tuhaf ama gerçek",
+  "check": "telefonu kimin açtığı bilinmiyor; oynadığı süre de tartışmalı (kullanılmadı)"
+ },
+ {
+  "no": 43,
+  "slug": "adema_149",
+  "year": "2002",
+  "title_en": "149-0. All Own Goals.",
+  "title_tr": "149-0",
+  "styles": [
+   "Çöp adam",
+   "Piksel oyun"
+  ],
+  "hook_text": "149-0",
+  "seconds_en": 41.8,
+  "seconds_tr": 39.8,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 9,
+    "en": "The biggest score in football history is a hundred and forty nine nil. And the winners never touched the ball to score.",
+    "tr": "Futbol tarihinin en farklı skoru yüz kırk dokuz sıfır. Ve kazanan takım tek gol bile atmadı.",
+    "visual": "Tabelada üçüncü hane açılır"
+   },
+   {
+    "start": 9,
+    "end": 21,
+    "en": "Madagascar, 2002. The team called SOE have just lost the title race, after a refereeing decision they cannot accept. Their last match is against the new champions, Adema.",
+    "tr": "2002, Madagaskar. SOE adlı takım, kabul edemediği bir hakem kararının ardından şampiyonluğu kaybetmiş. Son maçları yeni şampiyon Adema ile.",
+    "visual": "Yırtılan puan cetveli"
+   },
+   {
+    "start": 21,
+    "end": 35,
+    "en": "Kick off. SOE turn around, and score in their own goal. And again. And again. Adema's players just stand there and watch. One own goal, on average, every thirty six seconds. For ninety minutes.",
+    "tr": "Santra. SOE dönüp kendi kalesine atıyor. Bir daha. Bir daha. Ademalılar durup seyrediyor. Doksan dakika boyunca ortalama her otuz altı saniyede bir gol.",
+    "visual": "Hızlandırılmış gol döngüsü, sayaç"
+   },
+   {
+    "start": 35,
+    "end": 42,
+    "en": "A hundred and forty nine. The strangest protest in football is still in the Guinness World Records.",
+    "tr": "Yüz kırk dokuz. Futbolun en tuhaf protestosu hâlâ Guinness Rekorlar Kitabı'nda.",
+    "visual": "149'da takılıp duman çıkaran tabela"
+   }
+  ],
+  "category": "Tuhaf ama gerçek",
+  "check": ""
+ },
+ {
+  "no": 44,
+  "slug": "trautmann",
+  "year": "1956",
+  "title_en": "He Won The Cup With A Broken Neck",
+  "title_tr": "Kırık boyunla final",
+  "styles": [
+   "3B çizgi film",
+   "Arşiv kolajı"
+  ],
+  "hook_text": "HIS NECK WAS BROKEN",
+  "seconds_en": 42.8,
+  "seconds_tr": 44.6,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "This goalkeeper won a cup final with a broken neck. He did not know.",
+    "tr": "Bu kaleci kupa finalini boynu kırık halde kazandı. Haberi yoktu.",
+    "visual": "Röntgen filmi"
+   },
+   {
+    "start": 6,
+    "end": 18,
+    "en": "Bert Trautmann was a German paratrooper, captured in the war, who stayed in England. When Manchester City signed him, thousands marched in protest. He won them over, save by save.",
+    "tr": "Bert Trautmann savaşta esir düşen bir Alman paraşütçüydü ve İngiltere'de kaldı. Manchester City onu alınca binlerce kişi protestoya yürüdü. O ise kurtarış yapa yapa herkesi kazandı.",
+    "visual": "Esir kampından tribüne çizgi yolculuk"
+   },
+   {
+    "start": 18,
+    "end": 34,
+    "en": "Wembley, 1956, the FA Cup final. He dives at a striker's feet, and a knee smashes into his neck. No substitutes allowed. So he gets up, and plays the last seventeen minutes, dizzy, holding his head, and still making saves.",
+    "tr": "1956, Wembley, FA Cup finali. Forvetin ayaklarına atlıyor ve boynuna sert bir diz yiyor. Oyuncu değişikliği yok. Kalkıyor ve son on yedi dakikayı başı dönerek, boynunu tutarak ama kurtarış yaparak oynuyor.",
+    "visual": "Atlayış, çarpışma, sallanan ekran, 17 dk sayacı"
+   },
+   {
+    "start": 34,
+    "end": 43,
+    "en": "City win three one. Days later, an X-ray finds the truth. A broken neck. One more hit could have killed him.",
+    "tr": "City üç bir kazanıyor. Günler sonra röntgen gerçeği gösteriyor: Boynu kırık. Bir darbe daha onu öldürebilirdi.",
+    "visual": "Madalya, eğik baş, röntgene dönüş"
+   }
+  ],
+  "category": "Tuhaf ama gerçek",
+  "check": "protestoya katılanların sayısı ve röntgenin kaç gün sonra çekildiği"
+ },
+ {
+  "no": 45,
+  "slug": "christmas_truce",
+  "year": "1914",
+  "title_en": "The Day The War Stopped For Football",
+  "title_tr": "Savaşın sustuğu Noel",
+  "styles": [
+   "3B çizgi film",
+   "Arşiv kolajı"
+  ],
+  "hook_text": "THE WAR STOPPED FOR A BALL",
+  "seconds_en": 41.8,
+  "seconds_tr": 45.5,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 6,
+    "en": "On Christmas Day 1914, in the middle of a war, somebody brought out a football.",
+    "tr": "1914 Noel'inde, savaşın tam ortasında, birisi ortaya bir top çıkardı.",
+    "visual": "Karda yuvarlanan top"
+   },
+   {
+    "start": 6,
+    "end": 16,
+    "en": "The Western Front. British and German soldiers are frozen in trenches, metres apart. On Christmas Eve they hear singing from the other side. Silent Night.",
+    "tr": "Batı Cephesi. İngiliz ve Alman askerler birbirine metrelerce uzaklıktaki siperlerde donuyor. Noel gecesi karşı taraftan bir şarkı duyuluyor. Sessiz Gece.",
+    "visual": "İki siper, mum ışığı, şarkı"
+   },
+   {
+    "start": 16,
+    "end": 30,
+    "en": "In the morning, men climb out, slowly, without weapons. They shake hands. They swap buttons and cigarettes. They bury their dead. And in a few places, letters say, they kick a ball around.",
+    "tr": "Sabah olunca silahsız adamlar yavaşça siperden çıkıyor. El sıkışıyorlar. Düğme ve sigara değiş tokuş ediyorlar. Ölülerini gömüyorlar. Mektuplara göre birkaç yerde de top oynuyorlar.",
+    "visual": "El sıkışan siluetler, sahipsiz bölgede top"
+   },
+   {
+    "start": 30,
+    "end": 42,
+    "en": "There was probably no big match with a final score. Just men, and a ball, for a few hours. Then the war started again. It lasted almost four more years.",
+    "tr": "Muhtemelen skoru olan büyük bir maç yoktu. Sadece birkaç saatliğine adamlar ve bir top vardı. Sonra savaş yeniden başladı ve neredeyse dört yıl daha sürdü.",
+    "visual": "Karda kalan top, uzaktan top sesi"
+   }
+  ],
+  "category": "Savaş, kayıp ve umut",
+  "check": "top oynandığına dair kanıt sınırlı; senaryo bunu açıkça söylüyor"
+ },
+ {
+  "no": 46,
+  "slug": "superga",
+  "year": "1949",
+  "title_en": "The Team That Never Came Home",
+  "title_tr": "Büyük Torino",
+  "styles": [
+   "Arşiv kolajı"
+  ],
+  "hook_text": "THE BEST TEAM IN ITALY",
+  "seconds_en": 40.4,
+  "seconds_tr": 44.3,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 4,
+    "en": "Italy's best team flew home from a friendly match, and never arrived.",
+    "tr": "İtalya'nın en iyi takımı bir dostluk maçından eve uçuyordu. Hiç varamadı.",
+    "visual": "Bordo forma, boş askı"
+   },
+   {
+    "start": 4,
+    "end": 14,
+    "en": "Torino, 1949. They call them Il Grande Torino. They are about to win the league again, and most of the national team play for this one club.",
+    "tr": "1949, Torino. Onlara Büyük Torino diyorlar. Yine şampiyonluğa gidiyorlar ve milli takımın çoğu bu kulüpte oynuyor.",
+    "visual": "Eski gazete kolajı, takım dizilişi"
+   },
+   {
+    "start": 14,
+    "end": 30,
+    "en": "On the fourth of May, they fly back from a match in Lisbon. There is thick fog over Turin. The plane hits the hill of Superga, just behind the basilica. All thirty one people on board are killed. Eighteen of them are players.",
+    "tr": "4 Mayıs'ta Lizbon'daki maçtan dönüyorlar. Torino'nun üstünde yoğun sis var. Uçak, Superga tepesindeki bazilikanın arkasına çarpıyor. İçindeki otuz bir kişinin tamamı ölüyor. On sekizi futbolcu.",
+    "visual": "Sis, bazilika silueti; kaza gösterilmez"
+   },
+   {
+    "start": 30,
+    "end": 40,
+    "en": "Torino's youth team played the last four games. Their opponents sent out youth teams too. Torino were champions, and every fourth of May, the city climbs that hill.",
+    "tr": "Son dört maça Torino'nun genç takımı çıktı. Rakipler de kendi gençlerini sahaya sürdü. Torino şampiyon oldu. Şehir her 4 Mayıs'ta o tepeye çıkıyor.",
+    "visual": "Yan yana iki genç takım, 31 mum"
+   }
+  ],
+  "category": "Savaş, kayıp ve umut",
+  "check": "ölen futbolcu sayısı (18)"
+ },
+ {
+  "no": 47,
+  "slug": "munich_1958",
+  "year": "1958",
+  "title_en": "From The Runway To The European Cup",
+  "title_tr": "Küllerinden doğan takım",
+  "styles": [
+   "Arşiv kolajı"
+  ],
+  "hook_text": "10 YEARS LATER, THEY CAME BACK",
+  "seconds_en": 42.2,
+  "seconds_tr": 46.8,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 9,
+    "en": "Two survivors of a plane crash won the European Cup, ten years later, for the friends who did not make it.",
+    "tr": "Bir uçak kazasından kurtulan iki adam, on yıl sonra Avrupa Kupası'nı kazandı. Dönemeyen arkadaşları için.",
+    "visual": "Karda duran saat"
+   },
+   {
+    "start": 9,
+    "end": 18,
+    "en": "February 1958. Manchester United's young team, the Busby Babes, are flying home from Belgrade. They stop in Munich for fuel. It is snowing.",
+    "tr": "Şubat 1958. Manchester United'ın genç takımı, Busby'nin çocukları, Belgrad'dan eve dönüyor. Yakıt için Münih'te duruyorlar. Kar yağıyor.",
+    "visual": "Gazete kolajı, rota haritası"
+   },
+   {
+    "start": 18,
+    "end": 30,
+    "en": "Two take offs are abandoned. On the third, slush on the runway slows the plane, and it never gets off the ground. Twenty three people die. Eight of them are players.",
+    "tr": "İki kalkış iptal ediliyor. Üçüncüsünde pistteki sulu kar uçağı yavaşlatıyor ve uçak havalanamıyor. Yirmi üç kişi ölüyor. Sekizi futbolcu.",
+    "visual": "Karlı pist, üç kalkış çizgisi; kaza gösterilmez"
+   },
+   {
+    "start": 30,
+    "end": 42,
+    "en": "The manager, Matt Busby, survives, and builds again. In 1968, United win the European Cup. Two survivors are on the pitch: Bill Foulkes, and Bobby Charlton, who scores twice.",
+    "tr": "Hayatta kalan teknik direktör Matt Busby takımı yeniden kuruyor. 1968'de United Avrupa şampiyonu. Sahada kazadan kurtulan iki isim var: Bill Foulkes ve iki gol atan Bobby Charlton.",
+    "visual": "1958'den 1968'e uzanan çizgi, kupa"
+   }
+  ],
+  "category": "Savaş, kayıp ve umut",
+  "check": "1968 finalinde Foulkes ve Charlton"
+ },
+ {
+  "no": 48,
+  "slug": "andres_escobar",
+  "year": "1994",
+  "title_en": "The Own Goal That Shook The World",
+  "title_tr": "Bir gol, bir hayat",
+  "styles": [
+   "Arşiv kolajı"
+  ],
+  "hook_text": "\"LIFE DOESN'T END HERE\"",
+  "seconds_en": 40.2,
+  "seconds_tr": 42.1,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 5,
+    "en": "He wrote, life does not end here. Days later, he was gone.",
+    "tr": "Hayat burada bitmiyor diye yazdı. Günler sonra artık yoktu.",
+    "visual": "Gazete köşesi, yazılan cümle"
+   },
+   {
+    "start": 5,
+    "end": 17,
+    "en": "World Cup, 1994. Colombia are among the favourites. Against the United States, defender Andrés Escobar stretches to cut out a cross, and the ball goes into his own net. Soon, Colombia are out.",
+    "tr": "1994 Dünya Kupası. Kolombiya favorilerden biri. Amerika maçında savunmacı Andrés Escobar ortayı kesmek için uzanıyor ve top kendi kalesine giriyor. Kolombiya eleniyor.",
+    "visual": "Uzanan ayak, donmuş top"
+   },
+   {
+    "start": 17,
+    "end": 31,
+    "en": "He could have stayed away. He goes home instead, and writes in a newspaper that life goes on. On the second of July, outside a nightclub in Medellín, he is shot dead. He was twenty seven.",
+    "tr": "Ülkesine dönmeyebilirdi. Döndü ve bir gazeteye hayatın devam ettiğini yazdı. 2 Temmuz'da Medellín'de bir gece kulübünün önünde vurularak öldürüldü. Yirmi yedi yaşındaydı.",
+    "visual": "Sönen sokak lambası; şiddet gösterilmez"
+   },
+   {
+    "start": 31,
+    "end": 40,
+    "en": "More than a hundred thousand people came to say goodbye. They called him the Gentleman of Football. Remember him for that, not for the goal.",
+    "tr": "Yüz binden fazla insan onu uğurladı. Lakabı Futbolun Beyefendisi'ydi. Onu o golle değil, bununla hatırlayın.",
+    "visual": "Mumlar, sarı forma, 2 numara"
+   }
+  ],
+  "category": "Savaş, kayıp ve umut",
+  "check": "gazete yazısı ve cenazedeki kalabalık"
+ },
+ {
+  "no": 49,
+  "slug": "zambia",
+  "year": "1993-2012",
+  "title_en": "19 Years Later, In The Same City",
+  "title_tr": "19 yıl sonra aynı şehirde",
+  "styles": [
+   "3B çizgi film",
+   "Arşiv kolajı"
+  ],
+  "hook_text": "SAME CITY. 19 YEARS LATER.",
+  "seconds_en": 47.1,
+  "seconds_tr": 48.6,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 8,
+    "en": "A whole team was lost near this city. Nineteen years later, their country came back, and won.",
+    "tr": "Bir takımın tamamı bu şehrin açıklarında kayboldu. On dokuz yıl sonra ülkeleri geri geldi ve kazandı.",
+    "visual": "Aynı sahil, iki tarih"
+   },
+   {
+    "start": 8,
+    "end": 25,
+    "en": "April 1993. Zambia's national team, the best they have ever had, take off from Libreville, in Gabon. The plane falls into the sea. All thirty people on board die. Their captain, Kalusha Bwalya, was travelling separately, from Europe.",
+    "tr": "Nisan 1993. Zambiya'nın gelmiş geçmiş en iyi milli takımı Gabon'un başkenti Libreville'den havalanıyor. Uçak denize düşüyor. Otuz kişinin tamamı ölüyor. Kaptan Kalusha Bwalya Avrupa'dan ayrı yolculuk edecekti.",
+    "visual": "Harita ve kesilen rota çizgisi"
+   },
+   {
+    "start": 25,
+    "end": 35,
+    "en": "In 2012, Zambia reach the Africa Cup final. It is played in Libreville. Before the match, the players lay flowers in the sea.",
+    "tr": "2012'de Zambiya, Afrika Kupası finalinde. Maç Libreville'de. Oyuncular önce denize çiçek bırakıyor.",
+    "visual": "Denize bırakılan çiçekler"
+   },
+   {
+    "start": 35,
+    "end": 47,
+    "en": "They face Drogba's Ivory Coast. Nil nil. Penalties. Eight seven. Zambia are champions of Africa. And Kalusha, now head of their football, is there to see it.",
+    "tr": "Rakip Drogba'lı Fildişi Sahili. Sıfır sıfır. Penaltılar. Sekiz yedi. Zambiya Afrika şampiyonu. Artık federasyon başkanı olan Kalusha da orada.",
+    "visual": "Penaltı tablosu, yeşil forma, gökyüzünde 30 ışık"
+   }
+  ],
+  "category": "Savaş, kayıp ve umut",
+  "check": "denize çiçek bırakılması"
+ },
+ {
+  "no": 50,
+  "slug": "drogba_ceasefire",
+  "year": "2005",
+  "title_en": "He Asked A Country To Stop Fighting",
+  "title_tr": "Dizlerinin üstünde barış çağrısı",
+  "styles": [
+   "3B çizgi film",
+   "Arşiv kolajı"
+  ],
+  "hook_text": "\"PUT DOWN YOUR WEAPONS\"",
+  "seconds_en": 40.5,
+  "seconds_tr": 43.6,
+  "scenes": [
+   {
+    "start": 0,
+    "end": 7,
+    "en": "A footballer went down on his knees on live television, and asked his country to stop a war.",
+    "tr": "Bir futbolcu canlı yayında diz çöktü ve ülkesinden savaşı durdurmasını istedi.",
+    "visual": "Mikrofon, diz çöken siluetler"
+   },
+   {
+    "start": 7,
+    "end": 16,
+    "en": "October 2005. Ivory Coast have just qualified for their first World Cup. At home, the country is split in two by civil war.",
+    "tr": "Ekim 2005. Fildişi Sahili ilk kez Dünya Kupası'na katılma hakkı kazanmış. Ama ülke iç savaşla ikiye bölünmüş.",
+    "visual": "Haritada ikiye ayrılan ülke"
+   },
+   {
+    "start": 16,
+    "end": 27,
+    "en": "In the dressing room, Didier Drogba takes the microphone. Players from the north and the south kneel together. Please, he says, lay down your weapons. Hold elections.",
+    "tr": "Soyunma odasında mikrofonu Didier Drogba alıyor. Kuzeyli ve güneyli oyuncular birlikte diz çöküyor. Lütfen, diyor, silahlarınızı bırakın. Seçim yapın.",
+    "visual": "Televizyonlardan yayılan konuşma"
+   },
+   {
+    "start": 27,
+    "end": 40,
+    "en": "One speech does not end a war. But it is played again and again, and a truce follows. In 2007, the national team plays in Bouaké, the rebel capital. They win five nil. Drogba scores.",
+    "tr": "Tek konuşma savaş bitirmez. Ama o görüntüler tekrar tekrar yayınlandı ve ardından ateşkes geldi. 2007'de milli takım isyancıların merkezi Bouaké'de oynadı. Beş sıfır kazandılar. Drogba da golünü attı.",
+    "visual": "Harita birleşir, 5-0 tabelası"
+   }
+  ],
+  "category": "Savaş, kayıp ve umut",
+  "check": ""
+ }
+]
