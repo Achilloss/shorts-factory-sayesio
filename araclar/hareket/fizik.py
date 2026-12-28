@@ -37,6 +37,9 @@ for f0_,f1_ in PC:
         z=P[...,2]-RR;low=z.min(1);hands=[IX[k] for k in('wrist.L','wrist.R')]
         for a,b in runs((low<-.035)&vis):
             if b-a>=2: k=z[a:b+1].min(0).argmin();rep('YERE GOMULU',w,fs[[a,b]],f'{NN[k]} {low[a:b+1].min()*100:.0f} cm')
+        hl=np.minimum(P[:,IX['foot.L'],2],P[:,IX['foot.R'],2]);hs=np.r_[np.linalg.norm(np.diff((P[:,IX['upperleg01.L'],:2]+P[:,IX['upperleg01.R'],:2])/2,axis=0),axis=1)/dt,0]
+        for a,b in runs((hl>.125)&(low<.05)&(hs<.5)&vis):
+            if (b-a)*dt>.35: rep('PARMAK UCUNDA',w,fs[[a,b]],f'{(b-a)*dt:.1f} s, topuk {hl[a:b+1].max()*100:.0f} cm')
         for a,b in runs((low>.05)&vis):
             T_=(b-a+1)*dt;h=low[a:b+1].max()
             if T_>.12 and h<9.8*T_*T_/8*.45 or T_>.75: rep('HAVADA ASILI',w,fs[[a,b]],f'{h*100:.0f} cm, {T_:.2f} s')
